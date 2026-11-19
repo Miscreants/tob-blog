@@ -42,23 +42,23 @@ const {
 const Tag = href && !disabled ? "a" : "button";
 
 const base =
-  "group inline-flex items-center justify-center whitespace-nowrap text-mono-sm border gap-2 cursor-pointer " +
+  "group inline-flex items-center justify-center whitespace-nowrap border gap-2 cursor-pointer font-medium " +
   "transition-colors duration-default-quarter outline-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus " +
   "disabled:pointer-events-none disabled:opacity-50 " +
   "aria-disabled:pointer-events-none aria-disabled:opacity-50";
 const sizes = {
-  sm: "h-[1.875rem] px-3",
-  md: "h-9 px-4",
+  sm: "text-mono-sm h-[1.875rem] px-2.5",
+  md: "text-mono-md h-[2.375rem] px-4",
 };
-// The board's three mono buttons. Hover deepens the same hue; nothing moves.
+// The board's three mono buttons, all fg text. Hover deepens the frame; nothing moves.
 const variants = {
   primary:
-    "bg-intent-soft border-intent text-intent font-medium hover:bg-intent hover:text-fg-on-intent",
+    "bg-intent-soft border-intent text-fg hover:bg-intent hover:text-fg-on-intent",
   secondary:
-    "bg-transparent border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle",
+    "bg-transparent border-stroke-strong text-fg hover:border-fg-subtle",
   tertiary:
-    "bg-panel-muted border-stroke-strong text-fg font-medium hover:border-fg-subtle",
+    "bg-panel-muted border-stroke-strong text-fg hover:border-fg-subtle",
 };
 const arrowName =
   arrowDirection === "left" ? "lucide:arrow-left" : "lucide:arrow-right";

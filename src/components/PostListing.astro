@@ -1,11 +1,11 @@
 ---
 import { postTypes } from "../data/directory";
 import { PAGE_SIZE, type PostSummary } from "../lib/blog";
-import { defaultDir, pad, pageWindow, pagerClass, sortKeys, sortLabels, statusText, type SortKey } from "../lib/listing";
+import { cellClass, defaultDir, pad, pageWindow, pagerClass, pathParts, sortKeys, sortLabels, statusText, type SortKey } from "../lib/listing";
 import PostRow from "./PostRow.astro";
 
 export interface DirRow {
-  /** ".." for the parent, otherwise the subfolder name ("/fuzzing"). */
+  /** "../" for the parent, otherwise the subfolder name ("fuzzing/"). */
   name: string;
   href: string;
   description: string;
@@ -31,9 +31,9 @@ interface Props {
 }
 const { posts, dirs = [], path, author, page, totalPages, total, typeCounts, class: className } = Astro.props;
 
-// The file listing: type filter, a sortable TYPE / NAME / LOCATION / AUTHOR /
+// The file listing: type filter, a sortable NAME / LOCATION / AUTHOR /
 // PUBLISHED table, a status bar and numbered pages. A real <table>; narrow
-// containers drop LOCATION, then AUTHOR, then the open column.
+// containers drop LOCATION, then AUTHOR, then fold rows into cards.
 //
 // The server renders the default view (all types, newest first, page n) so
 // it works without JS. Filtering, sorting and paging past it run on the
@@ -50,16 +50,14 @@ const { posts, dirs = [], path, author, page, totalPages, total, typeCounts, cla
 const base = Astro.url.pathname.replace(/page\/\d+\/?$/, "");
 const routeHref = (n: number) => (n <= 1 ? base : `${base}page/${n}/`);
 const subfolders = dirs.filter((d) => d.name !== "..").length;
-const cell = "align-top first:pl-6 md:first:pl-8 last:pr-6 md:last:pr-8 pr-6";
-const td = `${cell} py-6`;
+const { base: cell, td, meta, open } = cellClass;
 const th = `${cell} text-label text-fg-subtle py-2.5 text-left font-normal`;
+// Column widths include the 20px gap each cell pads on its right.
 const columns: { key: SortKey; label: string; class: string }[] = [
-  // 2xl+: the meta columns widen so the name column doesn't take all the slack.
-  { key: "type", label: "Type", class: "w-[6rem] md:w-[6.5rem] 2xl:w-[8rem]" },
   { key: "title", label: "Name", class: "" },
-  { key: "location", label: "Location", class: "w-[16rem] 2xl:w-[16rem] @max-5xl:hidden" },
-  { key: "author", label: "Author", class: "w-[12.125rem] 2xl:w-[16rem] @max-3xl:hidden" },
-  { key: "date", label: "Published", class: "w-[7.5rem] 2xl:w-[10rem] @max-lg:hidden" },
+  { key: "location", label: "Location", class: "w-[11.25rem] 2xl:w-[15rem] @max-5xl:hidden" },
+  { key: "author", label: "Author", class: "w-[10rem] 2xl:w-[13rem] @max-4xl:hidden" },
+  { key: "date", label: "Published", class: "w-[7.75rem]" },
 ];
 const sortOption = (key: SortKey, dir: "asc" | "desc") =>
   `${sortLabels[key]} · ${key === "date" ? (dir === "desc" ? "newest" : "oldest") : dir === "asc" ? "A–Z" : "Z–A"}`;
@@ -77,27 +75,31 @@ const sortOption = (key: SortKey, dir: "asc" | "desc") =>
   data-subfolders={subfolders}
   class={className}
 >
-  <div class="flex flex-wrap items-center gap-2 px-6 pb-5 md:px-8">
-    <div role="group" aria-label="Filter by type" class="flex flex-wrap gap-2">
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-3 px-5 pt-4 pb-4 md:px-8 md:pt-6">
+    <div
+      role="group"
+      aria-label="Filter by type"
+      class="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+    >
       {
         ["all", ...postTypes].map((t) => (
           <button
             type="button"
             data-filter={t}
             aria-pressed={t === "all" ? "true" : "false"}
-            class="text-mono-sm border-stroke-strong text-fg-muted hover:text-fg aria-pressed:bg-intent-soft aria-pressed:border-intent aria-pressed:text-intent border px-3 py-1.5 transition-colors"
+            class="group/tab text-mono-md border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle aria-pressed:bg-intent-soft aria-pressed:border-intent aria-pressed:text-fg inline-flex shrink-0 gap-1.5 border px-3 py-1.5 leading-4 whitespace-nowrap transition-colors"
           >
             {t}
-            <span class="ml-1.5">{t === "all" ? total : (typeCounts[t] ?? 0)}</span>
+            <span class="text-fg-subtle group-aria-pressed/tab:text-fg group-aria-pressed/tab:opacity-60">{t === "all" ? total : (typeCounts[t] ?? 0)}</span>
           </button>
         ))
       }
     </div>
-    <label class="text-mono-sm text-fg-subtle relative ml-auto flex items-center gap-1.5 whitespace-nowrap">
+    <label class="text-mono-md text-fg-subtle relative flex items-center gap-1.5 whitespace-nowrap">
       sort:
       <select
         data-sort-select
-        class="text-mono-sm text-fg hover:text-intent appearance-none bg-transparent pr-4 transition-colors focus-visible:outline-offset-2 *:bg-panel *:text-fg"
+        class="text-mono-md text-fg hover:text-intent appearance-none bg-transparent pr-4 transition-colors focus-visible:outline-offset-2 *:bg-panel *:text-fg"
       >
         {
           sortKeys.flatMap((k) =>
@@ -113,9 +115,9 @@ const sortOption = (key: SortKey, dir: "asc" | "desc") =>
     </label>
   </div>
 
-  <table class="w-full table-fixed border-collapse">
+  <table class="border-stroke w-full table-fixed border-collapse @max-lg:border-t">
     <caption class="sr-only" data-caption>Posts{path ? ` in /${path}` : ""}, sorted by published, newest first</caption>
-    <thead>
+    <thead class="@max-lg:hidden">
       <tr class="border-stroke border-y">
         {
           columns.map((c) => (
@@ -133,38 +135,39 @@ const sortOption = (key: SortKey, dir: "asc" | "desc") =>
             </th>
           ))
         }
-        <th scope="col" class:list={[cell, "w-[3.5rem] py-2.5 @max-md:hidden md:w-[4rem]"]}><span class="sr-only">Open</span></th>
+        <th scope="col" class:list={[cell, "w-[3.25rem] py-2.5 md:w-[4rem]"]}><span class="sr-only">Open</span></th>
       </tr>
     </thead>
     <tbody data-listing-body>
       {
         dirs.map((d) => (
           <tr class="group/dir border-stroke hover:bg-panel relative cursor-pointer border-b transition-colors" data-dir>
-            <td class={td}><span class="type-chip">dir</span></td>
             <td class={td}>
               {/* The name link stretches over the whole row, so any part of it opens the folder. */}
-              <a href={d.href} class="h5 text-fg group-hover/dir:text-intent block truncate after:absolute after:inset-0">
+              <a href={d.href} class="text-row-title text-fg group-hover/dir:text-intent block truncate after:absolute after:inset-0">
                 {d.name}
-                {d.name === ".." && <span class="sr-only"> (parent folder)</span>}
+                {d.name === "../" && <span class="sr-only"> (parent folder)</span>}
               </a>
-              <p class="text-body-2xs text-fg-muted mt-1.5 max-w-[140ch] text-pretty">{d.description}</p>
+              <p class="text-body-sm text-fg-muted mt-2 max-w-[140ch] text-pretty">{d.description}</p>
             </td>
-            <td class:list={[td, "text-mono-sm text-fg-muted @max-5xl:hidden"]}>
-              <span class="path-truncate"><bdi>{d.location}</bdi></span>
+            <td class:list={[meta, "text-mono-md text-fg-muted @max-5xl:hidden"]}>
+              {pathParts(d.location).map((s, i) => (
+                <>{i > 0 && <wbr />}<span class="whitespace-nowrap">{s}</span></>
+              ))}
             </td>
-            <td class:list={[td, "@max-3xl:hidden"]} />
-            <td class:list={[td, "text-mono-sm text-fg-subtle @max-lg:hidden"]}>{d.date && <time datetime={d.date}>{d.date}</time>}</td>
-            <td class:list={[td, "@max-md:hidden"]}>
-              <a href={d.href} tabindex="-1" aria-hidden="true" class="border-stroke-strong text-fg-subtle group-hover/dir:text-fg grid size-6 place-items-center border font-mono text-xs">
+            <td class:list={[meta, "@max-4xl:hidden"]} />
+            <td class:list={[meta, "text-mono-md text-fg-subtle @max-lg:hidden"]}>{d.date && <time datetime={d.date}>{d.date}</time>}</td>
+            <td class:list={[open, "@max-lg:hidden"]}>
+              <a href={d.href} tabindex="-1" aria-hidden="true" class="border-stroke-strong text-fg-muted group-hover/dir:text-fg grid size-6 place-items-center border font-mono text-xs">
                 →
               </a>
             </td>
           </tr>
         ))
       }
-      {posts.map((p) => <PostRow post={p} path={path} />)}
+      {posts.map((p) => <PostRow post={p} />)}
       <tr data-listing-empty hidden={posts.length > 0 || dirs.length > 0}>
-        <td colspan="6" class="px-6 py-10 md:px-8">
+        <td colspan="5" class="px-5 py-10 md:px-8">
           <p class="text-mono-sm text-fg-subtle" data-empty-text>No posts here yet.</p>
           <button type="button" data-filter-reset hidden class="text-mono-sm text-intent mt-3 hover:underline">
             show all types<span aria-hidden="true"> →</span>
@@ -173,10 +176,10 @@ const sortOption = (key: SortKey, dir: "asc" | "desc") =>
       </tr>
     </tbody>
   </table>
-  <template data-row-template><PostRow path={path} /></template>
+  <template data-row-template><PostRow /></template>
 
-  <nav aria-label="Pages" class="border-stroke flex flex-wrap items-center gap-x-6 gap-y-3 border-t px-6 py-4 md:px-8">
-    <p class="text-mono-sm text-fg-subtle" data-listing-summary>
+  <nav aria-label="Pages" class="border-stroke flex flex-wrap items-center gap-x-6 gap-y-3 border-t px-5 py-4 md:px-8">
+    <p class="text-mono-sm md:text-mono-md text-fg-subtle" data-listing-summary>
       {statusText({ folders: subfolders, total, page, perPage: PAGE_SIZE, type: "all" })}
     </p>
     <div class="ml-auto flex flex-wrap items-center gap-1" data-pager>
@@ -233,7 +236,7 @@ const sortOption = (key: SortKey, dir: "asc" | "desc") =>
     pad,
     pageWindow,
     pagerClass,
-    relativeLocation,
+    pathParts,
     sortKeys,
     sortLabels,
     statusText,
@@ -331,18 +334,26 @@ const sortOption = (key: SortKey, dir: "asc" | "desc") =>
       const row = template.content.firstElementChild!.cloneNode(true) as HTMLTableRowElement;
       row.dataset.type = p.type;
       row.dataset.summary = JSON.stringify(p);
-      Object.assign(field(row, "type"), { textContent: p.type }).dataset.type = p.type;
       const title = field(row, "title") as HTMLAnchorElement;
       title.href = p.href;
       title.textContent = p.title;
       field(row, "description").textContent = p.description;
-      field(row, "location").textContent = relativeLocation(p.location, path);
+      field(row, "location").replaceChildren(
+        ...pathParts(p.location).flatMap((part, i) => [
+          ...(i > 0 ? [document.createElement("wbr")] : []),
+          Object.assign(document.createElement("span"), { className: "whitespace-nowrap", textContent: part }),
+        ]),
+      );
+      field(row, "location-inline").textContent = p.location;
       field(row, "authors").replaceChildren(
         ...p.authors.map((a) => Object.assign(document.createElement("li"), { className: "truncate", textContent: a })),
       );
-      const time = field(row, "date");
-      time.setAttribute("datetime", p.date);
-      time.textContent = p.date;
+      field(row, "authors-inline").textContent = p.authors.join(", ");
+      for (const name of ["date", "date-inline"]) {
+        const time = field(row, name);
+        time.setAttribute("datetime", p.date);
+        time.textContent = p.date;
+      }
       (field(row, "open") as HTMLAnchorElement).href = p.href;
       return row;
     };

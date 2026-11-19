@@ -9,44 +9,42 @@ interface Props {
 }
 const { folder, previous, next, class: className } = Astro.props;
 
-// "More in /fuzzing": the older and newer neighbors inside the post's
-// folder, as two listing-style rows.
+// "More in fuzzing-testing/fuzzing": the older and newer neighbors inside the
+// post's folder. Title (← older, newer →) and excerpt, with the relation and
+// date in a narrow column on the right.
 const rows = [
   previous && { post: previous, rel: "previous" as const },
   next && { post: next, rel: "next" as const },
 ].filter(Boolean) as { post: Post; rel: "previous" | "next" }[];
-const leaf = folder.split("/").pop();
 ---
 
 {
   rows.length > 0 && (
-    <nav aria-labelledby="more-heading" class:list={["flex flex-col", className]}>
-      <h2 id="more-heading" class="text-label text-fg-subtle pb-3">
-        More in /{leaf}
+    <nav aria-labelledby="more-heading" class:list={["flex flex-col gap-3", className]}>
+      <h2 id="more-heading" class="text-label text-fg font-medium">
+        More in {folder}
       </h2>
       <ul class="border-stroke border-t">
         {rows.map(({ post, rel }) => (
-          <li class="border-stroke hover:bg-panel group relative grid grid-cols-[4.5rem_minmax(0,1fr)_1.5rem] gap-x-6 border-b py-6 transition-colors @3xl:grid-cols-[4.5rem_minmax(0,1fr)_7rem_9rem_5.5rem_1.5rem]">
-            <span class="type-chip self-start justify-self-start" data-type={post.data.type}>{post.data.type}</span>
-            <div class="min-w-0">
-              <a href={postHref(post)} rel={rel === "next" ? "next" : "prev"} class="h5 text-fg block text-pretty after:absolute after:inset-0">
+          <li class="border-stroke hover:bg-panel group relative flex gap-4 border-b py-4 transition-colors">
+            <div class="flex min-w-0 flex-1 flex-col gap-1">
+              <a
+                href={postHref(post)}
+                rel={rel === "next" ? "next" : "prev"}
+                class="h5 text-fg group-hover:text-intent text-pretty transition-colors after:absolute after:inset-0"
+              >
                 {rel === "previous" && <span aria-hidden="true">← </span>}
                 {post.data.title}
+                {rel === "next" && <span aria-hidden="true"> →</span>}
               </a>
-              <p class="text-body-2xs text-fg-muted mt-1.5 max-w-[72ch] text-pretty">{post.data.description}</p>
+              <p class="text-body-sm text-fg-muted text-pretty">{post.data.description}</p>
             </div>
-            <span class="text-mono-sm text-fg-muted @max-3xl:hidden">{rel}</span>
-            <ul class="text-body-2xs text-fg-muted flex min-w-0 flex-col gap-1 @max-3xl:hidden">
-              {post.data.authors.map((a) => (
-                <li class="truncate">{a}</li>
-              ))}
-            </ul>
-            <time class="text-mono-sm text-fg-subtle @max-3xl:hidden" datetime={isoDate(post.data.date)}>
-              {isoDate(post.data.date)}
-            </time>
-            <span class="border-stroke-strong text-fg-subtle group-hover:text-fg grid size-6 place-items-center border font-mono text-xs" aria-hidden="true">
-              →
-            </span>
+            <div class="text-fg-subtle flex w-24 shrink-0 flex-col gap-1 pt-[0.1875rem] font-mono">
+              <span class="text-mono-sm">{rel}</span>
+              <time class="text-mono-md" datetime={isoDate(post.data.date)}>
+                {isoDate(post.data.date)}
+              </time>
+            </div>
           </li>
         ))}
       </ul>

@@ -1,5 +1,4 @@
 ---
-import { Icon } from "astro-icon/components";
 import Button from "./Button.astro";
 
 interface Props {
@@ -11,7 +10,7 @@ const { class: className } = Astro.props;
 //
 // xl+: a column in the shell. Closed, it is the board's 40px strip — a ⇤
 // handle and a vertical hint; open, it widens to the 440px panel. The handle
-// and the × button toggle it. Collapsing keeps the selected row, so the strip
+// and the ✕ button toggle it. Collapsing keeps the selected row, so the strip
 // turns red with "space · preview ↵ open" (board: Folder View) and reopening
 // shows that post again. With nothing selected the panel shows an empty state.
 // Below xl: no strip; selecting a row slides the same panel in over the
@@ -22,7 +21,7 @@ const { class: className } = Astro.props;
 //
 // Rows are selected by PostListing (`preview:open`); closing announces
 // `preview:closed` so the listing can return focus to the row.
-const meta = ["Author", "Published", "Type", "Location"] as const;
+const meta = ["Author", "Published"] as const;
 ---
 
 <aside
@@ -37,7 +36,7 @@ const meta = ["Author", "Published", "Type", "Location"] as const;
     // Drawer over the content below xl.
     "max-xl:top-topbar max-xl:shadow-popover max-xl:fixed max-xl:right-0 max-xl:bottom-0 max-xl:w-[min(var(--spacing-rail),92vw)] max-xl:translate-x-full max-xl:data-[state=open]:translate-x-0",
     // Column that widens in place from xl.
-    "xl:w-rail-collapsed xl:relative xl:data-[state=closed]:cursor-pointer xl:data-[state=open]:w-(--preview-w,clamp(20rem,26vw,var(--spacing-rail)))",
+    "xl:w-rail-collapsed xl:relative xl:data-[state=closed]:cursor-pointer xl:data-[state=open]:w-(--preview-w,clamp(20rem,28vw,25rem))",
     "transition-[width,translate] duration-default-quarter ease-[var(--cubic-default)] motion-reduce:transition-none data-resizing:transition-none",
     className,
   ]}
@@ -83,19 +82,19 @@ const meta = ["Author", "Published", "Type", "Location"] as const;
     <!-- Open panel. Fixed width so it never reflows while the drawer animates. -->
     <div
       id="post-preview-panel"
-      class="invisible flex max-h-[calc(100dvh-var(--spacing-topbar))] w-[min(var(--spacing-rail),92vw)] flex-col gap-5 overflow-y-auto px-8 pt-6 pb-10 group-data-[state=open]/preview:visible xl:w-(--preview-w,clamp(20rem,26vw,var(--spacing-rail)))"
+      class="invisible flex max-h-[calc(100dvh-var(--spacing-topbar))] w-[min(var(--spacing-rail),92vw)] flex-col gap-5 overflow-y-auto px-8 pt-6 pb-10 group-data-[state=open]/preview:visible xl:w-(--preview-w,clamp(20rem,28vw,25rem))"
     >
-      <div class="flex items-center gap-2">
-        <h2 class="text-label text-fg-subtle">Preview</h2>
-        <span class="text-fg-subtle ml-auto font-mono text-[0.6875rem]" aria-hidden="true">esc</span>
+      <div class="flex items-center gap-2.5">
+        <h2 class="text-label text-fg font-medium">Preview</h2>
+        <span class="text-mono-sm text-fg-subtle ml-auto" aria-hidden="true">esc</span>
         <button
           type="button"
           data-preview-close
           aria-expanded="true"
           aria-controls="post-preview-panel"
-          class="border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle grid size-7 place-items-center border transition-colors"
+          class="text-mono-sm border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle border px-2 py-1 transition-colors"
         >
-          <Icon name="lucide:x" class="size-4" aria-hidden="true" />
+          <span aria-hidden="true">✕</span>
           <span class="sr-only">Close preview</span>
         </button>
       </div>
@@ -105,23 +104,33 @@ const meta = ["Author", "Published", "Type", "Location"] as const;
       </p>
 
       <div class="hidden flex-col gap-5 group-data-selected/preview:flex">
-        <p class="text-mono-sm text-fg-subtle break-all" data-field="file"></p>
-        <h3 class="h3 text-fg" data-field="title" aria-live="polite"></h3>
-        <p class="text-body-sm text-fg-muted" data-field="description"></p>
+        <div class="flex flex-col gap-2.5">
+          <p class="text-mono-sm text-fg-subtle break-all" data-field="file"></p>
+          <h3 class="h3 text-fg" data-field="title" aria-live="polite"></h3>
+          <p class="text-lede text-fg-muted text-pretty" data-field="description"></p>
+        </div>
 
         <dl class="border-stroke flex flex-col gap-3 border-y py-4">
           {
             meta.map((label) => (
-              <div class="grid grid-cols-[6rem_minmax(0,1fr)] gap-4">
-                <dt class="text-label text-fg-subtle pt-0.5">{label}</dt>
-                <dd class="text-body-2xs text-fg" data-field={label.toLowerCase()} />
+              <div class="grid grid-cols-[6rem_minmax(0,1fr)] gap-3">
+                <dt class="text-label text-fg-subtle leading-5">{label}</dt>
+                <dd class="text-mono-md text-fg" data-field={label.toLowerCase()} />
               </div>
             ))
           }
-          <div class="grid grid-cols-[6rem_minmax(0,1fr)] gap-4" data-field-row="alsoIn">
-            <dt class="text-label text-fg-subtle pt-0.5">Also in</dt>
+          <div class="grid grid-cols-[6rem_minmax(0,1fr)] gap-3">
+            <dt class="text-label text-fg-subtle leading-5">Type</dt>
+            <dd><span class="type-chip" data-field="type"></span></dd>
+          </div>
+          <div class="grid grid-cols-[6rem_minmax(0,1fr)] gap-3">
+            <dt class="text-label text-fg-subtle leading-5">Location</dt>
+            <dd class="text-mono-md text-fg break-all" data-field="location" />
+          </div>
+          <div class="grid grid-cols-[6rem_minmax(0,1fr)] gap-3" data-field-row="alsoIn">
+            <dt class="text-label text-fg-subtle leading-5">Also in</dt>
             <dd>
-              <ul class="flex flex-wrap gap-1.5" data-field="alsoIn"></ul>
+              <ul class="flex flex-col items-start gap-1.5" data-field="alsoIn"></ul>
             </dd>
           </div>
         </dl>
@@ -131,9 +140,9 @@ const meta = ["Author", "Published", "Type", "Location"] as const;
           <Button label="Copy link" variant="secondary" withArrow={false} data-preview-copy />
         </div>
 
-        <section aria-labelledby="preview-related-heading" class="flex flex-col pt-3" data-field-row="related">
-          <h4 id="preview-related-heading" class="text-label text-fg-subtle pb-3">Related</h4>
-          <ul class="border-stroke border-t" data-field="related"></ul>
+        <section aria-labelledby="preview-related-heading" class="flex flex-col gap-1" data-field-row="related">
+          <h4 id="preview-related-heading" class="text-label text-fg font-medium">Related</h4>
+          <ul data-field="related"></ul>
         </section>
       </div>
     </div>
@@ -166,7 +175,7 @@ const meta = ["Author", "Published", "Type", "Location"] as const;
     const copy = panel.querySelector<HTMLButtonElement>("[data-preview-copy]")!;
     const wide = matchMedia("(min-width: 80rem)");
     const chip =
-      "text-mono-xs border-stroke-strong text-fg-muted hover:text-fg inline-block border px-2 py-[0.1875rem] whitespace-nowrap";
+      "text-mono-sm border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle inline-block border px-2 py-[0.1875rem] whitespace-nowrap transition-colors";
 
     const isOpen = () => panel.dataset.state === "open";
 
@@ -188,6 +197,7 @@ const meta = ["Author", "Published", "Type", "Location"] as const;
       field("author").textContent = s.authors.join(", ");
       field("published").textContent = s.date;
       field("type").textContent = s.type;
+      field("type").dataset.type = s.type;
       field("location").textContent = `~/blog/${s.location}`;
       field("alsoIn").replaceChildren(
         ...s.alsoIn.map((p) => {
@@ -195,7 +205,7 @@ const meta = ["Author", "Published", "Type", "Location"] as const;
           const a = document.createElement("a");
           a.href = `/${p}/`;
           a.className = chip;
-          a.textContent = `/${p}`;
+          a.textContent = p;
           li.append(a);
           return li;
         }),
@@ -204,23 +214,16 @@ const meta = ["Author", "Published", "Type", "Location"] as const;
       field("related").replaceChildren(
         ...s.related.map((r) => {
           const li = document.createElement("li");
-          li.className = "border-stroke hover:bg-panel-muted relative grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 border-b py-3 transition-colors";
-          const type = document.createElement("span");
-          type.className = "type-chip self-start";
-          type.dataset.type = r.type;
-          type.textContent = r.type;
-          const body = document.createElement("div");
-          body.className = "flex min-w-0 flex-col gap-1";
+          li.className = "border-stroke hover:bg-panel-muted relative flex flex-col gap-1 border-b py-3 transition-colors";
           const a = document.createElement("a");
           a.href = r.href;
-          a.className = "text-body-xs text-fg hover:text-intent after:absolute after:inset-0";
+          a.className = "text-body-sm text-fg hover:text-intent text-pretty after:absolute after:inset-0";
           a.textContent = r.title;
           const time = document.createElement("time");
-          time.className = "text-mono-xs text-fg-subtle";
+          time.className = "text-mono-sm text-fg-subtle";
           time.dateTime = r.date;
           time.textContent = r.date;
-          body.append(a, time);
-          li.append(type, body);
+          li.append(a, time);
           return li;
         }),
       );

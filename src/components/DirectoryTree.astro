@@ -1,6 +1,7 @@
 ---
 import { directory } from "../data/directory";
 import { folders, folderHref, lineage } from "../lib/blog";
+import { Icon } from "astro-icon/components";
 import DirectoryTreeBranch, { type TreeRow } from "./DirectoryTreeBranch.astro";
 
 interface Props {
@@ -10,22 +11,24 @@ interface Props {
    *  folder is only the location of the article being read. */
   currentIsPage?: boolean;
   counts: Record<string, number>;
+  /** Posts on the whole blog, for the drawer's footer. */
+  total?: number;
   class?: string;
 }
-const { current, currentIsPage = true, counts, class: className } = Astro.props;
+const { current, currentIsPage = true, counts, total, class: className } = Astro.props;
 
 // The left-hand directory: ~/blog → groups (topics / indexes / about) →
 // folders. Every subfolder is rendered; folders on the selected path start
 // open (as on the board), the rest shut. Each folder's or group's fork
 // toggles it, and "expand all" / "collapse all" set every one at once, so
-// fully collapsed shows just the groups. Guide
-// lines are computed here, one 16×26 cell per depth,
+// fully collapsed shows just the groups. Below lg the same tree is a drawer
+// with a folder filter. Guide lines are computed here, one 16px cell per depth,
 // following the Tree/Guide component in Figma:
 //   rail  — an ancestor still has children further down
 //   tee   — branch into this row; elbow for the last child
 //   fork  — expanded node turning down into its children
 //   dash  — leaf or closed folder
-//   dot   — an ancestor with no more children
+//   dot   — an ancestor with no more children (drawn blank, as on V6)
 // Segments on the path from the root to the selected folder draw in red.
 
 type Node = {
@@ -41,7 +44,7 @@ const folderNode = (path: string, index: boolean): Node => {
   const f = folders.get(path)!;
   return {
     key: path,
-    label: `/${f.slug}`,
+    label: f.slug,
     kind: "folder",
     path,
     index: index && f.depth === 0,
@@ -127,32 +130,62 @@ const buildRow = (n: Node, ancestors: Node[]): TreeRow => {
 const tree = buildRow(root, []);
 ---
 
+<div data-tree-scrim class="bg-canvas/70 fixed inset-0 z-40 hidden lg:hidden" aria-hidden="true"></div>
 <aside
   id="directory"
   data-tree
   aria-label="Directory"
   class:list={[
-    "bg-panel border-stroke z-30 border-r",
+    "bg-panel-muted border-stroke z-50 border-r",
     // Drawer below lg, toggled from the top bar; a column from lg up.
-    "max-lg:fixed max-lg:inset-y-0 max-lg:top-topbar max-lg:left-0 max-lg:hidden max-lg:w-[min(20rem,85vw)] max-lg:overflow-y-auto max-lg:shadow-popover max-lg:data-open:block",
+    "max-lg:shadow-popover max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:hidden max-lg:w-[min(21.25rem,88vw)] max-lg:flex-col max-lg:data-open:flex",
     className,
   ]}
 >
-  <div class="lg:sticky lg:top-topbar lg:max-h-[calc(100dvh-var(--spacing-topbar))] lg:overflow-y-auto pb-6">
-    <div class="border-stroke flex items-center gap-2 border-b py-3.5 pr-5 pl-4">
-      <h2 class="text-label text-fg-subtle">Directory</h2>
+  <div class="contents lg:sticky lg:top-topbar lg:block lg:max-h-[calc(100dvh-var(--spacing-topbar))] lg:overflow-y-auto lg:pb-4">
+    <div class="border-stroke flex items-center gap-2 border-b px-4 py-3.5 max-lg:h-[3.75rem] max-lg:py-0">
+      <h2 class="text-label text-fg font-medium">Directory</h2>
       <button
         type="button"
         data-tree-mode-toggle
         aria-controls="directory-tree"
-        class="text-mono-sm text-fg-subtle hover:text-fg ml-auto text-[0.6875rem] transition-colors"
+        class="text-mono-sm text-fg-subtle hover:text-fg ml-auto transition-colors max-lg:hidden"
       >
         collapse all
       </button>
+      <button
+        type="button"
+        data-tree-close
+        class="border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle ml-auto grid size-10 place-items-center border transition-colors lg:hidden"
+      >
+        <Icon name="lucide:x" class="size-4" aria-hidden="true" />
+        <span class="sr-only">Close directory</span>
+      </button>
     </div>
-    <ul id="directory-tree" class="mt-2.5" data-tree-root>
+    <div class="px-4 py-3 lg:hidden">
+      <label class="bg-canvas border-stroke-strong focus-within:border-fg-subtle flex h-11 items-center gap-2.5 border px-3">
+        <Icon name="lucide:search" class="text-fg-subtle size-4 shrink-0" aria-hidden="true" />
+        <span class="sr-only">Filter folders</span>
+        <input
+          type="search"
+          data-tree-filter
+          aria-controls="directory-tree"
+          placeholder="Filter folders"
+          autocomplete="off"
+          class="text-body-sm text-fg placeholder:text-fg-subtle min-w-0 flex-1 bg-transparent outline-none"
+        />
+      </label>
+    </div>
+    <ul id="directory-tree" class="pt-2.5 max-lg:min-h-0 max-lg:flex-1 max-lg:overflow-y-auto max-lg:pt-2 max-lg:pb-6" data-tree-root>
       <DirectoryTreeBranch row={tree} />
     </ul>
+    <p class="sr-only" role="status" data-tree-filter-status></p>
+    <div class="border-stroke text-mono-sm text-fg-subtle flex items-center gap-4 border-t px-4 py-3.5 lg:hidden">
+      <button type="button" data-tree-mode-toggle aria-controls="directory-tree" class="hover:text-fg transition-colors">
+        collapse all
+      </button>
+      {total !== undefined && <span class="ml-auto">{total} posts in ~/blog</span>}
+    </div>
   </div>
 </aside>
 
@@ -176,8 +209,7 @@ const tree = buildRow(root, []);
       li.dataset.state = open ? "open" : "shut";
       li.querySelectorAll(":scope > div [data-folder-toggle]").forEach((b) => b.setAttribute("aria-expanded", String(open)));
     });
-    const btn = tree.querySelector("[data-tree-mode-toggle]");
-    if (btn && mode === "collapsed") btn.textContent = "expand all";
+    if (mode === "collapsed") tree.querySelectorAll("[data-tree-mode-toggle]").forEach((b) => (b.textContent = "expand all"));
   })();
 </script>
 
@@ -215,28 +247,60 @@ const tree = buildRow(root, []);
       write("tree-open", JSON.stringify({ ...read(), [li.dataset.folder!]: open }));
     });
 
-    const modeToggle = tree.querySelector<HTMLButtonElement>("[data-tree-mode-toggle]");
-    modeToggle?.addEventListener("click", () => {
-      const expand = modeToggle.textContent!.trim() === "expand all";
-      tree.querySelectorAll<HTMLElement>("[data-folder]").forEach((li) => setFolder(li, expand));
-      modeToggle.textContent = expand ? "collapse all" : "expand all";
-      write("tree-mode", expand ? "expanded" : "collapsed");
-      write("tree-open", null);
-    });
+    const modeToggles = [...tree.querySelectorAll<HTMLButtonElement>("[data-tree-mode-toggle]")];
+    modeToggles.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const expand = btn.textContent!.trim() === "expand all";
+        tree.querySelectorAll<HTMLElement>("[data-folder]").forEach((li) => setFolder(li, expand));
+        modeToggles.forEach((b) => (b.textContent = expand ? "collapse all" : "expand all"));
+        write("tree-mode", expand ? "expanded" : "collapsed");
+        write("tree-open", null);
+      }),
+    );
+
+    // Drawer filter: keep folders whose name matches, plus their ancestors.
+    const filter = tree.querySelector<HTMLInputElement>("[data-tree-filter]");
+    const root = tree.querySelector<HTMLElement>("[data-tree-root]")!;
+    const filterStatus = tree.querySelector<HTMLElement>("[data-tree-filter-status]")!;
+    const label = (li: HTMLElement) => (li.dataset.label ?? "").toLowerCase();
+    const applyFilter = (q: string) => {
+      root.toggleAttribute("data-filtering", q.length > 0);
+      let matches = 0;
+      const walk = (li: HTMLElement): boolean => {
+        const kids = [...li.querySelectorAll<HTMLElement>(":scope > ul > li")];
+        const childHit = kids.map(walk).some(Boolean);
+        const kind = li.dataset.treeRow;
+        const selfHit = q.length > 0 && kind === "folder" && label(li).includes(q);
+        if (selfHit) matches++;
+        const show = !q || kind === "root" || selfHit || childHit;
+        li.hidden = !show;
+        return selfHit || childHit;
+      };
+      root.querySelectorAll<HTMLElement>(":scope > li").forEach(walk);
+      filterStatus.textContent = q ? `${matches} ${matches === 1 ? "folder" : "folders"} match` : "";
+    };
+    filter?.addEventListener("input", () => applyFilter(filter.value.trim().toLowerCase()));
 
     // Drawer below lg.
     const toggle = document.querySelector<HTMLButtonElement>("[data-tree-toggle]");
+    const scrim = document.querySelector<HTMLElement>("[data-tree-scrim]");
     const setOpen = (open: boolean) => {
       tree.toggleAttribute("data-open", open);
+      scrim?.classList.toggle("hidden", !open);
+      document.documentElement.classList.toggle("overflow-hidden", open);
       toggle?.setAttribute("aria-expanded", String(open));
-      if (open) tree.querySelector<HTMLElement>("a, button")?.focus();
+      if (open) tree.querySelector<HTMLElement>("[data-tree-close]")?.focus();
+      else toggle?.focus();
     };
     toggle?.addEventListener("click", () => setOpen(!tree.hasAttribute("data-open")));
+    tree.querySelector("[data-tree-close]")?.addEventListener("click", () => setOpen(false));
+    scrim?.addEventListener("click", () => setOpen(false));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && tree.hasAttribute("data-open")) {
-        setOpen(false);
-        toggle?.focus();
-      }
+      if (e.key === "Escape" && tree.hasAttribute("data-open")) setOpen(false);
+    });
+    // Growing past the drawer width with it open would strand the scrim.
+    matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
+      if (e.matches && tree.hasAttribute("data-open")) setOpen(false);
     });
   });
 </script>

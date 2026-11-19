@@ -12,22 +12,26 @@ interface Props {
 }
 const { path, file, meta = [], class: className } = Astro.props;
 
-// The shell-style breadcrumb: "~/blog/fuzzing-testing/fuzzing" in red, each
-// segment a link up the tree, then the file name or notes in grey.
+// The shell-style breadcrumb: "~/blog/fuzzing-testing/fuzzing", each segment
+// a link up the tree, then the file name or dot-separated notes. Whatever
+// names this page is fg: the folder on a folder page, the file on an
+// article, the first note on the root ("~/blog · index"); the rest is subtle.
+const rootLeaf = !path && !file && meta.length > 0;
+const pathTone = file || rootLeaf ? "text-fg-subtle" : "text-fg";
 const segments = [
   { label: "~/blog", href: folderHref() },
   ...(path ? lineage(path).map((f) => ({ label: `/${f.slug}`, href: folderHref(f.path) })) : []),
 ];
 ---
 
-<nav aria-label="Breadcrumb" class:list={["text-mono-sm min-w-0", className]}>
+<nav aria-label="Breadcrumb" class:list={["text-mono-md min-w-0", className]}>
   <ol class="flex flex-wrap items-baseline">
     {
       segments.map((s, i) => {
         const last = i === segments.length - 1 && !file;
         return (
-          <li class="text-intent">
-            <a href={s.href} aria-current={last ? "page" : undefined} class="hover:underline">
+          <li class={pathTone}>
+            <a href={s.href} aria-current={last ? "page" : undefined} class="hover:text-fg hover:underline">
               {s.label}
             </a>
           </li>
@@ -36,15 +40,15 @@ const segments = [
     }
     {
       file && (
-        <li class="text-fg-subtle break-all" aria-current="page">
-          /{file}
+        <li class="text-fg break-all" aria-current="page">
+          <span class="text-fg-subtle">/</span>{file}
         </li>
       )
     }
     {
-      meta.map((m) => (
-        <li class="text-fg-subtle whitespace-pre">
-          <span aria-hidden="true"> · </span>
+      meta.map((m, i) => (
+        <li class:list={["whitespace-nowrap", i === 0 && rootLeaf ? "text-fg" : "text-fg-subtle"]}>
+          <span class="text-fg-subtle mx-2.5" aria-hidden="true">·</span>
           {m}
         </li>
       ))

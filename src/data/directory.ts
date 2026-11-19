@@ -85,6 +85,12 @@ export const directory: FolderGroup[] = [
         ],
       },
       { slug: "systems", title: "Systems", blurb: "Operating systems, firmware, hardware and the layers between." },
+      {
+        slug: "programs",
+        title: "Programs",
+        blurb: "Long-running initiatives and research programs.",
+        children: [{ slug: "patch-the-planet", title: "Patch the Planet" }],
+      },
     ],
   },
   {
@@ -93,12 +99,6 @@ export const directory: FolderGroup[] = [
     folders: [
       { slug: "tools", title: "Tools", blurb: "Every post that ships or extends one of our open-source tools." },
       { slug: "languages", title: "Languages", blurb: "Posts grouped by the language they target.", children: [{ slug: "go", title: "Go" }] },
-      {
-        slug: "programs",
-        title: "Programs",
-        blurb: "Long-running initiatives and research programs.",
-        children: [{ slug: "patch-the-planet", title: "Patch the Planet" }],
-      },
     ],
   },
   {

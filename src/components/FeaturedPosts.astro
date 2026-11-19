@@ -1,6 +1,5 @@
 ---
 import Button from "./Button.astro";
-import PathChip from "./PathChip.astro";
 import { isoDate, postHref, type Post } from "../lib/blog";
 
 interface Props {
@@ -9,64 +8,73 @@ interface Props {
 }
 const { posts, class: className } = Astro.props;
 
-// "/ Featured (2)": up to two pinned posts side by side, split by a hairline,
-// with a [–] collapse toggle. Collapsed state is not remembered.
+// "Featured (2)": up to two pinned posts in a raised panel, side by side and
+// split by a hairline, with a [–] collapse toggle. Below md the panel shows
+// one card at a time and the header pages through them ("1 / 2 →").
+// Neither state is remembered.
 const featured = posts.slice(0, 2);
 ---
 
 {
   featured.length > 0 && (
-    <section aria-labelledby="featured-heading" data-featured class:list={["px-6 pt-2 pb-9 md:px-8", className]}>
-      <div class="border-stroke-strong flex items-center gap-2.5 border-b pb-3">
-        <h2 id="featured-heading" class="text-label text-fg-subtle">
-          / Featured <span class="text-intent">({featured.length})</span>
-        </h2>
-        <button
-          type="button"
-          data-featured-toggle
-          aria-expanded="true"
-          aria-controls="featured-cards"
-          class="text-mono-xs border-stroke-strong text-fg-muted hover:text-fg ml-auto flex items-center gap-1.5 border px-2 py-[0.1875rem] text-[0.6875rem]"
-        >
-          <span class="text-intent font-medium" aria-hidden="true" data-featured-glyph>
-            [–]
-          </span>
-          <span data-featured-label>collapse</span>
-        </button>
-      </div>
+    <section aria-labelledby="featured-heading" data-featured class:list={["px-5 pb-2 md:px-8", className]}>
+      <div class="bg-panel-muted border-stroke border">
+        <div class="bg-panel border-stroke flex items-center gap-2.5 border-b px-3.5 py-2.5 md:px-4">
+          <h2 id="featured-heading" class="text-label text-fg font-medium">
+            Featured <span class="text-fg-subtle">({featured.length})</span>
+          </h2>
+          <button
+            type="button"
+            data-featured-toggle
+            aria-expanded="true"
+            aria-controls="featured-cards"
+            class="text-mono-sm border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle ml-auto border px-2 py-1 transition-colors max-md:hidden"
+          >
+            <span aria-hidden="true" data-featured-glyph>[–]</span>
+            <span data-featured-label>collapse</span>
+          </button>
+          {
+            featured.length > 1 && (
+              <button
+                type="button"
+                data-featured-next
+                aria-controls="featured-cards"
+                class="text-mono-sm text-fg-muted hover:text-fg ml-auto whitespace-pre transition-colors md:hidden"
+              >
+                <span data-featured-count>1 / {featured.length}</span>
+                <span aria-hidden="true">  →</span>
+                <span class="sr-only">, next featured post</span>
+              </button>
+            )
+          }
+        </div>
 
-      <div id="featured-cards" class="grid gap-8 pt-6 lg:grid-cols-[1fr_1px_1fr]">
-        {featured.map((p, i) => (
-          <>
-            {i === 1 && <div class="bg-stroke max-lg:hidden" aria-hidden="true" />}
-            <article class="flex flex-col gap-2.5">
-              <p class="text-mono-sm text-fg-subtle flex flex-wrap items-center gap-x-2.5">
-                <span class="type-chip" data-type={p.data.type}>{p.data.type}</span>
-                <span>/{p.data.location}</span>
-                <span>
-                  · <time datetime={isoDate(p.data.date)}>{isoDate(p.data.date)}</time>
-                </span>
-              </p>
-              <h3 class="h3 text-fg">
-                <a href={postHref(p)} class="hover:text-intent transition-colors">
-                  {p.data.title}
-                </a>
-              </h3>
-              <p class="text-body-sm text-fg-muted">{p.data.description}</p>
-              <ul class="flex flex-wrap gap-1.5" aria-label="Folders">
-                {[p.data.location, ...p.data.alsoIn].map((path) => (
-                  <li>
-                    <PathChip path={path} />
-                  </li>
-                ))}
-              </ul>
-              <div class="mt-auto flex items-center gap-6 pt-6">
-                <Button href={postHref(p)} label="Read post ↵" variant="secondary" withArrow={false} aria-label={`Read post: ${p.data.title}`} />
-                <span class="text-body-2xs text-fg-muted">{p.data.authors.join(", ")}</span>
-              </div>
-            </article>
-          </>
-        ))}
+        <div id="featured-cards" class="grid gap-6 p-4 md:p-6 lg:grid-cols-[1fr_1px_1fr]" aria-live="polite">
+          {featured.map((p, i) => (
+            <>
+              {i === 1 && <div class="bg-stroke max-lg:hidden" aria-hidden="true" />}
+              <article data-featured-card class:list={["flex flex-col gap-2.5 md:gap-3", i > 0 && "max-md:hidden"]}>
+                <p class="text-mono-sm md:text-mono-md flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                  <span class="text-fg-muted max-md:hidden">{p.data.location}</span>
+                  <span class="text-fg-subtle">
+                    <span class="max-md:hidden" aria-hidden="true">· </span>
+                    <time datetime={isoDate(p.data.date)}>{isoDate(p.data.date)}</time>
+                  </span>
+                </p>
+                <h3 class="h3 text-fg">
+                  <a href={postHref(p)} class="hover:text-intent transition-colors">
+                    {p.data.title}
+                  </a>
+                </h3>
+                <p class="text-body-sm md:text-lede text-fg-muted text-pretty">{p.data.description}</p>
+                <div class="flex items-center gap-3 pt-1 md:gap-4 md:pt-2">
+                  <Button href={postHref(p)} label="Read post ↵" variant="secondary" withArrow={false} aria-label={`Read post: ${p.data.title}`} />
+                  <span class="text-body-sm text-fg-muted">{p.data.authors.join(", ")}</span>
+                </div>
+              </article>
+            </>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -85,6 +93,16 @@ const featured = posts.slice(0, 2);
       cards.hidden = !open;
       section.querySelector("[data-featured-glyph]")!.textContent = open ? "[–]" : "[+]";
       section.querySelector("[data-featured-label]")!.textContent = open ? "collapse" : "expand";
+    });
+
+    // Below md: one card at a time, cycling.
+    const next = section.querySelector<HTMLButtonElement>("[data-featured-next]");
+    const list = [...section.querySelectorAll<HTMLElement>("[data-featured-card]")];
+    let current = 0;
+    next?.addEventListener("click", () => {
+      current = (current + 1) % list.length;
+      list.forEach((c, i) => c.classList.toggle("max-md:hidden", i !== current));
+      section.querySelector("[data-featured-count]")!.textContent = `${current + 1} / ${list.length}`;
     });
   });
 </script>

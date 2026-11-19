@@ -80,18 +80,18 @@ if (props.view === "folder") {
     props.page === 1
       ? [
           {
-            name: "..",
+            name: "../",
             href: folderHref(parent?.path),
             description: `Back to ~/blog${parent ? `/${parent.path}` : ""}`,
-            location: parent ? `/${parent.slug}` : "~/blog",
+            location: parent ? parent.path : "~/blog",
           },
           ...node.children.map((c) => {
             const child = folders.get(c)!;
             return {
-              name: `/${child.slug}`,
+              name: `${child.slug}/`,
               href: folderHref(c),
               description: [plural(counts[c], "post"), child.blurb].filter(Boolean).join(" · "),
-              location: `/${child.slug}`,
+              location: c,
               date: latest(c),
             };
           }),

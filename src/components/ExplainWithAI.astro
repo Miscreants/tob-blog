@@ -9,7 +9,7 @@ interface Props {
 const { post, class: className } = Astro.props;
 const { title, description, date } = post.data;
 
-// "/ Explain with AI": three ready-made prompts in a terminal-style window
+// "Explain with AI": three ready-made prompts in a terminal-style window
 // (overview / go deeper / quiz me), Copy prompt and Open in ChatGPT. Prompts
 // are templated from the post's frontmatter; a post can override them later
 // by adding fields to the schema. Simple ARIA tabs — no animation, so the
@@ -39,15 +39,15 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
 <section
   aria-labelledby="explain-heading"
   data-explain
-  class:list={["border-stroke-strong flex flex-col gap-4 border-t pt-7", className]}
+  class:list={["border-stroke flex flex-col gap-4 border-t pt-8", className]}
 >
-  <h2 id="explain-heading" class="text-label text-fg-subtle">/ Explain with AI</h2>
-  <p class="text-body-sm text-fg-muted">
+  <h2 id="explain-heading" class="text-label text-fg font-medium">Explain with AI</h2>
+  <p class="text-body-sm md:text-lede text-fg-muted text-pretty">
     Get a plain-language walkthrough of this post. Copy the prompt into ChatGPT or any AI assistant, or open it in ChatGPT directly.
   </p>
 
   <div class="bg-panel border-stroke-strong border">
-    <div class="bg-panel-muted border-stroke-strong flex items-stretch border-b pr-3.5">
+    <div class="border-stroke flex items-stretch border-b">
       <div role="tablist" aria-label="Prompt" class="flex">
         {
           prompts.map((p, i) => (
@@ -58,15 +58,15 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
               aria-controls={`explain-panel-${p.id}`}
               aria-selected={i === 0 ? "true" : "false"}
               tabindex={i === 0 ? 0 : -1}
-              class="text-mono-xs text-fg-subtle border-stroke-strong aria-selected:bg-panel aria-selected:text-fg aria-selected:shadow-[inset_0_2px_0_var(--color-intent)] border-r px-3.5 py-2 aria-selected:font-medium"
+              class="text-mono-md text-fg-subtle border-stroke hover:text-fg aria-selected:bg-panel-muted aria-selected:text-fg aria-selected:shadow-[inset_0_2px_0_var(--color-intent)] border-r px-3.5 py-2 leading-4 whitespace-nowrap transition-colors"
             >
               {p.label}
             </button>
           ))
         }
       </div>
-      <span class="text-fg-subtle ml-auto self-center truncate pl-3 font-mono text-[0.6875rem] max-sm:hidden" aria-hidden="true">
-        explain-{post.id}.prompt
+      <span class="text-mono-sm text-fg-subtle ml-auto self-center truncate px-3.5 max-sm:hidden" aria-hidden="true" data-prompt-file>
+        {prompts[0].id}.prompt
       </span>
     </div>
     {
@@ -78,16 +78,15 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
           hidden={i !== 0}
           data-prompt={p.text}
           data-chat-url={chatUrl(p.text)}
-          class="flex gap-3.5 pt-[1.125rem] pr-[1.375rem] pb-5 pl-5"
+          class="px-4 py-4 md:px-5"
         >
-          <span class="text-mono-md text-intent" aria-hidden="true">&gt;</span>
-          <p class="text-mono-md text-fg">{p.text}</p>
+          <p class="text-fg-muted font-mono text-[0.8125rem] leading-5 md:text-[0.875rem] md:leading-[1.375rem]">{p.text}</p>
         </div>
       ))
     }
   </div>
 
-  <div class="flex flex-wrap gap-2 pt-1">
+  <div class="flex flex-wrap gap-2">
     <Button label="Copy prompt" withArrow={false} data-explain-copy />
     <Button
       href={chatUrl(prompts[0].text)}
@@ -98,7 +97,7 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
       data-explain-open
     />
   </div>
-  <p class="text-body-2xs text-fg-subtle">
+  <p class="text-body-sm text-fg-subtle text-pretty">
     Tip: after the overview, switch to “quiz me” to check you’ve got the key ideas before trying them on your own code.
   </p>
 </section>
@@ -121,6 +120,8 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
       });
       panels.forEach((p) => (p.hidden = p.id !== tab.getAttribute("aria-controls")));
       open.href = current().dataset.chatUrl!;
+      const file = root.querySelector<HTMLElement>("[data-prompt-file]");
+      if (file) file.textContent = `${tab.id.replace("explain-tab-", "")}.prompt`;
     };
 
     tabs.forEach((tab, i) => {

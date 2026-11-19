@@ -1,20 +1,46 @@
 ---
+import { Icon } from "astro-icon/components";
+
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
 
-// Dark / light segmented switch from the top bar. Two toggle buttons in a
-// labelled group; aria-pressed marks the live theme. Layout's inline script
-// picks the first-paint theme, this only flips and persists it.
+// Theme switch for the top bar. Layout's inline script picks the first-paint
+// theme; this only flips and persists it.
+//   md+: dark / light segmented group; aria-pressed marks the live theme.
+//   below md: one square sun / moon switch at the 40px button height, as on
+//   trailofbits.com's mobile top bar. A tap anywhere flips it; the active
+//   half (filled, red icon) follows [data-theme] through the dark/brand
+//   variants. Framed like the 40px icon buttons beside it, each half square.
 const options = ["dark", "light"] as const;
+const half = "grid size-[2.375rem] place-items-center transition-colors";
+const on = "bg-panel-muted text-intent";
+const off = "text-fg-subtle group-hover/switch:text-fg";
 ---
+
+<button
+  type="button"
+  role="switch"
+  aria-checked="false"
+  aria-label="Dark theme"
+  data-theme-toggle
+  class:list={["group/switch border-stroke-strong hover:border-fg-subtle flex h-10 border transition-colors md:hidden", className]}
+>
+  <!-- Sun is on in light, moon in dark (brand mirrors dark). -->
+  <span aria-hidden="true" class:list={[half, on, "dark:bg-transparent dark:text-fg-subtle brand:bg-transparent brand:text-fg-subtle"]}>
+    <Icon name="lucide:sun" class="size-4" />
+  </span>
+  <span aria-hidden="true" class:list={[half, off, "dark:bg-panel-muted dark:text-intent brand:bg-panel-muted brand:text-intent"]}>
+    <Icon name="lucide:moon" class="size-4" />
+  </span>
+</button>
 
 <div
   role="group"
   aria-label="Color theme"
   data-theme-switch
-  class:list={["border-stroke-strong flex border p-0.5", className]}
+  class:list={["border-stroke-strong flex border p-0.5 max-md:hidden", className]}
 >
   {
     options.map((value) => (
@@ -36,10 +62,22 @@ const options = ["dark", "light"] as const;
 
 <script>
   const root = document.documentElement;
+  const isDark = () => root.dataset.theme !== "light";
+
+  const set = (theme: string) => {
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {}
+    sync();
+  };
 
   const sync = () => {
     document.querySelectorAll<HTMLButtonElement>("[data-theme-switch] [data-theme-value]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.themeValue === root.dataset.theme));
+    });
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-checked", String(isDark()));
     });
   };
 
@@ -48,13 +86,14 @@ const options = ["dark", "light"] as const;
     group.dataset.ready = "true";
     group.addEventListener("click", (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-theme-value]");
-      if (!btn?.dataset.themeValue) return;
-      root.dataset.theme = btn.dataset.themeValue;
-      try {
-        localStorage.setItem("theme", btn.dataset.themeValue);
-      } catch {}
-      sync();
+      if (btn?.dataset.themeValue) set(btn.dataset.themeValue);
     });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
+    if (btn.dataset.ready) return;
+    btn.dataset.ready = "true";
+    btn.addEventListener("click", () => set(isDark() ? "light" : "dark"));
   });
 
   sync();

@@ -6,11 +6,11 @@ summary: A research archive browsed like a filesystem — dense, mono-labelled, 
 
 # Design
 
-The brand contract for the Trail of Bits blog. Values live in `src/styles/global.css`; this file holds the decisions and why. Source: Figma file `lWtMrDwkCwgNo6dTPWqj1B`, section "Direction A - Directory" (node 13:777).
+The brand contract for the Trail of Bits blog. Values live in `src/styles/global.css`; this file holds the decisions and why. Source: Figma file `duXyyzKSMK8QnHFGEweEcg` (Design Sandbox), section "V6" (node 829:4612), which supersedes the earlier "Direction A - Directory" board in `lWtMrDwkCwgNo6dTPWqj1B`. V6 draws dark only; light keeps the earlier board's values.
 
 ## Brand character
 
-The blog is the lab's notebook, not a magazine: posts are files in a directory tree, so every path, date, type and count is a mono label, and navigation reads as `~/blog/fuzzing-testing/fuzzing`. Precision over decoration: surfaces are flat and separated by tone and hairlines, never shadow. Red is used sparingly, only as a location marker (the selected folder, the active row), so it always means "here". Post types are tinted mono chips (`type-chip`): release, essay, news, talk and review each have a hue; everything else is neutral.
+The blog is the lab's notebook, not a magazine: posts are files in a directory tree, so every path, date, type and count is a mono label, and navigation reads as `~/blog/fuzzing-testing/fuzzing`. Precision over decoration: surfaces are flat and separated by tone and hairlines, never shadow. Red is used sparingly, only as a location marker (the selected folder's bar and path, the active row, the active tab), so it always means "here"; labels themselves stay in fg. Post types are tinted mono chips (`type-chip`) on the preview and the article; release, essay, news, talk and review each have a hue, everything else is neutral. Listings carry no type column; the type tabs filter instead.
 
 ## Decisions
 

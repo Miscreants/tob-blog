@@ -16,8 +16,8 @@ const { path, meta, title, lede, class: className } = Astro.props;
 // 32px gutter, not a centered marketing column.
 ---
 
-<header class:list={["flex flex-col gap-3.5 px-6 pt-10 pb-7 md:px-8", className]}>
+<header class:list={["flex flex-col gap-3 px-5 pt-6 pb-5 md:px-8 md:pt-10 md:pb-8", className]}>
   <PathCrumbs path={path} meta={meta} />
-  <h1 class="text-display text-fg mt-1">{title}</h1>
-  {lede && <p class="text-body-md text-fg-muted max-w-[40rem]">{lede}</p>}
+  <h1 class="text-display text-fg">{title}</h1>
+  {lede && <p class="text-body-sm md:text-lede text-fg-muted max-w-[90ch] text-pretty">{lede}</p>}
 </header>

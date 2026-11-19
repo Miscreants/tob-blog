@@ -1,18 +1,18 @@
 ---
 import type { PostSummary } from "../lib/blog";
-import { relativeLocation } from "../lib/listing";
+import { cellClass, pathParts } from "../lib/listing";
 
 interface Props {
   /** Omit to render the blank row PostListing's script clones and fills. */
   post?: PostSummary;
-  /** Folder being listed, for relative locations. */
-  path?: string;
 }
-const { post, path } = Astro.props;
+const { post } = Astro.props;
 
 // One post row of PostListing. The client script fills the same markup
-// through the data-field hooks, so both renders stay identical.
-const td = "align-top first:pl-6 md:first:pl-8 last:pr-6 md:last:pr-8 pr-6 py-6";
+// through the data-field hooks, so both renders stay identical. Below the
+// lg container width the row folds into a card: date above the title,
+// "location · author" under the excerpt.
+const { td, meta, open } = cellClass;
 ---
 
 <tr
@@ -21,31 +21,40 @@ const td = "align-top first:pl-6 md:first:pl-8 last:pr-6 md:last:pr-8 pr-6 py-6"
   data-summary={post && JSON.stringify(post)}
   class="group border-stroke hover:bg-panel data-active:bg-panel-muted data-active:shadow-[inset_2px_0_0_var(--color-intent)] cursor-pointer border-b transition-colors"
 >
-  <td class={td}><span class="type-chip" data-type={post?.type} data-field="type">{post?.type}</span></td>
   <td class={td}>
-    <a href={post?.href} data-row-link data-field="title" class="h5 text-fg hover:text-intent block text-pretty">
+    <time datetime={post?.date} data-field="date-inline" class="text-mono-sm text-fg-subtle mb-2 block @lg:hidden">{post?.date}</time>
+    <a href={post?.href} data-row-link data-field="title" class="text-row-title text-fg hover:text-intent block text-pretty">
       {post?.title}
     </a>
-    <p class="text-body-2xs text-fg-muted mt-1.5 max-w-[100ch] text-pretty" data-field="description">{post?.description}</p>
+    <p class="text-body-sm text-fg-muted mt-2 max-w-[100ch] text-pretty" data-field="description">{post?.description}</p>
+    <p class="text-mono-sm text-fg-subtle mt-2 @lg:hidden">
+      <span data-field="location-inline">{post?.location}</span>
+      <span class="mx-2" aria-hidden="true">·</span>
+      <span data-field="authors-inline">{post?.authors.join(", ")}</span>
+    </p>
   </td>
-  <td class:list={[td, "text-mono-sm text-fg-muted @max-5xl:hidden"]}>
-    <span class="path-truncate"><bdi data-field="location">{post && relativeLocation(post.location, path)}</bdi></span>
+  <td class:list={[meta, "text-mono-md text-fg-muted @max-5xl:hidden"]}>
+    <span data-field="location">
+      {post && pathParts(post.location).map((s, i) => (
+        <>{i > 0 && <wbr />}<span class="whitespace-nowrap">{s}</span></>
+      ))}
+    </span>
   </td>
-  <td class:list={[td, "text-body-2xs text-fg-muted @max-3xl:hidden"]}>
-    <ul class="flex flex-col gap-1" data-field="authors">
+  <td class:list={[meta, "text-mono-md text-fg-muted @max-4xl:hidden"]}>
+    <ul class="flex flex-col" data-field="authors">
       {post?.authors.map((a) => <li class="truncate">{a}</li>)}
     </ul>
   </td>
-  <td class:list={[td, "text-mono-sm text-fg-subtle @max-lg:hidden"]}>
+  <td class:list={[meta, "text-mono-md text-fg-subtle @max-lg:hidden"]}>
     <time datetime={post?.date} data-field="date">{post?.date}</time>
   </td>
-  <td class:list={[td, "@max-md:hidden"]}>
+  <td class:list={[open, "@max-lg:hidden"]}>
     <a
       href={post?.href}
       tabindex="-1"
       aria-hidden="true"
       data-field="open"
-      class="border-stroke-strong text-fg-subtle group-data-active:border-intent group-data-active:bg-intent-soft group-data-active:text-intent hover:text-fg grid size-6 place-items-center border font-mono text-xs transition-colors"
+      class="border-stroke-strong text-fg-muted group-data-active:border-intent group-data-active:bg-intent-soft group-data-active:text-intent hover:text-fg grid size-6 place-items-center border font-mono text-xs transition-colors"
     >
       →
     </a>

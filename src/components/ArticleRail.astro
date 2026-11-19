@@ -2,7 +2,6 @@
 import TableOfContents from "./TableOfContents.astro";
 import SubscribeForm from "./SubscribeForm.astro";
 import Button from "./Button.astro";
-import { Icon } from "astro-icon/components";
 import { authorHref, getPosts, initials, isoDate, postHref, relatedPosts, type Post } from "../lib/blog";
 import { site } from "../data/site";
 
@@ -36,7 +35,7 @@ const related = relatedPosts(post, await getPosts());
   data-state="open"
   class:list={[
     "bg-panel border-stroke group/rail relative overflow-clip border-l max-xl:hidden",
-    "w-rail-collapsed data-[state=closed]:cursor-pointer data-[state=open]:w-(--rail-w,clamp(20rem,24vw,var(--spacing-rail)))",
+    "w-rail-collapsed data-[state=closed]:cursor-pointer data-[state=open]:w-(--rail-w,clamp(20rem,25vw,22.5rem))",
     "transition-[width] duration-default-quarter ease-[var(--cubic-default)] motion-reduce:transition-none data-resizing:transition-none",
     className,
   ]}
@@ -79,66 +78,68 @@ const related = relatedPosts(post, await getPosts());
     <!-- Open panel. Fixed width so it never reflows while the rail animates. -->
     <div
       id="article-rail-panel"
-      class="relative flex max-h-[calc(100dvh-var(--spacing-topbar))] w-(--rail-w,clamp(20rem,24vw,var(--spacing-rail))) flex-col gap-3.5 overflow-y-auto px-8 py-10 group-data-[state=closed]/rail:hidden"
+      class="relative flex max-h-[calc(100dvh-var(--spacing-topbar))] w-(--rail-w,clamp(20rem,25vw,22.5rem)) flex-col gap-8 overflow-y-auto px-7 pt-6 pb-10 group-data-[state=closed]/rail:hidden"
     >
+      <!-- Sits on the first heading's line ("On this page"). -->
       <button
         type="button"
         data-rail-close
         aria-expanded="true"
         aria-controls="article-rail-panel"
-        class="border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle absolute top-4 right-4 grid size-7 place-items-center border transition-colors"
+        class="text-mono-sm border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle absolute top-6 right-7 border px-2 py-1 transition-colors"
       >
-        <Icon name="lucide:x" class="size-4" aria-hidden="true" />
+        <span aria-hidden="true">✕</span>
         <span class="sr-only">Close sidebar</span>
       </button>
       {headings.length > 0 && <TableOfContents headings={headings} selector="[data-article-body]" title="On this page" stickyOffset={0} class="rail-toc" />}
 
-      <h2 class="text-label text-fg-subtle mt-2">{post.data.authors.length > 1 ? "Authors" : "Author"}</h2>
-      <ul class="flex flex-col gap-2">
-        {
-          post.data.authors.map((a) => (
-            <li class="bg-panel-muted border-stroke-strong flex items-center gap-3.5 border p-4">
-              <span class="bg-canvas border-stroke-strong text-mono-md text-fg-muted grid size-12 shrink-0 place-items-center border" aria-hidden="true">
-                {initials(a)}
-              </span>
-              <div class="flex min-w-0 flex-col gap-1">
-                <p class="h6 text-fg truncate">{a}</p>
-                <a href={authorHref(a)} class="text-mono-sm text-intent hover:underline">
-                  All posts by this author<span aria-hidden="true"> →</span>
-                  <span class="sr-only"> ({a})</span>
-                </a>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
+      <section aria-labelledby="rail-author-heading" class="flex flex-col gap-3">
+        <h2 id="rail-author-heading" class="text-label text-fg font-medium">{post.data.authors.length > 1 ? "Authors" : "Author"}</h2>
+        <ul class="flex flex-col gap-2">
+          {
+            post.data.authors.map((a) => (
+              <li class="bg-panel-muted border-stroke-strong flex items-center gap-3 border p-3">
+                <span class="border-stroke-strong text-mono-md text-fg grid size-10 shrink-0 place-items-center border" aria-hidden="true">
+                  {initials(a)}
+                </span>
+                <div class="flex min-w-0 flex-col gap-0.5">
+                  <p class="h6 text-fg truncate leading-[1.375rem]">{a}</p>
+                  <a href={authorHref(a)} class="text-mono-sm text-fg-muted hover:text-fg transition-colors">
+                    All posts by this author<span aria-hidden="true"> →</span>
+                    <span class="sr-only"> ({a})</span>
+                  </a>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
 
-      <h2 class="text-label text-fg-subtle mt-4">Share</h2>
-      <ul class="flex flex-wrap gap-2">
-        <li>
-          <Button label="Copy link" variant="secondary" size="sm" withArrow={false} class="h-[2.125rem]" data-share-copy={url} />
-        </li>
-        {
-          share.map((s) => (
-            <li>
-              <Button href={s.href} target="_blank" label={s.label} variant="secondary" size="sm" withArrow={false} class="h-[2.125rem]" />
-            </li>
-          ))
-        }
-      </ul>
+      <section aria-labelledby="rail-share-heading" class="flex flex-col gap-3">
+        <h2 id="rail-share-heading" class="text-label text-fg font-medium">Share</h2>
+        <ul class="flex flex-wrap gap-2">
+          <li>
+            <Button label="Copy link" variant="secondary" size="sm" withArrow={false} data-share-copy={url} />
+          </li>
+          {
+            share.map((s) => (
+              <li>
+                <Button href={s.href} target="_blank" label={s.label} variant="secondary" size="sm" withArrow={false} />
+              </li>
+            ))
+          }
+        </ul>
+      </section>
 
       {
         related.length > 0 && (
-          <section aria-labelledby="rail-related-heading" class="mt-4 flex flex-col">
-            <h2 id="rail-related-heading" class="text-label text-fg-subtle pb-3">Related</h2>
-            <ul class="border-stroke border-t">
+          <section aria-labelledby="rail-related-heading" class="flex flex-col gap-3">
+            <h2 id="rail-related-heading" class="text-label text-fg font-medium">Related</h2>
+            <ul>
               {related.map((r) => (
-                <li class="border-stroke hover:bg-panel-muted relative grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 border-b py-3 transition-colors">
-                  <span class="type-chip self-start" data-type={r.data.type}>{r.data.type}</span>
-                  <div class="flex min-w-0 flex-col gap-1">
-                    <a href={postHref(r)} class="text-body-xs text-fg hover:text-intent after:absolute after:inset-0">{r.data.title}</a>
-                    <time class="text-mono-xs text-fg-subtle" datetime={isoDate(r.data.date)}>{isoDate(r.data.date)}</time>
-                  </div>
+                <li class="border-stroke hover:bg-panel-muted relative flex flex-col gap-1 border-b py-2.5 transition-colors">
+                  <a href={postHref(r)} class="text-body-sm text-fg hover:text-intent text-pretty after:absolute after:inset-0">{r.data.title}</a>
+                  <time class="text-mono-sm text-fg-subtle" datetime={isoDate(r.data.date)}>{isoDate(r.data.date)}</time>
                 </li>
               ))}
             </ul>
@@ -152,16 +153,21 @@ const related = relatedPosts(post, await getPosts());
 </aside>
 
 <style is:global>
-  /* The starter TOC, drawn the board's way: mono 12, a hairline per item,
-     2px accent on the current one, no outer rail. */
+  /* The starter TOC, drawn the board's way: mono 13, a hairline per item,
+     2px accent on the current one, no outer rail. The title shares its
+     26px line with the rail's close button. */
   .rail-toc.toc {
     position: static;
   }
   .rail-toc .toc__title {
     font-family: var(--font-mono);
-    font-weight: 400;
-    letter-spacing: 0.07em;
-    margin-bottom: 0.875rem;
+    font-size: 0.75rem;
+    line-height: 1.625rem;
+    font-weight: 500;
+    letter-spacing: 0.03125rem;
+    text-transform: uppercase;
+    color: var(--color-fg);
+    margin-bottom: 0.75rem;
   }
   .rail-toc [data-toc-list] {
     border-left: 0;
@@ -170,13 +176,13 @@ const related = relatedPosts(post, await getPosts());
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     line-height: 1.25rem;
-    padding: 0.375rem 0 0.375rem 0.875rem;
+    padding: 0.375rem 0 0.375rem 0.75rem;
     margin-left: 0;
     border-left: 1px solid var(--color-stroke);
   }
   .rail-toc [data-toc-link][aria-current="true"] {
     border-left: 2px solid var(--color-intent);
-    padding-left: calc(0.875rem - 1px);
+    padding-left: calc(0.75rem - 1px);
   }
   .rail-toc [data-toc-item][data-toc-level="3"] [data-toc-link] {
     padding-left: 1.75rem;
