@@ -136,7 +136,8 @@ const tree = buildRow(root, []);
   data-tree
   aria-label="Directory"
   class:list={[
-    "bg-panel-muted border-stroke z-50 border-r",
+    // z-50 only for the drawer: as a grid item from lg it would paint over the sticky top bar.
+    "bg-panel-muted border-stroke max-lg:z-50 border-r",
     // Drawer below lg, toggled from the top bar; a column from lg up.
     "max-lg:shadow-popover max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:hidden max-lg:w-[min(21.25rem,88vw)] max-lg:flex-col max-lg:data-open:flex",
     className,
