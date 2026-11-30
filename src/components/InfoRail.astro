@@ -1,0 +1,92 @@
+---
+import InfoPanel from "./InfoPanel.astro";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+// The info sidebar on listing pages (home option C, lg+). Closed by default:
+// a 40px strip with a ⇤ handle and a vertical "Info". Open, the 320px panel
+// lays over the right of the listing without moving it. The choice is
+// remembered. Below lg the same Info sits at the end of the directory drawer.
+//
+// The top bar's Subscribe link opens it and lands on the email field.
+const toggle =
+  "border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle grid size-6 place-items-center border font-mono text-xs transition-colors";
+---
+
+<aside
+  id="info-rail"
+  aria-label="Info"
+  data-info-rail
+  data-state="closed"
+  class:list={["bg-panel border-stroke group/info w-rail-collapsed relative z-30 hidden border-l lg:home-c:block", className]}
+>
+  <script is:inline>
+    try {
+      if (localStorage.getItem("info-rail") === "open") document.currentScript.parentElement.dataset.state = "open";
+    } catch {}
+  </script>
+
+  <!-- Closed strip; the whole strip opens the panel, not just the handle. -->
+  <div class="top-topbar sticky flex cursor-pointer flex-col items-center gap-4 py-4 group-data-[state=open]/info:invisible" data-info-strip>
+    <button type="button" data-info-open aria-expanded="false" aria-controls="info-rail-panel" class={toggle}>
+      <span aria-hidden="true">⇤</span>
+      <span class="sr-only">Open info</span>
+    </button>
+    <p class="text-mono-sm text-fg-subtle [writing-mode:vertical-rl]" aria-hidden="true">Info</p>
+  </div>
+
+  <div
+    id="info-rail-panel"
+    class="bg-panel border-stroke shadow-rail w-info absolute inset-y-0 right-0 hidden border-l group-data-[state=open]/info:block"
+  >
+    <div class="top-topbar sticky flex max-h-[calc(100dvh-var(--spacing-topbar))] flex-col gap-9 overflow-y-auto px-6 pt-4 pb-10">
+      <div class="flex items-center justify-between">
+        <h2 class="text-mono-sm text-fg-subtle">Info</h2>
+        <button type="button" data-info-close aria-expanded="true" aria-controls="info-rail-panel" class={toggle}>
+          <span aria-hidden="true">⇥</span>
+          <span class="sr-only">Close info</span>
+        </button>
+      </div>
+      <InfoPanel id="info-rail" />
+    </div>
+  </div>
+</aside>
+
+<script>
+  const rail = document.querySelector<HTMLElement>("[data-info-rail]");
+  if (rail && !rail.dataset.ready) {
+    rail.dataset.ready = "true";
+    const openBtn = rail.querySelector<HTMLButtonElement>("[data-info-open]")!;
+    const closeBtn = rail.querySelector<HTMLButtonElement>("[data-info-close]")!;
+    const isOpen = () => rail.dataset.state === "open";
+    const shown = () => rail.offsetParent !== null;
+
+    const setOpen = (open: boolean, focus: HTMLElement | null = open ? closeBtn : openBtn) => {
+      rail.dataset.state = open ? "open" : "closed";
+      openBtn.setAttribute("aria-expanded", String(open));
+      focus?.focus({ preventScroll: true });
+      try {
+        if (open) localStorage.setItem("info-rail", "open");
+        else localStorage.removeItem("info-rail");
+      } catch {}
+    };
+    openBtn.setAttribute("aria-expanded", String(isOpen()));
+
+    rail.querySelector("[data-info-strip]")!.addEventListener("click", () => setOpen(true));
+    closeBtn.addEventListener("click", () => setOpen(false));
+    rail.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) setOpen(false);
+    });
+
+    // With the sidebar showing there is no subscribe strip under the list.
+    document.addEventListener("click", (e) => {
+      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href="#subscribe"]');
+      if (!link || !shown()) return;
+      e.preventDefault();
+      setOpen(true, rail.querySelector<HTMLElement>("[data-info-email]"));
+    });
+  }
+</script>

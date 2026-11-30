@@ -42,8 +42,8 @@ const { rail = false, class: className } = Astro.props;
 
     <a href="/" class="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
       <TobLogo class="h-8 w-auto shrink-0" />
-      <span class="text-mono-md text-fg-subtle max-[22.49rem]:hidden" aria-hidden="true">/</span>
-      <span class="text-mono-md text-fg-muted max-[22.49rem]:sr-only">blog</span>
+      <span class="text-mono-lg text-fg-subtle max-[22.49rem]:hidden" aria-hidden="true">/</span>
+      <span class="text-mono-lg text-fg-muted max-[22.49rem]:sr-only">blog</span>
     </a>
 
     <div class="min-w-0 flex-1 max-sm:hidden lg:hidden" aria-hidden="true"></div>
@@ -55,10 +55,10 @@ const { rail = false, class: className } = Astro.props;
       data-search-open
       aria-haspopup="dialog"
       aria-keyshortcuts="Meta+K Control+K /"
-      class="sm:bg-panel border-stroke-strong text-fg-subtle hover:border-fg-subtle flex h-10 min-w-0 shrink items-center gap-2.5 border transition-colors max-sm:order-1 max-sm:size-10 max-sm:shrink-0 max-sm:justify-center max-sm:text-fg-muted sm:w-[26rem] sm:pr-2 sm:pl-3.5 lg:w-[32rem]"
+      class="sm:bg-panel border-stroke-strong text-fg-subtle hover:border-fg-subtle flex h-10 min-w-0 shrink items-center gap-2.5 border transition-colors max-sm:order-1 max-sm:size-10 max-sm:shrink-0 max-sm:justify-center max-sm:text-fg-muted sm:h-11 sm:w-[26rem] sm:pr-2.5 sm:pl-3.5 lg:w-[32rem] xl:w-[41rem]"
     >
       <Icon name="lucide:search" class="size-4 shrink-0 sm:hidden" aria-hidden="true" />
-      <span class="max-sm:sr-only flex-1 truncate text-left text-[0.875rem]">Search posts, folders and authors</span>
+      <span class="text-body-sm max-sm:sr-only flex-1 truncate text-left leading-5">Search posts, topics and authors</span>
       <kbd class="border-stroke-strong text-fg-muted max-sm:hidden inline-flex h-6 shrink-0 items-center border px-1.5 font-mono text-[0.75rem]" data-search-kbd>⌘K</kbd>
     </button>
     <!-- Ctrl K off Apple platforms; runs inline so the label never flashes. -->
@@ -77,7 +77,7 @@ const { rail = false, class: className } = Astro.props;
             <li>
               <a
                 href={l.href}
-                class="text-mono-sm text-fg-muted hover:text-fg whitespace-nowrap transition-colors"
+                class="text-mono-md text-fg-muted hover:text-fg whitespace-nowrap transition-colors"
                 {...(l.external ? { rel: "noopener" } : {})}
               >
                 {l.label}

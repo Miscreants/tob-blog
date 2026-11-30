@@ -1,0 +1,66 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+// REVIEW ONLY — delete with the home-b / home-c variants in global.css once a
+// home option is chosen. Switches between the V7 board's three listing
+// options (A no sidebar, B hover preview, C info sidebar). BlogShell's inline
+// script reads ?home=a|b|c, remembers it and sets <html data-home>. The
+// options only differ from lg up, so the switch is hidden below that.
+const options = [
+  { value: "a", label: "A", title: "No sidebar" },
+  { value: "b", label: "B", title: "Hover preview" },
+  { value: "c", label: "C", title: "Info sidebar" },
+];
+---
+
+<div
+  role="group"
+  aria-label="Review: home option"
+  data-home-switch
+  class:list={["bg-panel border-stroke-strong shadow-popover fixed bottom-[4.75rem] left-4 z-50 flex items-center gap-2 border py-1 pr-1 pl-2.5 max-lg:hidden", className]}
+>
+  <span class="text-mono-xs text-fg-subtle" aria-hidden="true">review · home</span>
+  <div class="flex">
+    {
+      options.map((o) => (
+        <button
+          type="button"
+          data-home-value={o.value}
+          aria-pressed="false"
+          title={o.title}
+          class="text-mono-xs text-fg-muted hover:text-fg aria-pressed:bg-intent-soft aria-pressed:text-intent px-2 py-1 transition-colors"
+        >
+          {o.label}
+          <span class="sr-only">: {o.title}</span>
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const group = document.querySelector<HTMLElement>("[data-home-switch]");
+  if (group && !group.dataset.ready) {
+    group.dataset.ready = "true";
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-home-value]")];
+    const sync = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.homeValue === (root.dataset.home ?? "a"))));
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        const value = b.dataset.homeValue!;
+        root.dataset.home = value;
+        try {
+          localStorage.setItem("review-home", value);
+        } catch {}
+        const url = new URL(location.href);
+        url.searchParams.set("home", value);
+        history.replaceState(history.state, "", url);
+        sync();
+      }),
+    );
+    sync();
+  }
+</script>

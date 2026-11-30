@@ -4,6 +4,8 @@ import PathCrumbs from "./PathCrumbs.astro";
 interface Props {
   /** Folder path; omit for the blog root. */
   path?: string;
+  /** Dot-separated notes after the path. Without `path` or `meta` (the blog
+   *  home) the breadcrumb is left out and the title stands alone. */
   meta?: string[];
   title: string;
   lede?: string;
@@ -11,13 +13,14 @@ interface Props {
 }
 const { path, meta, title, lede, class: className } = Astro.props;
 
-// Top of a listing page: breadcrumb, Lecturis display title, lede. Bespoke
-// rather than SectionMain: the listing is a self-framed panel on the board's
-// 32px gutter, not a centered marketing column.
+// Top of a listing page: breadcrumb, Lecturis display title, one-line
+// description. Bespoke rather than SectionMain: the listing is a self-framed
+// panel on the board's 32px gutter, not a centered marketing column.
+const crumbs = Boolean(path || meta?.length);
 ---
 
-<header class:list={["flex flex-col gap-3 px-5 pt-6 pb-5 md:px-8 md:pt-10 md:pb-8", className]}>
-  <PathCrumbs path={path} meta={meta} />
+<header class:list={["flex flex-col gap-3 px-5 pt-6 pb-4 md:px-8 md:pt-8 md:pb-6", className]}>
+  {crumbs && <PathCrumbs path={path} meta={meta} />}
   <h1 class="text-display text-fg">{title}</h1>
-  {lede && <p class="text-body-sm md:text-lede text-fg-muted max-w-[90ch] text-pretty">{lede}</p>}
+  {lede && <p class="text-body-sm text-fg-subtle max-w-[90ch] text-pretty">{lede}</p>}
 </header>

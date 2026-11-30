@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import BlogShell from "../../layouts/BlogShell.astro";
 import ListingView from "../../components/ListingView.astro";
-import { getPosts, paginate, PAGE_SIZE, summarize, typeCounts } from "../../lib/blog";
+import { getPosts, paginate, PAGE_SIZE, summarize } from "../../lib/blog";
 import { site } from "../../data/site";
 
 // ~/blog, pages 2…n. Page 1 is the index route.
@@ -16,15 +16,6 @@ const posts = await getPosts();
 const { items, total } = paginate(posts, page);
 ---
 
-<BlogShell title={`${site.name} — page ${page}`} description={site.description} preview>
-  <ListingView
-    meta={["index", `page ${page}`]}
-    title="The Trail of Bits Blog"
-    lede={site.description}
-    posts={items.map(summarize(posts))}
-    page={page}
-    totalPages={total}
-    total={posts.length}
-    typeCounts={typeCounts(posts)}
-  />
+<BlogShell title={`${site.name} — page ${page}`} description={site.description} listing>
+  <ListingView title="The Trail of Bits Blog" posts={items.map(summarize)} page={page} totalPages={total} total={posts.length} />
 </BlogShell>

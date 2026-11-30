@@ -1,0 +1,99 @@
+---
+import { about, socialLinks, subscribeAction } from "../data/site";
+import { getPosts, yearCounts, yearHref } from "../lib/blog";
+import GitHub from "../assets/icons/social/github.svg";
+import HackerNews from "../assets/icons/social/hacker-news.svg";
+import LinkedIn from "../assets/icons/social/linkedin.svg";
+import Mastodon from "../assets/icons/social/mastodon.svg";
+import Rss from "../assets/icons/social/rss.svg";
+import X from "../assets/icons/social/x.svg";
+
+interface Props {
+  /** Unique per instance: the panel renders in the info sidebar and again at
+   *  the end of the mobile directory. */
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+
+// The blog's "Info": About us, Subscribe, Social and the year archives. One
+// body, two homes — the info sidebar on listing pages, and the end of the
+// directory drawer below lg.
+const icons = { x: X, linkedin: LinkedIn, github: GitHub, mastodon: Mastodon, "hacker-news": HackerNews, rss: Rss } as const;
+const years = yearCounts(await getPosts());
+const heading = "text-label text-fg-subtle font-medium tracking-[0.045rem]";
+---
+
+<div class:list={["flex flex-col gap-9", className]}>
+  <section aria-labelledby={`${id}-about`} class="flex flex-col items-start gap-3">
+    <h3 id={`${id}-about`} class={heading}>About us</h3>
+    <p class="text-body-sm text-fg-muted text-pretty">{about.text}</p>
+    <a href={about.link.href} rel="noopener" class="text-mono-md text-fg hover:text-intent leading-[1.125rem] underline underline-offset-2 transition-colors">
+      {about.link.label}<span aria-hidden="true"> ↗</span>
+    </a>
+  </section>
+
+  <section aria-labelledby={`${id}-subscribe`} class="flex flex-col gap-3">
+    <h3 id={`${id}-subscribe`} class={heading}>Subscribe</h3>
+    <p class="text-body-sm text-fg-muted">New posts from the research team, straight to your inbox.</p>
+    <form method="post" action={subscribeAction || undefined} class="flex flex-col gap-3">
+      <label for={`${id}-email`} class="sr-only">Email address</label>
+      <input
+        id={`${id}-email`}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="your@email.com"
+        data-info-email
+        class="text-mono-md border-stroke-strong placeholder:text-fg-subtle h-10 w-full border bg-transparent px-3 focus-visible:-outline-offset-1"
+      />
+      <button
+        type="submit"
+        class="text-mono-md border-stroke-strong text-fg hover:border-fg-subtle h-10 w-full border px-4 font-medium transition-colors"
+      >
+        Subscribe <span aria-hidden="true">→</span>
+      </button>
+    </form>
+  </section>
+
+  <nav aria-labelledby={`${id}-social`} class="flex flex-col gap-3">
+    <h3 id={`${id}-social`} class={heading}>Social</h3>
+    <ul class="flex flex-col items-start gap-2.5">
+      {
+        socialLinks.map((s) => {
+          const Glyph = icons[s.icon as keyof typeof icons];
+          return (
+            <li>
+              <a href={s.href} rel="noopener" class="text-mono-md text-fg-muted hover:text-fg flex items-center gap-2.5 leading-[1.125rem] transition-colors">
+                <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
+                  <Glyph />
+                </span>
+                {s.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+
+  <nav aria-labelledby={`${id}-archives`} class="flex flex-col gap-3">
+    <h3 id={`${id}-archives`} class={heading}>Archives</h3>
+    <ul class="text-mono-md grid grid-cols-[7.5rem_7.5rem] gap-y-2.5 leading-[1.125rem]">
+      {
+        years.map(({ year, count }) => (
+          <li>
+            <a href={yearHref(year)} class="group/year inline-flex gap-2.5">
+              <span class="text-fg-muted group-hover/year:text-fg transition-colors">{year}</span>
+              <span class="text-fg-subtle">
+                {count}
+                <span class="sr-only"> posts</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>

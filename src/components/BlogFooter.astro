@@ -6,13 +6,13 @@ interface Props {
 }
 const { class: className } = Astro.props;
 
-// The 53px footer strip: copyright left, legal links right.
+// The 61px footer strip: copyright left, legal links right.
 const year = new Date().getFullYear();
 ---
 
 <footer
   class:list={[
-    "bg-canvas border-stroke flex flex-wrap items-center gap-x-6 gap-y-2 border-t px-4 py-[1.1875rem] md:px-6",
+    "bg-canvas border-stroke flex flex-wrap items-center gap-x-6 gap-y-2 border-t px-5 py-5 md:px-6 md:py-[1.375rem]",
     className,
   ]}
 >

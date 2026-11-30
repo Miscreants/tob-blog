@@ -59,7 +59,7 @@ const { post, previous, next, headings = [] } = Astro.props;
   <ExplainWithAI post={post} class="mt-10" />
   <MoreInFolder folder={post.data.location} previous={previous} next={next} class="mt-10" />
 </article>
-<SubscribeForm id="subscribe" class="xl:hidden" />
+<SubscribeForm id="subscribe" heading class="xl:hidden" />
 
 <script>
   // The collapsed contents names the section in view.

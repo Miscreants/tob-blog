@@ -84,11 +84,14 @@ export function folderCounts(posts: Post[]): Record<string, number> {
   return counts;
 }
 
-/** Post count per type, for the listing's type tabs ("post 3"). */
-export function typeCounts(posts: Post[]): Record<string, number> {
-  const counts: Record<string, number> = {};
-  for (const p of posts) counts[p.data.type] = (counts[p.data.type] ?? 0) + 1;
-  return counts;
+export const yearOf = (p: Post) => p.data.date.getUTCFullYear();
+export const yearHref = (year: number, page = 1) => (page <= 1 ? `/archive/${year}/` : `/archive/${year}/page/${page}/`);
+
+/** Posts per publication year, newest year first, for the Info panel's archives. */
+export function yearCounts(posts: Post[]): { year: number; count: number }[] {
+  const counts = new Map<number, number>();
+  for (const p of posts) counts.set(yearOf(p), (counts.get(yearOf(p)) ?? 0) + 1);
+  return [...counts].map(([year, count]) => ({ year, count })).sort((a, b) => b.year - a.year);
 }
 
 /** Ancestors of a path, root first, including the path itself. */
@@ -137,11 +140,19 @@ export function paginate<T>(items: T[], page: number) {
   return { items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), page, total };
 }
 
-/** The serializable shape a listing row and the preview panel need. */
+/** What the hover peek shows for a post: its section headings, a reading
+ *  time, and what the body carries besides prose. */
+export interface PostPeek {
+  sections: string[];
+  minutes: number;
+  /** "tables and code samples"; empty for a prose-only post. */
+  contains: string;
+}
+
+/** The serializable shape a listing row needs. */
 export interface PostSummary {
   id: string;
   href: string;
-  file: string;
   title: string;
   description: string;
   type: string;
@@ -149,15 +160,7 @@ export interface PostSummary {
   alsoIn: string[];
   authors: string[];
   date: string;
-  related: RelatedLink[];
-}
-
-export interface RelatedLink {
-  href: string;
-  file: string;
-  title: string;
-  type: string;
-  date: string;
+  peek: PostPeek;
 }
 
 /** Up to `limit` posts sharing folders with `post`: an exact shared folder
@@ -182,11 +185,33 @@ export function relatedPosts(post: Post, all: Post[], limit = 3): Post[] {
     .map((r) => r.c);
 }
 
-/** Row summaries; `all` (every published post) feeds the related links. */
-export const summarize = (all: Post[]) => (p: Post): PostSummary => ({
+const WORDS_PER_MINUTE = 230;
+
+/** Read from the Markdown source, so it costs no render: h2 headings outside
+ *  code fences, words at 230 a minute, and the kinds of block in the body. */
+export function peekOf(p: Post): PostPeek {
+  const body = p.body ?? "";
+  const prose = body.replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, "");
+  const sections = [...prose.matchAll(/^##[ \t]+(.+?)[ \t]*#*$/gm)].map((m) =>
+    m[1]
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/[*_`]/g, "")
+      .trim(),
+  );
+  const kinds = [
+    /^\|?[ \t]*:?-{3,}:?[ \t]*\|/m.test(prose) && "tables",
+    /^(```|~~~)/m.test(body) && "code samples",
+    /!\[[^\]]*\]\(|<img\b|<figure\b/.test(prose) && "figures",
+  ].filter(Boolean) as string[];
+  const contains = kinds.length > 1 ? `${kinds.slice(0, -1).join(", ")} and ${kinds[kinds.length - 1]}` : (kinds[0] ?? "");
+  const words = prose.split(/\s+/).filter(Boolean).length;
+  return { sections, minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)), contains };
+}
+
+/** A post's row summary. */
+export const summarize = (p: Post): PostSummary => ({
   id: p.id,
   href: postHref(p),
-  file: fileName(p),
   title: p.data.title,
   description: p.data.description,
   type: p.data.type,
@@ -194,11 +219,5 @@ export const summarize = (all: Post[]) => (p: Post): PostSummary => ({
   alsoIn: p.data.alsoIn,
   authors: p.data.authors,
   date: isoDate(p.data.date),
-  related: relatedPosts(p, all).map((r) => ({
-    href: postHref(r),
-    file: fileName(r),
-    title: r.data.title,
-    type: r.data.type,
-    date: isoDate(r.data.date),
-  })),
+  peek: peekOf(p),
 });

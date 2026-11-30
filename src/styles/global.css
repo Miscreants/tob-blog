@@ -40,16 +40,22 @@
 @custom-variant dark  (&:where([data-theme="dark"],  [data-theme="dark"]  *));
 @custom-variant brand (&:where([data-theme="brand"], [data-theme="brand"] *));
 
+/* REVIEW ONLY: the V7 board draws three blog-home options. [data-home] on
+   <html> (set by BlogShell from ?home=a|b|c) picks one; A is the default.
+   Remove these with HomeReviewSwitch once one is chosen. */
+@custom-variant home-b (&:where([data-home="b"] *));
+@custom-variant home-c (&:where([data-home="c"] *));
+
 /* ==========================================================================
    THEME TOKENS
-   Mapped from the "Blog V2 · Directory" variables in the Figma file
-   (lWtMrDwkCwgNo6dTPWqj1B). Figma name → role:
+   Mapped from the color/* variables on the V7 board (see DESIGN.md for the
+   file); role names follow the earlier board:
      bg/canvas → canvas · bg/panel → panel · bg/raised → panel-muted
      text/primary → fg · text/secondary → fg-muted · text/tertiary → fg-subtle
      line/default → stroke · line/strong → stroke-strong
      accent/red → intent · accent/red-soft → intent-soft · syntax/* → syntax-*
-   Ink #181717, ink-muted #4a4b4d, line #ebebeb and red #d00000 are the same
-   values new-website uses for ink / ink-muted / line / accent.
+   Ink #181717, ink-muted #4a4b4d and red #d00000 are the same values
+   new-website uses for ink / ink-muted / accent.
 
    CONTRAST: text/tertiary (#76777a light, #6b6b6b dark) and dark accent/red
    (#fd1919) fall under 4.5:1 on the panel surfaces they sit on, so fg-subtle
@@ -67,10 +73,10 @@
   --container-7xl: 90rem;
   --spacing-site-margin: clamp(1rem, 1vw, 2rem);
 
-  /* Shell geometry from the V6 board (1440 frame): tree 256, article rail
-     360, preview 400 (rail cap 440), collapsed preview rail 40, top bar 56. */
+  /* Shell geometry from the V7 board (1440 frame): tree 256, article rail
+     360, info sidebar 320, collapsed rail 40, top bar 56. */
   --spacing-tree: 16rem;
-  --spacing-rail: 27.5rem;
+  --spacing-info: 20rem;
   --spacing-rail-collapsed: 2.5rem;
   --spacing-topbar: 3.5rem;
 
@@ -105,8 +111,8 @@
   --color-intent-hover: #a20000;        /* new-website accent-strong */
   --color-intent-soft: #f9e0e0;
 
-  --color-stroke: #ebebeb;
-  --color-stroke-strong: #c9c9c9;
+  --color-stroke: #d4d4d4;
+  --color-stroke-strong: #8b8b8b;
 
   --color-focus: #d00000;
 
@@ -148,6 +154,8 @@
     0 12px 24px -8px rgb(0 0 0 / 0.08),
     0 24px 48px -12px rgb(0 0 0 / 0.12);
   --shadow-header: 0 8px 10px -10px rgb(0 0 0 / 0.2);
+  /* The info sidebar where it opens over the listing. */
+  --shadow-rail: -16px 0 40px 0 rgb(0 0 0 / 0.08);
 
   --pattern-stripe: rgb(0 0 0 / 0.08);
 
@@ -197,8 +205,8 @@
   --color-intent: #d00000;
   --color-intent-hover: #a20000;
   --color-intent-soft: #f9e0e0;
-  --color-stroke: #ebebeb;
-  --color-stroke-strong: #c9c9c9;
+  --color-stroke: #d4d4d4;
+  --color-stroke-strong: #8b8b8b;
   --color-focus: #d00000;
   --color-syntax-keyword: #b42b24;
   --color-syntax-func: #275b99;
@@ -268,6 +276,7 @@
     0 12px 24px -8px rgb(0 0 0 / 0.5),
     0 24px 48px -12px rgb(0 0 0 / 0.6);
   --shadow-header: 0 8px 10px -10px rgb(0 0 0 / 0.8);
+  --shadow-rail: -16px 0 40px 0 rgb(0 0 0 / 0.4);
 
   color-scheme: dark;
 }
@@ -316,13 +325,13 @@
      slope = (MAX - MIN) / 70 · intercept = MIN - slope * 20
    ========================================================================== */
 
-/* Display — blog / folder titles. 2.125rem → 3.25rem (34 → 52px). */
+/* Display — blog / folder titles. 1.625rem → 2.25rem (26/32 → 36/44). */
 @utility text-display {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1.154;
+  line-height: 1.225;
   letter-spacing: 0;
-  font-size: clamp(2.125rem, 1.8036rem + 1.6071cqi, 3.25rem);
+  font-size: clamp(1.625rem, 1.4464rem + 0.8929cqi, 2.25rem);
 }
 
 /* H1 — article title. Same scale as display (52/60 on the board). */
@@ -362,12 +371,12 @@
   font-size: clamp(1.1875rem, 1.1518rem + 0.1786cqi, 1.3125rem);
 }
 
-/* Row title — listing rows. 1.0625rem → 1.25rem (17/24 → 20/28). */
+/* Row title — listing rows. 1.25rem → 1.5rem (20/28 → 24/32). */
 @utility text-row-title {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: clamp(1.0625rem, 1.0089rem + 0.2679cqi, 1.25rem);
-  line-height: clamp(1.5rem, 1.4286rem + 0.3571cqi, 1.75rem);
+  font-size: clamp(1.25rem, 1.1786rem + 0.3571cqi, 1.5rem);
+  line-height: clamp(1.75rem, 1.6786rem + 0.3571cqi, 2rem);
 }
 
 /* H5 — more-in rows, search results. 1.0625rem (17/24). */
@@ -552,6 +561,9 @@
   }
   & hr { border: 0; border-top: 1px solid var(--color-stroke-strong); }
   & img { max-width: 100%; height: auto; }
+  /* Embeds kept as raw HTML by the content import. */
+  & iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--color-stroke); }
+  & video { max-width: 100%; height: auto; }
   /* Transparent diagrams are drawn for a light page: back them in dark mode. */
   [data-theme="dark"] &, [data-theme="brand"] & {
     & img.img-transparent { background: #f5f5f5; padding: 1rem; }

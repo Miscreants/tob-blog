@@ -23,19 +23,23 @@ export const site = {
 };
 
 /** Top-bar links beside the search. */
-export const topLinks = [
-  { label: "RSS", href: "/rss.xml" },
-  { label: "Subscribe", href: "#subscribe" },
-  { label: "trailofbits.com", href: "https://www.trailofbits.com", external: true },
-];
+export const topLinks: { label: string; href: string; external?: boolean }[] = [{ label: "Subscribe", href: "#subscribe" }];
 
-/** Social row under every subscribe form. */
-export const socialLinks = [
-  { label: "X", href: "https://x.com/trailofbits" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/trail-of-bits" },
-  { label: "GitHub", href: "https://github.com/trailofbits" },
-  { label: "Mastodon", href: "https://infosec.exchange/@trailofbits" },
-  { label: "Hacker News", href: "https://news.ycombinator.com/from?site=trailofbits.com" },
+/** The Info panel's "About us" (info sidebar, end of the mobile directory). */
+export const about = {
+  text: "Since 2012, Trail of Bits has helped secure some of the world’s most targeted organizations and products. We combine high-end security research with a real-world attacker mentality to reduce risk and fortify code.",
+  link: { label: "trailofbits.com", href: "https://www.trailofbits.com" },
+};
+
+/** Where to find us. `icon` names a file in src/assets/icons/social; the
+ *  one-line rows under a subscribe form skip the entries marked `infoOnly`. */
+export const socialLinks: { label: string; href: string; icon: string; infoOnly?: boolean }[] = [
+  { label: "X", href: "https://x.com/trailofbits", icon: "x" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/trail-of-bits", icon: "linkedin" },
+  { label: "GitHub", href: "https://github.com/trailofbits", icon: "github" },
+  { label: "Mastodon", href: "https://infosec.exchange/@trailofbits", icon: "mastodon" },
+  { label: "Hacker News", href: "https://news.ycombinator.com/from?site=trailofbits.com", icon: "hacker-news", infoOnly: true },
+  { label: "RSS", href: "/rss.xml", icon: "rss" },
 ];
 
 export const legalLinks = [

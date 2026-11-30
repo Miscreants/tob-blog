@@ -2,27 +2,26 @@
 // sort keys, the numbered page window, the status line and the classes both
 // sides draw with. No astro:content imports — this ships to the browser.
 
-export type SortKey = "type" | "title" | "location" | "author" | "date";
+export type SortKey = "title" | "date" | "author" | "location";
 export type SortDir = "asc" | "desc";
 
 export interface ListingState {
-  type: string; // "all" or a post type
   key: SortKey;
   dir: SortDir;
   page: number;
 }
 
-export const sortKeys: SortKey[] = ["type", "title", "location", "author", "date"];
+/** In column order. */
+export const sortKeys: SortKey[] = ["title", "date", "author", "location"];
 export const sortLabels: Record<SortKey, string> = {
-  type: "type",
   title: "name",
-  location: "location",
-  author: "author",
   date: "published",
+  author: "author",
+  location: "location",
 };
 /** Dates start newest first; text columns start A–Z. */
 export const defaultDir = (key: SortKey): SortDir => (key === "date" ? "desc" : "asc");
-export const defaultState = (page = 1): ListingState => ({ type: "all", key: "date", dir: "desc", page });
+export const defaultState = (page = 1): ListingState => ({ key: "date", dir: "desc", page });
 
 /** Pages to show: first, last, and a window around the current one; null is a gap. */
 export function pageWindow(page: number, total: number): (number | null)[] {
@@ -42,12 +41,11 @@ export function pageWindow(page: number, total: number): (number | null)[] {
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 export const pad = (n: number) => String(n).padStart(2, "0");
 
-/** "2 subfolders · 21–40 of 57 posts", or "1–4 of 4 *.guide posts". */
-export function statusText(o: { folders: number; total: number; page: number; perPage: number; type: string }) {
-  const kind = o.type === "all" ? "post" : `*.${o.type} post`;
+/** "2 subfolders · 21–40 of 57 posts". */
+export function statusText(o: { folders: number; total: number; page: number; perPage: number }) {
   const from = o.total ? (o.page - 1) * o.perPage + 1 : 0;
   const to = Math.min(o.total, o.page * o.perPage);
-  const range = o.total ? `${from}–${to} of ${plural(o.total, kind)}` : `0 ${kind}s`;
+  const range = o.total ? `${from}–${to} of ${plural(o.total, "post")}` : "0 posts";
   return [...(o.folders ? [plural(o.folders, "subfolder")] : []), range].join(" · ");
 }
 
@@ -55,20 +53,31 @@ export function statusText(o: { folders: number; total: number; page: number; pe
  *  "fuzzing-testing/fuzzing" → ["fuzzing-testing/", "fuzzing"]. */
 export const pathParts = (path: string) => path.split("/").map((s, i, all) => (i < all.length - 1 ? `${s}/` : s));
 
+/** "15 min read · tables and code samples". */
+export const peekNote = (p: { minutes: number; contains: string }) => [`${p.minutes} min read`, p.contains].filter(Boolean).join("  ·  ");
+
 export const pagerClass = {
-  link: "text-mono-sm text-fg hover:text-intent px-1.5 py-1 tabular-nums transition-colors",
-  current: "text-mono-sm bg-intent-soft text-intent px-1.5 py-1 tabular-nums",
-  gap: "text-mono-sm text-fg-subtle px-1",
-  disabled: "text-mono-sm text-fg-subtle px-1.5 py-1",
+  link: "text-mono-md text-fg hover:text-intent px-1.5 py-1 tabular-nums transition-colors",
+  current: "text-mono-md bg-intent-soft text-intent px-1.5 py-1 tabular-nums",
+  gap: "text-mono-md text-fg-subtle px-1",
+  disabled: "text-mono-md text-fg-subtle px-1.5 py-1",
 };
 
-/** Table cells shared by post and folder rows: 20px between columns, the
- *  board's 32px gutter (20px narrow), and meta cells nudged onto the title's
- *  first line. */
+/** Table cells shared by post and folder rows, from the board's row: 20px
+ *  between columns, a 32px gutter (20px narrow), 28px above and below (24px
+ *  as a card), and meta cells set 6px down onto the title's first line. */
 export const cellClass = {
   base: "align-top first:pl-5 md:first:pl-8 last:pr-5 md:last:pr-8 pr-5",
-  td: "align-top first:pl-5 md:first:pl-8 last:pr-5 md:last:pr-8 pr-5 py-[1.125rem] @lg:py-5",
+  td: "align-top first:pl-5 md:first:pl-8 last:pr-5 md:last:pr-8 pr-5 py-6 @lg:py-7",
   /** Meta columns only show from lg, so they carry their own padding. */
-  meta: "align-top pr-5 pt-[1.5625rem] pb-5",
-  open: "align-top pr-5 md:pr-8 pt-[1.375rem] pb-5",
+  meta: "align-top last:pr-5 md:last:pr-8 pr-5 pt-[2.125rem] pb-7 text-mono-md",
+};
+
+/** Column widths, each including the 20px gap (or the gutter) on its right:
+ *  PUBLISHED 104, AUTHOR 140, LOCATION 160. */
+export const columnClass: Record<SortKey, string> = {
+  title: "",
+  date: "w-[7.75rem]",
+  author: "w-[10rem] @max-3xl:hidden",
+  location: "w-[11.25rem] md:w-[12rem] @max-4xl:hidden",
 };

@@ -17,7 +17,6 @@ import {
   postsIn,
   sortKey,
   summarize,
-  typeCounts,
   type Post,
 } from "../lib/blog";
 import { site } from "../data/site";
@@ -107,12 +106,11 @@ if (props.view === "folder") {
     meta: props.page > 1 ? [...meta, `page ${props.page}`] : meta,
     title: node.title,
     lede: node.blurb,
-    posts: items.map(summarize(posts)),
+    posts: items.map(summarize),
     dirs,
     page: props.page,
     totalPages: total,
     total: inFolder.length,
-    typeCounts: typeCounts(inFolder),
   };
 }
 
@@ -141,7 +139,7 @@ const schema =
       title={`${listing.folderTitle} — ${site.name}`}
       description={listing.blurb ?? site.description}
       folder={listing.folderPath}
-      preview
+      listing
     >
       <ListingView {...listing} />
     </BlogShell>

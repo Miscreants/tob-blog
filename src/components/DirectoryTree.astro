@@ -3,6 +3,7 @@ import { directory } from "../data/directory";
 import { folders, folderHref, lineage } from "../lib/blog";
 import { Icon } from "astro-icon/components";
 import DirectoryTreeBranch, { type TreeRow } from "./DirectoryTreeBranch.astro";
+import InfoPanel from "./InfoPanel.astro";
 
 interface Props {
   /** Selected folder path; omit for the blog root. */
@@ -22,7 +23,8 @@ const { current, currentIsPage = true, counts, total, class: className } = Astro
 // open (as on the board), the rest shut. Each folder's or group's fork
 // toggles it, and "expand all" / "collapse all" set every one at once, so
 // fully collapsed shows just the groups. Below lg the same tree is a drawer
-// with a folder filter. Guide lines are computed here, one 16px cell per depth,
+// with a folder filter, and Info (about, subscribe, social, archives) follows
+// the tree at the end of its scroll. Guide lines are computed here, one 16px cell per depth,
 // following the Tree/Guide component in Figma:
 //   rail  — an ancestor still has children further down
 //   tee   — branch into this row; elbow for the last child
@@ -177,9 +179,15 @@ const tree = buildRow(root, []);
         />
       </label>
     </div>
-    <ul id="directory-tree" class="pt-2.5 max-lg:min-h-0 max-lg:flex-1 max-lg:overflow-y-auto max-lg:pt-2 max-lg:pb-6" data-tree-root>
-      <DirectoryTreeBranch row={tree} />
-    </ul>
+    <div class="max-lg:min-h-0 max-lg:flex-1 max-lg:overflow-y-auto">
+      <ul id="directory-tree" class="pt-2.5 max-lg:pt-2 max-lg:pb-2" data-tree-root>
+        <DirectoryTreeBranch row={tree} />
+      </ul>
+      <section aria-labelledby="directory-info" class="border-stroke flex flex-col gap-8 border-t px-4 pt-7 pb-10 lg:hidden">
+        <h2 id="directory-info" class="text-mono-sm text-fg-subtle">Info</h2>
+        <InfoPanel id="directory-info" class="gap-8" />
+      </section>
+    </div>
     <p class="sr-only" role="status" data-tree-filter-status></p>
     <div class="border-stroke text-mono-sm text-fg-subtle flex items-center gap-4 border-t px-4 py-3.5 lg:hidden">
       <button type="button" data-tree-mode-toggle aria-controls="directory-tree" class="hover:text-fg transition-colors">

@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogShell from "../../../layouts/BlogShell.astro";
+import ListingView from "../../../components/ListingView.astro";
+import { getPosts, PAGE_SIZE, paginate, summarize, yearCounts, yearOf } from "../../../lib/blog";
+import { site } from "../../../data/site";
+
+// /archive/<year>/ — every post published that year, the target of the Info
+// panel's ARCHIVES list. Further pages are /archive/<year>/page/<n>/.
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return yearCounts(posts).flatMap(({ year, count }) =>
+    Array.from({ length: Math.max(1, Math.ceil(count / PAGE_SIZE)) }, (_, i) => ({
+      params: { year: String(year), page: i === 0 ? undefined : `page/${i + 1}` },
+      props: { year, page: i + 1 },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+const { year, page } = Astro.props;
+const inYear = (await getPosts()).filter((p) => yearOf(p) === year);
+const { items, total } = paginate(inYear, page);
+const count = `${inYear.length} post${inYear.length === 1 ? "" : "s"}`;
+---
+
+<BlogShell title={`${year} — ${site.name}`} description={`Posts published in ${year} on ${site.name}.`} listing>
+  <ListingView
+    meta={["archive", count, ...(page > 1 ? [`page ${page}`] : [])]}
+    title={String(year)}
+    year={year}
+    posts={items.map(summarize)}
+    page={page}
+    totalPages={total}
+    total={inYear.length}
+  />
+</BlogShell>
