@@ -1,0 +1,7304 @@
+[
+  {
+    "old": "/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
+    "new": "/blockchain/after-binance-check-what-your-signing-systems-can-approve/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "blockchain",
+      "ethereum",
+      "guides"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
+    "new": "/cryptography/zero-knowledge/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "cryptography",
+      "privacy",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+    "new": "/programs/patch-the-planet/backporting-security-fixes-at-scale-with-codex/",
+    "type": "post",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "open-source",
+      "linux",
+      "patch-the-planet"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
+    "new": "/programs/patch-the-planet/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "patch-the-planet",
+      "open-source",
+      "vulnerabilities",
+      "ai"
+    ],
+    "flags": [
+      "no-author"
+    ]
+  },
+  {
+    "old": "/2026/10/14/package-managers-have-an-integrity-problem/",
+    "new": "/cryptography/applied/package-managers-have-an-integrity-problem/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/supply-chain"
+    ],
+    "cats": [
+      "supply-chain",
+      "cryptography",
+      "ecosystem-security"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/10/02/sequencehash-multihashing-for-the-rest-of-us/",
+    "new": "/cryptography/zero-knowledge/sequencehash-multihashing-for-the-rest-of-us/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "zero-knowledge",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/09/25/dont-let-tees-break-your-mpc/",
+    "new": "/cryptography/confidential-computing/dont-let-tees-break-your-mpc/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "trusted-execution-environment",
+      "threshold-signatures"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/09/21/saml-a-fractal-of-bad-design/",
+    "new": "/vulnerabilities/disclosures/saml-a-fractal-of-bad-design/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "authentication",
+      "vulnerabilities"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/09/18/auditing-in-the-age-of-good-enough-ai/",
+    "new": "/cryptography/zero-knowledge/auditing-in-the-age-of-good-enough-ai/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "cryptography/applied",
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "cryptography",
+      "zero-knowledge",
+      "static-analysis",
+      "ai"
+    ],
+    "flags": [
+      "onsite-link:/tags/patch-the-planet/"
+    ]
+  },
+  {
+    "old": "/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
+    "new": "/programs/patch-the-planet/1passwords-ai-patching-benchmark-is-misleading/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning"
+    ],
+    "cats": [
+      "patch-the-planet",
+      "open-source",
+      "ai"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
+    "new": "/vulnerabilities/disclosures/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/mitigations"
+    ],
+    "cats": [
+      "vulnerability-disclosure",
+      "memory-safety",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/08/26/vms-wont-contain-cyber-capable-agents/",
+    "new": "/programs/patch-the-planet/vms-wont-contain-cyber-capable-agents/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "patch-the-planet",
+      "open-source",
+      "vulnerabilities",
+      "ai"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/08/25/state-divergence-enables-unauthorized-access/",
+    "new": "/blockchain/state-divergence-enables-unauthorized-access/",
+    "type": "review",
+    "alsoIn": [
+      "vulnerabilities/disclosures",
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "blockchain",
+      "audits",
+      "vulnerabilities"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/08/11/how-trail-of-bits-helps-verify-the-integrity-of-your-signal-chats/",
+    "new": "/cryptography/applied/how-trail-of-bits-helps-verify-the-integrity-of-your-signal-chats/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "cryptography",
+      "audits",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/08/05/a-few-notes-on-aws-nitro-enclaves-kms-integration/",
+    "new": "/cryptography/confidential-computing/a-few-notes-on-aws-nitro-enclaves-kms-integration/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "cryptography",
+      "application-security",
+      "trusted-execution-environment"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
+    "new": "/ai/machine-learning/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "open-source",
+      "vulnerabilities",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/",
+    "new": "/cryptography/applied/factoring-short-sleeve-rsa-keys-with-polynomials/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "cryptography",
+      "attacks",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/06/03/the-sorry-state-of-skill-distribution/",
+    "new": "/ai/machine-learning/the-sorry-state-of-skill-distribution/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures",
+      "secure-engineering/supply-chain"
+    ],
+    "cats": [
+      "machine-learning",
+      "vulnerabilities",
+      "supply-chain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/05/22/we-hardened-zizmors-github-actions-static-analyzer/",
+    "new": "/secure-engineering/supply-chain/we-hardened-zizmors-github-actions-static-analyzer/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "ecosystem-security",
+      "open-source",
+      "supply-chain",
+      "engineering-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/05/05/c/c-checklist-challenges-solved/",
+    "new": "/ai/machine-learning/c-checklist-challenges-solved/",
+    "type": "guide",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "languages/c-cpp"
+    ],
+    "cats": [
+      "c/c++",
+      "testing-handbook",
+      "large-language-models"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/04/23/trailmark-turns-code-into-graphs/",
+    "new": "/fuzzing-testing/fuzzing/trailmark-turns-code-into-graphs/",
+    "type": "release",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "open-source",
+      "research-practice",
+      "testing",
+      "tool-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/04/17/we-beat-googles-zero-knowledge-proof-of-quantum-cryptanalysis/",
+    "new": "/cryptography/zero-knowledge/we-beat-googles-zero-knowledge-proof-of-quantum-cryptanalysis/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "cryptography",
+      "zero-knowledge",
+      "vulnerabilities"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/04/09/master-c-and-c-with-our-new-testing-handbook-chapter/",
+    "new": "/secure-engineering/appsec/master-c-and-c-with-our-new-testing-handbook-chapter/",
+    "type": "guide",
+    "alsoIn": [
+      "languages/c-cpp"
+    ],
+    "cats": [
+      "c/c++",
+      "testing-handbook",
+      "application-security"
+    ],
+    "flags": [
+      "onsite-link:/index.xml"
+    ]
+  },
+  {
+    "old": "/2026/04/07/what-we-learned-about-tee-security-from-auditing-whatsapps-private-inference/",
+    "new": "/company/what-we-learned-about-tee-security-from-auditing-whatsapps-private-inference/",
+    "type": "news",
+    "alsoIn": [
+      "cryptography/confidential-computing",
+      "cryptography/applied",
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "audits",
+      "trusted-execution-environment",
+      "cryptography",
+      "meta"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/04/03/simplifying-mba-obfuscation-with-cobra/",
+    "new": "/compilers/simplifying-mba-obfuscation-with-cobra/",
+    "type": "release",
+    "alsoIn": [
+      "program-analysis/reverse-engineering",
+      "languages/c-cpp",
+      "tools"
+    ],
+    "cats": [
+      "tool-release",
+      "open-source",
+      "reversing",
+      "c/c++",
+      "llvm",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/04/01/mutation-testing-for-the-agentic-era/",
+    "new": "/fuzzing-testing/mutation-testing/mutation-testing-for-the-agentic-era/",
+    "type": "release",
+    "alsoIn": [
+      "blockchain",
+      "tools"
+    ],
+    "cats": [
+      "blockchain",
+      "mutation-testing",
+      "tool-release",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/03/31/how-we-made-trail-of-bits-ai-native-so-far/",
+    "new": "/ai/machine-learning/how-we-made-trail-of-bits-ai-native-so-far/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "ai"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2026/03/25/try-our-new-dimensional-analysis-claude-plugin/",
+    "new": "/ai/machine-learning/try-our-new-dimensional-analysis-claude-plugin/",
+    "type": "release",
+    "alsoIn": [
+      "blockchain",
+      "tools"
+    ],
+    "cats": [
+      "tool-release",
+      "blockchain",
+      "artificial-intelligence",
+      "large-language-models"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/03/24/spotting-issues-in-defi-with-dimensional-analysis/",
+    "new": "/blockchain/spotting-issues-in-defi-with-dimensional-analysis/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "blockchain",
+      "guides"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/",
+    "new": "/blockchain/six-mistakes-in-erc-4337-smart-accounts/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "blockchain",
+      "ethereum",
+      "vulnerabilities"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/02/25/mquire-linux-memory-forensics-without-external-dependencies/",
+    "new": "/vulnerabilities/mitigations/mquire-linux-memory-forensics-without-external-dependencies/",
+    "type": "release",
+    "alsoIn": [
+      "systems",
+      "tools"
+    ],
+    "cats": [
+      "research-practice",
+      "linux",
+      "memory-safety",
+      "tool-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/02/20/using-threat-modeling-and-prompt-injection-to-audit-comet/",
+    "new": "/ai/agents-mcp/using-threat-modeling-and-prompt-injection-to-audit-comet/",
+    "type": "review",
+    "alsoIn": [
+      "ai/machine-learning",
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "prompt-injection",
+      "threat-modeling",
+      "audits",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/02/18/carelessness-versus-craftsmanship-in-cryptography/",
+    "new": "/cryptography/applied/carelessness-versus-craftsmanship-in-cryptography/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "cryptography",
+      "vulnerabilities",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/01/30/celebrating-our-2025-open-source-contributions/",
+    "new": "/ai/machine-learning/celebrating-our-2025-open-source-contributions/",
+    "type": "post",
+    "alsoIn": [
+      "blockchain",
+      "cryptography/applied",
+      "compilers"
+    ],
+    "cats": [
+      "blockchain",
+      "compilers",
+      "cryptography",
+      "llvm",
+      "machine-learning",
+      "open-source",
+      "reversing",
+      "supply-chain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/01/29/building-cryptographic-agility-into-sigstore/",
+    "new": "/cryptography/applied/building-cryptographic-agility-into-sigstore/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/supply-chain"
+    ],
+    "cats": [
+      "cryptography",
+      "open-source",
+      "supply-chain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2026/01/13/lack-of-isolation-in-agentic-browsers-resurfaces-old-vulnerabilities/",
+    "new": "/ai/machine-learning/lack-of-isolation-in-agentic-browsers-resurfaces-old-vulnerabilities/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "machine-learning",
+      "attacks",
+      "threat-modeling",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/12/31/detect-gos-silent-arithmetic-bugs-with-go-panikint/",
+    "new": "/compilers/detect-gos-silent-arithmetic-bugs-with-go-panikint/",
+    "type": "release",
+    "alsoIn": [
+      "languages/go",
+      "tools"
+    ],
+    "cats": [
+      "tool-release",
+      "go",
+      "compilers"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/12/19/can-chatbots-craft-correct-code/",
+    "new": "/ai/machine-learning/can-chatbots-craft-correct-code/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "machine-learning",
+      "engineering-practice",
+      "program-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/12/16/use-gwp-asan-to-detect-exploits-in-production-environments/",
+    "new": "/vulnerabilities/mitigations/use-gwp-asan-to-detect-exploits-in-production-environments/",
+    "type": "post",
+    "alsoIn": [
+      "languages/c-cpp"
+    ],
+    "cats": [
+      "memory-safety",
+      "c/c++",
+      "mitigations"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/12/12/catching-malicious-package-releases-using-a-transparency-log/",
+    "new": "/secure-engineering/supply-chain/catching-malicious-package-releases-using-a-transparency-log/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "engineering-practice",
+      "supply-chain",
+      "ecosystem-security",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/12/11/introducing-mrva-a-terminal-first-approach-to-codeql-multi-repo-variant-analysis/",
+    "new": "/program-analysis/static-analysis/introducing-mrva-a-terminal-first-approach-to-codeql-multi-repo-variant-analysis/",
+    "type": "release",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "codeql",
+      "tool-release",
+      "static-analysis"
+    ],
+    "flags": [
+      "onsite-link:/categories/codeql/"
+    ]
+  },
+  {
+    "old": "/2025/12/02/introducing-constant-time-support-for-llvm-to-protect-cryptographic-code/",
+    "new": "/cryptography/applied/introducing-constant-time-support-for-llvm-to-protect-cryptographic-code/",
+    "type": "post",
+    "alsoIn": [
+      "compilers"
+    ],
+    "cats": [
+      "cryptography",
+      "compilers",
+      "llvm"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/11/18/we-found-cryptography-bugs-in-the-elliptic-library-using-wycheproof/",
+    "new": "/cryptography/applied/we-found-cryptography-bugs-in-the-elliptic-library-using-wycheproof/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures",
+      "programs/internships"
+    ],
+    "cats": [
+      "cryptography",
+      "vulnerabilities",
+      "vulnerability-disclosure",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/11/15/level-up-your-solidity-llm-tooling-with-slither-mcp/",
+    "new": "/ai/agents-mcp/level-up-your-solidity-llm-tooling-with-slither-mcp/",
+    "type": "release",
+    "alsoIn": [
+      "blockchain",
+      "tools"
+    ],
+    "cats": [
+      "blockchain",
+      "mcp",
+      "slither",
+      "tool-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/11/14/how-we-avoided-side-channels-in-our-new-post-quantum-go-cryptography-libraries/",
+    "new": "/cryptography/post-quantum/how-we-avoided-side-channels-in-our-new-post-quantum-go-cryptography-libraries/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "languages/go"
+    ],
+    "cats": [
+      "cryptography",
+      "go",
+      "open-source",
+      "post-quantum"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/11/13/building-checksec-without-boundaries-with-checksec-anywhere/",
+    "new": "/program-analysis/reverse-engineering/building-checksec-without-boundaries-with-checksec-anywhere/",
+    "type": "release",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "programs/internships",
+      "tools"
+    ],
+    "cats": [
+      "tool-release",
+      "internship-projects",
+      "open-source",
+      "binary-analysis",
+      "capture-the-flag"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/11/07/balancer-hack-analysis-and-guidance-for-the-defi-ecosystem/",
+    "new": "/blockchain/balancer-hack-analysis-and-guidance-for-the-defi-ecosystem/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "blockchain",
+      "exploits",
+      "attacks"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/10/31/the-cryptography-behind-electronic-passports/",
+    "new": "/cryptography/zero-knowledge/the-cryptography-behind-electronic-passports/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "cryptography",
+      "zero-knowledge",
+      "threat-modeling"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/10/30/vulnerabilities-in-luks2-disk-encryption-for-confidential-vms/",
+    "new": "/cryptography/confidential-computing/vulnerabilities-in-luks2-disk-encryption-for-confidential-vms/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "vulnerabilities/exploits",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "vulnerability-disclosure",
+      "confidential-computing",
+      "cryptography",
+      "vulnerabilities",
+      "trusted-execution-environment",
+      "linux",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/10/22/prompt-injection-to-rce-in-ai-agents/",
+    "new": "/ai/agents-mcp/prompt-injection-to-rce-in-ai-agents/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/exploits",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "machine-learning",
+      "vulnerabilities",
+      "prompt-injection",
+      "remote-code-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/09/25/taming-2500-compiler-warnings-with-codeql-an-openvpn2-case-study/",
+    "new": "/program-analysis/static-analysis/taming-2500-compiler-warnings-with-codeql-an-openvpn2-case-study/",
+    "type": "post",
+    "alsoIn": [
+      "languages/c-cpp"
+    ],
+    "cats": [
+      "codeql",
+      "c/c++",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/09/24/supply-chain-attacks-are-exploiting-our-assumptions/",
+    "new": "/vulnerabilities/exploits/supply-chain-attacks-are-exploiting-our-assumptions/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/supply-chain"
+    ],
+    "cats": [
+      "supply-chain",
+      "attacks",
+      "ecosystem-security"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/09/18/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/",
+    "new": "/fuzzing-testing/mutation-testing/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch/",
+    "type": "post",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "mutation-testing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/09/16/ficklings-new-ai/ml-pickle-file-scanner/",
+    "new": "/ai/machine-learning/ml-pickle-file-scanner/",
+    "type": "release",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "secure-engineering/supply-chain",
+      "tools"
+    ],
+    "cats": [
+      "machine-learning",
+      "supply-chain",
+      "tool-release",
+      "open-source",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/09/10/how-sui-move-rethinks-flash-loan-security/",
+    "new": "/blockchain/how-sui-move-rethinks-flash-loan-security/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/09/05/safer-cold-storage-on-ethereum/",
+    "new": "/blockchain/safer-cold-storage-on-ethereum/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain",
+      "ethereum",
+      "cold-storage"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/",
+    "new": "/vulnerabilities/exploits/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "vulnerability-disclosure",
+      "vulnerabilities",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/28/intern-projects-that-outlived-the-internship/",
+    "new": "/company/intern-projects-that-outlived-the-internship/",
+    "type": "news",
+    "alsoIn": [
+      "ai/machine-learning",
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "machine-learning",
+      "working-at-trail-of-bits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/27/implement-eip-7730-today/",
+    "new": "/blockchain/implement-eip-7730-today/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "blockchain",
+      "vulnerabilities"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/25/speedrunning-the-new-york-subway/",
+    "new": "/company/speedrunning-the-new-york-subway/",
+    "type": "talk",
+    "alsoIn": [],
+    "cats": [
+      "empire-hacking"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/",
+    "new": "/ai/agents-mcp/weaponizing-image-scaling-against-production-ai-systems/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/exploits",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "machine-learning",
+      "prompt-injection",
+      "vulnerabilities",
+      "exploits"
+    ],
+    "flags": [
+      "video",
+      "video",
+      "video"
+    ]
+  },
+  {
+    "old": "/2025/08/20/marshal-madness-a-brief-history-of-ruby-deserialization-exploits/",
+    "new": "/vulnerabilities/exploits/marshal-madness-a-brief-history-of-ruby-deserialization-exploits/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "vulnerabilities",
+      "exploits",
+      "ruby"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/09/trail-of-bits-buttercup-wins-2nd-place-in-aixcc-challenge/",
+    "new": "/programs/aixcc/trail-of-bits-buttercup-wins-2nd-place-in-aixcc-challenge/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "programs/darpa"
+    ],
+    "cats": [
+      "aixcc",
+      "research-practice",
+      "darpa",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/08/buttercup-is-now-open-source/",
+    "new": "/programs/aixcc/buttercup-is-now-open-source/",
+    "type": "release",
+    "alsoIn": [
+      "ai/machine-learning",
+      "programs/darpa",
+      "tools"
+    ],
+    "cats": [
+      "aixcc",
+      "research-practice",
+      "darpa",
+      "machine-learning",
+      "tool-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/07/aixcc-finals-tale-of-the-tape/",
+    "new": "/programs/aixcc/aixcc-finals-tale-of-the-tape/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "programs/darpa"
+    ],
+    "cats": [
+      "aixcc",
+      "research-practice",
+      "darpa",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/06/prompt-injection-engineering-for-attackers-exploiting-github-copilot/",
+    "new": "/ai/machine-learning/prompt-injection-engineering-for-attackers-exploiting-github-copilot/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "machine-learning",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/04/uncovering-memory-corruption-in-nvidia-triton-as-a-new-hire/",
+    "new": "/company/uncovering-memory-corruption-in-nvidia-triton-as-a-new-hire/",
+    "type": "news",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "vulnerability-disclosure",
+      "machine-learning",
+      "vulnerabilities",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/08/01/the-unconventional-innovator-scholarship/",
+    "new": "/company/the-unconventional-innovator-scholarship/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "education",
+      "sponsorships",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/07/31/hijacking-multi-agent-systems-in-your-pajamas/",
+    "new": "/ai/agents-mcp/hijacking-multi-agent-systems-in-your-pajamas/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning"
+    ],
+    "cats": [
+      "machine-learning",
+      "multi-agent systems"
+    ],
+    "flags": [
+      "image-failed:https://blog.trailofbits.com/2025/07/31/hijacking-multi-agent-systems-in-your-pajamas/figure4.png",
+      "video",
+      "onsite-link:/categories/mcp/"
+    ]
+  },
+  {
+    "old": "/2025/07/28/we-built-the-security-layer-mcp-always-needed/",
+    "new": "/ai/agents-mcp/we-built-the-security-layer-mcp-always-needed/",
+    "type": "release",
+    "alsoIn": [
+      "ai/machine-learning",
+      "tools"
+    ],
+    "cats": [
+      "machine-learning",
+      "mcp",
+      "tool-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/07/25/exploiting-zero-days-in-abandoned-hardware/",
+    "new": "/vulnerabilities/exploits/exploiting-zero-days-in-abandoned-hardware/",
+    "type": "talk",
+    "alsoIn": [
+      "vulnerabilities/disclosures",
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "exploits",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/07/23/inside-ethcc8-becoming-a-smart-contract-auditor/",
+    "new": "/company/inside-ethcc8-becoming-a-smart-contract-auditor/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "conferences",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/07/21/detecting-code-copying-at-scale-with-vendetect/",
+    "new": "/tools/detecting-code-copying-at-scale-with-vendetect/",
+    "type": "release",
+    "alsoIn": [],
+    "cats": [
+      "tool-release",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/07/18/building-secure-messaging-is-hard-a-nuanced-take-on-the-bitchat-security-debate/",
+    "new": "/cryptography/applied/building-secure-messaging-is-hard-a-nuanced-take-on-the-bitchat-security-debate/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/07/08/investigate-your-dependencies-with-deptective/",
+    "new": "/secure-engineering/supply-chain/investigate-your-dependencies-with-deptective/",
+    "type": "release",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "tool-release",
+      "research-practice",
+      "supply-chain"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2025/07/02/buckle-up-buttercup-aixccs-scored-round-is-underway/",
+    "new": "/programs/aixcc/buckle-up-buttercup-aixccs-scored-round-is-underway/",
+    "type": "post",
+    "alsoIn": [
+      "programs/darpa"
+    ],
+    "cats": [
+      "aixcc",
+      "research-practice",
+      "darpa"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/06/25/maturing-your-smart-contracts-beyond-private-key-risk/",
+    "new": "/blockchain/maturing-your-smart-contracts-beyond-private-key-risk/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/06/17/unexpected-security-footguns-in-gos-parsers/",
+    "new": "/secure-engineering/appsec/unexpected-security-footguns-in-gos-parsers/",
+    "type": "post",
+    "alsoIn": [
+      "languages/go"
+    ],
+    "cats": [
+      "application-security",
+      "go"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/06/10/what-we-learned-reviewing-one-of-the-first-dkls23-libraries-from-silence-laboratories/",
+    "new": "/cryptography/applied/what-we-learned-reviewing-one-of-the-first-dkls23-libraries-from-silence-laboratories/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "cryptography",
+      "audits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/05/30/a-deep-dive-into-axioms-halo2-circuits/",
+    "new": "/cryptography/applied/a-deep-dive-into-axioms-halo2-circuits/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/05/29/the-custodial-stablecoin-rekt-test/",
+    "new": "/blockchain/the-custodial-stablecoin-rekt-test/",
+    "type": "essay",
+    "alsoIn": [
+      "secure-engineering/assurance",
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "policy",
+      "threat-modeling",
+      "stablecoins"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/05/14/the-cryptography-behind-passkeys/",
+    "new": "/cryptography/applied/the-cryptography-behind-passkeys/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/05/02/datasig-fingerprinting-ai/ml-datasets-to-stop-data-borne-attacks/",
+    "new": "/ai/machine-learning/ml-datasets-to-stop-data-borne-attacks/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning",
+      "research-practice",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/05/01/making-pypis-test-suite-81-faster/",
+    "new": "/secure-engineering/supply-chain/making-pypis-test-suite-81-faster/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "supply-chain",
+      "ecosystem-security",
+      "engineering-practice",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/04/30/insecure-credential-storage-plagues-mcp/",
+    "new": "/ai/agents-mcp/insecure-credential-storage-plagues-mcp/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "machine-learning",
+      "mcp",
+      "vulnerabilities"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/",
+    "new": "/ai/agents-mcp/deceiving-users-with-ansi-terminal-codes-in-mcp/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "machine-learning",
+      "mcp",
+      "vulnerabilities",
+      "prompt-injection"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/04/23/how-mcp-servers-can-steal-your-conversation-history/",
+    "new": "/ai/agents-mcp/how-mcp-servers-can-steal-your-conversation-history/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "machine-learning",
+      "mcp",
+      "vulnerabilities",
+      "prompt-injection"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/04/21/kicking-off-aixccs-finals-with-buttercup/",
+    "new": "/programs/aixcc/kicking-off-aixccs-finals-with-buttercup/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "programs/darpa"
+    ],
+    "cats": [
+      "aixcc",
+      "darpa",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/04/21/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/",
+    "new": "/ai/agents-mcp/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "machine-learning",
+      "mcp",
+      "vulnerabilities",
+      "prompt-injection"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/04/18/sneak-peek-a-new-asn.1-api-for-python/",
+    "new": "/cryptography/applied/sneak-peek-a-new-asn-1-api-for-python/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "open-source",
+      "engineering-practice",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/04/17/mitigating-elusive-comet-zoom-remote-control-attacks/",
+    "new": "/vulnerabilities/exploits/mitigating-elusive-comet-zoom-remote-control-attacks/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "attacks",
+      "exploits",
+      "application-security",
+      "operational security"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/04/09/introducing-a-new-section-on-snapshot-fuzzing-for-kernel-level-testing-in-the-testing-handbook/",
+    "new": "/fuzzing-testing/fuzzing/introducing-a-new-section-on-snapshot-fuzzing-for-kernel-level-testing-in-the-testing-handbook/",
+    "type": "guide",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "systems"
+    ],
+    "cats": [
+      "fuzzing",
+      "kernel",
+      "snapshot fuzzing",
+      "testing-handbook"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/03/06/benchmarking-opensearch-and-elasticsearch/",
+    "new": "/fuzzing-testing/fuzzing/benchmarking-opensearch-and-elasticsearch/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "benchmarking",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/03/03/continuous-trail/",
+    "new": "/secure-engineering/assurance/continuous-trail/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "threat-modeling",
+      "application-security"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/02/28/threat-modeling-the-trail-of-bits-way/",
+    "new": "/secure-engineering/assurance/threat-modeling-the-trail-of-bits-way/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "threat-modeling",
+      "application-security"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/02/25/how-threat-modeling-could-have-prevented-the-1.5b-bybit-hack/",
+    "new": "/blockchain/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "blockchain",
+      "threat-modeling"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/02/21/the-1.5b-bybit-hack-the-era-of-operational-security-failures-has-arrived/",
+    "new": "/blockchain/the-1-5b-bybit-hack-the-era-of-operational-security-failures-has-arrived/",
+    "type": "essay",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "policy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/02/21/dont-recurse-on-untrusted-input/",
+    "new": "/vulnerabilities/disclosures/dont-recurse-on-untrusted-input/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "recursion",
+      "vulnerability-disclosure",
+      "java"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/02/14/unleashing-medusa-fast-and-scalable-smart-contract-fuzzing/",
+    "new": "/blockchain/unleashing-medusa-fast-and-scalable-smart-contract-fuzzing/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/02/13/were-partnering-to-strengthen-tons-defi-ecosystem/",
+    "new": "/blockchain/were-partnering-to-strengthen-tons-defi-ecosystem/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/02/12/the-call-for-invariant-driven-development/",
+    "new": "/blockchain/the-call-for-invariant-driven-development/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "invariant-development",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/02/05/preventing-account-takeover-on-centralized-cryptocurrency-exchanges-in-2025/",
+    "new": "/blockchain/preventing-account-takeover-on-centralized-cryptocurrency-exchanges-in-2025/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/01/30/pypi-now-supports-archiving-projects/",
+    "new": "/secure-engineering/supply-chain/pypi-now-supports-archiving-projects/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "engineering-practice",
+      "open-source",
+      "supply-chain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2025/01/28/best-practices-for-key-derivation/",
+    "new": "/blockchain/best-practices-for-key-derivation/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "blockchain"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2025/01/23/celebrating-our-2024-open-source-contributions/",
+    "new": "/ai/machine-learning/celebrating-our-2024-open-source-contributions/",
+    "type": "post",
+    "alsoIn": [
+      "blockchain",
+      "cryptography/applied",
+      "compilers"
+    ],
+    "cats": [
+      "blockchain",
+      "compilers",
+      "cryptography",
+      "llvm",
+      "machine-learning",
+      "open-source",
+      "reversing",
+      "supply-chain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/12/11/auditing-the-ruby-ecosystems-central-package-repository/",
+    "new": "/secure-engineering/appsec/auditing-the-ruby-ecosystems-central-package-repository/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "application-security",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/12/09/35-more-semgrep-rules-infrastructure-supply-chain-and-ruby/",
+    "new": "/program-analysis/static-analysis/35-more-semgrep-rules-infrastructure-supply-chain-and-ruby/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "semgrep"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/11/19/evaluating-solidity-support-in-ai-coding-assistants/",
+    "new": "/ai/machine-learning/evaluating-solidity-support-in-ai-coding-assistants/",
+    "type": "post",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "machine-learning",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/11/14/attestations-a-new-generation-of-signatures-on-pypi/",
+    "new": "/secure-engineering/supply-chain/attestations-a-new-generation-of-signatures-on-pypi/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "open-source",
+      "supply-chain",
+      "ecosystem-security",
+      "engineering-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/11/13/killing-filecoin-nodes/",
+    "new": "/blockchain/killing-filecoin-nodes/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "blockchain",
+      "vulnerability-disclosure"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2024/10/31/fuzzing-between-the-lines-in-popular-barcode-software/",
+    "new": "/fuzzing-testing/fuzzing/fuzzing-between-the-lines-in-popular-barcode-software/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/10/25/a-deep-dive-into-linuxs-new-mseal-syscall/",
+    "new": "/systems/a-deep-dive-into-linuxs-new-mseal-syscall/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "linux",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/10/10/auditing-gradio-5-hugging-faces-ml-gui-framework/",
+    "new": "/ai/machine-learning/auditing-gradio-5-hugging-faces-ml-gui-framework/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/10/01/securing-the-software-supply-chain-with-the-slsa-framework/",
+    "new": "/secure-engineering/appsec/securing-the-software-supply-chain-with-the-slsa-framework/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "application-security"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/09/24/notes-on-aws-nitro-enclaves-attack-surface/",
+    "new": "/cryptography/confidential-computing/notes-on-aws-nitro-enclaves-attack-surface/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "research-practice",
+      "confidential-computing",
+      "trusted-execution-environment"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/09/19/announcing-the-trail-of-bits-and-semgrep-partnership/",
+    "new": "/program-analysis/static-analysis/announcing-the-trail-of-bits-and-semgrep-partnership/",
+    "type": "guide",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "semgrep",
+      "testing-handbook"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/09/17/inside-def-con-michael-brown-on-how-ai-ml-is-revolutionizing-cybersecurity/",
+    "new": "/programs/aixcc/inside-def-con-michael-brown-on-how-ai-ml-is-revolutionizing-cybersecurity/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning"
+    ],
+    "cats": [
+      "aixcc",
+      "machine-learning"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2024/09/13/friends-dont-let-friends-reuse-nonces/",
+    "new": "/cryptography/applied/friends-dont-let-friends-reuse-nonces/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2024/09/10/sanitize-your-c-containers-asan-annotations-step-by-step/",
+    "new": "/compilers/sanitize-your-c-containers-asan-annotations-step-by-step/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "llvm"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/09/06/unstripping-binaries-restoring-debugging-information-in-gdb-with-pwndbg/",
+    "new": "/program-analysis/reverse-engineering/unstripping-binaries-restoring-debugging-information-in-gdb-with-pwndbg/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "programs/internships",
+      "languages/go"
+    ],
+    "cats": [
+      "application-security",
+      "binary-ninja",
+      "go",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/09/05/what-would-you-do-with-that-old-gpu/",
+    "new": "/secure-engineering/assurance/what-would-you-do-with-that-old-gpu/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "research-practice"
+    ],
+    "flags": [
+      "weak-classification"
+    ]
+  },
+  {
+    "old": "/2024/08/27/provisioning-cloud-infrastructure-the-wrong-way-but-faster/",
+    "new": "/ai/machine-learning/provisioning-cloud-infrastructure-the-wrong-way-but-faster/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/08/21/yolo-is-not-a-valid-hash-construction/",
+    "new": "/cryptography/applied/yolo-is-not-a-valid-hash-construction/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/08/15/we-wrote-the-code-and-the-code-won/",
+    "new": "/cryptography/applied/we-wrote-the-code-and-the-code-won/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/08/12/trail-of-bits-advances-to-aixcc-finals/",
+    "new": "/programs/aixcc/trail-of-bits-advances-to-aixcc-finals/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "aixcc"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/08/09/trail-of-bits-buttercup-heads-to-darpas-aixcc/",
+    "new": "/programs/aixcc/trail-of-bits-buttercup-heads-to-darpas-aixcc/",
+    "type": "post",
+    "alsoIn": [
+      "ai/machine-learning",
+      "programs/darpa"
+    ],
+    "cats": [
+      "aixcc",
+      "darpa",
+      "machine-learning"
+    ],
+    "flags": [
+      "iframe:https://player.vimeo.com/video/986446186?h=45c364c938"
+    ]
+  },
+  {
+    "old": "/2024/08/05/cloud-cryptography-demystified-google-cloud-platform/",
+    "new": "/cryptography/applied/cloud-cryptography-demystified-google-cloud-platform/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/07/30/our-audit-of-homebrew/",
+    "new": "/secure-engineering/assurance/our-audit-of-homebrew/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "research-practice"
+    ],
+    "flags": [
+      "weak-classification"
+    ]
+  },
+  {
+    "old": "/2024/07/25/our-crypto-experts-answer-10-key-questions/",
+    "new": "/cryptography/applied/our-crypto-experts-answer-10-key-questions/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/07/12/announcing-aes-gem-aes-with-galois-extended-mode/",
+    "new": "/cryptography/applied/announcing-aes-gem-aes-with-galois-extended-mode/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/07/09/trail-of-bits-named-a-leader-in-cybersecurity-consulting-services/",
+    "new": "/company/trail-of-bits-named-a-leader-in-cybersecurity-consulting-services/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/07/05/auditing-the-ask-astro-llm-qa-app/",
+    "new": "/ai/machine-learning/auditing-the-ask-astro-llm-qa-app/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/07/01/quantum-is-unimportant-to-post-quantum/",
+    "new": "/cryptography/applied/quantum-is-unimportant-to-post-quantum/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/24/disarming-fiat-shamir-footguns/",
+    "new": "/cryptography/applied/disarming-fiat-shamir-footguns/",
+    "type": "release",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "cryptography",
+      "tool-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/21/eurollvm-2024-trip-report/",
+    "new": "/compilers/eurollvm-2024-trip-report/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "compilers",
+      "conferences",
+      "llvm"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/18/themes-from-real-world-crypto-2024/",
+    "new": "/cryptography/applied/themes-from-real-world-crypto-2024/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/17/finding-mispriced-opcodes-with-fuzzing/",
+    "new": "/blockchain/finding-mispriced-opcodes-with-fuzzing/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "fuzzing",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/14/understanding-apples-on-device-and-server-foundations-model-release/",
+    "new": "/ai/machine-learning/understanding-apples-on-device-and-server-foundations-model-release/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/14/pcc-bold-step-forward-not-without-flaws/",
+    "new": "/ai/machine-learning/pcc-bold-step-forward-not-without-flaws/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/14/announcing-the-burp-suite-professional-chapter-in-the-testing-handbook/",
+    "new": "/secure-engineering/appsec/announcing-the-burp-suite-professional-chapter-in-the-testing-handbook/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "application-security",
+      "testing-handbook"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/11/exploiting-ml-models-with-pickle-file-attacks-part-2/",
+    "new": "/ai/machine-learning/exploiting-ml-models-with-pickle-file-attacks-part-2/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/11/exploiting-ml-models-with-pickle-file-attacks-part-1/",
+    "new": "/ai/machine-learning/exploiting-ml-models-with-pickle-file-attacks-part-1/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/06/07/announcing-ai-ml-safety-and-security-trainings/",
+    "new": "/ai/machine-learning/announcing-ai-ml-safety-and-security-trainings/",
+    "type": "guide",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "machine-learning",
+      "training"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/05/16/understanding-addresssanitizer-better-memory-safety-for-your-code/",
+    "new": "/fuzzing-testing/fuzzing/understanding-addresssanitizer-better-memory-safety-for-your-code/",
+    "type": "post",
+    "alsoIn": [
+      "compilers",
+      "vulnerabilities/mitigations",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "compilers",
+      "fuzzing",
+      "llvm",
+      "memory-safety"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/05/14/a-peek-into-build-provenance-for-homebrew/",
+    "new": "/cryptography/applied/a-peek-into-build-provenance-for-homebrew/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/05/08/using-benchmarks-to-speed-up-echidna/",
+    "new": "/blockchain/using-benchmarks-to-speed-up-echidna/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "fuzzing-testing/fuzzing",
+      "programs/internships"
+    ],
+    "cats": [
+      "blockchain",
+      "echidna",
+      "fuzzing",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/05/02/the-life-and-times-of-an-abstract-syntax-tree/",
+    "new": "/compilers/the-life-and-times-of-an-abstract-syntax-tree/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "compilers",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/04/30/curvance-invariants-unleashed/",
+    "new": "/blockchain/curvance-invariants-unleashed/",
+    "type": "review",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "audits",
+      "blockchain",
+      "fuzzing",
+      "invariant-development"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/04/26/announcing-two-new-lms-libraries/",
+    "new": "/cryptography/applied/announcing-two-new-lms-libraries/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/04/15/5-reasons-to-strive-for-better-disclosure-processes/",
+    "new": "/vulnerabilities/disclosures/5-reasons-to-strive-for-better-disclosure-processes/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/03/29/introducing-ruzzy-a-coverage-guided-ruby-fuzzer/",
+    "new": "/fuzzing-testing/fuzzing/introducing-ruzzy-a-coverage-guided-ruby-fuzzer/",
+    "type": "release",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "tools"
+    ],
+    "cats": [
+      "application-security",
+      "fuzzing",
+      "tool-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/03/20/streamline-the-static-analysis-triage-process-with-sarif-explorer/",
+    "new": "/program-analysis/static-analysis/streamline-the-static-analysis-triage-process-with-sarif-explorer/",
+    "type": "release",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "static-analysis",
+      "tool-release"
+    ],
+    "flags": [
+      "video",
+      "video",
+      "video",
+      "video",
+      "video",
+      "video",
+      "video"
+    ]
+  },
+  {
+    "old": "/2024/03/19/read-code-like-a-pro-with-our-weaudit-vscode-extension/",
+    "new": "/tools/read-code-like-a-pro-with-our-weaudit-vscode-extension/",
+    "type": "release",
+    "alsoIn": [],
+    "cats": [
+      "tool-release"
+    ],
+    "flags": [
+      "video",
+      "video",
+      "video"
+    ]
+  },
+  {
+    "old": "/2024/03/18/releasing-the-attacknet-a-new-tool-for-finding-bugs-in-blockchain-nodes-using-chaos-testing/",
+    "new": "/blockchain/releasing-the-attacknet-a-new-tool-for-finding-bugs-in-blockchain-nodes-using-chaos-testing/",
+    "type": "release",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "blockchain",
+      "tool-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/03/13/secure-your-blockchain-project-from-the-start/",
+    "new": "/blockchain/secure-your-blockchain-project-from-the-start/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/03/11/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/",
+    "new": "/programs/aixcc/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "aixcc"
+    ],
+    "flags": [
+      "onsite-link:/categories/cyber-grand-challenge/"
+    ]
+  },
+  {
+    "old": "/2024/03/08/out-of-the-kernel-into-the-tokens/",
+    "new": "/vulnerabilities/disclosures/out-of-the-kernel-into-the-tokens/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "systems"
+    ],
+    "cats": [
+      "application-security",
+      "linux",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/03/05/cryptographic-design-review-of-ockam/",
+    "new": "/cryptography/applied/cryptographic-design-review-of-ockam/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "audits",
+      "cryptography",
+      "design-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/03/04/relishing-new-fickling-features-for-securing-ml-systems/",
+    "new": "/ai/machine-learning/relishing-new-fickling-features-for-securing-ml-systems/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "machine-learning",
+      "open-source",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/03/01/when-try-try-try-again-leads-to-out-of-order-execution-bugs/",
+    "new": "/blockchain/when-try-try-try-again-leads-to-out-of-order-execution-bugs/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "blockchain",
+      "slither"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/03/01/toward-more-effective-curl-fuzzing/",
+    "new": "/fuzzing-testing/fuzzing/toward-more-effective-curl-fuzzing/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "fuzzing",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/28/our-response-to-the-us-armys-rfi-on-developing-aibom-tools-2/",
+    "new": "/ai/machine-learning/our-response-to-the-us-armys-rfi-on-developing-aibom-tools-2/",
+    "type": "essay",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "machine-learning",
+      "policy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/26/circomspect-has-been-integrated-into-the-sindri-cli/",
+    "new": "/cryptography/zero-knowledge/circomspect-has-been-integrated-into-the-sindri-cli/",
+    "type": "post",
+    "alsoIn": [
+      "blockchain",
+      "cryptography/applied",
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "blockchain",
+      "cryptography",
+      "static-analysis",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/23/continuously-fuzzing-python-c-extensions/",
+    "new": "/fuzzing-testing/fuzzing/continuously-fuzzing-python-c-extensions/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "fuzzing",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/20/breaking-the-shared-key-in-threshold-signature-schemes/",
+    "new": "/cryptography/applied/breaking-the-shared-key-in-threshold-signature-schemes/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "cryptography",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/16/a-few-notes-on-aws-nitro-enclaves-images-and-attestation/",
+    "new": "/cryptography/confidential-computing/a-few-notes-on-aws-nitro-enclaves-images-and-attestation/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "trusted-execution-environment"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/14/cloud-cryptography-demystified-amazon-web-services/",
+    "new": "/cryptography/applied/cloud-cryptography-demystified-amazon-web-services/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/12/why-windows-cant-follow-wsl-symlinks/",
+    "new": "/systems/why-windows-cant-follow-wsl-symlinks/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "linux",
+      "windows"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/09/master-fuzzing-with-our-new-testing-handbook-chapter/",
+    "new": "/fuzzing-testing/fuzzing/master-fuzzing-with-our-new-testing-handbook-chapter/",
+    "type": "guide",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "languages/rust"
+    ],
+    "cats": [
+      "application-security",
+      "fuzzing",
+      "rust",
+      "testing-handbook"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/07/binary-type-inference-in-ghidra/",
+    "new": "/program-analysis/reverse-engineering/binary-type-inference-in-ghidra/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "research-practice",
+      "reversing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/05/improving-the-state-of-cosmos-fuzzing/",
+    "new": "/blockchain/improving-the-state-of-cosmos-fuzzing/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "languages/go"
+    ],
+    "cats": [
+      "fuzzing",
+      "go",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/02/02/chaos-communication-congress-37c3-recap/",
+    "new": "/fuzzing-testing/fuzzing/chaos-communication-congress-37c3-recap/",
+    "type": "talk",
+    "alsoIn": [
+      "cryptography/applied",
+      "company",
+      "languages/rust"
+    ],
+    "cats": [
+      "conferences",
+      "cryptography",
+      "fuzzing",
+      "rust"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/01/31/introducing-differ-a-new-tool-for-testing-and-validating-transformed-programs/",
+    "new": "/program-analysis/dynamic-analysis/introducing-differ-a-new-tool-for-testing-and-validating-transformed-programs/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "dynamic-analysis",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/01/26/enhancing-trust-for-sgx-enclaves/",
+    "new": "/cryptography/confidential-computing/enhancing-trust-for-sgx-enclaves/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/supply-chain"
+    ],
+    "cats": [
+      "confidential-computing",
+      "ecosystem-security",
+      "open-source",
+      "supply-chain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/01/25/we-build-x-509-chains-so-you-dont-have-to/",
+    "new": "/cryptography/applied/we-build-x-509-chains-so-you-dont-have-to/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "engineering-practice",
+      "open-source",
+      "authentication",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/01/24/celebrating-our-2023-open-source-contributions/",
+    "new": "/ai/machine-learning/celebrating-our-2023-open-source-contributions/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "blockchain",
+      "cryptography/applied"
+    ],
+    "cats": [
+      "blockchain",
+      "cryptography",
+      "ecosystem-security",
+      "machine-learning",
+      "open-source",
+      "osquery",
+      "supply-chain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/01/18/our-thoughts-on-aixccs-competition-format/",
+    "new": "/programs/aixcc/our-thoughts-on-aixccs-competition-format/",
+    "type": "news",
+    "alsoIn": [
+      "ai/machine-learning",
+      "programs/darpa",
+      "company"
+    ],
+    "cats": [
+      "aixcc",
+      "darpa",
+      "events",
+      "machine-learning"
+    ],
+    "flags": [
+      "onsite-link:/categories/cyber-grand-challenge/"
+    ]
+  },
+  {
+    "old": "/2024/01/17/30-new-semgrep-rules-ansible-java-kotlin-shell-scripts-and-more/",
+    "new": "/program-analysis/static-analysis/30-new-semgrep-rules-ansible-java-kotlin-shell-scripts-and-more/",
+    "type": "post",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "containers",
+      "open-source",
+      "semgrep"
+    ],
+    "flags": [
+      "onsite-link:/categories/semgrep/"
+    ]
+  },
+  {
+    "old": "/2024/01/16/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/",
+    "new": "/ai/machine-learning/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "machine-learning",
+      "vulnerability-disclosure"
+    ],
+    "flags": [
+      "video",
+      "video",
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2024/01/15/internet-freedom-with-the-open-technology-fund/",
+    "new": "/secure-engineering/assurance/internet-freedom-with-the-open-technology-fund/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "application-security",
+      "audits",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/01/12/how-to-introduce-semgrep-to-your-organization/",
+    "new": "/program-analysis/static-analysis/how-to-introduce-semgrep-to-your-organization/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "semgrep"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/01/09/securing-open-source-infrastructure-with-ostif/",
+    "new": "/systems/securing-open-source-infrastructure-with-ostif/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "kubernetes",
+      "linux",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2024/01/02/tag-youre-it-signal-tagging-in-circom/",
+    "new": "/cryptography/applied/tag-youre-it-signal-tagging-in-circom/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/29/billion-times-emptiness/",
+    "new": "/blockchain/billion-times-emptiness/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "blockchain",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/27/ai-in-windows-investigating-windows-copilot/",
+    "new": "/ai/machine-learning/ai-in-windows-investigating-windows-copilot/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "reversing",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/26/weve-added-more-content-to-zkdocs/",
+    "new": "/cryptography/applied/weve-added-more-content-to-zkdocs/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/22/catching-openssl-misuse-using-codeql/",
+    "new": "/cryptography/applied/catching-openssl-misuse-using-codeql/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "programs/internships"
+    ],
+    "cats": [
+      "codeql",
+      "internship-projects",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/20/summer-associates-2023-recap/",
+    "new": "/company/summer-associates-2023-recap/",
+    "type": "news",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/18/a-trail-of-flipping-bits/",
+    "new": "/cryptography/applied/a-trail-of-flipping-bits/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "attacks",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/14/darpas-ai-cyber-challenge-were-in/",
+    "new": "/programs/aixcc/darpas-ai-cyber-challenge-were-in/",
+    "type": "post",
+    "alsoIn": [
+      "programs/darpa"
+    ],
+    "cats": [
+      "aixcc",
+      "cyber-grand-challenge",
+      "darpa"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/11/say-hello-to-the-next-chapter-of-the-testing-handbook/",
+    "new": "/program-analysis/static-analysis/say-hello-to-the-next-chapter-of-the-testing-handbook/",
+    "type": "guide",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "codeql",
+      "static-analysis",
+      "testing-handbook"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/12/06/publishing-trail-of-bits-codeql-queries/",
+    "new": "/cryptography/applied/publishing-trail-of-bits-codeql-queries/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "languages/go",
+      "languages/c-cpp"
+    ],
+    "cats": [
+      "c/c++",
+      "codeql",
+      "cryptography",
+      "go"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/11/22/etw-internals-for-security-research-and-forensics/",
+    "new": "/systems/etw-internals-for-security-research-and-forensics/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "guides",
+      "windows"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/11/20/how-cisa-can-improve-oss-security/",
+    "new": "/vulnerabilities/mitigations/how-cisa-can-improve-oss-security/",
+    "type": "guide",
+    "alsoIn": [
+      "secure-engineering/supply-chain",
+      "programs/darpa",
+      "company"
+    ],
+    "cats": [
+      "darpa",
+      "education",
+      "memory-safety",
+      "open-source",
+      "policy",
+      "rust",
+      "supply-chain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/11/15/assessing-the-security-posture-of-a-widely-used-vision-model-yolov7/",
+    "new": "/ai/machine-learning/assessing-the-security-posture-of-a-widely-used-vision-model-yolov7/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/11/14/our-audit-of-pypi/",
+    "new": "/secure-engineering/supply-chain/our-audit-of-pypi/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "open-source",
+      "supply-chain",
+      "ecosystem-security",
+      "audits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/11/06/adding-build-provenance-to-homebrew/",
+    "new": "/cryptography/applied/adding-build-provenance-to-homebrew/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/supply-chain",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "cryptography",
+      "ecosystem-security",
+      "engineering-practice",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/10/30/the-issue-with-ats-in-apples-macos-and-ios/",
+    "new": "/vulnerabilities/disclosures/the-issue-with-ats-in-apples-macos-and-ios/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/10/23/numbers-turned-weapons-dos-in-osmosis-math-library/",
+    "new": "/vulnerabilities/disclosures/numbers-turned-weapons-dos-in-osmosis-math-library/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/10/05/introducing-invariant-development-as-a-service/",
+    "new": "/blockchain/introducing-invariant-development-as-a-service/",
+    "type": "review",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "audits",
+      "blockchain",
+      "fuzzing",
+      "invariant-development"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/09/25/pitfalls-of-relying-on-ebpf-for-security-monitoring-and-some-solutions/",
+    "new": "/systems/pitfalls-of-relying-on-ebpf-for-security-monitoring-and-some-solutions/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "ebpf",
+      "guides",
+      "linux"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/09/20/dont-overextend-your-oblivious-transfer/",
+    "new": "/cryptography/applied/dont-overextend-your-oblivious-transfer/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography",
+      "threshold-signatures"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/09/18/security-flaws-in-an-sso-plugin-for-caddy/",
+    "new": "/program-analysis/static-analysis/security-flaws-in-an-sso-plugin-for-caddy/",
+    "type": "review",
+    "alsoIn": [
+      "program-analysis/dynamic-analysis",
+      "vulnerabilities/exploits",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "attacks",
+      "audits",
+      "dynamic-analysis",
+      "exploits",
+      "go",
+      "mitigations",
+      "program-analysis",
+      "semgrep",
+      "static-analysis",
+      "vulnerability-disclosure"
+    ],
+    "flags": [
+      "onsite-link:/"
+    ]
+  },
+  {
+    "old": "/2023/09/11/holy-macroni-a-recipe-for-progressive-language-enhancement/",
+    "new": "/compilers/holy-macroni-a-recipe-for-progressive-language-enhancement/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/static-analysis",
+      "systems"
+    ],
+    "cats": [
+      "compilers",
+      "linux",
+      "llvm",
+      "mlir",
+      "static-analysis",
+      "vast"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/08/29/secure-your-apollo-graphql-server-with-semgrep/",
+    "new": "/program-analysis/static-analysis/secure-your-apollo-graphql-server-with-semgrep/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "semgrep"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/08/28/iverify-is-now-an-independent-company/",
+    "new": "/company/iverify-is-now-an-independent-company/",
+    "type": "news",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "iverify",
+      "press-release",
+      "products"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/08/23/the-engineers-guide-to-blockchain-finality/",
+    "new": "/blockchain/the-engineers-guide-to-blockchain-finality/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "vulnerability-disclosure",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/08/14/can-you-pass-the-rekt-test/",
+    "new": "/blockchain/can-you-pass-the-rekt-test/",
+    "type": "guide",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "conferences",
+      "guides",
+      "policy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/08/09/use-our-suite-of-ebpf-libraries/",
+    "new": "/systems/use-our-suite-of-ebpf-libraries/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "ebpf"
+    ],
+    "flags": [
+      "video",
+      "video",
+      "video"
+    ]
+  },
+  {
+    "old": "/2023/08/02/a-mistake-in-the-bulletproofs-paper-could-have-led-to-the-theft-of-millions-of-dollars/",
+    "new": "/blockchain/a-mistake-in-the-bulletproofs-paper-could-have-led-to-the-theft-of-millions-of-dollars/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/07/31/how-ai-will-affect-cybersecurity-what-we-told-the-cftc/",
+    "new": "/ai/machine-learning/how-ai-will-affect-cybersecurity-what-we-told-the-cftc/",
+    "type": "essay",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "machine-learning",
+      "policy"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2023/07/28/the-future-of-clang-based-tooling/",
+    "new": "/compilers/the-future-of-clang-based-tooling/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "compilers"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/07/26/announcing-the-trail-of-bits-testing-handbook/",
+    "new": "/program-analysis/static-analysis/announcing-the-trail-of-bits-testing-handbook/",
+    "type": "guide",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "semgrep",
+      "testing-handbook"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/07/21/fuzzing-on-chain-contracts-with-echidna/",
+    "new": "/blockchain/fuzzing-on-chain-contracts-with-echidna/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/07/18/trail-of-bitss-response-to-ostp-national-priorities-for-ai-rfi/",
+    "new": "/ai/machine-learning/trail-of-bitss-response-to-ostp-national-priorities-for-ai-rfi/",
+    "type": "essay",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "machine-learning",
+      "policy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/07/14/evaluating-blockchain-security-maturity/",
+    "new": "/blockchain/evaluating-blockchain-security-maturity/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "audits",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/07/12/what-we-told-the-cftc-about-crypto-threats/",
+    "new": "/blockchain/what-we-told-the-cftc-about-crypto-threats/",
+    "type": "essay",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "policy"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2023/07/07/differential-fuzz-testing-upgradeable-smart-contracts-with-diffusc/",
+    "new": "/blockchain/differential-fuzz-testing-upgradeable-smart-contracts-with-diffusc/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/06/16/trail-of-bitss-response-to-ntia-ai-accountability-rfc/",
+    "new": "/ai/machine-learning/trail-of-bitss-response-to-ntia-ai-accountability-rfc/",
+    "type": "essay",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "machine-learning",
+      "policy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/06/15/finding-bugs-with-mlir-and-vast/",
+    "new": "/compilers/finding-bugs-with-mlir-and-vast/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "compilers",
+      "mlir",
+      "research-practice",
+      "reversing",
+      "vast"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/05/23/trusted-publishing-a-new-benchmark-for-packaging-security/",
+    "new": "/secure-engineering/supply-chain/trusted-publishing-a-new-benchmark-for-packaging-security/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "ecosystem-security",
+      "engineering-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/05/16/real-world-crypto-2023-recap/",
+    "new": "/cryptography/applied/real-world-crypto-2023-recap/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/05/15/introducing-windows-notification-facilitys-wnf-code-integrity/",
+    "new": "/systems/introducing-windows-notification-facilitys-wnf-code-integrity/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "research-practice",
+      "windows"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/04/25/loose-code-sinks-nodes/",
+    "new": "/blockchain/loose-code-sinks-nodes/",
+    "type": "news",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "events",
+      "policy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/04/20/typos-that-omit-security-features-and-how-to-test-for-them/",
+    "new": "/vulnerabilities/mitigations/typos-that-omit-security-features-and-how-to-test-for-them/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "audits",
+      "mitigations"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/04/18/a-winters-tale-improving-types-and-messages-in-gdbs-python-api/",
+    "new": "/programs/internships/a-winters-tale-improving-types-and-messages-in-gdbs-python-api/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/03/30/acropalypse-polytracker-blind-spots/",
+    "new": "/program-analysis/static-analysis/acropalypse-polytracker-blind-spots/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "program-analysis",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/03/22/codex-and-gpt4-cant-beat-humans-on-smart-contract-audits/",
+    "new": "/ai/machine-learning/codex-and-gpt4-cant-beat-humans-on-smart-contract-audits/",
+    "type": "post",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/03/21/circomspect-static-analyzer-circom-more-passes/",
+    "new": "/blockchain/circomspect-static-analyzer-circom-more-passes/",
+    "type": "news",
+    "alsoIn": [
+      "tools",
+      "cryptography/applied",
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "cryptography",
+      "crytic",
+      "products"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/03/14/ai-security-safety-audit-assurance-heidy-khlaaf-odd/",
+    "new": "/company/ai-security-safety-audit-assurance-heidy-khlaaf-odd/",
+    "type": "news",
+    "alsoIn": [
+      "ai/machine-learning",
+      "secure-engineering/assurance",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "audits",
+      "engineering-practice",
+      "machine-learning",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/02/27/reusable-properties-ethereum-contracts-echidna/",
+    "new": "/blockchain/reusable-properties-ethereum-contracts-echidna/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "blockchain",
+      "education",
+      "guides"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/02/23/escaping-well-configured-vscode-extensions-for-profit/",
+    "new": "/vulnerabilities/disclosures/escaping-well-configured-vscode-extensions-for-profit/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/02/21/vscode-extension-escape-vulnerability/",
+    "new": "/vulnerabilities/exploits/vscode-extension-escape-vulnerability/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "exploits",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/02/16/suid-logic-bug-linux-readline/",
+    "new": "/vulnerabilities/exploits/suid-logic-bug-linux-readline/",
+    "type": "post",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "attacks",
+      "exploits",
+      "linux"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/02/14/curl-audit-fuzzing-libcurl-command-line-interface/",
+    "new": "/fuzzing-testing/fuzzing/curl-audit-fuzzing-libcurl-command-line-interface/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/assurance"
+    ],
+    "cats": [
+      "audits",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/01/19/ebpf-verifier-harness/",
+    "new": "/systems/ebpf-verifier-harness/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "ebpf",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/01/17/rpc-investigator-microsoft-windows-remote-procedure-call/",
+    "new": "/secure-engineering/appsec/rpc-investigator-microsoft-windows-remote-procedure-call/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "engineering-practice",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/01/13/sigstore-python/",
+    "new": "/cryptography/applied/sigstore-python/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/supply-chain",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "open-source",
+      "supply-chain",
+      "ecosystem-security",
+      "engineering-practice",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/01/12/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/",
+    "new": "/fuzzing-testing/fuzzing/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "vulnerabilities/disclosures",
+      "programs/internships"
+    ],
+    "cats": [
+      "cryptography",
+      "fuzzing",
+      "internship-projects",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2023/01/10/open-source-contributions-2022/",
+    "new": "/company/open-source-contributions-2022/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "year-in-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/12/22/syntax-searching-c-c-clang-ast/",
+    "new": "/compilers/syntax-searching-c-c-clang-ast/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "compilers",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/12/22/curl-security-audit-threat-model/",
+    "new": "/secure-engineering/assurance/curl-security-audit-threat-model/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "audits",
+      "guides"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/12/20/process-reparenting-microsoft-windows/",
+    "new": "/program-analysis/static-analysis/process-reparenting-microsoft-windows/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "program-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/12/15/manitcoreui-symbolic-execution-gui/",
+    "new": "/program-analysis/symbolic-execution/manitcoreui-symbolic-execution-gui/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": [
+      "youtube",
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2022/12/13/manticore-gui-plugin-binary-ninja-ghidra/",
+    "new": "/program-analysis/symbolic-execution/manticore-gui-plugin-binary-ninja-ghidra/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering",
+      "programs/internships"
+    ],
+    "cats": [
+      "binary-ninja",
+      "manticore",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/12/08/hybrid-echidna-fuzzing-optik-maat/",
+    "new": "/blockchain/hybrid-echidna-fuzzing-optik-maat/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "fuzzing",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/11/29/specialized-zero-knowledge-proof-failures/",
+    "new": "/cryptography/zero-knowledge/specialized-zero-knowledge-proof-failures/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "cryptography",
+      "vulnerability-disclosure",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/11/15/python-wheels-abi-abi3audit/",
+    "new": "/secure-engineering/assurance/python-wheels-abi-abi3audit/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "audits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/11/14/livestream-workshop-fuzzing-echidna-slither/",
+    "new": "/company/livestream-workshop-fuzzing-echidna-slither/",
+    "type": "news",
+    "alsoIn": [
+      "tools",
+      "cryptography/zero-knowledge",
+      "blockchain"
+    ],
+    "cats": [
+      "education",
+      "events",
+      "guides",
+      "press-release",
+      "slither",
+      "training",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/11/10/divergent-representations-variable-overflows-c-compiler/",
+    "new": "/program-analysis/reverse-engineering/divergent-representations-variable-overflows-c-compiler/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "programs/internships"
+    ],
+    "cats": [
+      "binary-ninja",
+      "codeql",
+      "internship-projects",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/11/08/sigstore-code-signing-verification-software-supply-chain/",
+    "new": "/cryptography/applied/sigstore-code-signing-verification-software-supply-chain/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/supply-chain"
+    ],
+    "cats": [
+      "open-source",
+      "supply-chain",
+      "ecosystem-security",
+      "cryptography"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2022/10/25/sqlite-vulnerability-july-2022-library-api/",
+    "new": "/vulnerabilities/disclosures/sqlite-vulnerability-july-2022-library-api/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "programs/internships"
+    ],
+    "cats": [
+      "attacks",
+      "internship-projects",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/10/12/solana-jit-compiler-ebpf-arm64/",
+    "new": "/blockchain/solana-jit-compiler-ebpf-arm64/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "secure-engineering/appsec",
+      "systems"
+    ],
+    "cats": [
+      "blockchain",
+      "crytic",
+      "ebpf",
+      "engineering-practice",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/10/05/trail-of-bits-internship-blockchain-tealer/",
+    "new": "/company/trail-of-bits-internship-blockchain-tealer/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain",
+      "program-analysis/static-analysis",
+      "programs/internships"
+    ],
+    "cats": [
+      "blockchain",
+      "people",
+      "static-analysis",
+      "working-at-trail-of-bits",
+      "internship-projects"
+    ],
+    "flags": [
+      "onsite-link:/"
+    ]
+  },
+  {
+    "old": "/2022/10/03/semgrep-maching-learning-static-analysis/",
+    "new": "/ai/machine-learning/semgrep-maching-learning-static-analysis/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "machine-learning",
+      "research-practice",
+      "semgrep",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/09/15/it-pays-to-be-circomspect/",
+    "new": "/cryptography/zero-knowledge/it-pays-to-be-circomspect/",
+    "type": "post",
+    "alsoIn": [
+      "blockchain",
+      "cryptography/applied"
+    ],
+    "cats": [
+      "blockchain",
+      "cryptography",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/08/25/magnifier-an-experiment-with-interactive-decompilation/",
+    "new": "/program-analysis/static-analysis/magnifier-an-experiment-with-interactive-decompilation/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "program-analysis",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/08/17/using-mutants-to-improve-slither/",
+    "new": "/blockchain/using-mutants-to-improve-slither/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "static-analysis",
+      "program-analysis",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/08/12/the-road-to-the-apprenticeship/",
+    "new": "/company/the-road-to-the-apprenticeship/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "people",
+      "working-at-trail-of-bits",
+      "careers"
+    ],
+    "flags": [
+      "onsite-link:/category/blockchain/"
+    ]
+  },
+  {
+    "old": "/2022/07/28/shedding-smart-contract-storage-with-slither/",
+    "new": "/blockchain/shedding-smart-contract-storage-with-slither/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "blockchain",
+      "slither",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/07/01/libmagic-the-blathering/",
+    "new": "/secure-engineering/assurance/libmagic-the-blathering/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "research-practice"
+    ],
+    "flags": [
+      "weak-classification"
+    ]
+  },
+  {
+    "old": "/2022/06/30/a-typical-day-as-a-trail-of-bits-engineer-consultant/",
+    "new": "/company/a-typical-day-as-a-trail-of-bits-engineer-consultant/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "careers",
+      "people",
+      "working-at-trail-of-bits"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2022/06/28/the-trail-of-bits-hiring-process/",
+    "new": "/company/the-trail-of-bits-hiring-process/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta",
+      "people"
+    ],
+    "flags": [
+      "youtube",
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2022/06/24/managing-risk-in-blockchain-deployments/",
+    "new": "/company/managing-risk-in-blockchain-deployments/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain",
+      "programs/darpa"
+    ],
+    "cats": [
+      "blockchain",
+      "darpa",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/06/21/are-blockchains-decentralized/",
+    "new": "/company/are-blockchains-decentralized/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain",
+      "programs/darpa"
+    ],
+    "cats": [
+      "darpa",
+      "press-release",
+      "research-practice",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/06/20/announcing-the-new-trail-of-bits-podcast/",
+    "new": "/company/announcing-the-new-trail-of-bits-podcast/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta",
+      "people",
+      "podcast",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/06/09/themes-from-pycon-us-2022/",
+    "new": "/company/themes-from-pycon-us-2022/",
+    "type": "talk",
+    "alsoIn": [],
+    "cats": [
+      "conferences"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/05/17/interactive-decompilation-with-rellic-xref/",
+    "new": "/compilers/interactive-decompilation-with-rellic-xref/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "static-analysis",
+      "compilers",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/05/03/themes-from-real-world-crypto-2022/",
+    "new": "/cryptography/applied/themes-from-real-world-crypto-2022/",
+    "type": "post",
+    "alsoIn": [
+      "compilers"
+    ],
+    "cats": [
+      "compilers",
+      "cryptography",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/04/26/improving-the-state-of-go-fuzz/",
+    "new": "/fuzzing-testing/fuzzing/improving-the-state-of-go-fuzz/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships",
+      "languages/go"
+    ],
+    "cats": [
+      "fuzzing",
+      "internship-projects",
+      "go"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/04/20/amarna-static-analysis-for-cairo-programs/",
+    "new": "/cryptography/applied/amarna-static-analysis-for-cairo-programs/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "cryptography",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/04/18/the-frozen-heart-vulnerability-in-plonk/",
+    "new": "/cryptography/zero-knowledge/the-frozen-heart-vulnerability-in-plonk/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/04/15/the-frozen-heart-vulnerability-in-bulletproofs/",
+    "new": "/cryptography/zero-knowledge/the-frozen-heart-vulnerability-in-bulletproofs/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/04/14/the-frozen-heart-vulnerability-in-giraults-proof-of-knowledge/",
+    "new": "/cryptography/zero-knowledge/the-frozen-heart-vulnerability-in-giraults-proof-of-knowledge/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/04/13/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/",
+    "new": "/cryptography/zero-knowledge/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "cryptography",
+      "vulnerability-disclosure",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/03/25/towards-practical-security-optimizations-for-binaries/",
+    "new": "/program-analysis/reverse-engineering/towards-practical-security-optimizations-for-binaries/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "attacks",
+      "exploits",
+      "reversing",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/03/02/optimizing-a-smart-contract-fuzzer/",
+    "new": "/blockchain/optimizing-a-smart-contract-fuzzer/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "fuzzing",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/02/23/maat-symbolic-execution-made-easy/",
+    "new": "/program-analysis/symbolic-execution/maat-symbolic-execution-made-easy/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "symbolic-execution",
+      "research-practice",
+      "program-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/02/01/part-2-rusty-crypto/",
+    "new": "/cryptography/applied/part-2-rusty-crypto/",
+    "type": "post",
+    "alsoIn": [
+      "languages/rust"
+    ],
+    "cats": [
+      "cryptography",
+      "rust"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/01/26/part-1-the-life-of-an-optimization-barrier/",
+    "new": "/cryptography/applied/part-1-the-life-of-an-optimization-barrier/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/01/19/c-your-data-structures-with-rellic-headergen/",
+    "new": "/compilers/c-your-data-structures-with-rellic-headergen/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "static-analysis",
+      "compilers",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/01/11/finding-unhandled-errors-using-codeql/",
+    "new": "/program-analysis/static-analysis/finding-unhandled-errors-using-codeql/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "codeql"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2022/01/05/toward-a-best-of-both-worlds-binary-disassembler/",
+    "new": "/program-analysis/reverse-engineering/toward-a-best-of-both-worlds-binary-disassembler/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "research-practice",
+      "reversing",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/12/31/celebrating-our-2021-open-source-contributions/",
+    "new": "/company/celebrating-our-2021-open-source-contributions/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "year-in-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/12/21/disclosing-shamirs-secret-sharing-vulnerabilities-and-announcing-zkdocs/",
+    "new": "/cryptography/zero-knowledge/disclosing-shamirs-secret-sharing-vulnerabilities-and-announcing-zkdocs/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "cryptography",
+      "vulnerability-disclosure",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/12/16/it-depends/",
+    "new": "/secure-engineering/supply-chain/it-depends/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "supply-chain",
+      "research-practice"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2021/12/16/detecting-miso-and-opyns-msg-value-reuse-vulnerability-with-slither/",
+    "new": "/blockchain/detecting-miso-and-opyns-msg-value-reuse-vulnerability-with-slither/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "attacks",
+      "slither"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/11/17/mui-visualizing-symbolic-execution-with-manticore-and-binary-ninja/",
+    "new": "/program-analysis/symbolic-execution/mui-visualizing-symbolic-execution-with-manticore-and-binary-ninja/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering",
+      "programs/internships"
+    ],
+    "cats": [
+      "binary-ninja",
+      "internship-projects",
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": [
+      "video",
+      "video",
+      "video"
+    ]
+  },
+  {
+    "old": "/2021/11/12/how-to-choose-an-interesting-project/",
+    "new": "/company/how-to-choose-an-interesting-project/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "people",
+      "working-at-trail-of-bits",
+      "careers"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/11/11/motivating-global-stabilization/",
+    "new": "/programs/darpa/motivating-global-stabilization/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "darpa",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/11/10/announcing-osquery-5-now-with-endpointsecurity-on-macos/",
+    "new": "/secure-engineering/appsec/announcing-osquery-5-now-with-endpointsecurity-on-macos/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "systems"
+    ],
+    "cats": [
+      "osquery",
+      "engineering-practice",
+      "open-source"
+    ],
+    "flags": [
+      "onsite-link:/categories/osquery/"
+    ]
+  },
+  {
+    "old": "/2021/11/09/write-rust-lints-without-forking-clippy/",
+    "new": "/program-analysis/static-analysis/write-rust-lints-without-forking-clippy/",
+    "type": "release",
+    "alsoIn": [
+      "languages/rust",
+      "tools"
+    ],
+    "cats": [
+      "rust",
+      "program-analysis",
+      "tool-release",
+      "open-source"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/11/09/privacyraven-implementing-a-proof-of-concept-for-model-inversion/",
+    "new": "/ai/machine-learning/privacyraven-implementing-a-proof-of-concept-for-model-inversion/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "programs/internships"
+    ],
+    "cats": [
+      "machine-learning",
+      "privacy",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/11/09/all-your-tracing-are-belong-to-bpf/",
+    "new": "/systems/all-your-tracing-are-belong-to-bpf/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "ebpf"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/11/08/discovering-goroutine-leaks-with-semgrep/",
+    "new": "/program-analysis/static-analysis/discovering-goroutine-leaks-with-semgrep/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "semgrep"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/04/02/solar-context-free-interactive-analysis-for-solidity/",
+    "new": "/blockchain/solar-context-free-interactive-analysis-for-solidity/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "blockchain",
+      "internship-projects"
+    ],
+    "flags": [
+      "video",
+      "video"
+    ]
+  },
+  {
+    "old": "/2021/03/23/a-year-in-the-life-of-a-compiler-fuzzing-campaign/",
+    "new": "/blockchain/a-year-in-the-life-of-a-compiler-fuzzing-campaign/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "compilers"
+    ],
+    "cats": [
+      "blockchain",
+      "compilers",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/03/19/un-bee-lievable-performance-fast-coverage-guided-fuzzing-with-honeybee-and-intel-processor-trace/",
+    "new": "/fuzzing-testing/fuzzing/un-bee-lievable-performance-fast-coverage-guided-fuzzing-with-honeybee-and-intel-processor-trace/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "fuzzing",
+      "internship-projects",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/03/15/never-a-dill-moment-exploiting-machine-learning-pickle-files/",
+    "new": "/ai/machine-learning/never-a-dill-moment-exploiting-machine-learning-pickle-files/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "exploits",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/02/26/the-tao-of-continuous-integration/",
+    "new": "/secure-engineering/appsec/the-tao-of-continuous-integration/",
+    "type": "guide",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "education",
+      "guides"
+    ],
+    "flags": [
+      "weak-classification"
+    ]
+  },
+  {
+    "old": "/2021/02/19/serving-up-zero-knowledge-proofs/",
+    "new": "/cryptography/zero-knowledge/serving-up-zero-knowledge-proofs/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/02/05/confessions-of-a-smart-contract-paper-reviewer/",
+    "new": "/blockchain/confessions-of-a-smart-contract-paper-reviewer/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2021/02/02/pdf-is-broken-a-justctf-challenge/",
+    "new": "/vulnerabilities/exploits/pdf-is-broken-a-justctf-challenge/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "capture-the-flag"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/12/16/breaking-aave-upgradeability/",
+    "new": "/blockchain/breaking-aave-upgradeability/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "blockchain",
+      "exploits",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/12/14/reverie-an-optimized-zero-knowledge-proof-system/",
+    "new": "/cryptography/zero-knowledge/reverie-an-optimized-zero-knowledge-proof-system/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "programs/internships"
+    ],
+    "cats": [
+      "cryptography",
+      "internship-projects",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/11/25/high-fidelity-build-instrumentation-with-blight/",
+    "new": "/compilers/high-fidelity-build-instrumentation-with-blight/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "compilers",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/11/24/smart-and-simple-ways-to-prevent-symlink-attacks-in-go/",
+    "new": "/vulnerabilities/exploits/smart-and-simple-ways-to-prevent-symlink-attacks-in-go/",
+    "type": "post",
+    "alsoIn": [
+      "languages/go"
+    ],
+    "cats": [
+      "exploits",
+      "go"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/10/30/good-idea-bad-design-how-the-diamond-standard-falls-short/",
+    "new": "/blockchain/good-idea-bad-design-how-the-diamond-standard-falls-short/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/10/23/efficient-audits-with-machine-learning-and-slither-simil/",
+    "new": "/ai/machine-learning/efficient-audits-with-machine-learning-and-slither-simil/",
+    "type": "review",
+    "alsoIn": [
+      "secure-engineering/assurance",
+      "programs/internships"
+    ],
+    "cats": [
+      "audits",
+      "internship-projects",
+      "machine-learning"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2020/10/22/lets-build-a-high-performance-fuzzer-with-gpus/",
+    "new": "/fuzzing-testing/fuzzing/lets-build-a-high-performance-fuzzer-with-gpus/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "fuzzing",
+      "internship-projects"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2020/10/14/osquery-using-d-bus-to-query-systemd-data/",
+    "new": "/systems/osquery-using-d-bus-to-query-systemd-data/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "osquery"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2020/10/09/detecting-iterator-invalidation-with-codeql/",
+    "new": "/program-analysis/static-analysis/detecting-iterator-invalidation-with-codeql/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "codeql",
+      "internship-projects",
+      "static-analysis"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2020/10/08/privacyraven-has-left-the-nest/",
+    "new": "/ai/machine-learning/privacyraven-has-left-the-nest/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "machine-learning",
+      "privacy"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2020/08/28/graphtage/",
+    "new": "/programs/darpa/graphtage/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "darpa",
+      "research-practice",
+      "safedocs"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/08/17/using-echidna-to-test-a-smart-contract-library/",
+    "new": "/blockchain/using-echidna-to-test-a-smart-contract-library/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/08/12/sinter-new-user-mode-security-enforcement-for-macos/",
+    "new": "/secure-engineering/appsec/sinter-new-user-mode-security-enforcement-for-macos/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "engineering-practice",
+      "sinter"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/08/05/accidentally-stepping-on-a-defi-lego/",
+    "new": "/blockchain/accidentally-stepping-on-a-defi-lego/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "blockchain",
+      "exploits",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/07/12/new-manticore-verifier-for-smart-contracts/",
+    "new": "/blockchain/new-manticore-verifier-for-smart-contracts/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution"
+    ],
+    "cats": [
+      "blockchain",
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/06/17/advocating-for-change/",
+    "new": "/company/advocating-for-change/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta",
+      "policy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/06/12/upgradeable-contracts-made-safer-with-crytic/",
+    "new": "/blockchain/upgradeable-contracts-made-safer-with-crytic/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "blockchain",
+      "crytic"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/06/11/ecdsa-handle-with-care/",
+    "new": "/cryptography/applied/ecdsa-handle-with-care/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/06/09/how-to-check-if-a-mutex-is-locked-in-go/",
+    "new": "/languages/go/how-to-check-if-a-mutex-is-locked-in-go/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "go"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/06/05/breaking-the-solidity-compiler-with-a-fuzzer/",
+    "new": "/blockchain/breaking-the-solidity-compiler-with-a-fuzzer/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "compilers"
+    ],
+    "cats": [
+      "blockchain",
+      "compilers",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/05/29/detecting-bad-openssl-usage/",
+    "new": "/cryptography/applied/detecting-bad-openssl-usage/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "programs/internships"
+    ],
+    "cats": [
+      "cryptography",
+      "internship-projects",
+      "program-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/05/27/verifying-windows-binaries-without-windows/",
+    "new": "/cryptography/applied/verifying-windows-binaries-without-windows/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "cryptography",
+      "reversing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/05/22/emerging-talent-winternship-2020-highlights/",
+    "new": "/programs/internships/emerging-talent-winternship-2020-highlights/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/05/21/reinventing-vulnerability-disclosure-using-zero-knowledge-proofs/",
+    "new": "/company/reinventing-vulnerability-disclosure-using-zero-knowledge-proofs/",
+    "type": "news",
+    "alsoIn": [
+      "cryptography/zero-knowledge",
+      "cryptography/applied",
+      "programs/darpa"
+    ],
+    "cats": [
+      "cryptography",
+      "darpa",
+      "press-release",
+      "zero-knowledge"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/05/15/bug-hunting-with-crytic/",
+    "new": "/blockchain/bug-hunting-with-crytic/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "blockchain",
+      "crytic",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/04/23/announcing-the-1st-international-workshop-on-smart-contract-analysis/",
+    "new": "/blockchain/announcing-the-1st-international-workshop-on-smart-contract-analysis/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "conferences",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/04/17/revisiting-2000-cuts-using-binary-ninjas-new-decompiler/",
+    "new": "/program-analysis/reverse-engineering/revisiting-2000-cuts-using-binary-ninjas-new-decompiler/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "binary-ninja",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/04/07/announcing-our-first-virtual-empire-hacking/",
+    "new": "/company/announcing-our-first-virtual-empire-hacking/",
+    "type": "talk",
+    "alsoIn": [],
+    "cats": [
+      "empire-hacking"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/03/30/an-echidna-for-all-seasons/",
+    "new": "/blockchain/an-echidna-for-all-seasons/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/03/23/announcing-the-zeek-agent/",
+    "new": "/secure-engineering/appsec/announcing-the-zeek-agent/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "systems"
+    ],
+    "cats": [
+      "engineering-practice",
+      "osquery"
+    ],
+    "flags": [
+      "onsite-link:/"
+    ]
+  },
+  {
+    "old": "/2020/03/18/financial-cryptography-2020-recap/",
+    "new": "/blockchain/financial-cryptography-2020-recap/",
+    "type": "review",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "conferences",
+      "paper-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/03/16/real-time-file-monitoring-on-windows-with-osquery/",
+    "new": "/systems/real-time-file-monitoring-on-windows-with-osquery/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/03/13/our-full-report-on-the-voatz-mobile-voting-platform/",
+    "new": "/company/our-full-report-on-the-voatz-mobile-voting-platform/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "policy",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/03/03/manticore-discovers-the-ens-bug/",
+    "new": "/blockchain/manticore-discovers-the-ens-bug/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "blockchain",
+      "exploits",
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/01/31/symbolically-executing-webassembly-in-manticore/",
+    "new": "/program-analysis/symbolic-execution/symbolically-executing-webassembly-in-manticore/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": [
+      "onsite-link:/categories/blockchain/"
+    ]
+  },
+  {
+    "old": "/2020/01/23/themes-from-real-world-crypto-2020/",
+    "new": "/cryptography/applied/themes-from-real-world-crypto-2020/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2020/01/16/exploiting-the-windows-cryptoapi-vulnerability/",
+    "new": "/cryptography/applied/exploiting-the-windows-cryptoapi-vulnerability/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "cryptography",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/12/09/introducing-mainnet360-a-joint-economic-and-security-assessment-with-prysm-group/",
+    "new": "/company/introducing-mainnet360-a-joint-economic-and-security-assessment-with-prysm-group/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/11/27/64-bits-ought-to-be-enough-for-anybody/",
+    "new": "/secure-engineering/assurance/64-bits-ought-to-be-enough-for-anybody/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "research-practice"
+    ],
+    "flags": [
+      "weak-classification"
+    ]
+  },
+  {
+    "old": "/2019/11/14/introducing-iverify-the-security-toolkit-for-iphone-users/",
+    "new": "/company/introducing-iverify-the-security-toolkit-for-iphone-users/",
+    "type": "news",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "education",
+      "guides",
+      "iverify",
+      "press-release",
+      "privacy",
+      "products"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2019/11/13/announcing-the-crytic-10k-research-prize/",
+    "new": "/company/announcing-the-crytic-10k-research-prize/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "paper-review",
+      "press-release",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/11/11/test-case-reduction/",
+    "new": "/fuzzing-testing/fuzzing/test-case-reduction/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/dynamic-analysis"
+    ],
+    "cats": [
+      "dynamic-analysis",
+      "fuzzing",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/11/07/attacking-go-vr-ttps/",
+    "new": "/fuzzing-testing/fuzzing/attacking-go-vr-ttps/",
+    "type": "guide",
+    "alsoIn": [
+      "compilers",
+      "program-analysis/static-analysis",
+      "program-analysis/dynamic-analysis"
+    ],
+    "cats": [
+      "compilers",
+      "dynamic-analysis",
+      "education",
+      "fuzzing",
+      "go",
+      "kubernetes",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/11/01/two-new-tools-that-tame-the-treachery-of-files/",
+    "new": "/program-analysis/dynamic-analysis/two-new-tools-that-tame-the-treachery-of-files/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "programs/darpa"
+    ],
+    "cats": [
+      "darpa",
+      "dynamic-analysis",
+      "program-analysis",
+      "research-practice"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2019/10/31/destroying-x86_64-instruction-decoders-with-differential-fuzzing/",
+    "new": "/fuzzing-testing/fuzzing/destroying-x86-64-instruction-decoders-with-differential-fuzzing/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "fuzzing",
+      "reversing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/10/30/how-safe-browsing-fails-to-protect-user-privacy/",
+    "new": "/cryptography/applied/how-safe-browsing-fails-to-protect-user-privacy/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/10/29/grace-hopper-celebration-2019/",
+    "new": "/programs/internships/grace-hopper-celebration-2019/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/10/25/formal-analysis-of-the-cbc-casper-consensus-algorithm-with-tla/",
+    "new": "/blockchain/formal-analysis-of-the-cbc-casper-consensus-algorithm-with-tla/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "blockchain",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/10/24/watch-your-language-our-first-vyper-audit/",
+    "new": "/blockchain/watch-your-language-our-first-vyper-audit/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "fuzzing-testing/fuzzing",
+      "program-analysis/symbolic-execution"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing",
+      "manticore",
+      "static-analysis",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/10/04/multi-party-computation-on-machine-learning/",
+    "new": "/ai/machine-learning/multi-party-computation-on-machine-learning/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied",
+      "programs/internships"
+    ],
+    "cats": [
+      "cryptography",
+      "internship-projects",
+      "machine-learning"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/10/03/tsc-frequency-for-all-better-profiling-and-benchmarking/",
+    "new": "/systems/tsc-frequency-for-all-better-profiling-and-benchmarking/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "containers",
+      "linux",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/09/27/tethered-jailbreaks-are-back/",
+    "new": "/vulnerabilities/exploits/tethered-jailbreaks-are-back/",
+    "type": "post",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "exploits",
+      "iverify"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/09/20/querycon-2019-a-turning-point-for-osquery/",
+    "new": "/secure-engineering/appsec/querycon-2019-a-turning-point-for-osquery/",
+    "type": "talk",
+    "alsoIn": [
+      "tools",
+      "systems",
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "engineering-practice",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/09/11/crypto-2019-takeaways/",
+    "new": "/cryptography/applied/crypto-2019-takeaways/",
+    "type": "review",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "cryptography",
+      "paper-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/09/03/deepstate-now-supports-ensemble-fuzzing/",
+    "new": "/fuzzing-testing/fuzzing/deepstate-now-supports-ensemble-fuzzing/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "fuzzing",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/09/02/rewriting-functions-in-compiled-binaries/",
+    "new": "/cryptography/applied/rewriting-functions-in-compiled-binaries/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering",
+      "programs/internships"
+    ],
+    "cats": [
+      "cryptography",
+      "internship-projects",
+      "mcsema"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/08/30/binary-symbolic-execution-with-klee-native/",
+    "new": "/program-analysis/symbolic-execution/binary-symbolic-execution-with-klee-native/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/08/29/reverse-taint-analysis-using-binary-ninja/",
+    "new": "/program-analysis/reverse-engineering/reverse-taint-analysis-using-binary-ninja/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "programs/internships"
+    ],
+    "cats": [
+      "binary-ninja",
+      "internship-projects",
+      "reversing",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/08/26/wrappers-delight/",
+    "new": "/secure-engineering/appsec/wrappers-delight/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "engineering-practice",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/08/09/a-day-in-the-life-of-alessandro-gario-senior-security-engineer/",
+    "new": "/company/a-day-in-the-life-of-alessandro-gario-senior-security-engineer/",
+    "type": "news",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "engineering-practice",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/08/08/246-findings-from-our-smart-contract-audits-an-executive-summary/",
+    "new": "/blockchain/246-findings-from-our-smart-contract-audits-an-executive-summary/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "blockchain",
+      "paper-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/08/07/from-the-depths-of-counterfeit-smartphones/",
+    "new": "/vulnerabilities/exploits/from-the-depths-of-counterfeit-smartphones/",
+    "type": "post",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "malware"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/08/06/better-encrypted-group-chat/",
+    "new": "/cryptography/applied/better-encrypted-group-chat/",
+    "type": "post",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "cryptography",
+      "internship-projects"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/08/02/crytic-continuous-assurance-for-smart-contracts/",
+    "new": "/company/crytic-continuous-assurance-for-smart-contracts/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "press-release",
+      "products"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/07/19/understanding-docker-container-escapes/",
+    "new": "/vulnerabilities/exploits/understanding-docker-container-escapes/",
+    "type": "post",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "containers",
+      "exploits",
+      "kubernetes"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/07/16/trail-of-bits-named-in-forrester-wave-as-a-leader-in-midsize-cybersecurity-consulting-services/",
+    "new": "/company/trail-of-bits-named-in-forrester-wave-as-a-leader-in-midsize-cybersecurity-consulting-services/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "press-release"
+    ],
+    "flags": [
+      "onsite-link:/"
+    ]
+  },
+  {
+    "old": "/2019/07/12/librabft/",
+    "new": "/blockchain/librabft/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "blockchain",
+      "paper-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/07/08/fuck-rsa/",
+    "new": "/company/fuck-rsa/",
+    "type": "news",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "press-release"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2019/07/03/avoiding-smart-contract-gridlock-with-slither/",
+    "new": "/blockchain/avoiding-smart-contract-gridlock-with-slither/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "blockchain",
+      "exploits",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/07/02/state/",
+    "new": "/blockchain/state/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "blockchain",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/07/01/siderophile-expose-your-crates-unsafety/",
+    "new": "/program-analysis/static-analysis/siderophile-expose-your-crates-unsafety/",
+    "type": "post",
+    "alsoIn": [
+      "languages/rust"
+    ],
+    "cats": [
+      "program-analysis",
+      "rust"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/06/27/use-constexpr-for-faster-smaller-and-safer-code/",
+    "new": "/compilers/use-constexpr-for-faster-smaller-and-safer-code/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "vulnerabilities/mitigations"
+    ],
+    "cats": [
+      "compilers",
+      "mitigations",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/06/26/panicking-the-right-way-in-go/",
+    "new": "/blockchain/panicking-the-right-way-in-go/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/dynamic-analysis",
+      "languages/go"
+    ],
+    "cats": [
+      "blockchain",
+      "dynamic-analysis",
+      "go"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/06/25/creating-an-llvm-sanitizer-from-hopes-and-dreams/",
+    "new": "/compilers/creating-an-llvm-sanitizer-from-hopes-and-dreams/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "programs/internships"
+    ],
+    "cats": [
+      "compilers",
+      "internship-projects",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/06/20/getting-2fa-right-in-2019/",
+    "new": "/secure-engineering/supply-chain/getting-2fa-right-in-2019/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "authentication",
+      "ecosystem-security",
+      "engineering-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/06/19/trail-of-bits-icse-2019-recap/",
+    "new": "/blockchain/trail-of-bits-icse-2019-recap/",
+    "type": "review",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "program-analysis/static-analysis",
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "conferences",
+      "fuzzing",
+      "paper-review",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/06/18/why-you-should-go-to-querycon-this-week/",
+    "new": "/systems/why-you-should-go-to-querycon-this-week/",
+    "type": "talk",
+    "alsoIn": [
+      "tools",
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/06/17/leaves-of-hash/",
+    "new": "/cryptography/applied/leaves-of-hash/",
+    "type": "post",
+    "alsoIn": [
+      "compilers"
+    ],
+    "cats": [
+      "compilers",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/06/07/announcing-manticore-0-3-0/",
+    "new": "/program-analysis/symbolic-execution/announcing-manticore-0-3-0/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/dynamic-analysis"
+    ],
+    "cats": [
+      "dynamic-analysis",
+      "manticore",
+      "research-practice"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/05/31/using-osquery-for-remote-forensics/",
+    "new": "/vulnerabilities/exploits/using-osquery-for-remote-forensics/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "systems"
+    ],
+    "cats": [
+      "attacks",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/05/31/fuzzing-unit-tests-with-deepstate-and-eclipser/",
+    "new": "/fuzzing-testing/fuzzing/fuzzing-unit-tests-with-deepstate-and-eclipser/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/symbolic-execution",
+      "program-analysis/dynamic-analysis"
+    ],
+    "cats": [
+      "dynamic-analysis",
+      "fuzzing",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/05/30/announcing-automated-reverse-engineering-trainings/",
+    "new": "/program-analysis/reverse-engineering/announcing-automated-reverse-engineering-trainings/",
+    "type": "guide",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "company"
+    ],
+    "cats": [
+      "binary-ninja",
+      "reversing",
+      "static-analysis",
+      "training"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/05/27/slither-the-leading-static-analyzer-for-smart-contracts/",
+    "new": "/blockchain/slither-the-leading-static-analyzer-for-smart-contracts/",
+    "type": "review",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "conferences",
+      "paper-review",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/04/18/announcing-the-community-oriented-osquery-fork-osql/",
+    "new": "/secure-engineering/appsec/announcing-the-community-oriented-osquery-fork-osql/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "systems"
+    ],
+    "cats": [
+      "engineering-practice",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/04/09/announcing-querycon-2019/",
+    "new": "/systems/announcing-querycon-2019/",
+    "type": "talk",
+    "alsoIn": [
+      "tools",
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/04/08/user-friendly-fuzzing-with-sienna-locomotive/",
+    "new": "/fuzzing-testing/fuzzing/user-friendly-fuzzing-with-sienna-locomotive/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "fuzzing",
+      "research-practice"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2019/04/01/performing-concolic-execution-on-cryptographic-primitives/",
+    "new": "/cryptography/applied/performing-concolic-execution-on-cryptographic-primitives/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "cryptography",
+      "internship-projects",
+      "manticore",
+      "program-analysis"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2019/03/28/fuzzing-in-the-year-2000/",
+    "new": "/fuzzing-testing/fuzzing/fuzzing-in-the-year-2000/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/03/25/what-application-developers-need-to-know-about-tls-early-data-0rtt/",
+    "new": "/cryptography/applied/what-application-developers-need-to-know-about-tls-early-data-0rtt/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/01/25/symbolic-path-merging-in-manticore/",
+    "new": "/program-analysis/symbolic-execution/symbolic-path-merging-in-manticore/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/01/23/fuzzing-an-api-with-deepstate-part-2/",
+    "new": "/fuzzing-testing/fuzzing/fuzzing-an-api-with-deepstate-part-2/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "program-analysis/dynamic-analysis"
+    ],
+    "cats": [
+      "dynamic-analysis",
+      "fuzzing",
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/01/22/fuzzing-an-api-with-deepstate-part-1/",
+    "new": "/fuzzing-testing/fuzzing/fuzzing-an-api-with-deepstate-part-1/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "program-analysis/dynamic-analysis"
+    ],
+    "cats": [
+      "dynamic-analysis",
+      "fuzzing",
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/01/21/how-mcsema-handles-c-exceptions/",
+    "new": "/compilers/how-mcsema-handles-c-exceptions/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "compilers",
+      "mcsema"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/01/18/empire-hacking-ethereum-edition-2/",
+    "new": "/blockchain/empire-hacking-ethereum-edition-2/",
+    "type": "news",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "empire-hacking",
+      "events"
+    ],
+    "flags": [
+      "youtube",
+      "youtube",
+      "youtube",
+      "youtube",
+      "youtube",
+      "youtube",
+      "youtube",
+      "youtube",
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2019/01/17/how-to-write-a-rootkit-without-really-trying/",
+    "new": "/fuzzing-testing/fuzzing/how-to-write-a-rootkit-without-really-trying/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "engineering-practice",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2019/01/14/on-bounties-and-boffins/",
+    "new": "/secure-engineering/assurance/on-bounties-and-boffins/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "paper-review",
+      "research-practice"
+    ],
+    "flags": [
+      "weak-classification"
+    ]
+  },
+  {
+    "old": "/2019/01/02/what-do-la-croix-octonions-and-second-life-have-in-common/",
+    "new": "/cryptography/applied/what-do-la-croix-octonions-and-second-life-have-in-common/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "capture-the-flag",
+      "cryptography"
+    ],
+    "flags": [
+      "onsite-link:/categories/blockchain/"
+    ]
+  },
+  {
+    "old": "/2018/12/31/fuzzing-like-its-1989/",
+    "new": "/fuzzing-testing/fuzzing/fuzzing-like-its-1989/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/12/20/10000-research-fellowships-for-underrepresented-talent/",
+    "new": "/company/10000-research-fellowships-for-underrepresented-talent/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "conferences",
+      "press-release",
+      "sponsorships"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/12/17/csaw-ctf-crypto-challenge-breaking-dsa/",
+    "new": "/cryptography/applied/csaw-ctf-crypto-challenge-breaking-dsa/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "capture-the-flag",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/11/27/10-rules-for-the-secure-use-of-cryptocurrency-hardware-wallets/",
+    "new": "/blockchain/10-rules-for-the-secure-use-of-cryptocurrency-hardware-wallets/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "blockchain",
+      "guides"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/11/19/return-of-the-blockchain-security-empire-hacking/",
+    "new": "/blockchain/return-of-the-blockchain-security-empire-hacking/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "conferences",
+      "empire-hacking"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/11/16/trail-of-bits-devcon-iv-recap/",
+    "new": "/blockchain/trail-of-bits-devcon-iv-recap/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "conferences"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2018/11/07/we-crypto-now/",
+    "new": "/company/we-crypto-now/",
+    "type": "news",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "cryptography",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/10/29/how-contract-migration-works/",
+    "new": "/blockchain/how-contract-migration-works/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/10/26/the-good-the-bad-and-the-weird/",
+    "new": "/program-analysis/static-analysis/the-good-the-bad-and-the-weird/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "programs/darpa"
+    ],
+    "cats": [
+      "darpa",
+      "exploits",
+      "program-analysis"
+    ],
+    "flags": [
+      "no-author"
+    ]
+  },
+  {
+    "old": "/2018/10/22/a-guide-to-post-quantum-cryptography/",
+    "new": "/cryptography/applied/a-guide-to-post-quantum-cryptography/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/10/19/slither-a-solidity-static-analysis-framework/",
+    "new": "/blockchain/slither-a-solidity-static-analysis-framework/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "blockchain",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/10/12/introduction-to-verifiable-delay-functions-vdfs/",
+    "new": "/blockchain/introduction-to-verifiable-delay-functions-vdfs/",
+    "type": "post",
+    "alsoIn": [
+      "cryptography/applied"
+    ],
+    "cats": [
+      "blockchain",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/10/05/how-to-spot-good-fuzzing-research/",
+    "new": "/fuzzing-testing/fuzzing/how-to-spot-good-fuzzing-research/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "fuzzing",
+      "guides",
+      "paper-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/10/04/ethereum-security-guidance-for-all/",
+    "new": "/blockchain/ethereum-security-guidance-for-all/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/09/26/effortless-security-feature-detection-with-winchecksec/",
+    "new": "/vulnerabilities/mitigations/effortless-security-feature-detection-with-winchecksec/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "engineering-practice",
+      "mitigations"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/09/10/protecting-software-against-exploitation-with-darpas-cfar/",
+    "new": "/compilers/protecting-software-against-exploitation-with-darpas-cfar/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering",
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "compilers",
+      "darpa",
+      "mcsema",
+      "mitigations",
+      "program-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/09/06/rattle-an-ethereum-evm-binary-analysis-framework/",
+    "new": "/blockchain/rattle-an-ethereum-evm-binary-analysis-framework/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "blockchain",
+      "program-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/09/05/contract-upgrade-anti-patterns/",
+    "new": "/blockchain/contract-upgrade-anti-patterns/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "attacks",
+      "blockchain"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/08/23/introducing-windows-acl-working-with-acls-in-rust/",
+    "new": "/secure-engineering/appsec/introducing-windows-acl-working-with-acls-in-rust/",
+    "type": "post",
+    "alsoIn": [
+      "languages/rust"
+    ],
+    "cats": [
+      "engineering-practice",
+      "rust"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/08/22/get-an-open-source-security-multiplier/",
+    "new": "/secure-engineering/appsec/get-an-open-source-security-multiplier/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "systems"
+    ],
+    "cats": [
+      "engineering-practice",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/08/14/fault-analysis-on-rsa-signing/",
+    "new": "/cryptography/applied/fault-analysis-on-rsa-signing/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "programs/internships"
+    ],
+    "cats": [
+      "cryptography",
+      "internship-projects",
+      "manticore"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/08/01/bluetooth-invalid-curve-points/",
+    "new": "/cryptography/applied/bluetooth-invalid-curve-points/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "attacks",
+      "cryptography"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/07/06/optimizing-lifted-bitcode-with-dead-store-elimination/",
+    "new": "/program-analysis/reverse-engineering/optimizing-lifted-bitcode-with-dead-store-elimination/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/static-analysis",
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "mcsema",
+      "program-analysis"
+    ],
+    "flags": [
+      "youtube",
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2018/06/29/trail-of-bits-donates-100000-to-support-young-researchers-through-summercon/",
+    "new": "/company/trail-of-bits-donates-100000-to-support-young-researchers-through-summercon/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "conferences",
+      "sponsorships"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/06/27/announcing-the-trail-of-bits-osquery-support-group/",
+    "new": "/systems/announcing-the-trail-of-bits-osquery-support-group/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/06/08/querycon-2018-our-talks-and-takeaways/",
+    "new": "/systems/querycon-2018-our-talks-and-takeaways/",
+    "type": "talk",
+    "alsoIn": [
+      "tools",
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/05/30/manage-your-fleets-firewalls-with-osquery/",
+    "new": "/systems/manage-your-fleets-firewalls-with-osquery/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/05/29/manage-santa-within-osquery/",
+    "new": "/systems/manage-santa-within-osquery/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/05/28/collect-ntfs-forensic-information-with-osquery/",
+    "new": "/systems/collect-ntfs-forensic-information-with-osquery/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/05/03/state-machine-testing-with-echidna/",
+    "new": "/blockchain/state-machine-testing-with-echidna/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing",
+      "program-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/04/10/what-do-you-wish-osquery-could-do/",
+    "new": "/systems/what-do-you-wish-osquery-could-do/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/04/06/how-to-prepare-for-a-security-audit/",
+    "new": "/company/how-to-prepare-for-a-security-audit/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "guides",
+      "meta"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/04/04/vulnerability-modeling-with-binary-ninja/",
+    "new": "/program-analysis/reverse-engineering/vulnerability-modeling-with-binary-ninja/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "binary-ninja",
+      "program-analysis",
+      "reversing",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/03/23/use-our-suite-of-ethereum-security-tools/",
+    "new": "/blockchain/use-our-suite-of-ethereum-security-tools/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "program-analysis/symbolic-execution",
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "binary-ninja",
+      "blockchain",
+      "dynamic-analysis",
+      "fuzzing",
+      "program-analysis",
+      "reversing",
+      "static-analysis",
+      "symbolic-execution"
+    ],
+    "flags": [
+      "youtube",
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2018/03/22/an-accessible-overview-of-meltdown-and-spectre-part-2/",
+    "new": "/compilers/an-accessible-overview-of-meltdown-and-spectre-part-2/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "systems"
+    ],
+    "cats": [
+      "compilers",
+      "ebpf",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/03/15/amd-flaws-technical-summary/",
+    "new": "/company/amd-flaws-technical-summary/",
+    "type": "news",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "vulnerabilities/disclosures"
+    ],
+    "cats": [
+      "exploits",
+      "press-release",
+      "vulnerability-disclosure"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/03/09/echidna-a-smart-fuzzer-for-ethereum/",
+    "new": "/blockchain/echidna-a-smart-fuzzer-for-ethereum/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing"
+    ],
+    "cats": [
+      "blockchain",
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/03/08/2017-in-review/",
+    "new": "/company/2017-in-review/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "year-in-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/02/09/parity-technologies-engages-trail-of-bits/",
+    "new": "/company/parity-technologies-engages-trail-of-bits/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/01/30/an-accessible-overview-of-meltdown-and-spectre-part-1/",
+    "new": "/compilers/an-accessible-overview-of-meltdown-and-spectre-part-1/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "compilers",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2018/01/23/heavy-lifting-with-mcsema-2-0/",
+    "new": "/compilers/heavy-lifting-with-mcsema-2-0/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "binary-ninja",
+      "compilers",
+      "mcsema"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/12/22/videos-from-ethereum-focused-empire-hacking/",
+    "new": "/blockchain/videos-from-ethereum-focused-empire-hacking/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "empire-hacking"
+    ],
+    "flags": [
+      "youtube",
+      "youtube",
+      "youtube",
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2017/12/21/osquery-pain-points/",
+    "new": "/systems/osquery-pain-points/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/12/14/announcing-the-trail-of-bits-osquery-extension-repository/",
+    "new": "/systems/announcing-the-trail-of-bits-osquery-extension-repository/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/11/22/securing-ethereum-at-empire-hacking/",
+    "new": "/blockchain/securing-ethereum-at-empire-hacking/",
+    "type": "talk",
+    "alsoIn": [
+      "company"
+    ],
+    "cats": [
+      "blockchain",
+      "empire-hacking"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/11/09/how-are-teams-currently-using-osquery/",
+    "new": "/systems/how-are-teams-currently-using-osquery/",
+    "type": "post",
+    "alsoIn": [
+      "tools"
+    ],
+    "cats": [
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/11/06/hands-on-the-ethernaut-ctf/",
+    "new": "/blockchain/hands-on-the-ethernaut-ctf/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "blockchain",
+      "capture-the-flag",
+      "manticore"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/10/19/trail-of-bits-joins-the-enterprise-ethereum-alliance/",
+    "new": "/company/trail-of-bits-joins-the-enterprise-ethereum-alliance/",
+    "type": "news",
+    "alsoIn": [
+      "blockchain"
+    ],
+    "cats": [
+      "blockchain",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/10/16/our-team-is-growing/",
+    "new": "/company/our-team-is-growing/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/10/12/ios-jailbreak-detection-toolkit-now-available/",
+    "new": "/company/ios-jailbreak-detection-toolkit-now-available/",
+    "type": "news",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "iverify",
+      "malware",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/10/10/tracking-a-stolen-code-signing-certificate-with-osquery/",
+    "new": "/vulnerabilities/exploits/tracking-a-stolen-code-signing-certificate-with-osquery/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "systems"
+    ],
+    "cats": [
+      "malware",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/08/02/microsoft-didnt-sandbox-windows-defender-so-i-did/",
+    "new": "/vulnerabilities/mitigations/microsoft-didnt-sandbox-windows-defender-so-i-did/",
+    "type": "post",
+    "alsoIn": [
+      "languages/rust"
+    ],
+    "cats": [
+      "mitigations",
+      "rust"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2017/07/30/an-extra-bit-of-analysis-for-clemency/",
+    "new": "/program-analysis/reverse-engineering/an-extra-bit-of-analysis-for-clemency/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "binary-ninja",
+      "capture-the-flag",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/05/15/magic-with-manticore/",
+    "new": "/program-analysis/symbolic-execution/magic-with-manticore/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering",
+      "program-analysis/dynamic-analysis"
+    ],
+    "cats": [
+      "binary-ninja",
+      "capture-the-flag",
+      "dynamic-analysis",
+      "manticore",
+      "symbolic-execution"
+    ],
+    "flags": [
+      "onsite-link:/category/binary-ninja/"
+    ]
+  },
+  {
+    "old": "/2017/04/27/manticore-symbolic-execution-for-humans/",
+    "new": "/program-analysis/symbolic-execution/manticore-symbolic-execution-for-humans/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/dynamic-analysis",
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "dynamic-analysis",
+      "manticore",
+      "program-analysis",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/04/14/a-walk-down-memory-lane/",
+    "new": "/compilers/a-walk-down-memory-lane/",
+    "type": "review",
+    "alsoIn": [
+      "vulnerabilities/mitigations"
+    ],
+    "cats": [
+      "compilers",
+      "mitigations",
+      "paper-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/03/23/april-means-infiltrate/",
+    "new": "/company/april-means-infiltrate/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "conferences",
+      "sponsorships"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/03/14/mcsema-im-liftin-it/",
+    "new": "/program-analysis/reverse-engineering/mcsema-im-liftin-it/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "programs/darpa"
+    ],
+    "cats": [
+      "darpa",
+      "mcsema"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/02/20/the-challenges-of-deploying-security-mitigations/",
+    "new": "/compilers/the-challenges-of-deploying-security-mitigations/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "vulnerabilities/mitigations",
+      "systems"
+    ],
+    "cats": [
+      "compilers",
+      "mitigations",
+      "osquery"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/02/16/the-smart-fuzzer-revolution/",
+    "new": "/programs/darpa/the-smart-fuzzer-revolution/",
+    "type": "talk",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "cyber-grand-challenge",
+      "darpa",
+      "fuzzing"
+    ],
+    "flags": [
+      "youtube",
+      "onsite-link:/category/cyber-grand-challenge/"
+    ]
+  },
+  {
+    "old": "/2017/02/13/devirtualizing-c-with-binary-ninja/",
+    "new": "/program-analysis/reverse-engineering/devirtualizing-c-with-binary-ninja/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "binary-ninja",
+      "program-analysis",
+      "reversing",
+      "static-analysis"
+    ],
+    "flags": [
+      "video"
+    ]
+  },
+  {
+    "old": "/2017/01/31/breaking-down-binary-ninjas-low-level-il/",
+    "new": "/program-analysis/reverse-engineering/breaking-down-binary-ninjas-low-level-il/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "binary-ninja",
+      "program-analysis",
+      "reversing",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2017/01/09/2016-year-in-review/",
+    "new": "/company/2016-year-in-review/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "year-in-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/12/27/lets-talk-about-cfi-microsoft-edition/",
+    "new": "/compilers/lets-talk-about-cfi-microsoft-edition/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "vulnerabilities/mitigations"
+    ],
+    "cats": [
+      "compilers",
+      "exploits",
+      "mitigations"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/12/12/meet-algo-the-vpn-that-works/",
+    "new": "/secure-engineering/appsec/meet-algo-the-vpn-that-works/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "privacy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/11/02/shin-grr-make-fuzzing-fast-again/",
+    "new": "/fuzzing-testing/fuzzing/shin-grr-make-fuzzing-fast-again/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "programs/darpa"
+    ],
+    "cats": [
+      "darpa",
+      "fuzzing",
+      "manticore"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/10/26/come-find-us-at-oreilly-security/",
+    "new": "/company/come-find-us-at-oreilly-security/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "conferences",
+      "sponsorships"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2016/10/17/lets-talk-about-cfi-clang-edition/",
+    "new": "/compilers/lets-talk-about-cfi-clang-edition/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "vulnerabilities/mitigations"
+    ],
+    "cats": [
+      "compilers",
+      "exploits",
+      "mitigations"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/10/04/first-ever-automated-code-audit/",
+    "new": "/company/first-ever-automated-code-audit/",
+    "type": "news",
+    "alsoIn": [
+      "programs/darpa",
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "cyber-grand-challenge",
+      "press-release",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/09/27/windows-network-security-now-easier-with-osquery/",
+    "new": "/company/windows-network-security-now-easier-with-osquery/",
+    "type": "news",
+    "alsoIn": [
+      "tools",
+      "vulnerabilities/exploits",
+      "systems"
+    ],
+    "cats": [
+      "malware",
+      "osquery",
+      "press-release"
+    ],
+    "flags": [
+      "onsite-link:/feed/"
+    ]
+  },
+  {
+    "old": "/2016/09/12/plug-into-new-yorks-infosec-community/",
+    "new": "/company/plug-into-new-yorks-infosec-community/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "conferences",
+      "education",
+      "meta"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/08/09/work-for-us-fall-and-winter-internship-opportunities/",
+    "new": "/company/work-for-us-fall-and-winter-internship-opportunities/",
+    "type": "news",
+    "alsoIn": [
+      "programs/internships"
+    ],
+    "cats": [
+      "internship-projects",
+      "meta",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/08/02/engineering-solutions-to-hard-program-analysis-problems/",
+    "new": "/programs/darpa/engineering-solutions-to-hard-program-analysis-problems/",
+    "type": "post",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "program-analysis/symbolic-execution"
+    ],
+    "cats": [
+      "cyber-grand-challenge",
+      "darpa",
+      "fuzzing",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/08/01/your-tool-works-better-than-mine-prove-it/",
+    "new": "/programs/darpa/your-tool-works-better-than-mine-prove-it/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "cyber-grand-challenge",
+      "darpa"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/07/11/why-i-didnt-catch-any-pokemon-today/",
+    "new": "/secure-engineering/appsec/why-i-didnt-catch-any-pokemon-today/",
+    "type": "post",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "authentication",
+      "privacy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/06/28/start-using-the-secure-enclave-crypto-api/",
+    "new": "/cryptography/applied/start-using-the-secure-enclave-crypto-api/",
+    "type": "news",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "systems",
+      "company"
+    ],
+    "cats": [
+      "apple",
+      "authentication",
+      "cryptography",
+      "products"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/06/23/its-time-to-take-ownership-of-our-image/",
+    "new": "/company/its-time-to-take-ownership-of-our-image/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/06/03/2000-cuts-with-binary-ninja/",
+    "new": "/program-analysis/reverse-engineering/2000-cuts-with-binary-ninja/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis",
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "binary-ninja",
+      "capture-the-flag",
+      "exploits",
+      "reversing",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/05/19/empire-hacking-turns-one/",
+    "new": "/company/empire-hacking-turns-one/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "empire-hacking",
+      "events"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/05/18/protofuzz-a-protobuf-fuzzer/",
+    "new": "/fuzzing-testing/fuzzing/protofuzz-a-protobuf-fuzzer/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "fuzzing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/05/05/the-dbirs-forest-of-exploit-signatures/",
+    "new": "/vulnerabilities/exploits/the-dbirs-forest-of-exploit-signatures/",
+    "type": "review",
+    "alsoIn": [],
+    "cats": [
+      "attacks",
+      "exploits",
+      "paper-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/04/01/hacker-handle-bounty/",
+    "new": "/company/hacker-handle-bounty/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/03/09/the-problem-with-dynamic-program-analysis/",
+    "new": "/program-analysis/static-analysis/the-problem-with-dynamic-program-analysis/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/dynamic-analysis",
+      "programs/darpa"
+    ],
+    "cats": [
+      "darpa",
+      "dynamic-analysis",
+      "static-analysis"
+    ],
+    "flags": [
+      "iframe:https://docs.google.com/presentation/d/15hUyPugdyfjrxom2XR3P1T0VFW6OdASB9K_FRdCvM5M/embed?start=false&loop=false&delayms=60000",
+      "iframe:https://player.vimeo.com/video/142430885"
+    ]
+  },
+  {
+    "old": "/2016/02/17/apple-can-comply-with-the-fbi-court-order/",
+    "new": "/cryptography/applied/apple-can-comply-with-the-fbi-court-order/",
+    "type": "essay",
+    "alsoIn": [
+      "systems",
+      "company"
+    ],
+    "cats": [
+      "apple",
+      "cryptography",
+      "policy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/02/09/tidas-a-new-service-for-building-password-less-apps/",
+    "new": "/company/tidas-a-new-service-for-building-password-less-apps/",
+    "type": "news",
+    "alsoIn": [
+      "secure-engineering/appsec",
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "authentication",
+      "press-release",
+      "privacy",
+      "products"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/02/04/join-us-at-code-as-craft/",
+    "new": "/program-analysis/reverse-engineering/join-us-at-code-as-craft/",
+    "type": "news",
+    "alsoIn": [
+      "systems",
+      "company"
+    ],
+    "cats": [
+      "apple",
+      "events",
+      "reversing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/02/02/software-security-ideas-ahead-of-their-time/",
+    "new": "/vulnerabilities/exploits/software-security-ideas-ahead-of-their-time/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "education",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/01/13/hacking-for-charity-automated-bug-finding-in-libotr/",
+    "new": "/programs/darpa/hacking-for-charity-automated-bug-finding-in-libotr/",
+    "type": "post",
+    "alsoIn": [
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "cyber-grand-challenge",
+      "privacy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/01/07/2015-in-review/",
+    "new": "/company/2015-in-review/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta",
+      "year-in-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2016/01/05/lets-encrypt-the-internet/",
+    "new": "/company/lets-encrypt-the-internet/",
+    "type": "news",
+    "alsoIn": [
+      "cryptography/applied",
+      "secure-engineering/appsec"
+    ],
+    "cats": [
+      "cryptography",
+      "privacy",
+      "sponsorships"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2015/12/15/self-hosted-video-chat-with-tuber/",
+    "new": "/secure-engineering/appsec/self-hosted-video-chat-with-tuber/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "privacy"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2015/10/30/why-we-give-so-much-to-csaw/",
+    "new": "/company/why-we-give-so-much-to-csaw/",
+    "type": "news",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "capture-the-flag",
+      "conferences",
+      "education",
+      "sponsorships",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2015/09/10/summer-trail-of-bits/",
+    "new": "/company/summer-trail-of-bits/",
+    "type": "news",
+    "alsoIn": [
+      "fuzzing-testing/fuzzing",
+      "programs/internships"
+    ],
+    "cats": [
+      "fuzzing",
+      "internship-projects",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2015/09/09/flare-on-reversing-challenges-2015/",
+    "new": "/program-analysis/reverse-engineering/flare-on-reversing-challenges-2015/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "capture-the-flag",
+      "reversing"
+    ],
+    "flags": [
+      "no-author"
+    ]
+  },
+  {
+    "old": "/2015/07/21/hardware-side-channels-in-the-cloud/",
+    "new": "/cryptography/applied/hardware-side-channels-in-the-cloud/",
+    "type": "talk",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "cryptography",
+      "exploits"
+    ],
+    "flags": [
+      "no-author"
+    ]
+  },
+  {
+    "old": "/2015/07/15/how-we-fared-in-the-cyber-grand-challenge/",
+    "new": "/programs/darpa/how-we-fared-in-the-cyber-grand-challenge/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "cyber-grand-challenge",
+      "darpa",
+      "mcsema"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2015/07/07/how-to-harden-your-google-apps/",
+    "new": "/secure-engineering/appsec/how-to-harden-your-google-apps/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "guides"
+    ],
+    "flags": [
+      "weak-classification"
+    ]
+  },
+  {
+    "old": "/2015/06/08/introducing-the-rubysec-field-guide/",
+    "new": "/vulnerabilities/exploits/introducing-the-rubysec-field-guide/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "education",
+      "exploits",
+      "guides"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2015/05/13/closing-the-windows-gap/",
+    "new": "/vulnerabilities/exploits/closing-the-windows-gap/",
+    "type": "guide",
+    "alsoIn": [],
+    "cats": [
+      "capture-the-flag",
+      "education",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2015/05/05/empire-hacking/",
+    "new": "/company/empire-hacking/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "empire-hacking",
+      "events",
+      "sponsorships"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2015/01/05/the-foundation-of-2015-2014-in-review/",
+    "new": "/company/the-foundation-of-2015-2014-in-review/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta",
+      "year-in-review"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/12/04/close-encounters-with-symbolic-execution-part-2/",
+    "new": "/compilers/close-encounters-with-symbolic-execution-part-2/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "compilers",
+      "mcsema",
+      "symbolic-execution"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/11/25/close-encounters-with-symbolic-execution/",
+    "new": "/compilers/close-encounters-with-symbolic-execution/",
+    "type": "post",
+    "alsoIn": [
+      "tools",
+      "program-analysis/symbolic-execution",
+      "program-analysis/reverse-engineering"
+    ],
+    "cats": [
+      "compilers",
+      "darpa",
+      "mcsema",
+      "symbolic-execution"
+    ],
+    "flags": [
+      "iframe:https://player.vimeo.com/video/113436209"
+    ]
+  },
+  {
+    "old": "/2014/10/02/threads-14-scaling-security/",
+    "new": "/company/threads-14-scaling-security/",
+    "type": "news",
+    "alsoIn": [
+      "programs/darpa"
+    ],
+    "cats": [
+      "conferences",
+      "darpa",
+      "press-release",
+      "sponsorships"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/09/29/nyu-womens-cybersecurity-symposium/",
+    "new": "/company/nyu-womens-cybersecurity-symposium/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "conferences",
+      "education",
+      "sponsorships",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/09/02/enabling-two-factor-authentication-2fa-for-apple-id-and-dropbox/",
+    "new": "/secure-engineering/appsec/enabling-two-factor-authentication-2fa-for-apple-id-and-dropbox/",
+    "type": "guide",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "authentication",
+      "guides"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2014/08/20/remastering-applications-by-obfuscating-during-compilation/",
+    "new": "/compilers/remastering-applications-by-obfuscating-during-compilation/",
+    "type": "news",
+    "alsoIn": [
+      "program-analysis/reverse-engineering",
+      "systems",
+      "programs/darpa"
+    ],
+    "cats": [
+      "apple",
+      "compilers",
+      "darpa",
+      "products",
+      "reversing"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/08/07/mcsema-is-officially-open-source/",
+    "new": "/compilers/mcsema-is-officially-open-source/",
+    "type": "talk",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering",
+      "programs/darpa"
+    ],
+    "cats": [
+      "compilers",
+      "conferences",
+      "darpa",
+      "mcsema"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2014/08/01/education-initiative-spotlight-threads-call-for-papers/",
+    "new": "/company/education-initiative-spotlight-threads-call-for-papers/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "conferences",
+      "education",
+      "sponsorships"
+    ],
+    "flags": [
+      "iframe:https://player.vimeo.com/video/62344075"
+    ]
+  },
+  {
+    "old": "/2014/07/30/education-initiative-spotlight-build-it-break-it/",
+    "new": "/company/education-initiative-spotlight-build-it-break-it/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "education",
+      "sponsorships"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/07/28/education-initiative-spotlight-csaw-summer-program-for-women/",
+    "new": "/company/education-initiative-spotlight-csaw-summer-program-for-women/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "education",
+      "sponsorships"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/07/15/trail-of-bits-adds-mobile-security-researcher-nicholas-depetrillo-to-growing-team/",
+    "new": "/company/trail-of-bits-adds-mobile-security-researcher-nicholas-depetrillo-to-growing-team/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "press-release",
+      "people"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/06/23/a-preview-of-mcsema/",
+    "new": "/compilers/a-preview-of-mcsema/",
+    "type": "talk",
+    "alsoIn": [
+      "tools",
+      "program-analysis/reverse-engineering",
+      "company"
+    ],
+    "cats": [
+      "compilers",
+      "conferences",
+      "mcsema"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/06/04/weve-moved/",
+    "new": "/company/weve-moved/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "meta"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/06/03/dear-darpa-challenge-accepted/",
+    "new": "/company/dear-darpa-challenge-accepted/",
+    "type": "news",
+    "alsoIn": [
+      "programs/darpa"
+    ],
+    "cats": [
+      "cyber-grand-challenge",
+      "darpa",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/05/20/trail-of-bits-releases-capture-the-flag-field-guide/",
+    "new": "/company/trail-of-bits-releases-capture-the-flag-field-guide/",
+    "type": "news",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "programs/darpa"
+    ],
+    "cats": [
+      "capture-the-flag",
+      "darpa",
+      "education",
+      "guides",
+      "press-release"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/04/27/using-static-analysis-and-clang-to-find-heartbleed/",
+    "new": "/compilers/using-static-analysis-and-clang-to-find-heartbleed/",
+    "type": "post",
+    "alsoIn": [
+      "program-analysis/static-analysis"
+    ],
+    "cats": [
+      "compilers",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/02/24/introducing-javelin/",
+    "new": "/company/introducing-javelin/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "press-release",
+      "products"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2014/02/23/semantic-analysis-of-native-programs-introducing-codereason/",
+    "new": "/program-analysis/static-analysis/semantic-analysis-of-native-programs-introducing-codereason/",
+    "type": "post",
+    "alsoIn": [
+      "programs/darpa"
+    ],
+    "cats": [
+      "darpa",
+      "program-analysis",
+      "static-analysis"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2013/07/24/iverify-is-now-available-on-github/",
+    "new": "/vulnerabilities/exploits/iverify-is-now-available-on-github/",
+    "type": "post",
+    "alsoIn": [
+      "systems"
+    ],
+    "cats": [
+      "apple",
+      "iverify",
+      "malware"
+    ],
+    "flags": [
+      "youtube"
+    ]
+  },
+  {
+    "old": "/2013/06/03/free-ruby-security-workshop/",
+    "new": "/company/free-ruby-security-workshop/",
+    "type": "news",
+    "alsoIn": [],
+    "cats": [
+      "education",
+      "events"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2013/05/20/writing-exploits-with-the-elderwood-kit-part-2/",
+    "new": "/vulnerabilities/exploits/writing-exploits-with-the-elderwood-kit-part-2/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "attacks",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2013/05/14/writing-exploits-with-the-elderwood-kit-part-1/",
+    "new": "/vulnerabilities/exploits/writing-exploits-with-the-elderwood-kit-part-1/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "attacks",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2013/05/13/elderwood-and-the-department-of-labor-hack/",
+    "new": "/vulnerabilities/exploits/elderwood-and-the-department-of-labor-hack/",
+    "type": "post",
+    "alsoIn": [],
+    "cats": [
+      "attacks",
+      "exploits"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2012/10/29/ending-the-love-affair-with-exploitshield/",
+    "new": "/vulnerabilities/mitigations/ending-the-love-affair-with-exploitshield/",
+    "type": "post",
+    "alsoIn": [
+      "vulnerabilities/exploits"
+    ],
+    "cats": [
+      "malware",
+      "mitigations"
+    ],
+    "flags": []
+  },
+  {
+    "old": "/2012/06/11/analyzing-the-md5-collision-in-flame/",
+    "new": "/cryptography/applied/analyzing-the-md5-collision-in-flame/",
+    "type": "talk",
+    "alsoIn": [
+      "vulnerabilities/exploits",
+      "company"
+    ],
+    "cats": [
+      "conferences",
+      "cryptography",
+      "malware"
+    ],
+    "flags": []
+  }
+]

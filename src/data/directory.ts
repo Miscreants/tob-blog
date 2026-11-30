@@ -43,6 +43,7 @@ export const directory: FolderGroup[] = [
         title: "Cryptography",
         blurb: "Applied cryptography, protocol reviews and post-quantum migration.",
         children: [
+          { slug: "applied", title: "Applied cryptography" },
           { slug: "post-quantum", title: "Post-quantum" },
           { slug: "zero-knowledge", title: "Zero-knowledge" },
           { slug: "confidential-computing", title: "Confidential computing" },
@@ -52,7 +53,12 @@ export const directory: FolderGroup[] = [
         slug: "program-analysis",
         title: "Program analysis",
         blurb: "Static and dynamic analysis, symbolic execution and reverse engineering.",
-        children: [{ slug: "reverse-engineering", title: "Reverse engineering" }],
+        children: [
+          { slug: "static-analysis", title: "Static analysis" },
+          { slug: "dynamic-analysis", title: "Dynamic analysis" },
+          { slug: "symbolic-execution", title: "Symbolic execution" },
+          { slug: "reverse-engineering", title: "Reverse engineering" },
+        ],
       },
       {
         slug: "fuzzing-testing",
@@ -72,6 +78,7 @@ export const directory: FolderGroup[] = [
         children: [
           { slug: "exploits", title: "Exploits" },
           { slug: "disclosures", title: "Disclosures" },
+          { slug: "mitigations", title: "Mitigations" },
         ],
       },
       {
@@ -89,7 +96,12 @@ export const directory: FolderGroup[] = [
         slug: "programs",
         title: "Programs",
         blurb: "Long-running initiatives and research programs.",
-        children: [{ slug: "patch-the-planet", title: "Patch the Planet" }],
+        children: [
+          { slug: "patch-the-planet", title: "Patch the Planet" },
+          { slug: "aixcc", title: "AIxCC" },
+          { slug: "darpa", title: "DARPA" },
+          { slug: "internships", title: "Internships" },
+        ],
       },
     ],
   },
@@ -98,7 +110,7 @@ export const directory: FolderGroup[] = [
     kind: "index",
     folders: [
       { slug: "tools", title: "Tools", blurb: "Every post that ships or extends one of our open-source tools." },
-      { slug: "languages", title: "Languages", blurb: "Posts grouped by the language they target.", children: [{ slug: "go", title: "Go" }] },
+      { slug: "languages", title: "Languages", blurb: "Posts grouped by the language they target.", children: [{ slug: "go", title: "Go" }, { slug: "rust", title: "Rust" }, { slug: "c-cpp", title: "C/C++" }] },
     ],
   },
   {

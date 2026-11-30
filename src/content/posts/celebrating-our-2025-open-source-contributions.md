@@ -1,0 +1,651 @@
+---
+title: "Celebrating our 2025 open-source contributions"
+description: "Trail of Bits engineers contributed over 375 merged pull requests to more than 90 open-source projects in 2025, including significant work on Sigstore rekor-monitor, the Rust compiler and Clippy, pyca/cryptography's ASN.1 API, hevm performance optimizations, PyPI Warehouse, and pwndbg."
+type: post
+location: ai/machine-learning
+alsoIn: [blockchain, cryptography/applied, compilers]
+authors: ["Emilio López"]
+date: 2026-01-30
+featured: false
+---
+
+Last year, our engineers submitted over **375 pull requests** that were merged into non–Trail of Bits repositories, touching more than **90 projects** from cryptography libraries to the Rust compiler.
+
+This work reflects one of our driving values: “share what others can use.” The measure isn’t whether you share something, but whether it’s actually useful to someone else. This principle is why we publish [handbooks](https://github.com/trailofbits/publications?tab=readme-ov-file#guides-and-handbooks), write blog posts, and release tools like [Claude skills](https://github.com/trailofbits/skills), [Slither](https://github.com/crytic/slither), [Buttercup](https://github.com/trailofbits/buttercup), and [Anamorpher](https://github.com/trailofbits/anamorpher).
+
+But this value isn’t limited to our own projects; we also share our efforts with the wider open-source community. When we hit limitations in tools we depend on, we fix them upstream. When we find ways to make the software ecosystem more secure, we contribute those improvements.
+
+Most of these contributions came out of client work—we hit a bug we were able to fix or wanted a feature that didn’t exist. The lazy option would have been forking these projects for our needs or patching them locally. Contributing upstream instead takes longer, but it means the next person doesn’t have to solve the same problem. Some of our work is also funded directly by organizations like the OpenSSF and Alpha-Omega, who we collaborate with to make things better for everyone.
+
+## Key contributions
+
+-   [**Sigstore rekor-monitor**](https://github.com/sigstore/rekor-monitor): rekor-monitor verifies and monitors the Rekor transparency log, which records signing events for software artifacts. With funding from OpenSSF, we’ve been [getting rekor-monitor ready for production use](/secure-engineering/supply-chain/catching-malicious-package-releases-using-a-transparency-log/). We contributed over 40 pull requests to the Rekor project this year, including [support for custom certificate authorities](https://github.com/sigstore/rekor-monitor/pull/764) and [support for the new Rekor v2](https://github.com/sigstore/rekor-monitor/pull/705). We also [added identity monitoring](https://github.com/sigstore/rekor-monitor/pull/751) for [Rekor v2](https://github.com/sigstore/rekor-tiles), which lets package maintainers configure monitored certificate subjects and issuers and then receive alerts whenever matching entries appear in the log. If someone compromises your release process and signs a malicious package with your identity, you’ll know.
+-   [**Rust compiler**](https://github.com/rust-lang/rust) **and [rust-clippy](https://github.com/rust-lang/rust-clippy)**: Clippy is Rust’s official linting tool, offering over 750 lints to catch common mistakes. We contributed over 20 merged pull requests this year. For example, we [extended the `implicit_clone` lint to handle `to_string()` calls](https://github.com/rust-lang/rust-clippy/pull/14177), which let us deprecate the redundant `string_to_string` lint. We [added replacement suggestions to `disallowed_methods`](https://github.com/rust-lang/rust-clippy/pull/13669) so that teams can suggest alternatives when flagging forbidden API usage, and we [added path validation for `disallowed_*` configurations](https://github.com/rust-lang/rust-clippy/pull/14397) so that typos don’t silently disable lint rules. We also [extended the `QueryStability` lint to handle `IntoIterator` implementations](https://github.com/rust-lang/rust/pull/139345) in rustc, which catches nondeterminism bugs in the compiler. The motivation came from a real issue we spotted: iteration order over hash maps was leaking into rustdoc’s JSON output.
+-   [**pyca/cryptography**](https://github.com/pyca/cryptography): pyca/cryptography is Python’s most widely used cryptography library, providing both high-level recipes and low-level interfaces to common algorithms. With funding from Alpha-Omega, we landed 28 pull requests this year. Our work was aimed at adding [a new ASN.1 API](https://github.com/pyca/cryptography/pull/13325), which lets developers define ASN.1 structures using Python decorators and type annotations instead of wrestling with raw bytes or external schema files. Read more in our blog post “[Sneak peek: A new ASN.1 API for Python](/cryptography/applied/sneak-peek-a-new-asn-1-api-for-python/).”
+-   [**hevm**](https://github.com/ethereum/hevm): hevm is a Haskell implementation of the Ethereum Virtual Machine. It powers both the symbolic and concrete execution in Echidna, our smart contract fuzzer. We contributed 14 pull requests this year, mostly focused on performance: we [added cost centers to individual opcodes to ease profiling, optimized memory operations, and made stack and program counter operations strict](https://github.com/ethereum/hevm/pull/803), which got us double-digit percentage improvements on concrete execution benchmarks. We also implemented cheatcodes like [`toString`](https://github.com/ethereum/hevm/pull/838) to improve hevm’s compatibility with Foundry.
+-   [**PyPI Warehouse**](https://github.com/pypi/warehouse): Warehouse powers the Python Package Index (PyPI), which serves over a billion package downloads per day. We continued our long-running collaboration with PyPI and Alpha-Omega, shipping [project archival support](/secure-engineering/supply-chain/pypi-now-supports-archiving-projects/) so that maintainers can signal when packages are no longer actively maintained. We also [cut the test suite runtime by 81%](/secure-engineering/supply-chain/making-pypis-test-suite-81-faster/), from 163 to 30 seconds, even as test coverage grew to over 4,700 tests.
+-   [**pwndbg**](https://github.com/pwndbg/pwndbg): pwndbg is a GDB and LLDB plugin that makes debugging and exploit development less painful. Last year, we [packaged LLDB support for distributions](https://github.com/pwndbg/pwndbg/pull/3195) and [improved decompiler integration](https://github.com/pwndbg/pwndbg/pull/3548). We also contributed pull requests to other tools in the space, including pwntools, angr, and Binary Ninja’s API.
+
+A merged pull request is the easy part. The hard part is everything maintainers do before and after: writing extensive documentation, keeping CI green, fielding bug reports, explaining the same thing to the fifth person who asks. We get to submit a fix and move on. They’re still there a year later, making sure it all holds together.
+
+Thanks to everyone who shaped these contributions with us, from first draft to merge. See you next year.
+
+## Trail of Bits’ 2025 open-source contributions
+
+### AI/ML
+
+-   Repo: majiayu000/litellm-rs
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#3: Specify Anthropic key with `x-api-key` header](https://github.com/majiayu000/litellm-rs/pull/3)
+-   Repo: mlflow/mlflow
+    -   By [Ninja3047](https://github.com/Ninja3047)
+        -   [#18274: Fix type checking in truncation message extraction (#18249)](https://github.com/mlflow/mlflow/pull/18274)
+-   Repo: simonw/llm
+    -   By [dguido](https://github.com/dguido)
+        -   [#950: Add model\_name parameter to OpenAI extra models documentation](https://github.com/simonw/llm/pull/950)
+-   Repo: sst/opencode
+    -   By [Ninja3047](https://github.com/Ninja3047)
+        -   [#4549: tweak: Prefer VISUAL environment variable over EDITOR per Unix convention](https://github.com/sst/opencode/pull/4549)
+
+### Cryptography
+
+-   Repo: C2SP/x509-limbo
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#381: deps: pin oscrypto to a git ref](https://github.com/C2SP/x509-limbo/pull/381)
+        -   [#382: dependabot: use groups](https://github.com/C2SP/x509-limbo/pull/382)
+        -   [#385: add webpki::nc::nc-permits-dns-san-pattern](https://github.com/C2SP/x509-limbo/pull/385)
+        -   [#386: chore: switch to uv](https://github.com/C2SP/x509-limbo/pull/386)
+        -   [#387: chore: clean up the site a bit](https://github.com/C2SP/x509-limbo/pull/387)
+        -   [#414: chore: fixup rustls-webpki API usage](https://github.com/C2SP/x509-limbo/pull/414)
+        -   [#418: add openssl-3.5 harness](https://github.com/C2SP/x509-limbo/pull/418)
+        -   [#419: perf: remove PEM bundles from site render](https://github.com/C2SP/x509-limbo/pull/419)
+        -   [#420: pyca: harness: fix max\_chain\_depth condition](https://github.com/C2SP/x509-limbo/pull/420)
+        -   [#434: chore(ci): arm64 runners, pinact](https://github.com/C2SP/x509-limbo/pull/434)
+        -   [#435: mkdocs: disable search](https://github.com/C2SP/x509-limbo/pull/435)
+        -   [#437: chore: bump limbo](https://github.com/C2SP/x509-limbo/pull/437)
+        -   [#445: feat: add CRL builder API](https://github.com/C2SP/x509-limbo/pull/445)
+        -   [#446: fix: avoid a redundant condition + bogus type ignore](https://github.com/C2SP/x509-limbo/pull/446)
+-   Repo: certbot/josepy
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#193: ci: don’t persist creds in check.yaml](https://github.com/certbot/josepy/pull/193)
+-   Repo: pyca/cryptography
+    -   By [facutuesca](https://github.com/facutuesca)
+        -   [#12807: Update license metadata in `pyproject.toml` according to PEP 639](https://github.com/pyca/cryptography/pull/12807)
+        -   [#13325: Initial implementation of ASN.1 API](https://github.com/pyca/cryptography/pull/13325)
+        -   [#13449: Add decoding support to ASN.1 API](https://github.com/pyca/cryptography/pull/13449)
+        -   [#13476: Unify ASN.1 encoding and decoding tests](https://github.com/pyca/cryptography/pull/13476)
+        -   [#13482: asn1: Add support for bytes, str and bool](https://github.com/pyca/cryptography/pull/13482)
+        -   [#13496: asn1: Add support for `PrintableString`](https://github.com/pyca/cryptography/pull/13496)
+        -   [#13514: x509: rewrite datetime conversion functions](https://github.com/pyca/cryptography/pull/13514)
+        -   [#13513: asn1: Add support for `UtcTime` and `GeneralizedTime`](https://github.com/pyca/cryptography/pull/13513)
+        -   [#13542: asn1: Add support for `OPTIONAL`](https://github.com/pyca/cryptography/pull/13542)
+        -   [#13570: Fix coverage for declarative\_asn1/decode.rs](https://github.com/pyca/cryptography/pull/13570)
+        -   [#13571: Fix some coverage for declarative\_asn1/types.rs](https://github.com/pyca/cryptography/pull/13571)
+        -   [#13573: Fix coverage for `type_to_tag`](https://github.com/pyca/cryptography/pull/13573)
+        -   [#13576: Fix more coverage for declarative\_asn1/types.rs](https://github.com/pyca/cryptography/pull/13576)
+        -   [#13580: Fix coverage for pyo3::DowncastIntoError conversion](https://github.com/pyca/cryptography/pull/13580)
+        -   [#13579: Fix coverage for declarative\_asn1::Type variants](https://github.com/pyca/cryptography/pull/13579)
+        -   [#13562: asn1: Add support for `DEFAULT`](https://github.com/pyca/cryptography/pull/13562)
+        -   [#13735: asn1: Add support for `IMPLICIT` and `EXPLICIT`](https://github.com/pyca/cryptography/pull/13735)
+        -   [#13894: asn1: Add support for `SEQUENCE OF`](https://github.com/pyca/cryptography/pull/13894)
+        -   [#13899: asn1: Add support for `SIZE` to `SEQUENCE OF`](https://github.com/pyca/cryptography/pull/13899)
+        -   [#13908: asn1: Add support for `BIT STRING`](https://github.com/pyca/cryptography/pull/13908)
+        -   [#13985: asn1: Add support for `IA5String`](https://github.com/pyca/cryptography/pull/13985)
+        -   [#13986: asn1: Add TODO comment for uses of `PyStringMethods::to_cow`](https://github.com/pyca/cryptography/pull/13986)
+        -   [#13999: asn1: Add `SIZE` support to `BIT STRING`](https://github.com/pyca/cryptography/pull/13999)
+        -   [#14032: asn1: Add `SIZE` support to `OCTET STRING`](https://github.com/pyca/cryptography/pull/14032)
+        -   [#14036: asn1: Add `SIZE` support to `UTF8String`](https://github.com/pyca/cryptography/pull/14036)
+        -   [#14037: asn1: Add `SIZE` support to `PrintableString`](https://github.com/pyca/cryptography/pull/14037)
+        -   [#14038: asn1: Add `SIZE` support to `IA5String`](https://github.com/pyca/cryptography/pull/14038)
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#12253: x509/verification: allow DNS wildcard patterns to match NCs](https://github.com/pyca/cryptography/pull/12253)
+-   Repo: tamarin-prover/tamarin-prover
+    -   By [arcz](https://github.com/arcz)
+        -   [#687: Refactor tamaring-prover-sapic](https://github.com/tamarin-prover/tamarin-prover/pull/687)
+        -   [#686: Refactor tamarin-prover-accountability](https://github.com/tamarin-prover/tamarin-prover/pull/686)
+        -   [#621: Refactor tamarin-prover package](https://github.com/tamarin-prover/tamarin-prover/pull/621)
+        -   [#755: Refactor tamarin-prover-sapic records](https://github.com/tamarin-prover/tamarin-prover/pull/755)
+
+### Languages and compilers
+
+-   Repo: airbus-cert/tree-sitter-powershell
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#17: deps: bump tree-sitter to 0.25.2](https://github.com/airbus-cert/tree-sitter-powershell/pull/17)
+-   Repo: cdisselkoen/llvm-ir
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#69: lib: add missing llvm-19 case](https://github.com/cdisselkoen/llvm-ir/pull/69)
+-   Repo: hyperledger-solang/solang
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#1680: Fixes two `elided_named_lifetimes` warnings](https://github.com/hyperledger-solang/solang/pull/1680)
+        -   [#1788: Fix typo in codegen/dispatch/polkadot.rs](https://github.com/hyperledger-solang/solang/pull/1788)
+        -   [#1778: Check command statuses in build.rs](https://github.com/hyperledger-solang/solang/pull/1778)
+        -   [#1779: Fix two infinite loops in codegen](https://github.com/hyperledger-solang/solang/pull/1779)
+        -   [#1791: Fix typos in tests/polkadot.rs](https://github.com/hyperledger-solang/solang/pull/1791)
+        -   [#1793: Fix a small typo affecting `Expression::GetRef`](https://github.com/hyperledger-solang/solang/pull/1793)
+        -   [#1802: Rename `binary` to `bin`](https://github.com/hyperledger-solang/solang/pull/1802)
+        -   [#1801: Handle `abi.encode()` with empty args](https://github.com/hyperledger-solang/solang/pull/1801)
+        -   [#1800: Store `Namespace` reference in `Binary`](https://github.com/hyperledger-solang/solang/pull/1800)
+        -   [#1837: Silence `mismatched_lifetime_syntaxes` lint](https://github.com/hyperledger-solang/solang/pull/1837)
+-   Repo: llvm/clangir
+    -   By [wizardengineer](https://github.com/wizardengineer)
+        -   [#1859: \[CIR\] Fix parsing of #cir.unwind and cir.resume for catch regions](https://github.com/llvm/clangir/pull/1859)
+        -   [#1861: \[CIR\] Added support for `__builtin_ia32_pshufd`](https://github.com/llvm/clangir/pull/1861)
+        -   [#1874: \[CIR\] Add CIRGenFunction::getTypeSizeInBits and use it for size computation](https://github.com/llvm/clangir/pull/1874)
+        -   [#1883: \[CIR\] Added support for `__builtin_ia32_pslldqi_byteshift`](https://github.com/llvm/clangir/pull/1883)
+        -   [#1964: \[CIR\] \[NFC\] Using types explicitly for `pslldqi` construct](https://github.com/llvm/clangir/pull/1964)
+        -   [#1886: \[CIR\] Add support for `__builtin_ia32_psrldqi_byteshift`](https://github.com/llvm/clangir/pull/1886)
+        -   [#2055: \[CIR\] Backport FileScopeAsm support from upstream](https://github.com/llvm/clangir/pull/2055)
+-   Repo: rust-lang/rust
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#139345: Extend `QueryStability` to handle `IntoIterator` implementations](https://github.com/rust-lang/rust/pull/139345)
+        -   [#145533: Reorder `lto` options from most to least optimizing](https://github.com/rust-lang/rust/pull/145533)
+        -   [#146120: Correct typo in `rustc_errors` comment](https://github.com/rust-lang/rust/pull/146120)
+
+### Libraries
+
+-   Repo: alex/rust-asn1
+    -   By [facutuesca](https://github.com/facutuesca)
+        -   [#532: Make `Parser::peek_tag` public](https://github.com/alex/rust-asn1/pull/532)
+        -   [#533: Re-add `Parser::read_{explicit,implicit}_element` methods](https://github.com/alex/rust-asn1/pull/533)
+        -   [#535: Fix CHOICE docs to match current API](https://github.com/alex/rust-asn1/pull/535)
+        -   [#563: Re-add `Writer::write_{explicit,implicit}_element` methods](https://github.com/alex/rust-asn1/pull/563)
+        -   [#581: Release version 0.23.0](https://github.com/alex/rust-asn1/pull/581)
+-   Repo: bytecodealliance/wasi-rs
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#103: Upgrade `wit-bindgen-rt` to version 0.39.0](https://github.com/bytecodealliance/wasi-rs/pull/103)
+-   Repo: cargo-public-api/cargo-public-api
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#831: `Box<dyn ...>` with two or more traits](https://github.com/cargo-public-api/cargo-public-api/pull/831)
+-   Repo: di/id
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#333: refactor: replace requests with urllib3](https://github.com/di/id/pull/333)
+-   Repo: di/pip-api
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#237: tox: add pip 25.0 to the test matrix](https://github.com/di/pip-api/pull/237)
+        -   [#240: \_call: invoke pip with PYTHONIOENCODING=utf8](https://github.com/di/pip-api/pull/240)
+        -   [#242: tox: add pip 25.0.1 to the envlist](https://github.com/di/pip-api/pull/242)
+        -   [#247: tox: add pip 25.1.1 to test matrix](https://github.com/di/pip-api/pull/247)
+-   Repo: fardream/go-bcs
+    -   By [tjade273](https://github.com/tjade273)
+        -   [#19: Fix unbounded upfront allocations](https://github.com/fardream/go-bcs/pull/19)
+-   Repo: frewsxcv/rust-crates-index
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#189: Add `git-https-reqwest` feature](https://github.com/frewsxcv/rust-crates-index/pull/189)
+-   Repo: luser/strip-ansi-escapes
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#21: Upgrade `vte` to version 0.14](https://github.com/luser/strip-ansi-escapes/pull/21)
+-   Repo: psf/cachecontrol
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#350: chore: prep 0.14.2](https://github.com/psf/cachecontrol/pull/350)
+        -   [#352: tests: explicitly GC for PyPy in test\_do\_not\_leak\_response](https://github.com/psf/cachecontrol/pull/352)
+        -   [#379: chore(ci): fix pins with `gha-update`](https://github.com/psf/cachecontrol/pull/379)
+        -   [#381: chore: drop python 3.8 support, prep for release](https://github.com/psf/cachecontrol/pull/381)
+-   Repo: tafia/quick-xml
+    -   By [Ninja3047](https://github.com/Ninja3047)
+        -   [#904: Implement serializing CDATA](https://github.com/tafia/quick-xml/pull/904)
+
+### Tech infrastructure
+
+-   Repo: Homebrew/homebrew-core
+    -   By [elopez](https://github.com/elopez)
+        -   [#206517: slither-analyzer 0.11.0](https://github.com/Homebrew/homebrew-core/pull/206517)
+        -   [#254439: slither-analyzer: bump python resources](https://github.com/Homebrew/homebrew-core/pull/254439)
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#206391: sickchill: bump Python resources](https://github.com/Homebrew/homebrew-core/pull/206391)
+        -   [#206675: ci: switch to SSH signing everywhere](https://github.com/Homebrew/homebrew-core/pull/206675)
+        -   [#222973: zizmor: add tab completion](https://github.com/Homebrew/homebrew-core/pull/222973)
+-   Repo: NixOS/nixpkgs
+    -   By [elopez](https://github.com/elopez)
+        -   [#421573: libff: remove boost dependency](https://github.com/NixOS/nixpkgs/pull/421573)
+        -   [#442246: echidna: 2.2.6 -> 2.2.7](https://github.com/NixOS/nixpkgs/pull/442246)
+        -   [#445662: libff: update cmake version](https://github.com/NixOS/nixpkgs/pull/445662)
+        -   [#445678: btor2tools: 0-unstable-2024-08-07 -> 0-unstable-2025-09-18](https://github.com/NixOS/nixpkgs/pull/445678)
+-   Repo: google/oss-fuzz
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#14080: projects/libpng: make sure master branch is used](https://github.com/google/oss-fuzz/pull/14080)
+        -   [#14178: infra/helper: pass the right arguments to docker\_run in reproduce\_impl](https://github.com/google/oss-fuzz/pull/14178)
+-   Repo: microsoft/vcpkg
+    -   By [ekilmer](https://github.com/ekilmer)
+        -   [#45458: \[abseil\] Add feature “test-helpers”](https://github.com/microsoft/vcpkg/pull/45458)
+-   Repo: microsoft/vcpkg-tool
+    -   By [ekilmer](https://github.com/ekilmer)
+        -   [#1602: Check errno after waitpid for EINTR](https://github.com/microsoft/vcpkg-tool/pull/1602)
+        -   [#1744: \[spdx\] Add installed package files to SPDX SBOM file](https://github.com/microsoft/vcpkg-tool/pull/1744)
+
+### Software testing tools
+
+-   Repo: AFLplusplus/AFLplusplus
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#2319: Add `fflush(stdout);` before `abort` call](https://github.com/AFLplusplus/AFLplusplus/pull/2319)
+        -   [#2408: Color `AFL_NO_UI` output](https://github.com/AFLplusplus/AFLplusplus/pull/2408)
+-   Repo: advanced-security/monorepo-code-scanning-action
+    -   By [Vasco-jofra](https://github.com/Vasco-jofra)
+        -   [#61: Only republish SARIFs from valid projects](https://github.com/advanced-security/monorepo-code-scanning-action/pull/61)
+        -   [#58: Add support for passing tools to codeql-action/init](https://github.com/advanced-security/monorepo-code-scanning-action/pull/58)
+-   Repo: github/codeql
+    -   By [Vasco-jofra](https://github.com/Vasco-jofra)
+        -   [#19762: Improve TypeORM model](https://github.com/github/codeql/pull/19762)
+        -   [#19769: Improve NestJS sources and dependency injection](https://github.com/github/codeql/pull/19769)
+        -   [#19768: Add lodash GroupBy as taint step](https://github.com/github/codeql/pull/19768)
+        -   [#19770: Improve data flow in the `async` package](https://github.com/github/codeql/pull/19770)
+    -   By [mschwager](https://github.com/mschwager)
+        -   [#20101: Fix #19294, Ruby NetHttpRequest improvements](https://github.com/github/codeql/pull/20101)
+-   Repo: oli-obk/ui\_test
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#352: Fix typo in parser.rs](https://github.com/oli-obk/ui_test/pull/352)
+-   Repo: pypa/abi3audit
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#134: ci: set some default empty permissions](https://github.com/pypa/abi3audit/pull/134)
+-   Repo: rust-fuzz/cargo-fuzz
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#423: Update `tempfile` to version 3.10.1](https://github.com/rust-fuzz/cargo-fuzz/pull/423)
+        -   [#424: Update `is-terminal` to version 0.4.16](https://github.com/rust-fuzz/cargo-fuzz/pull/424)
+-   Repo: rust-lang/cargo
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#15201: Typo: “explicitally” -> “explicitly”](https://github.com/rust-lang/cargo/pull/15201)
+        -   [#15204: Typo: “togother” -> “together”](https://github.com/rust-lang/cargo/pull/15204)
+        -   [#15208: fix: reset $CARGO if the running program is real `cargo[.exe]`](https://github.com/rust-lang/cargo/pull/15208)
+        -   [#15698: Fix potential deadlock in `CacheState::lock`](https://github.com/rust-lang/cargo/pull/15698)
+        -   [#15841: Reorder `lto` options in profiles.md](https://github.com/rust-lang/cargo/pull/15841)
+-   Repo: rust-lang/rust-clippy
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#13894: Move `format_push_string` and `format_collect` to pedantic](https://github.com/rust-lang/rust-clippy/pull/13894)
+        -   [#13669: Two improvements to `disallowed_*`](https://github.com/rust-lang/rust-clippy/pull/13669)
+        -   [#13893: Add `unnecessary_debug_formatting` lint](https://github.com/rust-lang/rust-clippy/pull/13893)
+        -   [#13931: Add `ignore_without_reason` lint](https://github.com/rust-lang/rust-clippy/pull/13931)
+        -   [#14280: Rename `inconsistent_struct_constructor` configuration; don’t suggest deprecated configurations](https://github.com/rust-lang/rust-clippy/pull/14280)
+        -   [#14376: Make `visit_map` happy path more evident](https://github.com/rust-lang/rust-clippy/pull/14376)
+        -   [#14397: Validate paths in `disallowed_*` configurations](https://github.com/rust-lang/rust-clippy/pull/14397)
+        -   [#14529: Fix a typo in derive.rs comment](https://github.com/rust-lang/rust-clippy/pull/14529)
+        -   [#14733: Don’t warn about unloaded crates](https://github.com/rust-lang/rust-clippy/pull/14733)
+        -   [#14360: Add internal lint `derive_deserialize_allowing_unknown`](https://github.com/rust-lang/rust-clippy/pull/14360)
+        -   [#15090: Fix typo in tests/ui/missing\_const\_for\_fn/const\_trait.rs](https://github.com/rust-lang/rust-clippy/pull/15090)
+        -   [#15357: Fix typo non\_std\_lazy\_statics.rs](https://github.com/rust-lang/rust-clippy/pull/15357)
+        -   [#14177: Extend `implicit_clone` to handle `to_string` calls](https://github.com/rust-lang/rust-clippy/pull/14177)
+        -   [#15440: Correct `needless_borrow_for_generic_args` doc comment](https://github.com/rust-lang/rust-clippy/pull/15440)
+        -   [#15592: Commas to semicolons in clippy.toml reasons](https://github.com/rust-lang/rust-clippy/pull/15592)
+        -   [#15862: Allow `explicit_write` in tests](https://github.com/rust-lang/rust-clippy/pull/15862)
+        -   [#16114: Allow multiline suggestions in `map-unwrap-or`](https://github.com/rust-lang/rust-clippy/pull/16114)
+-   Repo: rust-lang/rustup
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#4201: Add `TryFrom<Output>` for `SanitizedOutput`](https://github.com/rust-lang/rustup/pull/4201)
+        -   [#4200: Do not append `EXE_SUFFIX` in `Config::cmd`](https://github.com/rust-lang/rustup/pull/4200)
+        -   [#4203: Have mocked cargo better adhere to cargo conventions](https://github.com/rust-lang/rustup/pull/4203)
+        -   [#4516: Fix typo in clitools.rs comment](https://github.com/rust-lang/rustup/pull/4516)
+        -   [#4518: Set `RUSTUP_TOOLCHAIN_SOURCE`](https://github.com/rust-lang/rustup/pull/4518)
+        -   [#4549: Expand `RUSTUP_TOOLCHAIN_SOURCE`’s documentation](https://github.com/rust-lang/rustup/pull/4549)
+-   Repo: zizmorcore/zizmor
+    -   By [DarkaMaul](https://github.com/DarkaMaul)
+        -   [#496: Downgrade tracing-indicatif](https://github.com/zizmorcore/zizmor/pull/496)
+
+### Blockchain software
+
+-   Repo: anza-xyz/agave
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#6283: Fix typo in cargo-install-all.sh](https://github.com/anza-xyz/agave/pull/6283)
+-   Repo: argotorg/hevm
+    -   By [elopez](https://github.com/elopez)
+        -   [#612: Cleanups in preparation of GHC 9.8](https://github.com/argotorg/hevm/pull/612)
+        -   [#663: tests: run `evm` on its own directory](https://github.com/argotorg/hevm/pull/663)
+        -   [#707: Optimize memory representation and operations](https://github.com/argotorg/hevm/pull/707)
+        -   [#729: Optimize `maybeLit{Byte,Word,Addr}Simp` and `maybeConcStoreSimp`](https://github.com/argotorg/hevm/pull/729)
+        -   [#738: Fix Windows CI build](https://github.com/argotorg/hevm/pull/738)
+        -   [#744: Add benchmarking with Solidity examples](https://github.com/argotorg/hevm/pull/744)
+        -   [#737: Use `Storable` vectors for memory](https://github.com/argotorg/hevm/pull/737)
+        -   [#760: Avoid fixpoint for literals and concrete storage](https://github.com/argotorg/hevm/pull/760)
+        -   [#789: Optimized OpSwap](https://github.com/argotorg/hevm/pull/789)
+        -   [#803: Add cost centers to opcodes, optimize](https://github.com/argotorg/hevm/pull/803)
+        -   [#808: Optimize `word256Bytes`, `word160Bytes`](https://github.com/argotorg/hevm/pull/808)
+        -   [#838: Implement `toString` cheatcode](https://github.com/argotorg/hevm/pull/838)
+        -   [#846: Bump dependency upper bounds](https://github.com/argotorg/hevm/pull/846)
+        -   [#883: Fix GHC 9.10 warnings](https://github.com/argotorg/hevm/pull/883)
+-   Repo: hellwolf/solc.nix
+    -   By [elopez](https://github.com/elopez)
+        -   [#21: Update references to solc-bin and solidity repositories](https://github.com/hellwolf/solc.nix/pull/21)
+-   Repo: rappie/fuzzer-gas-metric-benchmark
+    -   By [elopez](https://github.com/elopez)
+        -   [#1: Unify benchmarking code to avoid differences between tools](https://github.com/rappie/fuzzer-gas-metric-benchmark/pull/1)
+
+### Reverse engineering tools
+
+-   Repo: Gallopsled/pwntools
+    -   By [Ninja3047](https://github.com/Ninja3047)
+        -   [#2527: Allow setting debugger path via `context.gdb_binary`](https://github.com/Gallopsled/pwntools/pull/2527)
+        -   [#2546: ssh: Allow passing `disabled_algorithms` keyword argument from `ssh` to paramiko](https://github.com/Gallopsled/pwntools/pull/2546)
+        -   [#2602: Allow setting debugger path via context.gdb\_binary](https://github.com/Gallopsled/pwntools/pull/2602)
+-   Repo: Vector35/binaryninja-api
+    -   By [ekilmer](https://github.com/ekilmer)
+        -   [#6822: cmake: binaryninjaui depends on binaryninjaapi](https://github.com/Vector35/binaryninja-api/pull/6822)
+    -   By [ex0dus-0x](https://github.com/ex0dus-0x)
+        -   [#7123: \[Rust\] Make fields of LookupTableEntry public](https://github.com/Vector35/binaryninja-api/pull/7123)
+-   Repo: angr/angr
+    -   By [Ninja3047](https://github.com/Ninja3047)
+        -   [#5665: Check that jump\_source is not None](https://github.com/angr/angr/pull/5665)
+-   Repo: angr/angrop
+    -   By [bkrl](https://github.com/bkrl)
+        -   [#124: Implement ARM64 support and RiscyROP chaining algorithm](https://github.com/angr/angrop/pull/124)
+-   Repo: frida/frida-gum
+    -   By [Ninja3047](https://github.com/Ninja3047)
+        -   [#1075: Support data exports on Windows](https://github.com/frida/frida-gum/pull/1075)
+-   Repo: jonpalmisc/screenshot\_ninja
+    -   By [Ninja3047](https://github.com/Ninja3047)
+        -   [#4: Fix api deprecation](https://github.com/jonpalmisc/screenshot_ninja/pull/4)
+-   Repo: pwndbg/pwndbg
+    -   By [Ninja3047](https://github.com/Ninja3047)
+        -   [#2916: Fix parsing gaps in command line history](https://github.com/pwndbg/pwndbg/pull/2916)
+        -   [#2920: Bump zig in nix devshell to 0.13.1](https://github.com/pwndbg/pwndbg/pull/2920)
+        -   [#2925: Add editable pwndbg into the nix devshell](https://github.com/pwndbg/pwndbg/pull/2925)
+        -   [#2928: Use nixfmt-tree instead of calling the nixfmt-rfc-style directly](https://github.com/pwndbg/pwndbg/pull/2928)
+        -   [#3194: fix: exec -a is not posix compliant](https://github.com/pwndbg/pwndbg/pull/3194)
+        -   [#3195: Package lldb for distros](https://github.com/pwndbg/pwndbg/pull/3195)
+    -   By [arcz](https://github.com/arcz)
+        -   [#2942: Update development with Nix docs](https://github.com/pwndbg/pwndbg/pull/2942)
+        -   [#3314: Fix lldb fzf startup prompt](https://github.com/pwndbg/pwndbg/pull/3314)
+-   Repo: quarkslab/quokka
+    -   By [DarkaMaul](https://github.com/DarkaMaul)
+        -   [#42: Update release.yml to use TP and more modern packaging solutions](https://github.com/quarkslab/quokka/pull/42)
+        -   [#43: Add dependabot](https://github.com/quarkslab/quokka/pull/43)
+        -   [#46: Add zizmor action](https://github.com/quarkslab/quokka/pull/46)
+        -   [#30: Allow build on MacOS (MX)](https://github.com/quarkslab/quokka/pull/30)
+        -   [#48: Fix zizmor alerts](https://github.com/quarkslab/quokka/pull/48)
+        -   [#63: Update LLVM ref to LLVM@18](https://github.com/quarkslab/quokka/pull/63)
+        -   [#66: chore: pin GitHub Actions to SHA hashes for security](https://github.com/quarkslab/quokka/pull/66)
+
+### Software analysis/transformation tools
+
+-   Repo: pygments/pygments
+    -   By [DarkaMaul](https://github.com/DarkaMaul)
+        -   [#2819: Add CodeQL lexer](https://github.com/pygments/pygments/pull/2819)
+-   Repo: quarkslab/bgraph
+    -   By [DarkaMaul](https://github.com/DarkaMaul)
+        -   [#8: Archive project](https://github.com/quarkslab/bgraph/pull/8)
+
+### Packaging ecosystem/supply chain
+
+-   Repo: Homebrew/.github
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#247: actionlint: bump upload-sarif to v3.28.5](https://github.com/Homebrew/.github/pull/247)
+        -   [#253: ci: switch to SSH signing](https://github.com/Homebrew/.github/pull/253)
+-   Repo: Homebrew/actions
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#645: setup-commit-signing: move to SSH signing](https://github.com/Homebrew/actions/pull/645)
+        -   [#646: setup-commit-signing: update README examples](https://github.com/Homebrew/actions/pull/646)
+        -   [#648: ci: switch to SSH signing](https://github.com/Homebrew/actions/pull/648)
+        -   [#654: setup-commit-signing: remove GPG signing support](https://github.com/Homebrew/actions/pull/654)
+        -   [#682: Revert “\*/README.md: note GitHub recommends pinning actions.”](https://github.com/Homebrew/actions/pull/682)
+-   Repo: Homebrew/brew
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#19230: ci: switch to SSH signing everywhere](https://github.com/Homebrew/brew/pull/19230)
+        -   [#19217: dev-cmd: add brew verify](https://github.com/Homebrew/brew/pull/19217)
+        -   [#19250: utils/pypi: warn when `pypi_info` fails due to missing sources](https://github.com/Homebrew/brew/pull/19250)
+-   Repo: Homebrew/brew-pip-audit
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#161: ci: ssh signing](https://github.com/Homebrew/brew-pip-audit/pull/161)
+        -   [#191: add pr\_title](https://github.com/Homebrew/brew-pip-audit/pull/191)
+-   Repo: Homebrew/brew.sh
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#1125: \_posts: add git signing post](https://github.com/Homebrew/brew.sh/pull/1125)
+-   Repo: Homebrew/homebrew-cask
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#200760: ci: switch to SSH based signing](https://github.com/Homebrew/homebrew-cask/pull/200760)
+-   Repo: Homebrew/homebrew-command-not-found
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#213: update-database: switch to SSH signing](https://github.com/Homebrew/homebrew-command-not-found/pull/213)
+-   Repo: PyO3/maturin
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#2429: ci: don’t enable sccache on tag refs](https://github.com/PyO3/maturin/pull/2429)
+-   Repo: conda/schemas
+    -   By [facutuesca](https://github.com/facutuesca)
+        -   [#76: Add schema for publish attestation predicate](https://github.com/conda/schemas/pull/76)
+-   Repo: ossf/wg-securing-software-repos
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#57: fix: replace job\_workflow\_ref with workflow\_ref](https://github.com/ossf/wg-securing-software-repos/pull/57)
+        -   [#58: chore: bump date in trusted-publishers-for-all-package-repositories.md](https://github.com/ossf/wg-securing-software-repos/pull/58)
+-   Repo: pypa/gh-action-pip-audit
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#54: ci: zizmor fixes, add zizmor workflow](https://github.com/pypa/gh-action-pip-audit/pull/54)
+        -   [#57: chore(ci): fix minor zizmor permissions findings](https://github.com/pypa/gh-action-pip-audit/pull/57)
+-   Repo: pypa/gh-action-pypi-publish
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#347: oidc-exchange: include environment in rendered claims](https://github.com/pypa/gh-action-pypi-publish/pull/347)
+        -   [#359: deps: bump pypi-attestations to 0.0.26](https://github.com/pypa/gh-action-pypi-publish/pull/359)
+-   Repo: pypa/packaging.python.org
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#1803: simple-repository-api: bump, explain api-version](https://github.com/pypa/packaging.python.org/pull/1803)
+        -   [#1808: simple-repository-api: clean up, add API history](https://github.com/pypa/packaging.python.org/pull/1808)
+        -   [#1810: simple-repository-api: clean up PEP 658/PEP 714 bits](https://github.com/pypa/packaging.python.org/pull/1810)
+        -   [#1859: guides: remove manual Sigstore steps from publishing guide](https://github.com/pypa/packaging.python.org/pull/1859)
+-   Repo: pypa/pip-audit
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#875: pyproject: drop setuptools from lint dependencies](https://github.com/pypa/pip-audit/pull/875)
+        -   [#878: Remove two groups of resource leaks](https://github.com/pypa/pip-audit/pull/878)
+        -   [#879: chore: prep 2.8.0](https://github.com/pypa/pip-audit/pull/879)
+        -   [#888: PEP 751 support](https://github.com/pypa/pip-audit/pull/888)
+        -   [#890: chore: prep 2.9.0](https://github.com/pypa/pip-audit/pull/890)
+        -   [#891: chore: metadata cleanup](https://github.com/pypa/pip-audit/pull/891)
+-   Repo: pypa/twine
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#1214: Update changelog for 6.1.0](https://github.com/pypa/twine/pull/1214)
+        -   [#1229: deps: bump keyring to >=21.2.0](https://github.com/pypa/twine/pull/1229)
+        -   [#1239: ci: apply fixes from zizmor](https://github.com/pypa/twine/pull/1239)
+        -   [#1240: bugfix: utils: catch configparser.Error](https://github.com/pypa/twine/pull/1240)
+-   Repo: pypi/pypi-attestations
+    -   By [facutuesca](https://github.com/facutuesca)
+        -   [#82: Add `pypi-attestations verify pypi` CLI subcommand](https://github.com/pypi/pypi-attestations/pull/82)
+        -   [#83: chore: prep 0.0.21](https://github.com/pypi/pypi-attestations/pull/83)
+        -   [#86: cli: Support verifing `*.slsa.attestation` attestation files](https://github.com/pypi/pypi-attestations/pull/86)
+        -   [#87: cli: Support friendlier syntax for `verify pypi` command](https://github.com/pypi/pypi-attestations/pull/87)
+        -   [#98: Support local files in `verify pypi` subcommand](https://github.com/pypi/pypi-attestations/pull/98)
+        -   [#103: Simplify test assets and include them in package](https://github.com/pypi/pypi-attestations/pull/103)
+        -   [#104: Add API and CLI option for offline (no TUF refresh) verification](https://github.com/pypi/pypi-attestations/pull/104)
+        -   [#105: Add CLI subcommand to convert Sigstore bundles to attestations](https://github.com/pypi/pypi-attestations/pull/105)
+        -   [#119: Add pull request template](https://github.com/pypi/pypi-attestations/pull/119)
+        -   [#120: Update license fields in pyproject.toml](https://github.com/pypi/pypi-attestations/pull/120)
+        -   [#128: chore: prep v0.0.27](https://github.com/pypi/pypi-attestations/pull/128)
+        -   [#145: chore: prep v0.0.28](https://github.com/pypi/pypi-attestations/pull/145)
+        -   [#151: Fix lint and remove support for Python 3.9](https://github.com/pypi/pypi-attestations/pull/151)
+        -   [#150: Add cooldown to dependabot updates](https://github.com/pypi/pypi-attestations/pull/150)
+        -   [#152: Add zizmor to CI](https://github.com/pypi/pypi-attestations/pull/152)
+        -   [#153: Remove unneeded permissions from zizmor workflow](https://github.com/pypi/pypi-attestations/pull/153)
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#94: \_cli: `make reformat`](https://github.com/pypi/pypi-attestations/pull/94)
+        -   [#99: chore: prep v0.0.22](https://github.com/pypi/pypi-attestations/pull/99)
+        -   [#109: bugfix: impl: require at least one of the source ref/sha extensions](https://github.com/pypi/pypi-attestations/pull/109)
+        -   [#110: pypi\_attestations: bump version to 0.0.23](https://github.com/pypi/pypi-attestations/pull/110)
+        -   [#114: feat: add support for Google Cloud-based Trusted Publishers](https://github.com/pypi/pypi-attestations/pull/114)
+        -   [#115: chore: prep for release v0.0.24](https://github.com/pypi/pypi-attestations/pull/115)
+        -   [#118: chore: release: v0.0.25](https://github.com/pypi/pypi-attestations/pull/118)
+        -   [#122: chore(ci): uvx gha-update](https://github.com/pypi/pypi-attestations/pull/122)
+        -   [#124: fix: remove ultranormalization of distribution filenames](https://github.com/pypi/pypi-attestations/pull/124)
+        -   [#125: chore: prep for release v0.0.26](https://github.com/pypi/pypi-attestations/pull/125)
+        -   [#127: bugfix: compare distribution names by parsed forms](https://github.com/pypi/pypi-attestations/pull/127)
+-   Repo: pypi/warehouse
+    -   By [DarkaMaul](https://github.com/DarkaMaul)
+        -   [#17463: Fix typo in PEP625 email](https://github.com/pypi/warehouse/pull/17463)
+        -   [#17472: Add `published` column](https://github.com/pypi/warehouse/pull/17472)
+        -   [#17512: Use zizmor from PyPI](https://github.com/pypi/warehouse/pull/17512)
+        -   [#17513: Update workflows](https://github.com/pypi/warehouse/pull/17513)
+    -   By [facutuesca](https://github.com/facutuesca)
+        -   [#17391: docs: add details of how to verify provenance JSON files](https://github.com/pypi/warehouse/pull/17391)
+        -   [#17438: Add archived badges to project’s settings page](https://github.com/pypi/warehouse/pull/17438)
+        -   [#17484: Add blog post for archiving projects](https://github.com/pypi/warehouse/pull/17484)
+        -   [#17532: Simplify archive/unarchive UI buttons](https://github.com/pypi/warehouse/pull/17532)
+        -   [#17405: Improve error messages when a pending Trusted Publisher’s project name already exists](https://github.com/pypi/warehouse/pull/17405)
+        -   [#17576: Check for existing Trusted Publishers before constraining existing one](https://github.com/pypi/warehouse/pull/17576)
+        -   [#18168: Add workaround in dev docs for issue with OpenSearch image](https://github.com/pypi/warehouse/pull/18168)
+        -   [#18221: chore(deps): bump pypi-attestations from 0.0.26 to 0.0.27](https://github.com/pypi/warehouse/pull/18221)
+        -   [#18169: oidc: Refactor lookup strategies into single functions](https://github.com/pypi/warehouse/pull/18169)
+        -   [#18338: oidc: fix bug when matching GitLab environment claims](https://github.com/pypi/warehouse/pull/18338)
+        -   [#18884: Update URL for `pypi-attestations` repository](https://github.com/pypi/warehouse/pull/18884)
+        -   [#18888: Update `pypi-attestations` to `v0.0.28`](https://github.com/pypi/warehouse/pull/18888)
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#17453: history: render project archival enter/exit events](https://github.com/pypi/warehouse/pull/17453)
+        -   [#17498: integrity: refine Accept header handling](https://github.com/pypi/warehouse/pull/17498)
+        -   [#17470: metadata: initial PEP 753 bits](https://github.com/pypi/warehouse/pull/17470)
+        -   [#17514: docs/api: clean up Upload API docs slightly](https://github.com/pypi/warehouse/pull/17514)
+        -   [#17571: profile: add archived projects section](https://github.com/pypi/warehouse/pull/17571)
+        -   [#17716: docs: new and shiny storage limit docs](https://github.com/pypi/warehouse/pull/17716)
+        -   [#17913: requirements: bump pypi-attestations to 0.0.23](https://github.com/pypi/warehouse/pull/17913)
+        -   [#18113: chore(docs): add social links for Mastodon and Bluesky](https://github.com/pypi/warehouse/pull/18113)
+        -   [#18163: docs(dev): add meta docs on writing docs](https://github.com/pypi/warehouse/pull/18163)
+        -   [#18164: docs: link to PyPI user docs more](https://github.com/pypi/warehouse/pull/18164)
+-   Repo: python/peps
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#4356: Infra: Make PEP abstract extration more robust](https://github.com/python/peps/pull/4356)
+        -   [#4432: PEP 792: Project status markers in the simple index](https://github.com/python/peps/pull/4432)
+        -   [#4455: PEP 792: add Discussions-To link](https://github.com/python/peps/pull/4455)
+        -   [#4457: PEP 792: clarify index API changes](https://github.com/python/peps/pull/4457)
+        -   [#4463: PEP 792: additional review feedback](https://github.com/python/peps/pull/4463)
+-   Repo: sigstore/architecture-docs
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#42: specs: add algorithm-registry.md](https://github.com/sigstore/architecture-docs/pull/42)
+        -   [#44: client-spec: reflow, fix more links](https://github.com/sigstore/architecture-docs/pull/44)
+        -   [#46: PGI spec: fix Rekor/Fulcio spec links](https://github.com/sigstore/architecture-docs/pull/46)
+-   Repo: sigstore/community
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#623: Enforce branches up to date to avoid merging errors](https://github.com/sigstore/community/pull/623)
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#582: sigstore: add myself to architecture-doc-team](https://github.com/sigstore/community/pull/582)
+-   Repo: sigstore/cosign
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#4111: cmd/cosign/cli: fix typo in ignoreTLogMessage](https://github.com/sigstore/cosign/pull/4111)
+        -   [#4050: Remove SHA256 assumption in sign-blob/verify-blob](https://github.com/sigstore/cosign/pull/4050)
+-   Repo: sigstore/fulcio
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#1938: Allow configurable client signing algorithms](https://github.com/sigstore/fulcio/pull/1938)
+        -   [#1959: Proof of Possession agility](https://github.com/sigstore/fulcio/pull/1959)
+-   Repo: sigstore/gh-action-sigstore-python
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#160: ci: cleanup, fix zizmor findings](https://github.com/sigstore/gh-action-sigstore-python/pull/160)
+        -   [#161: README: add a notice about whether this action is needed](https://github.com/sigstore/gh-action-sigstore-python/pull/161)
+        -   [#165: chore: hash-pin everything](https://github.com/sigstore/gh-action-sigstore-python/pull/165)
+        -   [#183: chore: prep 3.0.1](https://github.com/sigstore/gh-action-sigstore-python/pull/183)
+-   Repo: sigstore/protobuf-specs
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#572: protos/PublicKeyDetails: add compatibility algorithms using SHA256](https://github.com/sigstore/protobuf-specs/pull/572)
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#467: use Pydantic dataclasses for Python bindings](https://github.com/sigstore/protobuf-specs/pull/467)
+        -   [#468: pyproject: prep 0.3.5](https://github.com/sigstore/protobuf-specs/pull/468)
+        -   [#595: docs: rm algorithm-registry.md](https://github.com/sigstore/protobuf-specs/pull/595)
+-   Repo: sigstore/rekor
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#2429: pkg/api: better logs when algorithm registry rejects a key](https://github.com/sigstore/rekor/pull/2429)
+-   Repo: sigstore/rekor-monitor
+    -   By [facutuesca](https://github.com/facutuesca)
+        -   [#685: Fix Makefile and README](https://github.com/sigstore/rekor-monitor/pull/685)
+        -   [#689: Make CLI args for configuration path/string mutually exclusive](https://github.com/sigstore/rekor-monitor/pull/689)
+        -   [#688: Add support for CT log entries with Precertificates](https://github.com/sigstore/rekor-monitor/pull/688)
+        -   [#695: Fetch public keys using TUF](https://github.com/sigstore/rekor-monitor/pull/695)
+        -   [#705: Initial support for Rekor v2](https://github.com/sigstore/rekor-monitor/pull/705)
+        -   [#729: Handle sharding of Rekor v2 log while monitor runs](https://github.com/sigstore/rekor-monitor/pull/729)
+        -   [#752: Use `int64` for index types](https://github.com/sigstore/rekor-monitor/pull/752)
+        -   [#751: Add identity monitoring for Rekor v2](https://github.com/sigstore/rekor-monitor/pull/751)
+        -   [#827: Add cooldown to dependabot updates](https://github.com/sigstore/rekor-monitor/pull/827)
+        -   [#828: Update codeql-action](https://github.com/sigstore/rekor-monitor/pull/828)
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#717: ci: wrap inputs.config in ct\_reusable\_monitoring](https://github.com/sigstore/rekor-monitor/pull/717)
+        -   [#718: doc: correct usage of ct log monitoring workflow](https://github.com/sigstore/rekor-monitor/pull/718)
+        -   [#724: pkg/rekor: handle signals inside long op GetEntriesByIndexRange](https://github.com/sigstore/rekor-monitor/pull/724)
+        -   [#723: Deduplicate ct/rekor monitoring reusable workflows](https://github.com/sigstore/rekor-monitor/pull/723)
+        -   [#725: Refactor IdentitySearch logic between ct and rekor](https://github.com/sigstore/rekor-monitor/pull/725)
+        -   [#726: Deduplicate ct and rekor monitors](https://github.com/sigstore/rekor-monitor/pull/726)
+        -   [#727: Fix once behaviour](https://github.com/sigstore/rekor-monitor/pull/727)
+        -   [#730: cmd/rekor\_monitor: accept custom TUF](https://github.com/sigstore/rekor-monitor/pull/730)
+        -   [#736: pkg/notifications: make Notifications more customazible](https://github.com/sigstore/rekor-monitor/pull/736)
+        -   [#739: Add a few tests for the main monitor loop](https://github.com/sigstore/rekor-monitor/pull/739)
+        -   [#742: internal/cmd/common\_test: fix TestMonitorLoop\_BasicExecution](https://github.com/sigstore/rekor-monitor/pull/742)
+        -   [#741: Add config validation](https://github.com/sigstore/rekor-monitor/pull/741)
+        -   [#743: Fix monitor loop behaviour when using once without a prev checkpoint](https://github.com/sigstore/rekor-monitor/pull/743)
+        -   [#738: Report failed entries](https://github.com/sigstore/rekor-monitor/pull/738)
+        -   [#745: internal/cmd: fix common tests after merging](https://github.com/sigstore/rekor-monitor/pull/745)
+        -   [#740: Split the consistency check and the checkpoint writing](https://github.com/sigstore/rekor-monitor/pull/740)
+        -   [#746: cmd: fix WriteCheckpointFn when no previous checkpoint](https://github.com/sigstore/rekor-monitor/pull/746)
+        -   [#748: Small refactoring](https://github.com/sigstore/rekor-monitor/pull/748)
+        -   [#749: internal/cmd: Use interface instead of callbacks](https://github.com/sigstore/rekor-monitor/pull/749)
+        -   [#750: internal/cmd: remove unused MonitorLoopParams struct](https://github.com/sigstore/rekor-monitor/pull/750)
+        -   [#763: pkg/util/file: write only one checkpoint](https://github.com/sigstore/rekor-monitor/pull/763)
+        -   [#764: Add trusted CAs for filtering matched identities](https://github.com/sigstore/rekor-monitor/pull/764)
+        -   [#771: Fix bug with missing entries when regex were used](https://github.com/sigstore/rekor-monitor/pull/771)
+        -   [#773: pkg/identity: simplify CreateMonitoredIdentities function](https://github.com/sigstore/rekor-monitor/pull/773)
+        -   [#770: Check Certificate chain in CTLogs](https://github.com/sigstore/rekor-monitor/pull/770)
+        -   [#777: Refactor IdentitySearch args](https://github.com/sigstore/rekor-monitor/pull/777)
+        -   [#776: ci: add release workflow](https://github.com/sigstore/rekor-monitor/pull/776)
+        -   [#778: Parsable output](https://github.com/sigstore/rekor-monitor/pull/778)
+        -   [#786: Improve README by explaining config file](https://github.com/sigstore/rekor-monitor/pull/786)
+-   Repo: sigstore/rekor-tiles
+    -   By [facutuesca](https://github.com/facutuesca)
+        -   [#479: Make `verifier` pkg public](https://github.com/sigstore/rekor-tiles/pull/479)
+-   Repo: sigstore/sigstore
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#1981: pkg/signature: fix RSA PSS 3072 key size in algorithm registry](https://github.com/sigstore/sigstore/pull/1981)
+        -   [#2001: pkg/signature: expose Algorithm Details information](https://github.com/sigstore/sigstore/pull/2001)
+        -   [#2014: Implement default signing algorithms based on the key type](https://github.com/sigstore/sigstore/pull/2014)
+        -   [#2037: pkg/signature: add P384/P521 compatibility algo to algorithm registry](https://github.com/sigstore/sigstore/pull/2037)
+-   Repo: sigstore/sigstore-conformance
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#176: handle different certificate fields correctly](https://github.com/sigstore/sigstore-conformance/pull/176)
+        -   [#199: action: bump cpython-release-tracker](https://github.com/sigstore/sigstore-conformance/pull/199)
+        -   [#200: README: prep for v0.0.17 release](https://github.com/sigstore/sigstore-conformance/pull/200)
+-   Repo: sigstore/sigstore-go
+    -   By [facutuesca](https://github.com/facutuesca)
+        -   [#506: Update GetSigningConfig to use `signing_config.v0.2.json`](https://github.com/sigstore/sigstore-go/pull/506)
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#433: pkg/root: fix typo in nolint annotation](https://github.com/sigstore/sigstore-go/pull/433)
+        -   [#424: Use default Verifier for the public key contained in a certificate (closes #74)](https://github.com/sigstore/sigstore-go/pull/424)
+-   Repo: sigstore/sigstore-python
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#1283: ci: fix offline tests on ubuntu-latest](https://github.com/sigstore/sigstore-python/pull/1283)
+        -   [#1293: ci: remove dependabot + gomod, always fetch latest](https://github.com/sigstore/sigstore-python/pull/1293)
+        -   [#1310: docs: clarify Verifier APIs](https://github.com/sigstore/sigstore-python/pull/1310)
+        -   [#1450: chore(deps): bump rfc3161-client to >= 1.0.3](https://github.com/sigstore/sigstore-python/pull/1450)
+        -   [#1451: Backport #1450 to 3.6.x](https://github.com/sigstore/sigstore-python/pull/1451)
+        -   [#1452: chore: prep 3.6.4](https://github.com/sigstore/sigstore-python/pull/1452)
+        -   [#1453: chore: forward port changelog from 3.6.4](https://github.com/sigstore/sigstore-python/pull/1453)
+-   Repo: sigstore/sigstore-rekor-types
+    -   By [dguido](https://github.com/dguido)
+        -   [#219: Upgrade to Python 3.9 and update to Rekor v1.4.0](https://github.com/sigstore/sigstore-rekor-types/pull/219)
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#169: chore(ci): pin everywhere, drop perms](https://github.com/sigstore/sigstore-rekor-types/pull/169)
+-   Repo: synacktiv/DepFuzzer
+    -   By [thomas-chauchefoin-tob](https://github.com/thomas-chauchefoin-tob)
+        -   [#11: Switch boolean args to flags](https://github.com/synacktiv/DepFuzzer/pull/11)
+        -   [#12: Use MX records to validate email domains](https://github.com/synacktiv/DepFuzzer/pull/12)
+        -   [#13: Fix empty author\_email handling for PyPI](https://github.com/synacktiv/DepFuzzer/pull/13)
+        -   [#15: Detect disposable providers in maintainer emails](https://github.com/synacktiv/DepFuzzer/pull/15)
+-   Repo: wolfv/ceps
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#5: add cep for sigstore](https://github.com/wolfv/ceps/pull/5)
+        -   [#6: sigstore-cep: rework Discussion and Future Work sections](https://github.com/wolfv/ceps/pull/6)
+        -   [#7: Sigstore CEP: address additional feedback](https://github.com/wolfv/ceps/pull/7)
+
+### Others
+
+-   Repo: AzureAD/microsoft-authentication-extensions-for-python
+    -   By [DarkaMaul](https://github.com/DarkaMaul)
+        -   [#144: Add missing import in token\_cache\_sample](https://github.com/AzureAD/microsoft-authentication-extensions-for-python/pull/144)
+-   Repo: SchemaStore/schemastore
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#4635: github-workflow: workflow\_call.secrets.\*.required is not required](https://github.com/SchemaStore/schemastore/pull/4635)
+        -   [#4637: github-workflow: trigger types can be an array or a scalar string](https://github.com/SchemaStore/schemastore/pull/4637)
+-   Repo: google/gvisor
+    -   By [ret2libc](https://github.com/ret2libc)
+        -   [#12325: usertrap: disable syscall patching when ptraced](https://github.com/google/gvisor/pull/12325)
+-   Repo: oli-obk/cargo\_metadata
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#295: Update `cargo-util-schemas` to version 0.8.1](https://github.com/oli-obk/cargo_metadata/pull/295)
+        -   [#305: Proposed `-Zbuild-dir` fix](https://github.com/oli-obk/cargo_metadata/pull/305)
+        -   [#304: Add newtype wrapper](https://github.com/oli-obk/cargo_metadata/pull/304)
+        -   [#307: Bump version](https://github.com/oli-obk/cargo_metadata/pull/307)
+-   Repo: ossf/alpha-omega
+    -   By [woodruffw](https://github.com/woodruffw)
+        -   [#454: PyPI: record 2024-12](https://github.com/ossf/alpha-omega/pull/454)
+        -   [#468: engagements: add PyCA](https://github.com/ossf/alpha-omega/pull/468)
+        -   [#467: pypi: add January 2025 update (#2025)](https://github.com/ossf/alpha-omega/pull/467)
+        -   [#478: engagements: update PyPI and PyCA for February 2025](https://github.com/ossf/alpha-omega/pull/478)
+        -   [#487: PyPI, PyCA: March 2025 updates](https://github.com/ossf/alpha-omega/pull/487)
+        -   [#499: PyPI, PyCA: April 2025 updates](https://github.com/ossf/alpha-omega/pull/499)
+-   Repo: rustsec/advisory-db
+    -   By [DarkaMaul](https://github.com/DarkaMaul)
+        -   [#2169: Protobuf DoS](https://github.com/rustsec/advisory-db/pull/2169)
+    -   By [smoelius](https://github.com/smoelius)
+        -   [#2289: Withdraw RUSTSEC-2022-0044](https://github.com/rustsec/advisory-db/pull/2289)

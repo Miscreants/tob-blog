@@ -1,0 +1,8 @@
+{
+  "name": "tob-blog-import-posts",
+  "private": true,
+  "type": "module",
+  "description": "One-off importer: blog.trailofbits.com (Hugo HTML) -> src/content/posts. Kept apart from the site's dependencies.",
+  "scripts": { "import": "node import.mjs" },
+  "dependencies": { "cheerio": "^1.0.0", "turndown": "^7.2.0", "turndown-plugin-gfm": "^1.0.2" }
+}
