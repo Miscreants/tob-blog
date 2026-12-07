@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import SearchBox from "./SearchBox.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 import TobLogo from "./TobLogo.astro";
 import { topLinks } from "../data/site";
@@ -7,22 +8,25 @@ import { topLinks } from "../data/site";
 interface Props {
   /** The shell's tree column is narrower at xl when a right rail shows. */
   rail?: boolean;
+  /** Prefills the search field (the results page). */
+  query?: string;
   class?: string;
 }
-const { rail = false, class: className } = Astro.props;
+const { rail = false, query, class: className } = Astro.props;
 
 // The 56px top bar. From lg it shares BlogShell's columns (keep the two
-// templates in sync): the brand sits over the directory, and the search box
-// starts on the content's left edge, in line with the page title. Below lg it
-// is one row: brand, theme switch, search, then the Directory button (opens
-// the tree drawer, owned by DirectoryTree); below md the links fold away and
-// search becomes a 40px icon button. The theme switch stays at every width;
-// under 360px the "/ blog" label folds away so it still fits.
+// templates in sync): the brand sits over the directory, and the search
+// field starts on the content's left edge, in line with the page title.
+// Below lg it is one row: brand, search, links, theme, then the Directory
+// button (opens the tree drawer, owned by DirectoryTree). Below md it is the
+// board's mobile bar: brand, then 40px search and Directory buttons; the
+// links and the theme switch leave (the switch moves to the drawer header).
+// Under 360px the "/ blog" label folds away so it still fits.
 ---
 
 <header
   class:list={[
-    "bg-canvas border-stroke h-topbar sticky top-0 z-40 flex items-center gap-1.5 border-b px-4 sm:gap-4 md:gap-6 md:px-6",
+    "bg-canvas border-stroke h-topbar sticky top-0 z-40 flex items-center gap-2 border-b px-4 sm:gap-4 md:gap-6 md:px-6",
     "lg:grid lg:grid-cols-[clamp(15rem,22vw,var(--spacing-tree))_minmax(0,1fr)] lg:gap-0 lg:px-0",
     rail && "xl:grid-cols-[clamp(15rem,20vw,var(--spacing-tree))_minmax(0,1fr)]",
     className,
@@ -45,32 +49,14 @@ const { rail = false, class: className } = Astro.props;
       <span class="text-mono-lg text-fg-subtle max-[22.49rem]:hidden" aria-hidden="true">/</span>
       <span class="text-mono-lg text-fg-muted max-[22.49rem]:sr-only">blog</span>
     </a>
-
-    <div class="min-w-0 flex-1 max-sm:hidden lg:hidden" aria-hidden="true"></div>
   </div>
 
   <div class="flex min-w-0 items-center gap-6 max-lg:contents lg:pr-6 lg:pl-8">
-    <button
-      type="button"
-      data-search-open
-      aria-haspopup="dialog"
-      aria-keyshortcuts="Meta+K Control+K /"
-      class="sm:bg-panel border-stroke-strong text-fg-subtle hover:border-fg-subtle flex h-10 min-w-0 shrink items-center gap-2.5 border transition-colors max-sm:order-1 max-sm:size-10 max-sm:shrink-0 max-sm:justify-center max-sm:text-fg-muted sm:h-11 sm:w-[26rem] sm:pr-2.5 sm:pl-3.5 lg:w-[32rem] xl:w-[41rem]"
-    >
-      <Icon name="lucide:search" class="size-4 shrink-0 sm:hidden" aria-hidden="true" />
-      <span class="text-body-sm max-sm:sr-only flex-1 truncate text-left leading-5">Search posts, topics and authors</span>
-      <kbd class="border-stroke-strong text-fg-muted max-sm:hidden inline-flex h-6 shrink-0 items-center border px-1.5 font-mono text-[0.75rem]" data-search-kbd>⌘K</kbd>
-    </button>
-    <!-- Ctrl K off Apple platforms; runs inline so the label never flashes. -->
-    <script is:inline>
-      if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
-        document.querySelectorAll("[data-search-kbd]").forEach((k) => (k.textContent = "Ctrl K"));
-      }
-    </script>
+    <SearchBox query={query} />
 
-    <div class="min-w-0 flex-1" aria-hidden="true"></div>
+    <div class="min-w-0 flex-1 md:max-lg:hidden" aria-hidden="true"></div>
 
-    <nav aria-label="Blog" class="max-md:hidden">
+    <nav aria-label="Blog" class="max-md:hidden md:max-lg:ml-auto">
       <ul class="flex items-center gap-6">
         {
           topLinks.map((l) => (
@@ -89,6 +75,19 @@ const { rail = false, class: className } = Astro.props;
       </ul>
     </nav>
 
-    <ThemeSwitch class="shrink-0" />
+    <ThemeSwitch class="shrink-0 max-md:hidden" />
   </div>
 </header>
+
+<script>
+  // Subscribe (#subscribe) scrolls to the page's form and puts the caret in it.
+  document.addEventListener("click", (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href="#subscribe"]');
+    const email = document.querySelector<HTMLInputElement>("#subscribe [data-subscribe-email]");
+    if (!link || !email) return;
+    e.preventDefault();
+    document.getElementById("subscribe")!.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    email.focus({ preventScroll: true });
+    history.replaceState(null, "", "#subscribe");
+  });
+</script>

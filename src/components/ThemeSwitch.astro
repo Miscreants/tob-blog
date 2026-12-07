@@ -2,32 +2,36 @@
 import { Icon } from "astro-icon/components";
 
 interface Props {
+  /** group: dark / light segmented control (top bar, md+). toggle: one
+   *  square sun / moon switch (directory drawer header, below md). */
+  variant?: "group" | "toggle";
   class?: string;
 }
-const { class: className } = Astro.props;
+const { variant = "group", class: className } = Astro.props;
 
-// Theme switch for the top bar. Layout's inline script picks the first-paint
-// theme; this only flips and persists it.
-//   md+: dark / light segmented group; aria-pressed marks the live theme.
-//   below md: one square sun / moon switch at the 40px button height, as on
+// Theme switch. Layout's inline script picks the first-paint theme; this
+// only flips and persists it.
+//   group: aria-pressed marks the live theme.
+//   toggle: the square sun / moon switch at the 40px button height, as on
 //   trailofbits.com's mobile top bar. A tap anywhere flips it; the active
 //   half (filled, red icon) follows [data-theme] through the dark/brand
-//   variants. Framed like the 40px icon buttons beside it, each half square.
+//   variants (sun on in light, moon in dark; brand mirrors dark). Framed like
+//   the 40px icon buttons beside it, each half square.
 const options = ["dark", "light"] as const;
 const half = "grid size-[2.375rem] place-items-center transition-colors";
 const on = "bg-panel-muted text-intent";
 const off = "text-fg-subtle group-hover/switch:text-fg";
 ---
 
+{variant === "toggle" && (
 <button
   type="button"
   role="switch"
   aria-checked="false"
   aria-label="Dark theme"
   data-theme-toggle
-  class:list={["group/switch border-stroke-strong hover:border-fg-subtle flex h-10 border transition-colors md:hidden", className]}
+  class:list={["group/switch border-stroke-strong hover:border-fg-subtle flex h-10 border transition-colors", className]}
 >
-  <!-- Sun is on in light, moon in dark (brand mirrors dark). -->
   <span aria-hidden="true" class:list={[half, on, "dark:bg-transparent dark:text-fg-subtle brand:bg-transparent brand:text-fg-subtle"]}>
     <Icon name="lucide:sun" class="size-4" />
   </span>
@@ -35,12 +39,14 @@ const off = "text-fg-subtle group-hover/switch:text-fg";
     <Icon name="lucide:moon" class="size-4" />
   </span>
 </button>
+)}
 
+{variant === "group" && (
 <div
   role="group"
   aria-label="Color theme"
   data-theme-switch
-  class:list={["border-stroke-strong flex border p-0.5 max-md:hidden", className]}
+  class:list={["border-stroke-strong flex border p-0.5", className]}
 >
   {
     options.map((value) => (
@@ -59,6 +65,7 @@ const off = "text-fg-subtle group-hover/switch:text-fg";
     ))
   }
 </div>
+)}
 
 <script>
   const root = document.documentElement;

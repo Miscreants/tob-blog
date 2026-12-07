@@ -1,0 +1,14 @@
+---
+import BlogShell from "../layouts/BlogShell.astro";
+import SearchResults from "../components/SearchResults.astro";
+import SubscribeForm from "../components/SubscribeForm.astro";
+import { site } from "../data/site";
+
+// ~/blog/search — the full results page behind the top-bar dropdown's "See
+// all results". Filled in the browser from ?q=; not indexed.
+---
+
+<BlogShell title={`Search — ${site.name}`} description="Search every post, folder and author on the Trail of Bits Blog." noindex>
+  <SearchResults />
+  <SubscribeForm id="subscribe" />
+</BlogShell>

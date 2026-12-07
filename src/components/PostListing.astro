@@ -1,7 +1,8 @@
 ---
 import { PAGE_SIZE, type PostSummary } from "../lib/blog";
-import { cellClass, columnClass, defaultDir, pad, pageWindow, pagerClass, pathParts, sortKeys, statusText, type SortKey } from "../lib/listing";
+import { cellClass, columnClass, defaultDir, loadMoreClass, pathParts, rowClass, rowLinkClass, sortKeys, statusText, type SortKey } from "../lib/listing";
 import PostRow from "./PostRow.astro";
+import Button from "./Button.astro";
 
 export interface DirRow {
   /** "../" for the parent, otherwise the subfolder name ("fuzzing/"). */
@@ -13,13 +14,20 @@ export interface DirRow {
   date?: string;
 }
 
+export interface EmptyFolder {
+  /** Lowercase topic for the copy and the search button ("mutation testing"). */
+  topic: string;
+  back: { href: string; label: string };
+}
+
 interface Props {
   posts: PostSummary[];
   /** Folder rows above the posts on a folder page (parent + subfolders). */
   dirs?: DirRow[];
-  /** Current folder path, for relative locations and the client's scope. */
+  /** Current folder path, for the client's scope. */
   path?: string;
-  /** Author whose posts these are (author pages), for the client's scope. */
+  /** Author whose posts these are (author pages): scope, and the AUTHOR
+   *  column becomes WITH. */
   author?: string;
   /** Publication year (archive pages), for the client's scope. */
   year?: number;
@@ -27,22 +35,25 @@ interface Props {
   totalPages: number;
   /** Posts in this listing across every page. */
   total: number;
+  /** A folder with nothing filed in it: shown instead of the status line. */
+  empty?: EmptyFolder;
+  /** Static lists (the 404's latest posts): no sorting, no Load more. */
+  static?: boolean;
   class?: string;
 }
-const { posts, dirs = [], path, author, year, page, totalPages, total, class: className } = Astro.props;
+const { posts, dirs = [], path, author, year, page, totalPages, total, empty, static: isStatic = false, class: className } = Astro.props;
 
 // The file listing: a sortable NAME / PUBLISHED / AUTHOR / LOCATION table, a
-// status line and numbered pages. A real <table>; narrow containers drop
+// status line and Load more. A real <table>; narrow containers drop
 // LOCATION, then AUTHOR, then fold rows into cards.
 //
-// The server renders the default view (newest first, page n) so it works
-// without JS. Sorting and paging past it run on the client against
-// /listing.json, cover the whole folder, and live in the query string
-// (?sort=title&order=desc&page=2).
+// The server renders the default view (newest first, page n), and Load more
+// is a link to /page/<n+1>/, so it all works without JS. With JS, sorting and
+// Load more run against /listing.json and cover the whole folder; the state
+// lives in the query string (?sort=title&order=desc&page=2, where page is
+// how many pages are showing). Subfolder rows follow the date sort.
 //
 // Rows: a click anywhere opens the post; ↑ / ↓ on a title move between rows.
-// With the "hover preview" home option, pausing on a row (or focusing it)
-// shows the peek: the post's sections and reading time.
 
 // Page 1 of this listing; further server pages hang off it as page/<n>/.
 const base = Astro.url.pathname.replace(/page\/\d+\/?$/, "");
@@ -50,13 +61,14 @@ const routeHref = (n: number) => (n <= 1 ? base : `${base}page/${n}/`);
 const subfolders = dirs.filter((d) => d.name !== "../").length;
 const { base: cell, td, meta } = cellClass;
 const th = `${cell} text-label text-fg-subtle py-3 text-left font-normal`;
-const labels: Record<SortKey, string> = { title: "Name", date: "Published", author: "Author", location: "Location" };
+const labels: Record<SortKey, string> = { title: "Name", date: "Published", author: author ? "With" : "Author", location: "Location" };
+const from = (page - 1) * PAGE_SIZE + 1;
 ---
 
 <section
   id="posts"
   aria-label="Posts"
-  data-listing
+  data-listing={isStatic ? undefined : ""}
   data-base={base}
   data-path={path}
   data-author={author}
@@ -73,16 +85,23 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
         {
           sortKeys.map((key) => (
             <th scope="col" data-sort-th={key} aria-sort={key === "date" ? "descending" : undefined} class:list={[th, columnClass[key]]}>
-              <button
-                type="button"
-                data-sort-key={key}
-                class:list={["group/sort hover:text-fg inline-flex items-center gap-1 uppercase transition-colors", key === "date" && "text-fg"]}
-              >
-                {labels[key]}
-                <span data-sort-glyph aria-hidden="true" class:list={[key !== "date" && "opacity-0 group-hover/sort:opacity-100"]}>
-                  {defaultDir(key) === "desc" ? "↓" : "↑"}
+              {isStatic ? (
+                <span class:list={["uppercase", key === "date" && "text-fg"]}>
+                  {labels[key]}
+                  {key === "date" && <span aria-hidden="true"> ↓</span>}
                 </span>
-              </button>
+              ) : (
+                <button
+                  type="button"
+                  data-sort-key={key}
+                  class:list={["group/sort hover:text-fg inline-flex items-center gap-1 uppercase transition-colors", key === "date" && "text-fg"]}
+                >
+                  {labels[key]}
+                  <span data-sort-glyph aria-hidden="true" class:list={[key !== "date" && "opacity-0 group-hover/sort:opacity-100"]}>
+                    {defaultDir(key) === "desc" ? "↓" : "↑"}
+                  </span>
+                </button>
+              )}
             </th>
           ))
         }
@@ -91,20 +110,21 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
     <tbody data-listing-body class="border-stroke @max-lg:border-t">
       {
         dirs.map((d) => (
-          <tr class="group/dir border-stroke hover:bg-panel has-[a:focus-visible]:bg-panel relative border-b transition-colors" data-dir>
+          <tr class={rowClass} data-dir={d.name === "../" ? "parent" : "sub"} data-name={d.name} data-date={d.date ?? ""}>
             <td class={td}>
-              {/* The name link stretches over the whole row, so any part of it opens the folder. */}
-              <a
-                href={d.href}
-                class="text-row-title text-fg after:outline-stroke-strong block truncate outline-none after:absolute after:inset-0 focus-visible:after:outline focus-visible:after:-outline-offset-1"
-              >
+              {d.name !== "../" && (
+                <p class="text-mono-sm text-fg-subtle mb-2.5 @lg:hidden">
+                  {d.date ?? "–"}
+                </p>
+              )}
+              <a href={d.href} data-row-link class:list={["text-row-title truncate", rowLinkClass]}>
                 {d.name}
                 {d.name === "../" && <span class="sr-only"> (parent folder)</span>}
               </a>
-              <p class="text-body-md @lg:text-lede text-fg-muted mt-2.5 text-pretty">{d.description}</p>
+              <p class="text-body-md @lg:text-lede text-fg-muted mt-2.5 text-pretty @lg:truncate">{d.description}</p>
             </td>
             <td class:list={[meta, "text-fg-subtle @max-lg:hidden"]}>
-              {d.date ? <time datetime={d.date}>{d.date}</time> : d.name !== "../" && <span aria-hidden="true">–</span>}
+              {d.date ? <time datetime={d.date}>{d.date}</time> : d.name !== "../" && <span aria-label="No posts">–</span>}
             </td>
             <td class:list={[meta, columnClass.author]} />
             <td class:list={[meta, columnClass.location, "text-fg-muted"]}>
@@ -115,8 +135,8 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
           </tr>
         ))
       }
-      {posts.map((p) => <PostRow post={p} />)}
-      <tr data-listing-empty hidden={posts.length > 0 || dirs.length > 0}>
+      {posts.map((p) => <PostRow post={p} author={author} />)}
+      <tr data-listing-empty hidden={posts.length > 0 || dirs.length > 0 || Boolean(empty)}>
         <td colspan="4" class="px-5 py-10 md:px-8">
           <p class="text-mono-md text-fg-subtle">No posts here yet.</p>
         </td>
@@ -125,87 +145,41 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
   </table>
   <template data-row-template><PostRow /></template>
 
-  <nav aria-label="Pages" class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 md:px-8">
-    <p class="text-mono-sm md:text-mono-md text-fg-subtle py-[0.5625rem]" data-listing-summary>
-      {statusText({ folders: subfolders, total, page, perPage: PAGE_SIZE })}
-    </p>
-    <div class="ml-auto flex flex-wrap items-center gap-1" data-pager>
-      {
-        totalPages > 1 && (
-          <>
-            {page > 1 ? (
-              <a href={routeHref(page - 1)} rel="prev" class={pagerClass.link}>
-                <span aria-hidden="true">← </span>prev
-              </a>
-            ) : (
-              <span class={pagerClass.disabled} aria-disabled="true">
-                <span aria-hidden="true">← </span>prev
-              </span>
-            )}
-            {pageWindow(page, totalPages).map((n) =>
-              n === null ? (
-                <span class={pagerClass.gap} aria-hidden="true">
-                  …
-                </span>
-              ) : (
-                <a
-                  href={routeHref(n)}
-                  aria-current={n === page ? "page" : undefined}
-                  aria-label={`Page ${n}`}
-                  class={n === page ? pagerClass.current : pagerClass.link}
-                >
-                  {pad(n)}
-                </a>
-              ),
-            )}
-            {page < totalPages ? (
-              <a href={routeHref(page + 1)} rel="next" class={pagerClass.link}>
-                next<span aria-hidden="true"> →</span>
-              </a>
-            ) : (
-              <span class={pagerClass.disabled} aria-disabled="true">
-                next<span aria-hidden="true"> →</span>
-              </span>
-            )}
-          </>
-        )
-      }
-    </div>
-  </nav>
+  {
+    empty ? (
+      <div class="flex flex-col items-start gap-4 px-5 pt-12 pb-16 md:px-8">
+        <p class="text-mono-md text-fg-subtle">total 0</p>
+        <h2 class="h3 text-fg">Nothing is filed in this folder yet.</h2>
+        <p class="text-body-md @lg:text-lede text-fg-muted max-w-[38rem] text-pretty">
+          Posts about {empty.topic} may live in other folders. Search to find them, or head back up a level.
+        </p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <Button href={`/search/?q=${encodeURIComponent(empty.topic)}`} label={`Search “${empty.topic}”`} withArrow={false} />
+          <Button href={empty.back.href} label={`Back to ${empty.back.label}`} variant="secondary" withArrow={false} />
+        </div>
+      </div>
+    ) : (
+      !isStatic && (
+        <nav aria-label="More posts" class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 md:px-8">
+          <p class="text-mono-sm md:text-mono-md text-fg-subtle py-2" data-listing-summary>
+            {statusText({ folders: page === 1 ? subfolders : 0, total, shown: page * PAGE_SIZE, from })}
+          </p>
+          <a href={routeHref(page + 1)} data-load-more hidden={page >= totalPages} class:list={[loadMoreClass, "ml-auto"]}>
+            Load more
+          </a>
+        </nav>
+      )
+    )
+  }
   <p class="sr-only" role="status" data-listing-status></p>
-
-  <!-- The hover peek ("hover preview" home option). Decorative for assistive
-       tech: the same headings are the article's own outline. -->
-  <div
-    data-peek-pop
-    aria-hidden="true"
-    class="bg-panel border-stroke-strong shadow-popover pointer-events-none absolute z-20 hidden w-[22.5rem] max-w-[calc(100%-2rem)] flex-col gap-3.5 border px-5 py-[1.125rem] data-open:flex"
-  >
-    <p class="text-label text-fg-subtle font-medium tracking-[0.045rem]" data-peek-label>In this post</p>
-    <ul class="text-body-sm text-fg flex flex-col gap-2" data-peek-sections></ul>
-    <div class="bg-stroke h-px w-full" data-peek-rule></div>
-    <p class="text-mono-md text-fg-subtle leading-[1.125rem] whitespace-pre-wrap" data-peek-note></p>
-  </div>
 </section>
 
 <script>
-  import type { PostPeek, PostSummary } from "../lib/blog";
-  import {
-    defaultDir,
-    defaultState,
-    pad,
-    pageWindow,
-    pagerClass,
-    pathParts,
-    peekNote,
-    sortKeys,
-    sortLabels,
-    statusText,
-    type ListingState,
-    type SortKey,
-  } from "../lib/listing";
+  import type { PostSummary } from "../lib/blog";
+  import { columnClass, defaultDir, defaultState, skeletonRow, sortKeys, sortLabels, statusText, type ListingState, type SortKey } from "../lib/listing";
+  import { fillRow } from "../lib/rows";
 
-  // Fetched once per page view, on the first non-default state.
+  // Fetched once per page view, on the first sort or Load more.
   let index: Promise<PostSummary[]> | undefined;
   const loadIndex = () =>
     (index ??= fetch("/listing.json").then((r) => {
@@ -216,6 +190,7 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
   const within = (loc: string, folder: string) => loc === folder || loc.startsWith(`${folder}/`);
   const value = (p: PostSummary, key: SortKey) =>
     key === "title" ? p.title : key === "author" ? (p.authors[0] ?? "") : key === "location" ? p.location : p.date;
+  const compare = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: "base", numeric: true });
 
   document.querySelectorAll<HTMLElement>("[data-listing]").forEach((listing) => {
     if (listing.dataset.ready) return;
@@ -229,15 +204,18 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
     const routePage = Number(ds.page) || 1;
     const perPage = Number(ds.perPage) || 20;
     const subfolders = Number(ds.subfolders) || 0;
+    // Rows before this one belong to earlier /page/<n>/ routes.
+    const start = (routePage - 1) * perPage;
 
     const body = listing.querySelector<HTMLElement>("[data-listing-body]")!;
     const empty = listing.querySelector<HTMLElement>("[data-listing-empty]")!;
     const template = listing.querySelector<HTMLTemplateElement>("[data-row-template]")!;
-    const summary = listing.querySelector<HTMLElement>("[data-listing-summary]")!;
-    const pager = listing.querySelector<HTMLElement>("[data-pager]")!;
+    const summary = listing.querySelector<HTMLElement>("[data-listing-summary]");
+    const more = listing.querySelector<HTMLAnchorElement>("[data-load-more]");
     const status = listing.querySelector<HTMLElement>("[data-listing-status]")!;
     const caption = listing.querySelector<HTMLElement>("[data-caption]")!;
     const rows = () => [...body.querySelectorAll<HTMLTableRowElement>("[data-row]")];
+    const metaColumns = [columnClass.date, columnClass.author, columnClass.location];
 
     // ---- URL state ----
     const parse = (): ListingState => {
@@ -250,7 +228,6 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
         page: Math.max(1, Number(q.get("page")) || 1),
       };
     };
-    // Other parameters (the review switch's ?home=) ride along untouched.
     const query = (s: ListingState) => {
       const q = new URLSearchParams(location.search);
       ["sort", "order", "page"].forEach((k) => q.delete(k));
@@ -265,6 +242,7 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
     // /page/<n>/ routes are always the default view; page 1 may carry a query.
     const initial = parse();
     let state: ListingState = routePage > 1 ? defaultState(routePage) : initial;
+    let shownTotal = Number.POSITIVE_INFINITY;
 
     // ---- Controls ----
     const syncControls = (s: ListingState) => {
@@ -282,81 +260,27 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
       caption.textContent = `Posts${path ? ` in /${path}` : ""}, sorted by ${sortLabels[s.key]}, ${order}`;
     };
 
-    // ---- Rendering ----
-    const field = (row: HTMLElement, name: string) => row.querySelector<HTMLElement>(`[data-field="${name}"]`)!;
-    const makeRow = (p: PostSummary) => {
-      const row = template.content.firstElementChild!.cloneNode(true) as HTMLTableRowElement;
-      row.dataset.peek = JSON.stringify(p.peek);
-      const title = field(row, "title") as HTMLAnchorElement;
-      title.href = p.href;
-      title.textContent = p.title;
-      field(row, "description").textContent = p.description;
-      field(row, "location").replaceChildren(
-        ...pathParts(p.location).flatMap((part, i) => [
-          ...(i > 0 ? [document.createElement("wbr")] : []),
-          Object.assign(document.createElement("span"), { className: "whitespace-nowrap", textContent: part }),
-        ]),
-      );
-      field(row, "location-inline").textContent = p.location;
-      field(row, "authors").replaceChildren(
-        ...p.authors.map((a) => Object.assign(document.createElement("li"), { className: "truncate", textContent: a })),
-      );
-      field(row, "authors-inline").textContent = p.authors.join(", ");
-      for (const name of ["date", "date-inline"]) {
-        const time = field(row, name);
-        time.setAttribute("datetime", p.date);
-        time.textContent = p.date;
-      }
-      return row;
-    };
-
-    const pagerLink = (n: number, s: ListingState, label: string, extra: Record<string, string> = {}) => {
-      const a = Object.assign(document.createElement("a"), { href: `${base}${query({ ...s, page: n })}`, className: pagerClass.link });
-      a.dataset.page = String(n);
-      Object.entries(extra).forEach(([k, v]) => a.setAttribute(k, v));
-      a.innerHTML = label;
-      return a;
-    };
-    const renderPager = (s: ListingState, total: number) => {
-      const out: HTMLElement[] = [];
-      const disabled = (html: string) => {
-        const span = Object.assign(document.createElement("span"), { className: pagerClass.disabled, innerHTML: html });
-        span.setAttribute("aria-disabled", "true");
-        return span;
-      };
-      const prev = '<span aria-hidden="true">← </span>prev';
-      const next = 'next<span aria-hidden="true"> →</span>';
-      if (total > 1) {
-        out.push(s.page > 1 ? pagerLink(s.page - 1, s, prev, { rel: "prev" }) : disabled(prev));
-        for (const n of pageWindow(s.page, total)) {
-          if (n === null) {
-            const gap = Object.assign(document.createElement("span"), { className: pagerClass.gap, textContent: "…" });
-            gap.setAttribute("aria-hidden", "true");
-            out.push(gap);
-          } else {
-            const a = pagerLink(n, s, pad(n), { "aria-label": `Page ${n}` });
-            if (n === s.page) {
-              a.setAttribute("aria-current", "page");
-              a.className = pagerClass.current;
-            }
-            out.push(a);
-          }
+    // Subfolders follow the date sort (empty ones last) and the name sort;
+    // other columns leave them newest first. The parent row stays on top.
+    const sortDirs = (s: ListingState) => {
+      const subs = [...body.querySelectorAll<HTMLElement>('[data-dir="sub"]')];
+      if (!subs.length) return;
+      const byDate = (a: HTMLElement, b: HTMLElement) => (b.dataset.date ?? "").localeCompare(a.dataset.date ?? "");
+      subs.sort((a, b) => {
+        if (s.key === "title") return (s.dir === "asc" ? 1 : -1) * compare(a.dataset.name!, b.dataset.name!);
+        if (s.key === "date" && s.dir === "asc") {
+          if (!a.dataset.date || !b.dataset.date) return byDate(a, b);
+          return -byDate(a, b);
         }
-        out.push(s.page < total ? pagerLink(s.page + 1, s, next, { rel: "next" }) : disabled(next));
-      }
-      pager.replaceChildren(...out);
+        return byDate(a, b);
+      });
+      const parent = body.querySelector('[data-dir="parent"]');
+      const anchor = parent ? parent.nextSibling : body.firstChild;
+      subs.forEach((r) => body.insertBefore(r, anchor));
     };
 
-    const render = async (s: ListingState, { push = false, focusPager = false } = {}) => {
-      syncControls(s);
-      let all: PostSummary[];
-      try {
-        all = await loadIndex();
-      } catch {
-        // No index: fall back to the server's page as rendered.
-        return;
-      }
-      const matching = all.filter((p) =>
+    const matchingFor = (all: PostSummary[], s: ListingState) => {
+      const out = all.filter((p) =>
         author
           ? p.authors.includes(author)
           : year
@@ -366,58 +290,88 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
               : true,
       );
       const sign = s.dir === "asc" ? 1 : -1;
-      matching.sort(
-        (a, b) =>
-          sign * value(a, s.key).localeCompare(value(b, s.key), undefined, { sensitivity: "base", numeric: true }) ||
-          b.date.localeCompare(a.date),
-      );
-      const totalPages = Math.max(1, Math.ceil(matching.length / perPage));
-      s = { ...s, page: Math.min(s.page, totalPages) };
-      state = s;
+      return out.sort((a, b) => sign * compare(value(a, s.key), value(b, s.key)) || b.date.localeCompare(a.date));
+    };
 
-      hidePeek();
-      rows().forEach((r) => r.remove());
-      const slice = matching.slice((s.page - 1) * perPage, s.page * perPage);
-      slice.forEach((p) => body.insertBefore(makeRow(p), empty));
-      const showDirs = s.page === 1;
-      body.querySelectorAll<HTMLElement>("[data-dir]").forEach((r) => (r.hidden = !showDirs));
-      empty.hidden = slice.length > 0 || (showDirs && !!body.querySelector("[data-dir]"));
-
-      const text = statusText({ folders: showDirs ? subfolders : 0, total: matching.length, page: s.page, perPage });
-      summary.textContent = text;
-      status.textContent = `${text}, page ${s.page} of ${totalPages}`;
-      renderPager(s, totalPages);
-
-      if (push) history.pushState(null, "", `${base}${query(s)}`);
-      if (focusPager) {
-        pager.querySelector<HTMLElement>('[aria-current="page"]')?.focus({ preventScroll: true });
-        if (listing.getBoundingClientRect().top < 0) listing.scrollIntoView();
+    const setStatus = (s: ListingState, total: number) => {
+      const shown = Math.min(total, s.page * perPage);
+      const text = statusText({ folders: start === 0 ? subfolders : 0, total, shown, from: start + 1 });
+      if (summary) summary.textContent = text;
+      status.textContent = text;
+      shownTotal = total;
+      if (more) {
+        more.hidden = shown >= total;
+        more.href = routePage > 1 ? `${base}page/${s.page + 1}/` : `${base}${query({ ...s, page: s.page + 1 })}`;
       }
     };
 
-    // A new state from a control. On a /page/<n>/ route the folder rows
-    // aren't in the DOM, so restart from page 1 of the listing instead.
-    const change = (next: ListingState, opts: { focusPager?: boolean } = {}) => {
-      if (routePage > 1) {
-        location.assign(`${base}${query(next)}#posts`);
+    /** Redraws the listing for a sort (from page 1 of the folder). */
+    const render = async (s: ListingState, { push = false } = {}) => {
+      syncControls(s);
+      sortDirs(s);
+      let all: PostSummary[];
+      try {
+        all = await loadIndex();
+      } catch {
+        return; // No index: the server's page stays as rendered.
+      }
+      const matching = matchingFor(all, s);
+      const pages = Math.max(1, Math.ceil(matching.length / perPage));
+      s = { ...s, page: Math.min(s.page, pages) };
+      state = s;
+      rows().forEach((r) => r.remove());
+      matching.slice(start, s.page * perPage).forEach((p) => body.insertBefore(fillRow(template, p, { author }), empty));
+      empty.hidden = matching.length > 0 || !!body.querySelector("[data-dir]") || !summary;
+      setStatus(s, matching.length);
+      if (push) history.pushState(null, "", `${base}${query(s)}`);
+    };
+
+    /** Appends the next page under the rows already showing. */
+    const loadMore = async () => {
+      if (!more || more.getAttribute("aria-disabled") === "true") return;
+      const next = { ...state, page: state.page + 1 };
+      const skeletons = [skeletonRow(metaColumns), skeletonRow(metaColumns)];
+      skeletons.forEach((r) => body.insertBefore(r, empty));
+      more.setAttribute("aria-disabled", "true");
+      more.textContent = "Loading…";
+      body.setAttribute("aria-busy", "true");
+      let all: PostSummary[] | undefined;
+      try {
+        all = await loadIndex();
+      } catch {}
+      skeletons.forEach((r) => r.remove());
+      more.removeAttribute("aria-disabled");
+      more.textContent = "Load more";
+      body.removeAttribute("aria-busy");
+      if (!all) {
+        location.assign(more.href); // No index: fall back to the next server page.
         return;
       }
-      render(next, { push: true, ...opts });
+      const matching = matchingFor(all, next);
+      const added = matching.slice(state.page * perPage, next.page * perPage).map((p) => fillRow(template, p, { author }));
+      added.forEach((r) => body.insertBefore(r, empty));
+      state = next;
+      setStatus(next, matching.length);
+      if (routePage === 1) history.replaceState(null, "", `${base}${query(next)}`);
+      // Keyboard users carry on from the first new row.
+      added[0]?.querySelector<HTMLElement>("[data-row-link]")?.focus({ preventScroll: true });
     };
 
+    // A sort from the column heads. On a /page/<n>/ route the folder rows
+    // aren't in the DOM, so restart from page 1 of the listing instead.
     listing.querySelectorAll<HTMLButtonElement>("[data-sort-key]").forEach((btn) =>
       btn.addEventListener("click", () => {
         const key = btn.dataset.sortKey as SortKey;
         const dir = key === state.key ? (state.dir === "asc" ? "desc" : "asc") : defaultDir(key);
-        change({ key, dir, page: 1 });
+        const next = { key, dir, page: 1 };
+        if (routePage > 1) location.assign(`${base}${query(next)}#posts`);
+        else render(next, { push: true });
       }),
     );
-    // Only client-rendered page links carry data-page; the server's go to real routes.
-    pager.addEventListener("click", (e) => {
-      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-page]");
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    more?.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
-      change({ ...state, page: Number(a.dataset.page) }, { focusPager: true });
+      if (state.page * perPage < shownTotal) loadMore();
     });
     window.addEventListener("popstate", () => {
       if (routePage === 1) render(parse());
@@ -427,78 +381,13 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
     // ---- Keyboard: ↑ / ↓ between rows ----
     body.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-      const row = (e.target as HTMLElement).closest<HTMLTableRowElement>("[data-row]");
-      if (!row) return;
-      const list = rows();
+      const row = (e.target as HTMLElement).closest<HTMLTableRowElement>("[data-row], [data-dir]");
+      if (!row || !(e.target as HTMLElement).matches("[data-row-link]")) return;
+      const list = [...body.querySelectorAll<HTMLTableRowElement>("[data-row], [data-dir]")].filter((r) => !r.hidden);
       const next = list[list.indexOf(row) + (e.key === "ArrowDown" ? 1 : -1)];
       if (!next) return;
       e.preventDefault();
       next.querySelector<HTMLElement>("[data-row-link]")?.focus();
     });
-
-    // ---- Peek (home option B) ----
-    // Shown after a pause on a row, or at once when a row takes keyboard
-    // focus; pointer devices at the table layout only. It hangs off the
-    // row's bottom edge, under the PUBLISHED column, and flips above the row
-    // when it would run past the viewport.
-    const pop = listing.querySelector<HTMLElement>("[data-peek-pop]")!;
-    const popSections = pop.querySelector<HTMLElement>("[data-peek-sections]")!;
-    const popNote = pop.querySelector<HTMLElement>("[data-peek-note]")!;
-    const canPeek = matchMedia("(hover: hover) and (min-width: 64rem)");
-    const PEEK_DELAY = 350;
-    let peekTimer = 0;
-    let peekRow: HTMLTableRowElement | null = null;
-
-    function hidePeek() {
-      clearTimeout(peekTimer);
-      peekRow = null;
-      pop.removeAttribute("data-open");
-    }
-    const showPeek = (row: HTMLTableRowElement) => {
-      let peek: PostPeek;
-      try {
-        peek = JSON.parse(row.dataset.peek ?? "");
-      } catch {
-        return;
-      }
-      popSections.replaceChildren(...peek.sections.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
-      const bare = peek.sections.length === 0;
-      for (const name of ["label", "sections", "rule"]) pop.querySelector<HTMLElement>(`[data-peek-${name}]`)!.hidden = bare;
-      popNote.textContent = peekNote(peek);
-      pop.setAttribute("data-open", "");
-
-      const box = listing.getBoundingClientRect();
-      const r = row.getBoundingClientRect();
-      const date = row.querySelector<HTMLElement>('[data-field="date"]')!.getBoundingClientRect();
-      const left = Math.min(date.left - box.left - 8, box.width - pop.offsetWidth - 16);
-      const below = r.bottom - 14;
-      const top = below + pop.offsetHeight > innerHeight - 8 ? r.top + 14 - pop.offsetHeight : below;
-      pop.style.left = `${Math.max(16, left)}px`;
-      pop.style.top = `${top - box.top}px`;
-    };
-    const wantsPeek = () => document.documentElement.dataset.home === "b" && canPeek.matches;
-
-    body.addEventListener("mouseover", (e) => {
-      const row = (e.target as HTMLElement).closest<HTMLTableRowElement>("[data-row]");
-      if (row === peekRow) return;
-      hidePeek();
-      if (!row || !wantsPeek()) return;
-      peekRow = row;
-      peekTimer = window.setTimeout(() => showPeek(row), PEEK_DELAY);
-    });
-    body.addEventListener("mouseleave", hidePeek);
-    body.addEventListener("focusin", (e) => {
-      const link = (e.target as HTMLElement).closest<HTMLElement>("[data-row-link]");
-      const row = link?.closest<HTMLTableRowElement>("[data-row]");
-      hidePeek();
-      if (!link || !row || !link.matches(":focus-visible") || !wantsPeek()) return;
-      peekRow = row;
-      showPeek(row);
-    });
-    body.addEventListener("focusout", hidePeek);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") hidePeek();
-    });
-    addEventListener("scroll", () => pop.hasAttribute("data-open") && hidePeek(), { passive: true });
   });
 </script>

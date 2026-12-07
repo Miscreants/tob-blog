@@ -10,8 +10,13 @@ interface Props {
 const { post, class: className } = Astro.props;
 const { title, description, type, location, alsoIn, authors, date } = post.data;
 
-// Article head: file-path breadcrumb, Lecturis title, standfirst, and the
-// TYPE / AUTHOR / PUBLISHED / LOCATION / ALSO IN strip between two rules.
+// Article head: file-path breadcrumb (it already says where the post lives,
+// so there's no LOCATION field), Lecturis title, standfirst, and the TYPE /
+// AUTHOR / PUBLISHED / ALSO IN strip between two rules. Every value sits in
+// a 24px box so the chip, names, date and path chips share one line.
+const field = "flex flex-col gap-2";
+const label = "text-label text-fg-subtle";
+const value = "flex min-h-6 items-center";
 ---
 
 <header class:list={["flex flex-col", className]}>
@@ -20,40 +25,25 @@ const { title, description, type, location, alsoIn, authors, date } = post.data;
   <p class="text-body-xl text-fg-muted mt-4 text-pretty">{description}</p>
 
   <dl class="border-stroke mt-7 flex flex-wrap gap-x-8 gap-y-4 border-y py-4 md:mt-10">
-    <div class="flex flex-col gap-1.5">
-      <dt class="text-label text-fg-subtle">Type</dt>
-      <dd><span class="type-chip" data-type={type}>{type}</span></dd>
+    <div class={field}>
+      <dt class={label}>Type</dt>
+      <dd class={value}><span class="type-chip" data-type={type}>{type}</span></dd>
     </div>
-    <div class="flex flex-col gap-1.5">
-      <dt class="text-label text-fg-subtle">{authors.length > 1 ? "Authors" : "Author"}</dt>
-      <dd class="text-mono-md text-fg">
-        {
-          authors.map((a, i) => (
-            <>
-              {i > 0 && ", "}
-              <a href={authorHref(a)} class="hover:text-intent">
-                {a}
-              </a>
-            </>
-          ))
-        }
+    <div class={field}>
+      <dt class={label}>{authors.length > 1 ? "Authors" : "Author"}</dt>
+      <dd class:list={[value, "text-mono-md text-fg flex-wrap"]}>
+        {authors.map((a, i) => <span class="whitespace-nowrap"><a href={authorHref(a)} class="hover:text-intent transition-colors">{a}</a>{i < authors.length - 1 && <span class="mr-[1ch]">,</span>}</span>)}
       </dd>
     </div>
-    <div class="flex flex-col gap-1.5">
-      <dt class="text-label text-fg-subtle">Published</dt>
-      <dd class="text-mono-md text-fg"><time datetime={isoDate(date)}>{isoDate(date)}</time></dd>
-    </div>
-    <div class="flex flex-col gap-1.5">
-      <dt class="text-label text-fg-subtle">Location</dt>
-      <dd class="text-mono-md text-fg">
-        <a href={`/${location}/`} class="hover:text-intent">~/blog/{location}</a>
-      </dd>
+    <div class={field}>
+      <dt class={label}>Published</dt>
+      <dd class:list={[value, "text-mono-md text-fg"]}><time datetime={isoDate(date)}>{isoDate(date)}</time></dd>
     </div>
     {
       alsoIn.length > 0 && (
-        <div class="flex flex-col gap-1.5">
-          <dt class="text-label text-fg-subtle">Also in</dt>
-          <dd>
+        <div class:list={[field, "max-md:basis-full"]}>
+          <dt class={label}>Also in</dt>
+          <dd class={value}>
             <ul class="flex flex-wrap gap-1.5">
               {alsoIn.map((p) => (
                 <li>

@@ -4,6 +4,7 @@ import { folders, folderHref, lineage } from "../lib/blog";
 import { Icon } from "astro-icon/components";
 import DirectoryTreeBranch, { type TreeRow } from "./DirectoryTreeBranch.astro";
 import InfoPanel from "./InfoPanel.astro";
+import ThemeSwitch from "./ThemeSwitch.astro";
 
 interface Props {
   /** Selected folder path; omit for the blog root. */
@@ -23,9 +24,11 @@ const { current, currentIsPage = true, counts, total, class: className } = Astro
 // open (as on the board), the rest shut. Each folder's or group's fork
 // toggles it, and "expand all" / "collapse all" set every one at once, so
 // fully collapsed shows just the groups. Below lg the same tree is a drawer
-// with a folder filter, and Info (about, subscribe, social, archives) follows
-// the tree at the end of its scroll. Guide lines are computed here, one 16px cell per depth,
-// following the Tree/Guide component in Figma:
+// with a folder filter and (below md, out of the top bar) the theme switch in
+// its header; Info (about, subscribe, social, archives) follows the tree at
+// the end of its scroll. Index groups and authors@ carry no counts.
+// Guide lines are computed here, one 16px cell per depth, following the
+// Tree/Guide component in Figma:
 //   rail  — an ancestor still has children further down
 //   tee   — branch into this row; elbow for the last child
 //   fork  — expanded node turning down into its children
@@ -38,7 +41,11 @@ type Node = {
   label: string;
   kind: "root" | "group" | "folder";
   path?: string;
+  /** Pages in the tree that aren't folders (authors@). */
+  href?: string;
   index?: boolean;
+  /** Index groups carry no counts (an index isn't a pile of posts). */
+  counted: boolean;
   children: Node[];
 };
 
@@ -50,6 +57,7 @@ const folderNode = (path: string, index: boolean): Node => {
     kind: "folder",
     path,
     index: index && f.depth === 0,
+    counted: !index,
     children: f.children.map((c) => folderNode(c, index)),
   };
 };
@@ -58,18 +66,24 @@ const root: Node = {
   key: "~",
   label: "~/blog",
   kind: "root",
+  counted: false,
   children: directory.map((g) => ({
     key: `group:${g.label}`,
     label: g.label,
     kind: "group" as const,
-    children: g.folders.map((f) => folderNode(f.slug, g.kind === "index")),
+    counted: false,
+    children: [
+      ...g.folders.map((f) => folderNode(f.slug, g.kind === "index")),
+      ...(g.links ?? []).map((l) => ({ key: l.slug, label: l.slug, kind: "folder" as const, href: l.href, index: true, counted: false, children: [] })),
+    ],
   })),
 };
 
 // Keys from the root down to the selected node.
-const selectedKeys = current
-  ? ["~", `group:${directory.find((g) => g.folders.some((f) => f.slug === current.split("/")[0]))?.label}`, ...lineage(current).map((f) => f.path)]
-  : ["~"];
+const top = current?.split("/")[0];
+const group = directory.find((g) => g.folders.some((f) => f.slug === top) || g.links?.some((l) => l.slug === top));
+const isLink = Boolean(group?.links?.some((l) => l.slug === current));
+const selectedKeys = current ? ["~", `group:${group?.label}`, ...(isLink ? [current] : lineage(current).map((f) => f.path))] : ["~"];
 const onPath = (n: Node) => selectedKeys.includes(n.key);
 const isSelected = (n: Node) => n.key === selectedKeys[selectedKeys.length - 1];
 // Root is always open; groups start open, folders open along the selected path.
@@ -117,8 +131,8 @@ const buildRow = (n: Node, ancestors: Node[]): TreeRow => {
     key: n.key,
     label: n.label,
     kind: n.kind,
-    href: n.kind === "root" ? folderHref() : n.path ? folderHref(n.path) : undefined,
-    count: n.path ? counts[n.path] : undefined,
+    href: n.kind === "root" ? folderHref() : (n.href ?? (n.path ? folderHref(n.path) : undefined)),
+    count: n.path && n.counted ? counts[n.path] : undefined,
     index: n.index,
     selected: isSelected(n),
     onPath: onPath(n),
@@ -156,10 +170,11 @@ const tree = buildRow(root, []);
       >
         collapse all
       </button>
+      <ThemeSwitch variant="toggle" class="ml-auto md:hidden" />
       <button
         type="button"
         data-tree-close
-        class="border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle ml-auto grid size-10 place-items-center border transition-colors lg:hidden"
+        class="border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle grid size-10 place-items-center border transition-colors max-md:ml-2 md:ml-auto lg:hidden"
       >
         <Icon name="lucide:x" class="size-4" aria-hidden="true" />
         <span class="sr-only">Close directory</span>

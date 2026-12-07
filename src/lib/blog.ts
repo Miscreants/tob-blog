@@ -8,6 +8,7 @@
 
 import { getCollection, type CollectionEntry } from "astro:content";
 import { directory, type Folder, type FolderGroup } from "../data/directory";
+import { authorHref, authorSlug } from "./listing";
 
 export type Post = CollectionEntry<"posts">;
 
@@ -113,16 +114,7 @@ export const pageHref = (path: string | undefined, page: number) =>
 /** The board's file-style name for a post: "<slug>.<type>". */
 export const fileName = (p: Post) => `${p.id}.${p.data.type}`;
 
-export const authorSlug = (name: string) =>
-  name
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/ł/g, "l")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-export const authorHref = (name: string) => `/authors/${authorSlug(name)}/`;
+export { authorSlug, authorHref };
 
 export const initials = (name: string) =>
   name
@@ -140,15 +132,6 @@ export function paginate<T>(items: T[], page: number) {
   return { items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), page, total };
 }
 
-/** What the hover peek shows for a post: its section headings, a reading
- *  time, and what the body carries besides prose. */
-export interface PostPeek {
-  sections: string[];
-  minutes: number;
-  /** "tables and code samples"; empty for a prose-only post. */
-  contains: string;
-}
-
 /** The serializable shape a listing row needs. */
 export interface PostSummary {
   id: string;
@@ -160,7 +143,6 @@ export interface PostSummary {
   alsoIn: string[];
   authors: string[];
   date: string;
-  peek: PostPeek;
 }
 
 /** Up to `limit` posts sharing folders with `post`: an exact shared folder
@@ -185,29 +167,6 @@ export function relatedPosts(post: Post, all: Post[], limit = 3): Post[] {
     .map((r) => r.c);
 }
 
-const WORDS_PER_MINUTE = 230;
-
-/** Read from the Markdown source, so it costs no render: h2 headings outside
- *  code fences, words at 230 a minute, and the kinds of block in the body. */
-export function peekOf(p: Post): PostPeek {
-  const body = p.body ?? "";
-  const prose = body.replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, "");
-  const sections = [...prose.matchAll(/^##[ \t]+(.+?)[ \t]*#*$/gm)].map((m) =>
-    m[1]
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-      .replace(/[*_`]/g, "")
-      .trim(),
-  );
-  const kinds = [
-    /^\|?[ \t]*:?-{3,}:?[ \t]*\|/m.test(prose) && "tables",
-    /^(```|~~~)/m.test(body) && "code samples",
-    /!\[[^\]]*\]\(|<img\b|<figure\b/.test(prose) && "figures",
-  ].filter(Boolean) as string[];
-  const contains = kinds.length > 1 ? `${kinds.slice(0, -1).join(", ")} and ${kinds[kinds.length - 1]}` : (kinds[0] ?? "");
-  const words = prose.split(/\s+/).filter(Boolean).length;
-  return { sections, minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)), contains };
-}
-
 /** A post's row summary. */
 export const summarize = (p: Post): PostSummary => ({
   id: p.id,
@@ -219,5 +178,27 @@ export const summarize = (p: Post): PostSummary => ({
   alsoIn: p.data.alsoIn,
   authors: p.data.authors,
   date: isoDate(p.data.date),
-  peek: peekOf(p),
 });
+
+/** One row of the Authors page. */
+export interface AuthorSummary {
+  name: string;
+  href: string;
+  count: number;
+  latest: { title: string; href: string; date: string };
+}
+
+/** Everyone with a post, most recent post first; co-authors of the same
+ *  post keep its byline order (the sort is stable). */
+export function authorIndex(posts: Post[]): AuthorSummary[] {
+  const map = new Map<string, AuthorSummary>();
+  // posts arrive newest first, so the first sighting is the latest post.
+  for (const p of posts) {
+    for (const name of p.data.authors) {
+      const a = map.get(name);
+      if (a) a.count++;
+      else map.set(name, { name, href: authorHref(name), count: 1, latest: { title: p.data.title, href: postHref(p), date: isoDate(p.data.date) } });
+    }
+  }
+  return [...map.values()].sort((a, b) => b.latest.date.localeCompare(a.latest.date));
+}

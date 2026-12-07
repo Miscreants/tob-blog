@@ -1,5 +1,5 @@
 ---
-import { folderHref } from "../lib/blog";
+import { folderHref, folders } from "../lib/blog";
 
 interface Props {
   /** Folder path without the leading slash, e.g. "languages/go". */
@@ -9,7 +9,9 @@ interface Props {
 const { path, class: className } = Astro.props;
 
 // A folder reference as a square mono chip ("languages/go"), linking to the
-// folder. Used for cross-listings on cards, the preview and the article meta.
+// folder. Used for the article's ALSO IN. Index folders carry the tree's @
+// ("languages/go@").
+const index = folders.get(path)?.kind === "index";
 ---
 
 <a
@@ -19,5 +21,5 @@ const { path, class: className } = Astro.props;
     className,
   ]}
 >
-  {path}
+  {path}{index && <span aria-hidden="true">@</span>}
 </a>

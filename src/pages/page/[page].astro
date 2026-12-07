@@ -16,6 +16,6 @@ const posts = await getPosts();
 const { items, total } = paginate(posts, page);
 ---
 
-<BlogShell title={`${site.name} — page ${page}`} description={site.description} listing>
+<BlogShell title={`${site.name} — page ${page}`} description={site.description}>
   <ListingView title="The Trail of Bits Blog" posts={items.map(summarize)} page={page} totalPages={total} total={posts.length} />
 </BlogShell>

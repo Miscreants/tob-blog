@@ -6,14 +6,47 @@ const { class: className } = Astro.props;
 
 // Wraps a rendered post body in the board's prose rhythm (prose-blog in
 // global.css) and wires the copy buttons rehype-code-frame puts on each code
-// block.
+// block, and the h2/h3 self-links rehype-heading-links adds: a click or tap
+// moves to the section, copies its URL and shows "Link copied" beside the
+// heading (announced through the status line).
 ---
 
 <div data-article-body class:list={["prose-blog", className]}>
   <slot />
 </div>
+<p class="sr-only" role="status" data-heading-status></p>
 
 <script>
+  const status = document.querySelector<HTMLElement>("[data-heading-status]");
+  document.querySelectorAll<HTMLAnchorElement>("[data-article-body] [data-heading-link]").forEach((link) => {
+    if (link.dataset.ready) return;
+    link.dataset.ready = "true";
+    link.addEventListener("click", async (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const heading = link.closest<HTMLElement>("h2, h3");
+      if (!heading) return;
+      e.preventDefault();
+      const url = new URL(`#${heading.id}`, location.href).href;
+      history.replaceState(null, "", `#${heading.id}`);
+      heading.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch {}
+      if (!copied) return;
+      document.querySelectorAll(".heading-copied").forEach((n) => n.remove());
+      const pill = Object.assign(document.createElement("span"), { className: "heading-copied", textContent: "Link copied" });
+      pill.setAttribute("aria-hidden", "true");
+      heading.append(pill);
+      if (status) status.textContent = "Link copied";
+      setTimeout(() => {
+        pill.remove();
+        if (status) status.textContent = "";
+      }, 2000);
+    });
+  });
+
   document.querySelectorAll<HTMLButtonElement>("[data-code-copy]").forEach((btn) => {
     if (btn.dataset.ready) return;
     btn.dataset.ready = "true";

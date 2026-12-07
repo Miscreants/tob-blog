@@ -1,26 +1,36 @@
 ---
 import { folderHref, lineage } from "../lib/blog";
 
+export interface Crumb {
+  label: string;
+  href: string;
+}
+
 interface Props {
   /** Folder path; omit for the blog root. */
   path?: string;
+  /** Segments for pages that aren't folders, after ~/blog
+   *  ([{ label: "/authors@", href: "/authors/" }, …]). Overrides `path`. */
+  trail?: Crumb[];
   /** Trailing file name on an article, e.g. "gosentry….release". */
   file?: string;
-  /** Dot-separated notes after the path ("index", "60 posts"). */
+  /** Dot-separated notes after the path ("21 posts", "2 subfolders"). */
   meta?: string[];
   class?: string;
 }
-const { path, file, meta = [], class: className } = Astro.props;
+const { path, trail, file, meta = [], class: className } = Astro.props;
 
 // The shell-style breadcrumb: "~/blog/fuzzing-testing/fuzzing", each segment
 // a link up the tree, then the file name or dot-separated notes. Whatever
 // names this page is fg: the folder on a folder page, the file on an
-// article, the first note on the root ("~/blog · index"); the rest is subtle.
-const rootLeaf = !path && !file && meta.length > 0;
+// article, the first note on the root; the rest is subtle. Below md the
+// notes drop to their own line as one unit, so "· 2 subfolders" never
+// wraps alone.
+const rootLeaf = !path && !trail && !file && meta.length > 0;
 const pathTone = file || rootLeaf ? "text-fg-subtle" : "text-fg";
-const segments = [
+const segments: Crumb[] = [
   { label: "~/blog", href: folderHref() },
-  ...(path ? lineage(path).map((f) => ({ label: `/${f.slug}`, href: folderHref(f.path) })) : []),
+  ...(trail ?? (path ? lineage(path).map((f) => ({ label: `/${f.slug}`, href: folderHref(f.path) })) : [])),
 ];
 ---
 
@@ -46,12 +56,16 @@ const segments = [
       )
     }
     {
-      meta.map((m, i) => (
-        <li class:list={["whitespace-nowrap", i === 0 && rootLeaf ? "text-fg" : "text-fg-subtle"]}>
-          <span class="text-fg-subtle mx-2.5" aria-hidden="true">·</span>
-          {m}
+      meta.length > 0 && (
+        <li class="flex whitespace-nowrap max-md:basis-full">
+          {meta.map((m, i) => (
+            <span class:list={[i === 0 && rootLeaf ? "text-fg" : "text-fg-subtle"]}>
+              <span class:list={["text-fg-subtle mx-2.5", i === 0 && !rootLeaf && "max-md:hidden", i === 0 && "max-md:ml-0"]} aria-hidden="true">·</span>
+              {m}
+            </span>
+          ))}
         </li>
-      ))
+      )
     }
   </ol>
 </nav>

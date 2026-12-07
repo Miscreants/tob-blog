@@ -23,7 +23,7 @@ const { items, total } = paginate(inYear, page);
 const count = `${inYear.length} post${inYear.length === 1 ? "" : "s"}`;
 ---
 
-<BlogShell title={`${year} — ${site.name}`} description={`Posts published in ${year} on ${site.name}.`} listing>
+<BlogShell title={`${year} — ${site.name}`} description={`Posts published in ${year} on ${site.name}.`}>
   <ListingView
     meta={["archive", count, ...(page > 1 ? [`page ${page}`] : [])]}
     title={String(year)}

@@ -20,6 +20,7 @@ import {
   type Post,
 } from "../lib/blog";
 import { site } from "../data/site";
+import { plural, rowBlurb } from "../lib/listing";
 import { articleSchema } from "../lib/schema";
 
 // One route for the whole tree, mirroring a filesystem:
@@ -74,26 +75,28 @@ if (props.view === "folder") {
     const first = postsIn(posts, path)[0];
     return first ? isoDate(new Date(sortKey(first))) : undefined;
   };
-  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const dirs =
     props.page === 1
       ? [
           {
             name: "../",
             href: folderHref(parent?.path),
-            description: `Back to ~/blog${parent ? `/${parent.path}` : ""}`,
+            description: `Back to ${parent ? `${parent.path}/` : "~/blog"}`,
             location: parent ? parent.path : "~/blog",
           },
-          ...node.children.map((c) => {
-            const child = folders.get(c)!;
-            return {
-              name: `${child.slug}/`,
-              href: folderHref(c),
-              description: [plural(counts[c], "post"), child.blurb].filter(Boolean).join(" · "),
-              location: c,
-              date: latest(c),
-            };
-          }),
+          // Subfolders follow the listing's date sort: newest post first, empty last.
+          ...node.children
+            .map((c) => {
+              const child = folders.get(c)!;
+              return {
+                name: `${child.slug}/`,
+                href: folderHref(c),
+                description: [plural(counts[c], "post"), child.blurb && rowBlurb(child.blurb)].filter(Boolean).join(" · "),
+                location: c,
+                date: latest(c),
+              };
+            })
+            .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")),
         ]
       : [];
   const sub = node.children.length;
@@ -111,6 +114,13 @@ if (props.view === "folder") {
     page: props.page,
     totalPages: total,
     total: inFolder.length,
+    // Nothing filed here yet: search for the topic, or go up a level.
+    empty: inFolder.length
+      ? undefined
+      : {
+          topic: node.title.toLowerCase(),
+          back: { href: folderHref(parent?.path), label: parent ? `${parent.path}/` : "~/blog" },
+        },
   };
 }
 
@@ -139,7 +149,6 @@ const schema =
       title={`${listing.folderTitle} — ${site.name}`}
       description={listing.blurb ?? site.description}
       folder={listing.folderPath}
-      listing
     >
       <ListingView {...listing} />
     </BlogShell>

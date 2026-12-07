@@ -1,0 +1,153 @@
+---
+import { PAGE_SIZE, type AuthorSummary } from "../lib/blog";
+import { cellClass, loadMoreClass, plural, rowClass, rowLinkClass, statusText } from "../lib/listing";
+
+interface Props {
+  authors: AuthorSummary[];
+  class?: string;
+}
+const { authors, class: className } = Astro.props;
+
+// ~/blog/authors@ — everyone who has written for the blog: NAME (with their
+// latest post), LATEST POST, POSTS. Small enough to render whole: rows past
+// the first page start hidden and Load more reveals the next 20 (a
+// <noscript> rule shows them all without JS). Sorting reorders the rows in
+// place; the board's default is the latest post, newest first.
+const { base: cell, td, meta } = cellClass;
+const th = `${cell} text-label text-fg-subtle py-3 text-left font-normal`;
+const columns = [
+  { key: "name", label: "Name", width: "", dir: "asc" },
+  { key: "latest", label: "Latest post", width: "w-[7.75rem]", dir: "desc" },
+  { key: "posts", label: "Posts", width: "w-[10rem] @max-3xl:w-[7rem]", dir: "desc" },
+] as const;
+---
+
+<section id="authors" aria-label="Authors" data-authors data-per-page={PAGE_SIZE} class:list={["relative", className]}>
+  <noscript><style>[data-author-row][hidden] { display: table-row !important; } [data-authors] nav { display: none; }</style></noscript>
+  <table class="w-full table-fixed border-collapse">
+    <caption class="sr-only" data-caption>Authors, sorted by latest post, newest first</caption>
+    <thead class="@max-lg:hidden">
+      <tr class="border-stroke border-y">
+        {
+          columns.map((c) => (
+            <th scope="col" data-sort-th={c.key} aria-sort={c.key === "latest" ? "descending" : undefined} class:list={[th, c.width]}>
+              <button
+                type="button"
+                data-sort-key={c.key}
+                data-default-dir={c.dir}
+                class:list={["group/sort hover:text-fg inline-flex items-center gap-1 uppercase transition-colors", c.key === "latest" && "text-fg"]}
+              >
+                {c.label}
+                <span data-sort-glyph aria-hidden="true" class:list={[c.key !== "latest" && "opacity-0 group-hover/sort:opacity-100"]}>
+                  {c.dir === "desc" ? "↓" : "↑"}
+                </span>
+              </button>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody data-authors-body class="border-stroke @max-lg:border-t">
+      <tr class={rowClass}>
+        <td class={td}>
+          <a href="/" data-row-link class:list={["text-row-title", rowLinkClass]}>../<span class="sr-only"> (parent folder)</span></a>
+          <p class="text-body-md @lg:text-lede text-fg-muted mt-2.5">Back to ~/blog</p>
+        </td>
+        <td class:list={[meta, "@max-lg:hidden"]} />
+        <td class:list={[meta, "@max-lg:hidden"]} />
+      </tr>
+      {
+        authors.map((a, i) => (
+          <tr data-author-row data-name={a.name} data-latest={a.latest.date} data-posts={a.count} data-order={i} hidden={i >= PAGE_SIZE} class={rowClass}>
+            <td class={td}>
+              <time datetime={a.latest.date} class="text-mono-sm text-fg-subtle mb-2.5 block @lg:hidden">{a.latest.date}</time>
+              <a href={a.href} data-row-link class:list={["text-row-title", rowLinkClass]}>{a.name}</a>
+              <p class="text-body-md @lg:text-lede text-fg-muted mt-2.5 truncate">Latest: {a.latest.title}</p>
+              <p class="text-mono-sm text-fg-subtle mt-2.5 @lg:hidden">{plural(a.count, "post")}</p>
+            </td>
+            <td class:list={[meta, "text-fg-subtle @max-lg:hidden"]}>
+              <time datetime={a.latest.date}>{a.latest.date}</time>
+            </td>
+            <td class:list={[meta, "text-fg-muted @max-lg:hidden"]}>{plural(a.count, "post")}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <nav aria-label="More authors" class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 md:px-8">
+    <p class="text-mono-sm md:text-mono-md text-fg-subtle py-2" data-authors-summary>
+      {statusText({ total: authors.length, shown: PAGE_SIZE, noun: "author" })}
+    </p>
+    <a href="#authors" data-load-more hidden={authors.length <= PAGE_SIZE} class:list={[loadMoreClass, "ml-auto"]}>Load more</a>
+  </nav>
+  <p class="sr-only" role="status" data-authors-status></p>
+</section>
+
+<script>
+  import { statusText } from "../lib/listing";
+
+  const root = document.querySelector<HTMLElement>("[data-authors]");
+  if (root && !root.dataset.ready) {
+    root.dataset.ready = "true";
+    const perPage = Number(root.dataset.perPage) || 20;
+    const body = root.querySelector<HTMLElement>("[data-authors-body]")!;
+    const more = root.querySelector<HTMLAnchorElement>("[data-load-more]")!;
+    const summary = root.querySelector<HTMLElement>("[data-authors-summary]")!;
+    const status = root.querySelector<HTMLElement>("[data-authors-status]")!;
+    const caption = root.querySelector<HTMLElement>("[data-caption]")!;
+    const rows = () => [...body.querySelectorAll<HTMLTableRowElement>("[data-author-row]")];
+    let shown = Math.min(perPage, rows().length);
+    let key = "latest";
+    let dir = "desc";
+
+    const show = () => {
+      rows().forEach((r, i) => (r.hidden = i >= shown));
+      const text = statusText({ total: rows().length, shown, noun: "author" });
+      summary.textContent = text;
+      status.textContent = text;
+      more.hidden = shown >= rows().length;
+    };
+
+    const labels: Record<string, string> = { name: "name", latest: "latest post", posts: "posts" };
+    const sort = () => {
+      const sign = dir === "asc" ? 1 : -1;
+      const val = (r: HTMLElement) => (key === "posts" ? Number(r.dataset.posts) : key === "name" ? r.dataset.name! : r.dataset.latest!);
+      const sorted = rows().sort((a, b) => {
+        const x = val(a);
+        const y = val(b);
+        const c = typeof x === "number" ? x - (y as number) : x.localeCompare(y as string, undefined, { sensitivity: "base" });
+        return sign * c || Number(a.dataset.order) - Number(b.dataset.order);
+      });
+      sorted.forEach((r) => body.append(r));
+      root.querySelectorAll<HTMLElement>("[data-sort-th]").forEach((th) => {
+        const on = th.dataset.sortTh === key;
+        const btn = th.querySelector<HTMLButtonElement>("button")!;
+        const glyph = th.querySelector<HTMLElement>("[data-sort-glyph]")!;
+        if (on) th.setAttribute("aria-sort", dir === "asc" ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+        glyph.textContent = (on ? dir : btn.dataset.defaultDir) === "asc" ? "↑" : "↓";
+        btn.classList.toggle("text-fg", on);
+        glyph.classList.toggle("opacity-0", !on);
+        glyph.classList.toggle("group-hover/sort:opacity-100", !on);
+      });
+      caption.textContent = `Authors, sorted by ${labels[key]}, ${dir === "asc" ? (key === "name" ? "A to Z" : "lowest first") : key === "name" ? "Z to A" : key === "latest" ? "newest first" : "most first"}`;
+      show();
+    };
+
+    root.querySelectorAll<HTMLButtonElement>("[data-sort-key]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        dir = btn.dataset.sortKey === key ? (dir === "asc" ? "desc" : "asc") : btn.dataset.defaultDir!;
+        key = btn.dataset.sortKey!;
+        sort();
+      }),
+    );
+    more.addEventListener("click", (e) => {
+      e.preventDefault();
+      const first = shown;
+      shown = Math.min(rows().length, shown + perPage);
+      show();
+      rows()[first]?.querySelector<HTMLElement>("[data-row-link]")?.focus({ preventScroll: true });
+    });
+  }
+</script>

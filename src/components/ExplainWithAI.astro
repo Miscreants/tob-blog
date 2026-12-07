@@ -9,8 +9,9 @@ interface Props {
 const { post, class: className } = Astro.props;
 const { title, description, date } = post.data;
 
-// "Explain with AI": three ready-made prompts in a terminal-style window
-// (overview / go deeper / quiz me), Copy prompt and Open in ChatGPT. Prompts
+// "Explain with AI", the compact V8 version: three ready-made prompts in a
+// terminal-style window (overview / go deeper / quiz me), the prompt clamped
+// to three lines (Copy takes all of it), Copy prompt and Open in ChatGPT. Prompts
 // are templated from the post's frontmatter; a post can override them later
 // by adding fields to the schema. Simple ARIA tabs — no animation, so the
 // starter's GSAP Tabs would be weight without benefit here.
@@ -39,12 +40,9 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
 <section
   aria-labelledby="explain-heading"
   data-explain
-  class:list={["border-stroke flex flex-col gap-4 border-t pt-8", className]}
+  class:list={["border-stroke flex flex-col gap-3 border-t pt-8", className]}
 >
   <h2 id="explain-heading" class="text-label text-fg font-medium">Explain with AI</h2>
-  <p class="text-body-sm md:text-lede text-fg-muted text-pretty">
-    Get a plain-language walkthrough of this post. Copy the prompt into ChatGPT or any AI assistant, or open it in ChatGPT directly.
-  </p>
 
   <div class="bg-panel border-stroke-strong border">
     <div class="border-stroke flex items-stretch border-b">
@@ -58,7 +56,7 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
               aria-controls={`explain-panel-${p.id}`}
               aria-selected={i === 0 ? "true" : "false"}
               tabindex={i === 0 ? 0 : -1}
-              class="text-mono-md text-fg-subtle border-stroke hover:text-fg aria-selected:bg-panel-muted aria-selected:text-fg aria-selected:shadow-[inset_0_2px_0_var(--color-intent)] border-r px-3.5 py-2 leading-4 whitespace-nowrap transition-colors"
+              class="text-mono-md text-fg-subtle border-stroke hover:text-fg aria-selected:bg-panel-muted aria-selected:text-fg aria-selected:shadow-[inset_0_2px_0_var(--color-intent)] border-r px-3 py-1.5 leading-4 whitespace-nowrap transition-colors"
             >
               {p.label}
             </button>
@@ -78,15 +76,15 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
           hidden={i !== 0}
           data-prompt={p.text}
           data-chat-url={chatUrl(p.text)}
-          class="px-4 py-4 md:px-5"
+          class="px-4 py-3"
         >
-          <p class="text-fg-muted font-mono text-[0.8125rem] leading-5 md:text-[0.875rem] md:leading-[1.375rem]">{p.text}</p>
+          <p class="text-fg-muted line-clamp-3 font-mono text-[0.8125rem] leading-5">{p.text}</p>
         </div>
       ))
     }
   </div>
 
-  <div class="flex flex-wrap gap-2">
+  <div class="mt-1 flex flex-wrap gap-2">
     <Button label="Copy prompt" withArrow={false} data-explain-copy />
     <Button
       href={chatUrl(prompts[0].text)}
@@ -97,9 +95,6 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
       data-explain-open
     />
   </div>
-  <p class="text-body-sm text-fg-subtle text-pretty">
-    Tip: after the overview, switch to “quiz me” to check you’ve got the key ideas before trying them on your own code.
-  </p>
 </section>
 
 <script>

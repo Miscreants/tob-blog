@@ -2,7 +2,8 @@
 // folder (`location`) and may be cross-listed in others (`alsoIn`); both are
 // paths into this tree, e.g. "fuzzing-testing/fuzzing".
 //
-// Folder names and blurbs are from the Figma directory boards. Post counts are
+// Folder names and blurbs are from the Figma directory boards. A blurb is one
+// sentence: the folder header shows it as is, subfolder rows lowercase it. Post counts are
 // never written here: lib/blog.ts derives them from the posts collection.
 
 export interface Folder {
@@ -21,6 +22,9 @@ export interface FolderGroup {
   /** Index groups are cross-cutting lists, marked @ in the tree (ls -F symlink). */
   kind: "topic" | "index" | "about";
   folders: Folder[];
+  /** Pages that sit in the tree but aren't folders (authors@). Drawn as
+   *  index rows after the folders; posts can't be filed in them. */
+  links?: { slug: string; href: string }[];
 }
 
 export const directory: FolderGroup[] = [
@@ -63,11 +67,10 @@ export const directory: FolderGroup[] = [
       {
         slug: "fuzzing-testing",
         title: "Fuzzing & testing",
-        blurb:
-          "Coverage-guided, snapshot, differential and smart-contract fuzzing, plus mutation testing and the benchmarks behind our tools.",
+        blurb: "Fuzzing, mutation testing and benchmarks.",
         children: [
-          { slug: "fuzzing", title: "Fuzzing", blurb: "coverage-guided, snapshot, differential and smart-contract fuzzing" },
-          { slug: "mutation-testing", title: "Mutation testing", blurb: "finding the gaps your test suite misses" },
+          { slug: "fuzzing", title: "Fuzzing", blurb: "Coverage-guided, snapshot and differential fuzzing." },
+          { slug: "mutation-testing", title: "Mutation testing", blurb: "Finding the gaps your test suite misses." },
         ],
       },
       { slug: "compilers", title: "Compilers", blurb: "Compiler internals, LLVM and the security properties of generated code." },
@@ -117,6 +120,7 @@ export const directory: FolderGroup[] = [
     label: "About",
     kind: "about",
     folders: [{ slug: "company", title: "Company", blurb: "News from Trail of Bits: people, events and announcements." }],
+    links: [{ slug: "authors", href: "/authors/" }],
   },
 ];
 

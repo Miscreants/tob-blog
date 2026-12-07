@@ -1,6 +1,6 @@
-// Listing state shared by PostListing's server render and its client script:
-// sort keys, the numbered page window, the status line and the classes both
-// sides draw with. No astro:content imports — this ships to the browser.
+// Listing state shared by the server renders and the client scripts: sort
+// keys, the status line, author URLs, and the classes both sides draw with.
+// No astro:content imports — this ships to the browser.
 
 export type SortKey = "title" | "date" | "author" | "location";
 export type SortDir = "asc" | "desc";
@@ -8,6 +8,7 @@ export type SortDir = "asc" | "desc";
 export interface ListingState {
   key: SortKey;
   dir: SortDir;
+  /** Pages shown so far: Load more adds one. */
   page: number;
 }
 
@@ -23,29 +24,14 @@ export const sortLabels: Record<SortKey, string> = {
 export const defaultDir = (key: SortKey): SortDir => (key === "date" ? "desc" : "asc");
 export const defaultState = (page = 1): ListingState => ({ key: "date", dir: "desc", page });
 
-/** Pages to show: first, last, and a window around the current one; null is a gap. */
-export function pageWindow(page: number, total: number): (number | null)[] {
-  const keep = [...new Set([1, page - 1, page, page + 1, total])].filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
-  const out: (number | null)[] = [];
-  let prev = 0;
-  for (const n of keep) {
-    // Never hide a single page behind an ellipsis.
-    if (n - prev === 2) out.push(prev + 1);
-    else if (n - prev > 2) out.push(null);
-    out.push(n);
-    prev = n;
-  }
-  return out;
-}
+export const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
-export const pad = (n: number) => String(n).padStart(2, "0");
-
-/** "2 subfolders · 21–40 of 57 posts". */
-export function statusText(o: { folders: number; total: number; page: number; perPage: number }) {
-  const from = o.total ? (o.page - 1) * o.perPage + 1 : 0;
-  const to = Math.min(o.total, o.page * o.perPage);
-  const range = o.total ? `${from}–${to} of ${plural(o.total, "post")}` : "0 posts";
+/** "2 subfolders · 1–40 of 57 posts". `from` is the first row on screen. */
+export function statusText(o: { folders?: number; total: number; shown: number; from?: number; noun?: string }) {
+  const noun = o.noun ?? "post";
+  const from = o.total ? (o.from ?? 1) : 0;
+  const to = Math.min(o.total, o.shown);
+  const range = o.total ? `${from}–${to} of ${plural(o.total, noun)}` : plural(0, noun);
   return [...(o.folders ? [plural(o.folders, "subfolder")] : []), range].join(" · ");
 }
 
@@ -53,15 +39,21 @@ export function statusText(o: { folders: number; total: number; page: number; pe
  *  "fuzzing-testing/fuzzing" → ["fuzzing-testing/", "fuzzing"]. */
 export const pathParts = (path: string) => path.split("/").map((s, i, all) => (i < all.length - 1 ? `${s}/` : s));
 
-/** "15 min read · tables and code samples". */
-export const peekNote = (p: { minutes: number; contains: string }) => [`${p.minutes} min read`, p.contains].filter(Boolean).join("  ·  ");
+export const authorSlug = (name: string) =>
+  name
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/ł/g, "l")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
-export const pagerClass = {
-  link: "text-mono-md text-fg hover:text-intent px-1.5 py-1 tabular-nums transition-colors",
-  current: "text-mono-md bg-intent-soft text-intent px-1.5 py-1 tabular-nums",
-  gap: "text-mono-md text-fg-subtle px-1",
-  disabled: "text-mono-md text-fg-subtle px-1.5 py-1",
-};
+export const authorHref = (name: string) => `/authors/${authorSlug(name)}/`;
+
+/** A folder blurb as a row note: "Fuzzing, mutation testing and benchmarks."
+ *  → "fuzzing, mutation testing and benchmarks". Acronyms keep their case. */
+export const rowBlurb = (s: string) =>
+  s.replace(/\.$/, "").replace(/^([A-Z])(?![A-Z&])/, (c) => c.toLowerCase());
 
 /** Table cells shared by post and folder rows, from the board's row: 20px
  *  between columns, a 32px gutter (20px narrow), 28px above and below (24px
@@ -74,10 +66,37 @@ export const cellClass = {
 };
 
 /** Column widths, each including the 20px gap (or the gutter) on its right:
- *  PUBLISHED 104, AUTHOR 140, LOCATION 160. */
+ *  PUBLISHED 104, AUTHOR 140, LOCATION 160. LOCATION goes below 1280px. */
 export const columnClass: Record<SortKey, string> = {
   title: "",
   date: "w-[7.75rem]",
   author: "w-[10rem] @max-3xl:hidden",
-  location: "w-[11.25rem] md:w-[12rem] @max-4xl:hidden",
+  location: "w-[11.25rem] md:w-[12rem] max-xl:hidden",
 };
+
+/** Rows: hover tints; keyboard focus tints and draws a 1px hairline round
+ *  the row (the stretched link's ::after), never the red ring. */
+export const rowClass = "group border-stroke hover:bg-panel has-[[data-row-link]:focus-visible]:bg-panel relative border-b transition-colors";
+export const rowLinkClass =
+  "text-fg after:outline-stroke-strong block text-pretty outline-none after:absolute after:inset-0 focus-visible:after:outline focus-visible:after:-outline-offset-1";
+
+/** Layered over the stretched row link, so names open their own page. */
+export const authorLinkClass = "relative hover:text-fg hover:underline underline-offset-2";
+
+/** The board's Load more button (secondary, mono 13). */
+export const loadMoreClass =
+  "text-mono-md border-stroke-strong text-fg hover:border-fg-subtle inline-flex h-9 items-center border px-3.5 font-medium whitespace-nowrap transition-colors aria-disabled:text-fg-muted";
+
+/** Placeholder rows while Load more fetches: three bars in NAME, one per
+ *  meta column. `meta` holds each meta column's width/visibility classes. */
+export function skeletonRow(meta: string[]): HTMLTableRowElement {
+  const tr = document.createElement("tr");
+  tr.dataset.skeleton = "";
+  tr.className = "border-stroke border-b";
+  tr.setAttribute("aria-hidden", "true");
+  const bar = (w: string, h = "h-3.5") => `<span class="bg-panel-muted block ${h} ${w}"></span>`;
+  tr.innerHTML =
+    `<td class="${cellClass.td}"><div class="flex flex-col gap-2.5">${bar("w-3/5", "h-5")}${bar("w-11/12")}${bar("w-4/5")}</div></td>` +
+    meta.map((c) => `<td class="${cellClass.meta} ${c} @max-lg:hidden">${bar("w-4/5")}</td>`).join("");
+  return tr;
+}

@@ -1,13 +1,38 @@
 ---
-// Custom 404, inside the blog shell so the tree and search stay reachable.
 import BlogShell from "../layouts/BlogShell.astro";
 import ListingHeader from "../components/ListingHeader.astro";
+import PostListing from "../components/PostListing.astro";
 import Button from "../components/Button.astro";
+import SubscribeForm from "../components/SubscribeForm.astro";
+import { getPosts, summarize } from "../lib/blog";
+import { site } from "../data/site";
+
+// Custom 404 (Figma V8 "404"), inside the blog shell so the tree and search
+// stay reachable: the missing path as a shell error (filled in from the URL),
+// Search / Back, and the three latest posts.
+const latest = (await getPosts()).slice(0, 3).map(summarize);
 ---
 
-<BlogShell title="Not found — The Trail of Bits Blog" noindex>
-  <ListingHeader meta={["404"]} title="No such file or directory" lede="The post or folder you asked for isn't in the tree. It may have moved — try the directory or search." />
-  <div class="px-6 pb-16 md:px-8">
-    <Button href="/" label="cd ~/blog" withArrow={false} />
-  </div>
+<BlogShell title={`Page not found — ${site.name}`} noindex>
+  <ListingHeader title="Page not found" class="md:pt-10">
+    <p class="text-mono-md text-fg-subtle mt-3 break-all">
+      cd: no such file or directory: <span data-missing-path class="text-fg-muted">this page</span>
+    </p>
+    <p class="text-body-sm md:text-lede text-fg-muted max-w-[40rem] text-pretty">
+      This page has moved or never existed. Older links redirect automatically, so if you followed one here, let us know.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <Button href="/search/" label="Search the blog" variant="primary" withArrow={false} data-search-trigger />
+      <Button href="/" label="Back to ~/blog" variant="secondary" withArrow={false} />
+    </div>
+  </ListingHeader>
+
+  <h2 class="text-label text-fg-subtle px-5 pt-8 pb-3 md:px-8">Latest posts</h2>
+  <PostListing posts={latest} page={1} totalPages={1} total={latest.length} static />
+  <SubscribeForm id="subscribe" />
 </BlogShell>
+
+<script>
+  const span = document.querySelector("[data-missing-path]");
+  if (span) span.textContent = `~/blog${decodeURI(location.pathname).replace(/\/$/, "")}`;
+</script>

@@ -2,41 +2,37 @@
 import { socialLinks, subscribeAction } from "../data/site";
 
 interface Props {
-  /** bar = full-width strip under a listing or article; stacked = article rail. */
-  layout?: "bar" | "stacked";
-  /** Show the "Subscribe" label above the line (always on when stacked). The
-   *  listing strip has none; the strip under an article does. */
-  heading?: boolean;
+  /** framed: full-bleed strip with a top rule, under a listing. Unframed:
+   *  sits in the article column on its own padding. */
+  framed?: boolean;
   /** Anchor target for the top bar's Subscribe link (first form on the page). */
   id?: string;
   class?: string;
 }
-const { layout = "bar", heading = layout === "stacked", id, class: className } = Astro.props;
+const { framed = true, id, class: className } = Astro.props;
 
-// The newsletter form and the "find us" links. bar: the line and form on the
-// left, links on the right, one row from the 4xl container up. stacked: two
-// labelled groups for the article rail. The endpoint is site.subscribeAction;
-// until a provider is chosen the form validates in the browser and posts
-// nowhere.
-const inputId = `${id ?? "subscribe"}-${layout}-email`;
-const bar = layout === "bar";
+// The newsletter form and the "find us" links: the line and form on the
+// left, links on the right once the container is wide enough. Below md the
+// board labels it SUBSCRIBE and drops the links (they're in the directory
+// drawer's Info). The endpoint is site.subscribeAction; until a provider is
+// chosen the form validates in the browser and posts nowhere.
+const inputId = `${id ?? "subscribe"}-email`;
 const links = socialLinks.filter((s) => !s.infoOnly);
 ---
 
 <section
   id={id}
-  aria-label={heading ? undefined : "Subscribe"}
-  aria-labelledby={heading ? `${inputId}-heading` : undefined}
+  aria-labelledby={`${inputId}-heading`}
+  data-subscribe
   class:list={[
-    bar
-      ? "border-stroke flex flex-col gap-6 border-t px-5 pt-7 pb-8 md:px-8 md:pt-8 md:pb-10 @4xl:flex-row @4xl:items-center @4xl:justify-between @4xl:gap-12"
-      : "flex flex-col gap-8",
+    "flex flex-col gap-6 @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:gap-12",
+    framed ? "border-stroke border-t px-5 pt-7 pb-8 md:px-8 md:pt-8 md:pb-10" : "max-md:border-stroke max-md:-mx-5 max-md:border-t max-md:px-5 max-md:pt-7",
     className,
   ]}
 >
-  <div class:list={["flex flex-col", bar ? "gap-2.5" : "gap-3"]}>
-    {heading && <h2 id={`${inputId}-heading`} class="text-label text-fg font-medium">Subscribe</h2>}
-    <p class:list={["text-fg-muted", bar ? "text-body-sm md:text-lede" : "text-body-sm"]}>New posts from the research team, straight to your inbox.</p>
+  <div class="flex flex-col gap-2.5">
+    <h2 id={`${inputId}-heading`} class="text-label text-fg font-medium md:sr-only">Subscribe</h2>
+    <p class="text-body-sm md:text-lede text-fg-muted @2xl:whitespace-nowrap">New posts from the research team, straight to your inbox.</p>
 
     <form method="post" action={subscribeAction || undefined} class="flex w-full">
       <label for={inputId} class="sr-only">Email address</label>
@@ -47,10 +43,8 @@ const links = socialLinks.filter((s) => !s.infoOnly);
         required
         autocomplete="email"
         placeholder="your@email.com"
-        class:list={[
-          "text-mono-md bg-canvas border-stroke-strong placeholder:text-fg-subtle h-11 min-w-0 flex-1 border-y border-l px-3 focus-visible:-outline-offset-1 md:h-10",
-          bar && "@4xl:w-80 @4xl:flex-none",
-        ]}
+        data-subscribe-email
+        class="text-mono-md bg-canvas border-stroke-strong placeholder:text-fg-subtle h-11 min-w-0 flex-1 border-y border-l px-3 focus-visible:-outline-offset-1 md:h-10 @2xl:w-80 @2xl:flex-none"
       />
       <button
         type="submit"
@@ -61,8 +55,7 @@ const links = socialLinks.filter((s) => !s.infoOnly);
     </form>
   </div>
 
-  <nav aria-label={bar ? "Find us" : undefined} aria-labelledby={bar ? undefined : `${inputId}-find`} class:list={["flex flex-col", !bar && "gap-3"]}>
-    {!bar && <h2 id={`${inputId}-find`} class="text-label text-fg font-medium">Find us</h2>}
+  <nav aria-label="Find us" class="max-md:hidden @2xl:self-end @2xl:pb-2.5">
     <ul class="flex flex-wrap gap-x-4 gap-y-2">
       {
         links.map((s) => (

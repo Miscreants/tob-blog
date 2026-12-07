@@ -1,0 +1,344 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  /** Prefill (the results page passes its query). */
+  query?: string;
+  class?: string;
+}
+const { query = "", class: className } = Astro.props;
+
+// Search in the top bar. From md the field is a combobox: type and results
+// drop down under it, grouped posts / folders / authors, without the field
+// moving; ↑ ↓ move, ↵ opens, esc closes, and "See all results" goes to
+// /search/. Below md it is an icon that opens a full-screen sheet.
+//
+// ⌘K / Ctrl K / "/" focus it anywhere (both modifiers work on every
+// platform). The hint shows ⌘K on Apple platforms and Ctrl K elsewhere, set
+// inline before first paint so it never flips, and hides on touch screens.
+---
+
+<div data-searchbox class:list={["group/search contents", className]}>
+  <div class="relative min-w-0 max-md:hidden md:max-w-[26rem] md:flex-1 lg:w-[32rem] lg:max-w-none lg:flex-none xl:w-[41rem]">
+    <label for="search-input" class="sr-only">Search posts, topics and authors</label>
+    <input
+      id="search-input"
+      type="search"
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="search-listbox"
+      aria-autocomplete="list"
+      aria-keyshortcuts="Meta+K Control+K /"
+      data-search-input
+      value={query}
+      placeholder="Search posts, topics and authors"
+      autocomplete="off"
+      spellcheck="false"
+      class="bg-panel border-stroke-strong text-body-sm text-fg placeholder:text-fg-subtle hover:border-fg-subtle focus-visible:border-fg h-11 w-full border pr-20 pl-3.5 caret-[var(--color-intent)] outline-none transition-colors [&::-webkit-search-cancel-button]:appearance-none"
+    />
+    <span class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center [@media(hover:none)]:hidden" aria-hidden="true">
+      <kbd class="border-stroke-strong text-fg-muted inline-flex h-6 items-center border px-1.5 font-mono text-[0.75rem] group-focus-within/search:hidden" data-search-kbd>⌘K</kbd>
+      <kbd class="border-stroke-strong text-fg-muted hidden h-6 items-center border px-1.5 font-mono text-[0.75rem] group-focus-within/search:inline-flex">esc</kbd>
+    </span>
+
+    <div
+      data-search-panel
+      hidden
+      class="bg-panel border-stroke-strong shadow-popover absolute top-full right-0 left-0 z-10 mt-[0.4375rem] flex max-h-[calc(100dvh-6rem)] flex-col border"
+    >
+      <div id="search-listbox" role="listbox" aria-label="Search results" data-search-list class="min-h-0 flex-1 overflow-y-auto py-2"></div>
+      <div class="border-stroke bg-panel-muted text-mono-sm text-fg-subtle flex items-center gap-4 border-t px-[1.125rem] py-3">
+        <span class="flex items-center gap-2 max-lg:hidden" aria-hidden="true"><kbd class="border-stroke-strong grid h-6 min-w-6 place-items-center border px-1">↑↓</kbd>navigate</span>
+        <span class="flex items-center gap-2 max-lg:hidden" aria-hidden="true"><kbd class="border-stroke-strong grid h-6 min-w-6 place-items-center border px-1">↵</kbd>open</span>
+        <span class="flex items-center gap-2 max-lg:hidden" aria-hidden="true"><kbd class="border-stroke-strong grid h-6 min-w-6 place-items-center border px-1">esc</kbd>close</span>
+        <a href="/search/" data-search-all class="text-mono-md text-fg hover:text-intent ml-auto font-medium transition-colors">See all results <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div data-search-scrim hidden class="bg-canvas/60 fixed inset-x-0 top-[var(--spacing-topbar)] bottom-0 max-md:hidden" aria-hidden="true"></div>
+
+  <button
+    type="button"
+    data-search-sheet-open
+    aria-haspopup="dialog"
+    class="border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle grid size-10 shrink-0 place-items-center border transition-colors max-md:order-1 md:hidden"
+  >
+    <Icon name="lucide:search" class="size-4" aria-hidden="true" />
+    <span class="sr-only">Search</span>
+  </button>
+
+  <dialog
+    data-search-sheet
+    aria-label="Search"
+    class="bg-canvas text-fg fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none p-0 backdrop:bg-transparent md:hidden"
+  >
+    <form role="search" action="/search/" class="border-stroke flex items-center gap-3 border-b px-4 py-3" data-sheet-form>
+      <label for="search-sheet-input" class="sr-only">Search posts, topics and authors</label>
+      <input
+        id="search-sheet-input"
+        name="q"
+        type="search"
+        data-sheet-input
+        value={query}
+        placeholder="Search posts, topics and authors"
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        class="bg-panel border-stroke-strong text-body-md text-fg placeholder:text-fg-subtle focus-visible:border-fg h-12 min-w-0 flex-1 border px-3.5 caret-[var(--color-intent)] outline-none [&::-webkit-search-cancel-button]:appearance-none"
+      />
+      <button type="button" data-sheet-close class="text-mono-md text-fg hover:text-intent shrink-0 py-2 transition-colors">Cancel</button>
+    </form>
+    <div data-sheet-results class="overflow-y-auto px-4 pb-8" aria-live="polite"></div>
+  </dialog>
+  <p class="sr-only" role="status" data-search-status></p>
+</div>
+
+<script is:inline>
+  if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
+    document.querySelectorAll("[data-search-kbd]").forEach((k) => (k.textContent = "Ctrl K"));
+  }
+</script>
+
+<script>
+  import { loadIndex, resultsHref, search, type SearchResults } from "../lib/search";
+  import { highlight } from "../lib/rows";
+  import { plural } from "../lib/listing";
+
+  const root = document.querySelector<HTMLElement>("[data-searchbox]");
+  if (root && !root.dataset.ready) {
+    root.dataset.ready = "true";
+    const input = root.querySelector<HTMLInputElement>("[data-search-input]")!;
+    const panel = root.querySelector<HTMLElement>("[data-search-panel]")!;
+    const list = root.querySelector<HTMLElement>("[data-search-list]")!;
+    const all = root.querySelector<HTMLAnchorElement>("[data-search-all]")!;
+    const scrim = root.querySelector<HTMLElement>("[data-search-scrim]")!;
+    const status = root.querySelector<HTMLElement>("[data-search-status]")!;
+    const sheet = root.querySelector<HTMLDialogElement>("[data-search-sheet]")!;
+    const sheetInput = root.querySelector<HTMLInputElement>("[data-sheet-input]")!;
+    const sheetResults = root.querySelector<HTMLElement>("[data-sheet-results]")!;
+    const optionClass =
+      "border-l-2 border-transparent aria-selected:border-intent aria-selected:bg-panel-muted hover:bg-panel-muted flex scroll-my-2 flex-col gap-1 px-[1.125rem] py-2 outline-none transition-colors";
+    const LIMITS = { posts: 4, folders: 3, authors: 3 };
+    let active = -1;
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string) => {
+      const e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const groupHead = (label: string, count: string) => {
+      const h = el("p", "text-label text-fg-subtle px-5 pt-3 pb-2");
+      h.append(label, el("span", "ml-2 normal-case tracking-normal", count));
+      return h;
+    };
+
+    // One renderer for both surfaces: options in the dropdown, plain links in the sheet.
+    const build = (r: SearchResults, sheetMode: boolean) => {
+      const out: HTMLElement[] = [];
+      let n = 0;
+      const item = (href: string, label: string) => {
+        const a = el("a", sheetMode ? "flex flex-col gap-1 py-2.5" : optionClass);
+        a.href = href;
+        if (!sheetMode) {
+          a.id = `search-opt-${n++}`;
+          a.setAttribute("role", "option");
+          a.setAttribute("aria-selected", "false");
+          a.tabIndex = -1;
+        }
+        a.setAttribute("aria-label", label);
+        return a;
+      };
+      const group = (label: string, count: string, items: HTMLElement[]) => {
+        const g = el("div", sheetMode ? "flex flex-col pt-5" : "pb-1");
+        const head = groupHead(label, count);
+        if (sheetMode) head.className = "text-label text-fg-subtle pb-2";
+        head.id = `search-group-${label.toLowerCase()}${sheetMode ? "-sheet" : ""}`;
+        if (!sheetMode) g.setAttribute("role", "group");
+        g.setAttribute("aria-labelledby", head.id);
+        g.append(head, ...items);
+        out.push(g);
+      };
+      const meta = (text: string) => el("span", "text-mono-sm text-fg-subtle", text);
+
+      if (r.posts.length) {
+        const shown = r.posts.slice(0, LIMITS.posts);
+        group(
+          "Posts",
+          `${shown.length} of ${r.posts.length}`,
+          shown.map((p) => {
+            const a = item(p.href, `${p.title}, ${p.date}`);
+            const t = el("span", sheetMode ? "text-body-md text-fg" : "text-body-sm text-fg");
+            t.append(...highlight(p.title, r.terms));
+            const m = meta(p.date);
+            if (!sheetMode) m.append(el("span", "mx-3", "·"), p.location);
+            a.append(t, m);
+            return a;
+          }),
+        );
+      }
+      const row = (href: string, label: string, name: Node[], note: string) => {
+        const a = item(href, label);
+        a.className += " flex-row items-baseline justify-between gap-4";
+        const t = el("span", "text-mono-md text-fg min-w-0 truncate");
+        t.append(...name);
+        a.append(t, meta(note));
+        return a;
+      };
+      if (r.folders.length) {
+        const shown = r.folders.slice(0, LIMITS.folders);
+        group("Folders", String(r.folders.length), shown.map((f) => row(f.href, `${f.path}, ${plural(f.count, "post")}`, highlight(`${f.path}/`, r.terms), plural(f.count, "post"))));
+      }
+      if (r.authors.length) {
+        const shown = r.authors.slice(0, LIMITS.authors);
+        group("Authors", String(r.authors.length), shown.map((a) => row(a.href, `${a.name}, ${plural(a.count, "post")}`, highlight(a.name, r.terms), plural(a.count, "post"))));
+      }
+      return out;
+    };
+
+    const options = () => [...list.querySelectorAll<HTMLAnchorElement>('[role="option"]')];
+    const setActive = (i: number) => {
+      const opts = options();
+      active = opts.length ? Math.max(-1, Math.min(i, opts.length - 1)) : -1;
+      opts.forEach((o, j) => o.setAttribute("aria-selected", String(j === active)));
+      if (active >= 0) {
+        input.setAttribute("aria-activedescendant", opts[active].id);
+        opts[active].scrollIntoView({ block: "nearest" });
+      } else input.removeAttribute("aria-activedescendant");
+    };
+
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      scrim.hidden = !open;
+      input.setAttribute("aria-expanded", String(open));
+      if (!open) setActive(-1);
+    };
+
+    const summaryText = (r: SearchResults) =>
+      r.posts.length + r.folders.length + r.authors.length
+        ? [plural(r.posts.length, "post"), plural(r.folders.length, "folder"), plural(r.authors.length, "author")].join(", ")
+        : "No matches";
+
+    let seq = 0;
+    const update = async () => {
+      const q = input.value.trim();
+      const mine = ++seq;
+      if (!q) {
+        setOpen(false);
+        status.textContent = "";
+        return;
+      }
+      let r: SearchResults;
+      try {
+        r = search(await loadIndex(), q);
+      } catch {
+        return;
+      }
+      if (mine !== seq) return;
+      const groups = build(r, false);
+      list.replaceChildren(...(groups.length ? groups : [el("p", "text-body-sm text-fg-muted px-5 py-4", `No matches for “${q}”.`)]));
+      all.href = resultsHref(q);
+      all.hidden = r.posts.length + r.folders.length === 0;
+      all.firstChild!.textContent = `See all ${r.posts.length || r.folders.length} results `;
+      status.textContent = summaryText(r);
+      setOpen(document.activeElement === input);
+      setActive(0);
+    };
+
+    input.addEventListener("input", update);
+    input.addEventListener("focus", () => {
+      if (input.value.trim()) update();
+      loadIndex().catch(() => {});
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (panel.hidden) return;
+        e.preventDefault();
+        setActive(active + (e.key === "ArrowDown" ? 1 : -1));
+      } else if (e.key === "Enter") {
+        const q = input.value.trim();
+        if (!q) return;
+        e.preventDefault();
+        const opt = options()[active];
+        location.assign(opt && !panel.hidden ? opt.href : resultsHref(q));
+      } else if (e.key === "Escape") {
+        if (!panel.hidden) {
+          e.preventDefault();
+          setOpen(false);
+        } else input.blur();
+      }
+    });
+    // Pointer: hovering an option makes it the active one.
+    list.addEventListener("mousemove", (e) => {
+      const opt = (e.target as HTMLElement).closest<HTMLAnchorElement>('[role="option"]');
+      if (opt) setActive(options().indexOf(opt));
+    });
+    // Clicks inside the panel keep it; anywhere else closes it.
+    root.addEventListener("focusout", (e) => {
+      if (!root.contains(e.relatedTarget as Node)) setOpen(false);
+    });
+    scrim.addEventListener("click", () => setOpen(false));
+
+    // ---- Sheet (below md) ----
+    const renderSheet = async () => {
+      const q = sheetInput.value.trim();
+      if (!q) return sheetResults.replaceChildren();
+      let r: SearchResults;
+      try {
+        r = search(await loadIndex(), q);
+      } catch {
+        return;
+      }
+      if (sheetInput.value.trim() !== q) return;
+      const groups = build(r, true);
+      const n = r.posts.length || r.folders.length;
+      if (n) {
+        const more = el("a", "text-mono-md border-stroke-strong text-fg hover:border-fg-subtle mt-6 flex h-11 items-center justify-center border font-medium");
+        more.href = resultsHref(q);
+        more.textContent = `See all ${n} results →`;
+        groups.push(more);
+      }
+      sheetResults.replaceChildren(...(groups.length ? groups : [el("p", "text-body-md text-fg-muted pt-6", `No matches for “${q}”.`)]));
+    };
+    const openSheet = () => {
+      if (sheet.open) return;
+      sheet.showModal();
+      document.documentElement.classList.add("overflow-hidden");
+      sheetInput.focus();
+      sheetInput.select();
+      loadIndex().catch(() => {});
+      renderSheet();
+    };
+    sheet.addEventListener("close", () => document.documentElement.classList.remove("overflow-hidden"));
+    sheetInput.addEventListener("input", renderSheet);
+    root.querySelector("[data-sheet-close]")!.addEventListener("click", () => sheet.close());
+    root.querySelector("[data-search-sheet-open]")!.addEventListener("click", openSheet);
+    // Growing past md with the sheet open hands over to the field.
+    matchMedia("(min-width: 48rem)").addEventListener("change", (e) => {
+      if (e.matches && sheet.open) sheet.close();
+    });
+
+    const focusSearch = () => {
+      if (matchMedia("(min-width: 48rem)").matches) {
+        input.focus();
+        input.select();
+      } else openSheet();
+    };
+
+    // ---- Shortcuts: ⌘K and Ctrl K everywhere, "/" outside text fields ----
+    document.addEventListener("keydown", (e) => {
+      const typing = (e.target as HTMLElement).closest("input, textarea, select, [contenteditable]");
+      const combo = e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey;
+      if (!combo && !(e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) return;
+      e.preventDefault();
+      focusSearch();
+    });
+    // In-page "Search the blog" buttons (the 404) hand over to the field.
+    document.addEventListener("click", (e) => {
+      const trigger = (e.target as HTMLElement).closest("[data-search-trigger]");
+      if (!trigger || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return;
+      e.preventDefault();
+      focusSearch();
+    });
+  }
+</script>

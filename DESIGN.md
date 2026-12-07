@@ -6,7 +6,7 @@ summary: A research archive browsed like a filesystem — dense, mono-labelled, 
 
 # Design
 
-The brand contract for the Trail of Bits blog. Values live in `src/styles/global.css`; this file holds the decisions and why. Source: Figma file `duXyyzKSMK8QnHFGEweEcg` (Design Sandbox), section "V7" (node 981:4928), which supersedes "V6" (829:4612) and the earlier "Direction A - Directory" board in `lWtMrDwkCwgNo6dTPWqj1B`. V7 draws both themes.
+The brand contract for the Trail of Bits blog. Values live in `src/styles/global.css`; this file holds the decisions and why. Source: Figma file `duXyyzKSMK8QnHFGEweEcg` (Design Sandbox), section "V8" (node 1070:5004), which supersedes "V7" (981:4928), "V6" (829:4612) and the earlier "Direction A - Directory" board in `lWtMrDwkCwgNo6dTPWqj1B`. V8 draws both themes at desktop and mobile; ToB chose V7's home option A (no sidebar).
 
 ## Brand character
 
@@ -19,7 +19,7 @@ The blog is the lab's notebook, not a magazine: posts are files in a directory t
 | **Themes** | Light and dark, both first-class. Visitor choice wins (saved), else the OS preference. `brand` mirrors dark for starter parity. |
 | **Palette** | Neutrals plus Trail of Bits red. `--color-intent` is the red, the same one trailofbits.com (new-website) uses as its accent. Syntax colors are their own role set and change with the theme. |
 | **Radius** | None. Square corners everywhere, matching the terminal / file-browser metaphor and trailofbits.com. The only round thing is the theme switch's indicator dot. |
-| **Depth** | Tone first (canvas → panel → raised), then hairlines (default and strong). Shadows only on floating layers (search dialog, mobile tree drawer, the hover peek, the open info sidebar). |
+| **Depth** | Tone first (canvas → panel → raised), then hairlines (default and strong). Shadows only on floating layers (the search dropdown, the mobile tree drawer). |
 | **Typefaces** | FH Lecturis for display and article headings, Geist for UI text and body, Geist Mono for every label, path, date and button. The same three self-hosted faces as trailofbits.com. |
 | **Motion** | Almost none: color transitions on hover. Nothing slides, scrolls or animates on load. |
 | **Density** | A file listing with room to read: each row is a large title over a two- or three-line excerpt, metadata in columns. |
@@ -37,12 +37,13 @@ The blog is the lab's notebook, not a magazine: posts are files in a directory t
 
 - No cards with images in listings. The table is the product, and thumbnails would break its scan line.
 - No rounded corners, gradients or drop shadows on in-page surfaces.
-- No infinite scroll. Pages are numbered, so a location in the archive can be linked to.
+- No infinite scroll. Listings end in "Load more" (20 a time); the URL keeps `?page=n`, and each `/page/n/` route still exists for no-JS visitors and links.
 
 ## Open questions
 
-- V7 draws three blog-home options: A no sidebar, B hover preview, C info sidebar. All three are built behind a review switch (`?home=a|b|c`, `HomeReviewSwitch`); pick one, then delete the switch and the `home-b` / `home-c` variants.
-- V7 ends listings with "Load more"; the build keeps numbered pages (see above).
+- ToB's tagging decision is pending. It drives counts, LOCATION, folder views, ALSO IN and Related; the folder data in `src/data/directory.ts` is a stand-in until then. `@` indexes never show counts.
+- Some posts carry the wrong byline in the import (e.g. "Your AI agent fixed the bug…" shows Trail of Bits, not Anish Naik and Marcelo Morales), so they're missing from those author pages.
+- Content-level fixes (maths on the electronic-voting post, bylines, embeds, tables, figures) wait until the build reads ToB's content repo instead of the scraped import. Maths: render at build time (KaTeX proposed).
 - Indexes (`/tools ↗`, `/languages ↗`, `/programs ↗`) carry a ↗ on the board. Should they link out to trailofbits.com, or stay blog folders as built?
 - Newsletter provider and endpoint (`subscribeAction` in `src/data/site.ts`).
 - Production domain is assumed to be `blog.trailofbits.com`, and the URL scheme is folder-based. Redirects from the current `/YYYY/MM/DD/slug/` URLs are needed at import.

@@ -6,7 +6,8 @@ interface Props {
 }
 const { class: className } = Astro.props;
 
-// The 61px footer strip: copyright left, legal links right.
+// The 61px footer strip: copyright left, legal links right. Below md the
+// links drop under the copyright, left-aligned (the mobile board).
 const year = new Date().getFullYear();
 ---
 
@@ -17,7 +18,7 @@ const year = new Date().getFullYear();
   ]}
 >
   <p class="text-mono-sm text-fg-subtle">© {year} Trail of Bits</p>
-  <ul class="ml-auto flex flex-wrap gap-x-6 gap-y-1">
+  <ul class="flex flex-wrap gap-x-6 gap-y-1 max-md:basis-full md:ml-auto">
     {
       legalLinks.map((l) => (
         <li>

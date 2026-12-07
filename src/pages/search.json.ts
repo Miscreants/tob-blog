@@ -1,40 +1,31 @@
-// Search index for SearchDialog: posts, folders and authors, fetched on the
-// dialog's first open. `text` is the lowercased haystack the client matches.
+// Search index for the top-bar search and /search/: posts, folders and
+// authors, fetched on first use so no page carries it in its HTML. Matching
+// and ranking live in lib/search.ts.
 import type { APIRoute } from "astro";
-import { authorHref, folderCounts, folderHref, folders, getPosts, postHref } from "../lib/blog";
-
-const plural = (n: number) => `${n} post${n === 1 ? "" : "s"}`;
+import { authorIndex, folderCounts, folderHref, folders, getPosts, isoDate, postsIn, summarize } from "../lib/blog";
+import { rowBlurb } from "../lib/listing";
+import type { SearchIndex } from "../lib/search";
 
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
   const counts = folderCounts(posts);
-  const authors = [...new Set(posts.flatMap((p) => p.data.authors))];
 
-  const entries = [
-    ...posts.map((p) => ({
-      kind: "post",
-      title: p.data.title,
-      href: postHref(p),
-      meta: `/${p.data.location} · ${p.data.authors.join(", ")}`,
-      text: [p.data.title, p.data.description, p.data.location, ...p.data.alsoIn, ...p.data.authors, p.data.type]
-        .join(" ")
-        .toLowerCase(),
-    })),
-    ...[...folders.values()].map((f) => ({
-      kind: "folder",
-      title: `/${f.path}`,
-      href: folderHref(f.path),
-      meta: `${plural(counts[f.path])}${f.blurb ? ` · ${f.blurb}` : ""}`,
-      text: [f.path, f.title, f.blurb ?? ""].join(" ").toLowerCase(),
-    })),
-    ...authors.map((a) => ({
-      kind: "author",
-      title: a,
-      href: authorHref(a),
-      meta: plural(posts.filter((p) => p.data.authors.includes(a)).length),
-      text: a.toLowerCase(),
-    })),
-  ];
+  const index: SearchIndex = {
+    posts: posts.map(summarize),
+    folders: [...folders.values()].map((f) => {
+      const newest = postsIn(posts, f.path)[0];
+      return {
+        path: f.path,
+        title: f.title,
+        href: folderHref(f.path),
+        count: counts[f.path],
+        blurb: f.blurb ? rowBlurb(f.blurb) : "",
+        date: newest ? isoDate(newest.data.date) : "",
+        parent: f.parent ?? "~/blog",
+      };
+    }),
+    authors: authorIndex(posts).map((a) => ({ name: a.name, href: a.href, count: a.count })),
+  };
 
-  return new Response(JSON.stringify(entries), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify(index), { headers: { "Content-Type": "application/json" } });
 };

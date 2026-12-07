@@ -53,8 +53,12 @@ const subtreeId = `tree-${row.key.replaceAll("/", "--").replace(":", "-")}`;
 >
   <div
     class:list={[
-      "tree-line flex items-center pr-4",
-      row.selected ? "bg-canvas border-intent border-l-2 pl-3.5" : "pl-4",
+      // The label link stretches over the row (its ::after); the fork button
+      // sits above it. Hover tints; keyboard focus tints and draws a 1px
+      // hairline instead of the red ring.
+      "tree-line relative flex items-center pr-4 transition-colors",
+      "has-[[data-tree-link]:focus-visible]:outline has-[[data-tree-link]:focus-visible]:-outline-offset-1 has-[[data-tree-link]:focus-visible]:outline-stroke-strong",
+      row.selected ? "bg-canvas border-intent border-l-2 pl-3.5" : "hover:bg-panel has-[[data-tree-link]:focus-visible]:bg-panel pl-4",
     ]}
   >
     <span class="flex shrink-0" aria-hidden="true">
@@ -105,7 +109,7 @@ const subtreeId = `tree-${row.key.replaceAll("/", "--").replace(":", "-")}`;
           aria-label={`${row.label} subfolders`}
           tabindex={row.kind === "group" ? -1 : undefined}
           aria-hidden={row.kind === "group" ? "true" : undefined}
-          class="tree-line hover:bg-stroke relative w-4 shrink-0 cursor-pointer transition-colors"
+          class="tree-line hover:bg-stroke relative z-10 w-4 shrink-0 cursor-pointer transition-colors"
         >
           <span aria-hidden="true">
             <span data-fork-shut class:list={["absolute top-1/2 left-0 h-px w-3", seg(own.left.on)]} />
@@ -133,9 +137,10 @@ const subtreeId = `tree-${row.key.replaceAll("/", "--").replace(":", "-")}`;
         <a
           href={row.href}
           aria-current={row.current}
+          data-tree-link
           class:list={[
-            // relative: clips the sr-only count, which otherwise overflows the tree.
-            "text-mono-lg relative min-w-0 flex-1 truncate transition-colors",
+            // overflow-clip (truncate) also clips the sr-only count, which otherwise overflows the tree.
+            "text-mono-lg min-w-0 flex-1 truncate outline-none transition-colors after:absolute after:inset-0",
             row.selected ? "text-fg font-medium" : row.onPath ? "text-fg" : "text-fg-muted hover:text-fg",
           ]}
         >

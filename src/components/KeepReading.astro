@@ -1,0 +1,64 @@
+---
+import { isoDate, postHref, type Post } from "../lib/blog";
+
+interface Props {
+  folder: string;
+  /** The older post in the same folder; the newer one stands in for the oldest post. */
+  previous?: Post;
+  next?: Post;
+  related: Post[];
+  class?: string;
+}
+const { folder, previous, next, related, class: className } = Astro.props;
+
+// "Keep reading" under the article: the previous post in this folder (title,
+// one-line excerpt, date) over a compact Related list, in one framed box.
+const lead = previous ? { post: previous, rel: "Previous" as const } : next ? { post: next, rel: "Next" as const } : undefined;
+const list = related.filter((r) => r.id !== lead?.post.id).slice(0, 3);
+---
+
+{
+  (lead || list.length > 0) && (
+    <nav aria-labelledby="keep-reading-heading" class:list={["border-stroke border", className]}>
+      <h2 id="keep-reading-heading" class="text-label text-fg-muted border-stroke border-b px-5 py-3.5">
+        Keep reading
+      </h2>
+      {lead && (
+        <div class="hover:bg-panel relative flex flex-col gap-2 px-5 pt-5 pb-5 transition-colors">
+          <p class="text-mono-sm text-fg-subtle">
+            {lead.rel} in {folder}
+          </p>
+          <a
+            href={postHref(lead.post)}
+            rel={lead.rel === "Previous" ? "prev" : "next"}
+            class="text-lede text-fg after:outline-stroke-strong font-medium text-pretty outline-none after:absolute after:inset-0 focus-visible:after:outline focus-visible:after:-outline-offset-1 md:text-[1.1875rem] md:leading-7"
+          >
+            {lead.rel === "Previous" && <span aria-hidden="true">← </span>}
+            {lead.post.data.title}
+            {lead.rel === "Next" && <span aria-hidden="true"> →</span>}
+          </a>
+          <p class="text-body-sm text-fg-muted truncate">{lead.post.data.description}</p>
+          <time class="text-mono-sm text-fg-subtle" datetime={isoDate(lead.post.data.date)}>{isoDate(lead.post.data.date)}</time>
+        </div>
+      )}
+      {list.length > 0 && (
+        <div class:list={["px-5 pt-4 pb-1", lead && "border-stroke border-t"]}>
+          <h3 class="text-mono-sm text-fg-subtle">Related</h3>
+          <ul>
+            {list.map((r, i) => (
+              <li class:list={["relative flex items-baseline gap-4 py-2.5", i < list.length - 1 && "border-stroke border-b"]}>
+                <a
+                  href={postHref(r)}
+                  class="text-body-sm text-fg hover:text-intent min-w-0 flex-1 text-pretty transition-colors after:absolute after:inset-0"
+                >
+                  {r.data.title}
+                </a>
+                <time class="text-mono-sm text-fg-subtle shrink-0" datetime={isoDate(r.data.date)}>{isoDate(r.data.date)}</time>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </nav>
+  )
+}
