@@ -28,7 +28,7 @@ const heading = "text-label text-fg-subtle font-medium tracking-[0.045rem]";
   <section aria-labelledby={`${id}-about`} class="flex flex-col items-start gap-3">
     <h3 id={`${id}-about`} class={heading}>About us</h3>
     <p class="text-body-sm text-fg-muted text-pretty">{about.text}</p>
-    <a href={about.link.href} rel="noopener" class="text-mono-md text-fg hover:text-intent leading-[1.125rem] underline underline-offset-2 transition-colors">
+    <a href={about.link.href} rel="noopener" class="text-mono-md text-fg decoration-stroke-strong hover:decoration-fg leading-[1.125rem] underline underline-offset-2 transition-colors">
       {about.link.label}<span aria-hidden="true"> ↗</span>
     </a>
   </section>

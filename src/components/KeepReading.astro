@@ -24,7 +24,7 @@ const list = related.filter((r) => r.id !== lead?.post.id).slice(0, 3);
         Keep reading
       </h2>
       {lead && (
-        <div class="hover:bg-panel relative flex flex-col gap-2 px-5 pt-5 pb-5 transition-colors">
+        <div class="hover:bg-panel has-[a:focus-visible]:bg-panel relative flex flex-col gap-2 px-5 pt-5 pb-5 transition-colors">
           <p class="text-mono-sm text-fg-subtle">
             {lead.rel} in {folder}
           </p>
@@ -49,7 +49,7 @@ const list = related.filter((r) => r.id !== lead?.post.id).slice(0, 3);
               <li class:list={["relative flex items-baseline gap-4 py-2.5", i < list.length - 1 && "border-stroke border-b"]}>
                 <a
                   href={postHref(r)}
-                  class="text-body-sm text-fg hover:text-intent min-w-0 flex-1 text-pretty transition-colors after:absolute after:inset-0"
+                  class="text-body-sm text-fg after:outline-stroke-strong min-w-0 flex-1 text-pretty underline-offset-2 outline-none after:absolute after:inset-y-0 after:-inset-x-5 hover:underline focus-visible:after:outline focus-visible:after:-outline-offset-1"
                 >
                   {r.data.title}
                 </a>

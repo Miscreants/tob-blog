@@ -573,13 +573,23 @@
   & ol { list-style: decimal; padding-left: 1.4em; }
   & li + li { margin-top: 0.35em; }
   & li::marker { color: var(--color-fg-subtle); }
+  /* GFM task lists: the checkbox is the marker, hung in the indent. */
+  & .contains-task-list { list-style: none; padding-left: 0; }
+  & .task-list-item { padding-left: 1.6em; }
+  & .task-list-item > input[type="checkbox"] {
+    width: 1em;
+    height: 1em;
+    margin: 0 0.6em 0 -1.6em;
+    vertical-align: -0.125em;
+    accent-color: var(--color-fg);
+  }
   & a {
     color: var(--color-fg);
     text-decoration: underline;
     text-decoration-color: var(--color-stroke-strong);
     text-underline-offset: 3px;
   }
-  & a:hover { text-decoration-color: var(--color-intent); }
+  & a:hover { text-decoration-color: var(--color-fg); }
   & strong { color: var(--color-fg); font-weight: 600; }
   & :not(pre) > code {
     font-family: var(--font-mono);

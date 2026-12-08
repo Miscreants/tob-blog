@@ -51,7 +51,7 @@ const { query = "", class: className } = Astro.props;
         <span class="flex items-center gap-2 max-lg:hidden" aria-hidden="true"><kbd class="border-stroke-strong grid h-6 min-w-6 place-items-center border px-1">↑↓</kbd>navigate</span>
         <span class="flex items-center gap-2 max-lg:hidden" aria-hidden="true"><kbd class="border-stroke-strong grid h-6 min-w-6 place-items-center border px-1">↵</kbd>open</span>
         <span class="flex items-center gap-2 max-lg:hidden" aria-hidden="true"><kbd class="border-stroke-strong grid h-6 min-w-6 place-items-center border px-1">esc</kbd>close</span>
-        <a href="/search/" data-search-all class="text-mono-md text-fg hover:text-intent ml-auto font-medium transition-colors">See all results <span aria-hidden="true">→</span></a>
+        <a href="/search/" data-search-all class="text-mono-md text-fg ml-auto font-medium underline-offset-2 hover:underline">See all results <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -86,7 +86,7 @@ const { query = "", class: className } = Astro.props;
         enterkeyhint="search"
         class="bg-panel border-stroke-strong text-body-md text-fg placeholder:text-fg-subtle focus-visible:border-fg h-12 min-w-0 flex-1 border px-3.5 caret-[var(--color-intent)] outline-none [&::-webkit-search-cancel-button]:appearance-none"
       />
-      <button type="button" data-sheet-close class="text-mono-md text-fg hover:text-intent shrink-0 py-2 transition-colors">Cancel</button>
+      <button type="button" data-sheet-close class="text-mono-md text-fg shrink-0 py-2 underline-offset-2 hover:underline">Cancel</button>
     </form>
     <div data-sheet-results class="overflow-y-auto px-4 pb-8" aria-live="polite"></div>
   </dialog>

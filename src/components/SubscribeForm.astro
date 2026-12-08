@@ -18,6 +18,8 @@ const { framed = true, id, class: className } = Astro.props;
 // chosen the form validates in the browser and posts nowhere.
 const inputId = `${id ?? "subscribe"}-email`;
 const links = socialLinks.filter((s) => !s.infoOnly);
+// Form and links go side by side from 4xl, where all the links fit on one
+// line; narrower (the article column) they sit below the form.
 ---
 
 <section
@@ -25,7 +27,7 @@ const links = socialLinks.filter((s) => !s.infoOnly);
   aria-labelledby={`${inputId}-heading`}
   data-subscribe
   class:list={[
-    "flex flex-col gap-6 @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:gap-12",
+    "flex flex-col gap-6 @4xl:flex-row @4xl:items-center @4xl:justify-between @4xl:gap-12",
     framed ? "border-stroke border-t px-5 pt-7 pb-8 md:px-8 md:pt-8 md:pb-10" : "max-md:border-stroke max-md:-mx-5 max-md:border-t max-md:px-5 max-md:pt-7",
     className,
   ]}
@@ -55,7 +57,7 @@ const links = socialLinks.filter((s) => !s.infoOnly);
     </form>
   </div>
 
-  <nav aria-label="Find us" class="max-md:hidden @2xl:self-end @2xl:pb-2.5">
+  <nav aria-label="Find us" class="max-md:hidden @4xl:self-end @4xl:pb-2.5">
     <ul class="flex flex-wrap gap-x-4 gap-y-2">
       {
         links.map((s) => (

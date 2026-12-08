@@ -71,8 +71,15 @@ const off = "text-fg-subtle group-hover/switch:text-fg";
   const root = document.documentElement;
   const isDark = () => root.dataset.theme !== "light";
 
+  // Every transition-colors element would otherwise fade at its own pace,
+  // so the page shows both themes at once. Swap instantly, then restore.
   const set = (theme: string) => {
+    const freeze = document.createElement("style");
+    freeze.textContent = "*,*::before,*::after{transition:none!important}";
+    document.head.append(freeze);
     root.dataset.theme = theme;
+    void document.body.offsetHeight; // commit the swap before transitions return
+    requestAnimationFrame(() => requestAnimationFrame(() => freeze.remove()));
     try {
       localStorage.setItem("theme", theme);
     } catch {}

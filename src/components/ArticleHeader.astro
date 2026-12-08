@@ -32,7 +32,7 @@ const value = "flex min-h-6 items-center";
     <div class={field}>
       <dt class={label}>{authors.length > 1 ? "Authors" : "Author"}</dt>
       <dd class:list={[value, "text-mono-md text-fg flex-wrap"]}>
-        {authors.map((a, i) => <span class="whitespace-nowrap"><a href={authorHref(a)} class="hover:text-intent transition-colors">{a}</a>{i < authors.length - 1 && <span class="mr-[1ch]">,</span>}</span>)}
+        {authors.map((a, i) => <span class="whitespace-nowrap"><a href={authorHref(a)} class="underline-offset-2 hover:underline">{a}</a>{i < authors.length - 1 && <span class="mr-[1ch]">,</span>}</span>)}
       </dd>
     </div>
     <div class={field}>
