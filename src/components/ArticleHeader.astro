@@ -9,12 +9,13 @@ interface Props {
   class?: string;
 }
 const { post, class: className } = Astro.props;
-const { title, description, type, location, alsoIn, authors, date } = post.data;
+const { title, type, location, alsoIn, authors, date } = post.data;
 
 // Article head: file-path breadcrumb (it already says where the post lives,
-// so there's no LOCATION field), Lecturis title, standfirst, and the TYPE /
-// AUTHOR / PUBLISHED / ALSO IN strip between two rules. Every value sits in
-// a 24px box so the chip, names, date and path chips share one line.
+// so there's no LOCATION field), Lecturis title, and the TYPE / AUTHOR /
+// PUBLISHED / ALSO IN strip between two rules. Every value sits in a 24px box
+// so the chip, names, date and path chips share one line. No standfirst: the
+// description repeats the first paragraph (client, 12-17); listings keep it.
 const field = "flex flex-col gap-2";
 const label = "text-label text-fg-subtle";
 const value = "flex min-h-6 items-center";
@@ -23,7 +24,6 @@ const value = "flex min-h-6 items-center";
 <header class:list={["flex flex-col", className]}>
   <PathCrumbs path={location} file={fileName(post)} />
   <h1 class="h1 text-fg mt-4">{title}</h1>
-  <p class="text-body-xl text-fg-muted mt-4 text-pretty">{description}</p>
 
   <dl class="border-stroke mt-7 flex flex-wrap gap-x-8 gap-y-4 border-y py-4 md:mt-10">
     <div class={field}>
