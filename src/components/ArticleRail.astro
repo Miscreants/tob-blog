@@ -102,17 +102,12 @@ const shareClass =
               <li>
                 <a
                   href={authorHref(a)}
-                  class="group/card bg-panel-muted border-stroke-strong hover:border-fg-subtle flex items-center gap-3 border p-3 outline-none transition-colors focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-stroke-strong"
+                  class="bg-panel-muted border-stroke-strong hover:border-fg-subtle flex items-center gap-3 border p-3 outline-none transition-colors focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-stroke-strong"
                 >
                   <span class="border-stroke-strong text-mono-md text-fg grid size-10 shrink-0 place-items-center border" aria-hidden="true">
                     {initials(a)}
                   </span>
-                  <span class="flex min-w-0 flex-col gap-0.5">
-                    <span class="h6 text-fg truncate leading-[1.375rem]">{a}</span>
-                    <span class="text-mono-sm text-fg-muted group-hover/card:text-fg transition-colors">
-                      {many ? "All posts" : "All posts by this author"}<span aria-hidden="true"> →</span>
-                    </span>
-                  </span>
+                  <span class="h6 text-fg min-w-0 truncate leading-[1.375rem]">{a}</span>
                 </a>
               </li>
             ))

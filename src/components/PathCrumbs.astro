@@ -10,7 +10,7 @@ interface Props {
   /** Folder path; omit for the blog root. */
   path?: string;
   /** Segments for pages that aren't folders, after ~/blog
-   *  ([{ label: "/authors@", href: "/authors/" }, …]). Overrides `path`. */
+   *  ([{ label: "/authors", href: "/authors/" }, …]). Overrides `path`. */
   trail?: Crumb[];
   /** Trailing file name on an article, e.g. "gosentry….release". */
   file?: string;
@@ -24,8 +24,8 @@ const { path, trail, file, meta = [], class: className } = Astro.props;
 // a link up the tree, then the file name or dot-separated notes. Whatever
 // names this page is fg: the folder on a folder page, the file on an
 // article, the first note on the root; the rest is subtle. Below md the
-// notes drop to their own line as one unit, so "· 2 subfolders" never
-// wraps alone.
+// notes drop to their own line as one unit, so "· page 2" never wraps
+// alone.
 const rootLeaf = !path && !trail && !file && meta.length > 0;
 const pathTone = file || rootLeaf ? "text-fg-subtle" : "text-fg";
 const segments: Crumb[] = [

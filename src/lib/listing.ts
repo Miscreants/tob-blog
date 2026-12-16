@@ -8,7 +8,7 @@ export type SortDir = "asc" | "desc";
 export interface ListingState {
   key: SortKey;
   dir: SortDir;
-  /** Pages shown so far: Load more adds one. */
+  /** The page on screen. */
   page: number;
 }
 
@@ -26,14 +26,16 @@ export const defaultState = (page = 1): ListingState => ({ key: "date", dir: "de
 
 export const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
-/** "2 subfolders · 1–40 of 57 posts". `from` is the first row on screen. */
-export function statusText(o: { folders?: number; total: number; shown: number; from?: number; noun?: string }) {
+/** "21–40 of 57 posts". `from` is the first row on screen. */
+export function statusText(o: { total: number; shown: number; from?: number; noun?: string }) {
   const noun = o.noun ?? "post";
   const from = o.total ? (o.from ?? 1) : 0;
   const to = Math.min(o.total, o.shown);
-  const range = o.total ? `${from}–${to} of ${plural(o.total, noun)}` : plural(0, noun);
-  return [...(o.folders ? [plural(o.folders, "subfolder")] : []), range].join(" · ");
+  return o.total ? `${from}–${to} of ${plural(o.total, noun)}` : plural(0, noun);
 }
+
+/** The board's date: "2026-05-12" → "05-12-26". Data and datetime attributes stay ISO. */
+export const shortDate = (iso: string) => (iso ? `${iso.slice(5, 7)}-${iso.slice(8, 10)}-${iso.slice(2, 4)}` : "");
 
 /** A folder path split after each slash, so it can wrap only there:
  *  "fuzzing-testing/fuzzing" → ["fuzzing-testing/", "fuzzing"]. */
@@ -83,20 +85,46 @@ export const rowLinkClass =
 /** Layered over the stretched row link, so names open their own page. */
 export const authorLinkClass = "relative hover:text-fg hover:underline underline-offset-2";
 
-/** The board's Load more button (secondary, mono 13). */
-export const loadMoreClass =
-  "text-mono-md border-stroke-strong text-fg hover:border-fg-subtle inline-flex h-9 items-center border px-3.5 font-medium whitespace-nowrap transition-colors aria-disabled:text-fg-muted";
-
-/** Placeholder rows while Load more fetches: three bars in NAME, one per
- *  meta column. `meta` holds each meta column's width/visibility classes. */
-export function skeletonRow(meta: string[]): HTMLTableRowElement {
-  const tr = document.createElement("tr");
-  tr.dataset.skeleton = "";
-  tr.className = "border-stroke border-b";
-  tr.setAttribute("aria-hidden", "true");
-  const bar = (w: string, h = "h-3.5") => `<span class="bg-panel-muted block ${h} ${w}"></span>`;
-  tr.innerHTML =
-    `<td class="${cellClass.td}"><div class="flex flex-col gap-2.5">${bar("w-3/5", "h-5")}${bar("w-11/12")}${bar("w-4/5")}</div></td>` +
-    meta.map((c) => `<td class="${cellClass.meta} ${c} @max-lg:hidden">${bar("w-4/5")}</td>`).join("");
-  return tr;
+/** Page numbers to show, null for a gap: three in a run round the current
+ *  page, plus the first and last ("1 … 6 7 8 … 60"). A gap of one page shows
+ *  the page instead. */
+export function pageWindow(page: number, total: number): (number | null)[] {
+  if (total <= 1) return [1];
+  const start = Math.max(1, Math.min(page - 1, total - 2));
+  const pages = new Set([1, total]);
+  for (let i = start; i <= Math.min(total, start + 2); i++) pages.add(i);
+  const sorted = [...pages].sort((a, b) => a - b);
+  return sorted.flatMap((n, i) => {
+    const gap = i > 0 ? n - sorted[i - 1] : 1;
+    return gap === 1 ? [n] : gap === 2 ? [n - 1, n] : [null, n];
+  });
 }
+
+const pagerButton =
+  "border-stroke-strong text-fg hover:border-fg-subtle inline-flex items-center border font-medium whitespace-nowrap transition-colors text-mono-sm px-2.5 py-1.5 @lg:text-mono-md @lg:h-9 @lg:px-3.5";
+const pagerPage = "text-mono-md inline-flex h-9 min-w-9 items-center justify-center px-2.5 transition-colors";
+
+/** The listing's footer, as HTML so the server render and the client
+ *  scripts draw the same markup: "1–20 of 535 posts" (narrow: "Page 1 of
+ *  27") on the left; Previous from page 2, the page window from @lg, and
+ *  Next until the last page on the right. */
+export function pagerHtml(o: { page: number; total: number; summary: string; href: (page: number) => string }) {
+  const { page, total, href } = o;
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const link = (n: number) =>
+    n === page
+      ? `<li class="@max-lg:hidden"><a href="${esc(href(n))}" data-pager-page="${n}" aria-current="page" aria-label="Page ${n}, current" class="${pagerPage} border-stroke-strong text-fg border">${n}</a></li>`
+      : `<li class="@max-lg:hidden"><a href="${esc(href(n))}" data-pager-page="${n}" aria-label="Page ${n}" class="${pagerPage} text-fg-muted hover:text-fg">${n}</a></li>`;
+  const items = [
+    page > 1 && `<li class="@lg:mr-2"><a href="${esc(href(page - 1))}" rel="prev" data-pager-page="${page - 1}" class="${pagerButton}"><span aria-hidden="true">←&nbsp;</span>Previous</a></li>`,
+    ...pageWindow(page, total).map((n) => (n === null ? `<li class="text-mono-md text-fg-subtle w-7 text-center @max-lg:hidden" aria-hidden="true">…</li>` : link(n))),
+    page < total && `<li class="ml-2"><a href="${esc(href(page + 1))}" rel="next" data-pager-page="${page + 1}" class="${pagerButton}">Next<span aria-hidden="true">&nbsp;→</span></a></li>`,
+  ].filter(Boolean);
+  return (
+    `<p class="text-mono-sm @lg:text-mono-md text-fg-subtle py-2"><span class="@max-lg:hidden">${esc(o.summary)}</span><span class="@lg:hidden">Page ${page} of ${total}</span></p>` +
+    (total > 1 ? `<ol class="flex items-center gap-1">${items.join("")}</ol>` : "")
+  );
+}
+
+/** The footer's frame; pagerHtml fills it. */
+export const pagerClass = "border-stroke flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b px-5 py-3 md:px-8 @lg:py-4";

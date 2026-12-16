@@ -1,6 +1,6 @@
 ---
 import type { PostSummary } from "../lib/blog";
-import { authorHref, authorLinkClass, cellClass, columnClass, pathParts, rowClass, rowLinkClass } from "../lib/listing";
+import { authorHref, authorLinkClass, cellClass, columnClass, pathParts, rowClass, rowLinkClass, shortDate } from "../lib/listing";
 
 interface Props {
   /** Omit to render the blank row the client scripts clone and fill. */
@@ -23,19 +23,19 @@ const names = post ? post.authors.filter((a) => a !== author) : [];
 
 <tr data-row class={rowClass}>
   <td class={td}>
-    <time datetime={post?.date} data-field="date-inline" class="text-mono-sm text-fg-subtle mb-2.5 block @lg:hidden">{post?.date}</time>
+    <time datetime={post?.date} data-field="date-inline" class="text-mono-sm text-fg-subtle mb-2.5 block @lg:hidden">{post && shortDate(post.date)}</time>
     <a href={post?.href} data-row-link data-field="title" class:list={["text-row-title", rowLinkClass]}>
       {post?.title}
     </a>
     <p class="text-body-md @lg:text-lede text-fg-muted mt-2.5 line-clamp-4 text-pretty @lg:line-clamp-3" data-field="description">{post?.description}</p>
-    <p class="text-mono-sm text-fg-subtle mt-2.5 leading-[1.125rem] @lg:hidden">
-      <span data-field="location-inline">{post?.location}</span>
-      <span class="mx-2" aria-hidden="true" data-field="authors-sep" hidden={post ? names.length === 0 : undefined}>·</span>
-      <span data-field="authors-inline">{names.map((a, i) => <>{i > 0 && ", "}<a href={authorHref(a)} class={authorLinkClass}>{a}</a></>)}</span>
+    <p class="text-mono-sm text-fg-subtle mt-2.5 flex leading-[1.125rem] @lg:hidden">
+      <span class="max-w-[60%] shrink-0" data-field="location-inline">{post && pathParts(post.location).map((s, i) => <>{i > 0 && <wbr />}{s}</>)}</span>
+      <span class="mx-3.5" aria-hidden="true" data-field="authors-sep" hidden={post ? names.length === 0 : undefined}>·</span>
+      <span class="min-w-0 flex-1" data-field="authors-inline">{names.map((a, i) => <>{i > 0 && ", "}<a href={authorHref(a)} class={authorLinkClass}>{a}</a></>)}</span>
     </p>
   </td>
   <td class:list={[meta, "text-fg-subtle @max-lg:hidden"]}>
-    <time datetime={post?.date} data-field="date">{post?.date}</time>
+    <time datetime={post?.date} data-field="date">{post && shortDate(post.date)}</time>
   </td>
   <td class:list={[meta, columnClass.author, "text-fg-muted"]}>
     <ul class="flex flex-col" data-field="authors">

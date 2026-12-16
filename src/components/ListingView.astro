@@ -1,13 +1,13 @@
 ---
 import ListingHeader from "./ListingHeader.astro";
-import PostListing, { type DirRow, type EmptyFolder } from "./PostListing.astro";
+import PostListing, { type EmptyFolder } from "./PostListing.astro";
 import SubscribeForm from "./SubscribeForm.astro";
 import type { Crumb } from "./PathCrumbs.astro";
 import type { PostSummary } from "../lib/blog";
 
 interface Props {
   path?: string;
-  /** Breadcrumb for pages that aren't folders (authors@/<name>). */
+  /** Breadcrumb for pages that aren't folders (authors/<name>). */
   trail?: Crumb[];
   author?: string;
   /** Initials box above the title (author pages). */
@@ -17,14 +17,13 @@ interface Props {
   title: string;
   lede?: string;
   posts: PostSummary[];
-  dirs?: DirRow[];
   page: number;
   totalPages: number;
   /** Posts in this listing across every page. */
   total: number;
   empty?: EmptyFolder;
 }
-const { path, trail, author, avatar, year, meta, title, lede, posts, dirs, page, totalPages, total, empty } = Astro.props;
+const { path, trail, author, avatar, year, meta, title, lede, posts, page, totalPages, total, empty } = Astro.props;
 
 // Everything a listing page renders inside the shell — blog home, folder,
 // author, year archive — in the board's order: header, listing, subscribe.
@@ -32,5 +31,5 @@ const { path, trail, author, avatar, year, meta, title, lede, posts, dirs, page,
 ---
 
 <ListingHeader path={path} trail={trail} meta={meta} title={title} lede={lede} avatar={avatar} />
-<PostListing posts={posts} dirs={dirs} path={path} author={author} year={year} page={page} totalPages={totalPages} total={total} empty={empty} />
+<PostListing posts={posts} path={path} author={author} year={year} page={page} totalPages={totalPages} total={total} empty={empty} />
 <SubscribeForm id="subscribe" />

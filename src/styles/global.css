@@ -39,6 +39,8 @@
    ========================================================================== */
 @custom-variant dark  (&:where([data-theme="dark"],  [data-theme="dark"]  *));
 @custom-variant brand (&:where([data-theme="brand"], [data-theme="brand"] *));
+/* The directory pane folded to its strip (DirectoryTree sets it on <html>). */
+@custom-variant tree-hidden (&:where([data-tree-hidden] *));
 
 /* ==========================================================================
    THEME TOKENS

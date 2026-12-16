@@ -1,7 +1,7 @@
 // Client-side fill for PostRow's blank template, shared by PostListing and
 // the search results page so a script-built row matches a server-built one.
 import type { PostSummary } from "./blog";
-import { authorHref, authorLinkClass, pathParts } from "./listing";
+import { authorHref, authorLinkClass, pathParts, shortDate } from "./listing";
 
 /** Wraps each case-insensitive hit of `terms` in an underline (search). */
 export function highlight(text: string, terms: string[] = []): Node[] {
@@ -33,7 +33,7 @@ export function fillRow(template: HTMLTemplateElement, p: PostSummary, opts: { a
       Object.assign(document.createElement("span"), { className: "whitespace-nowrap", textContent: part }),
     ]),
   );
-  field(row, "location-inline").textContent = p.location;
+  field(row, "location-inline").replaceChildren(...pathParts(p.location).flatMap((part, i) => [...(i > 0 ? [document.createElement("wbr")] : []), document.createTextNode(part)]));
   field(row, "authors-sep").hidden = names.length === 0;
   field(row, "authors-inline").replaceChildren(...names.flatMap((a, i) => [...(i > 0 ? [document.createTextNode(", ")] : []), authorLink(a)]));
   const list = field(row, "authors");
@@ -47,7 +47,7 @@ export function fillRow(template: HTMLTemplateElement, p: PostSummary, opts: { a
   for (const name of ["date", "date-inline"]) {
     const time = field(row, name);
     time.setAttribute("datetime", p.date);
-    time.textContent = p.date;
+    time.textContent = shortDate(p.date);
   }
   return row;
 }

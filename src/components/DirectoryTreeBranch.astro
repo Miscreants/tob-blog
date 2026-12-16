@@ -144,7 +144,7 @@ const subtreeId = `tree-${row.key.replaceAll("/", "--").replace(":", "-")}`;
             row.selected ? "text-fg font-medium" : row.onPath ? "text-fg" : "text-fg-muted hover:text-fg",
           ]}
         >
-          {row.label}{row.index && <span class="text-fg-subtle" aria-hidden="true">@</span>}
+          {row.label}
           {row.count !== undefined && <span class="sr-only">, {row.count} posts</span>}
         </a>
       )

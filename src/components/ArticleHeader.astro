@@ -2,6 +2,7 @@
 import PathCrumbs from "./PathCrumbs.astro";
 import PathChip from "./PathChip.astro";
 import { authorHref, fileName, isoDate, type Post } from "../lib/blog";
+import { shortDate } from "../lib/listing";
 
 interface Props {
   post: Post;
@@ -37,7 +38,7 @@ const value = "flex min-h-6 items-center";
     </div>
     <div class={field}>
       <dt class={label}>Published</dt>
-      <dd class:list={[value, "text-mono-md text-fg"]}><time datetime={isoDate(date)}>{isoDate(date)}</time></dd>
+      <dd class:list={[value, "text-mono-md text-fg"]}><time datetime={isoDate(date)}>{shortDate(isoDate(date))}</time></dd>
     </div>
     {
       alsoIn.length > 0 && (

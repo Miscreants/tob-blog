@@ -102,7 +102,7 @@ const { query = "", class: className } = Astro.props;
 <script>
   import { loadIndex, resultsHref, search, type SearchResults } from "../lib/search";
   import { highlight } from "../lib/rows";
-  import { plural } from "../lib/listing";
+  import { plural, shortDate } from "../lib/listing";
 
   const root = document.querySelector<HTMLElement>("[data-searchbox]");
   if (root && !root.dataset.ready) {
@@ -167,10 +167,10 @@ const { query = "", class: className } = Astro.props;
           "Posts",
           `${shown.length} of ${r.posts.length}`,
           shown.map((p) => {
-            const a = item(p.href, `${p.title}, ${p.date}`);
+            const a = item(p.href, `${p.title}, ${shortDate(p.date)}`);
             const t = el("span", sheetMode ? "text-body-md text-fg" : "text-body-sm text-fg");
             t.append(...highlight(p.title, r.terms));
-            const m = meta(p.date);
+            const m = meta(shortDate(p.date));
             if (!sheetMode) m.append(el("span", "mx-3", "·"), p.location);
             a.append(t, m);
             return a;

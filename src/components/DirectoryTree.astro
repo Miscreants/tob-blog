@@ -22,11 +22,13 @@ const { current, currentIsPage = true, counts, total, class: className } = Astro
 // The left-hand directory: ~/blog → groups (topics / indexes / about) →
 // folders. Every subfolder is rendered; folders on the selected path start
 // open (as on the board), the rest shut. Each folder's or group's fork
-// toggles it, and "expand all" / "collapse all" set every one at once, so
-// fully collapsed shows just the groups. Below lg the same tree is a drawer
-// with a folder filter and (below md, out of the top bar) the theme switch in
-// its header; Info (about, subscribe, social, archives) follows the tree at
-// the end of its scroll. Index groups and authors@ carry no counts.
+// toggles it, and "expand all" / "collapse all" (the pane's footer) set every
+// one at once, so fully collapsed shows just the groups. From lg the header's
+// arrow folds the pane to a 48px strip whose arrow brings it back; the choice
+// is remembered. Below lg the same tree is a drawer with a folder filter and
+// (below md, out of the top bar) the theme switch in its header; Info (about,
+// subscribe, social, archives) follows the tree at the end of its scroll, and
+// Close sits in the footer. Index groups and authors carry no counts.
 // Guide lines are computed here, one 16px cell per depth, following the
 // Tree/Guide component in Figma:
 //   rail  — an ancestor still has children further down
@@ -41,7 +43,7 @@ type Node = {
   label: string;
   kind: "root" | "group" | "folder";
   path?: string;
-  /** Pages in the tree that aren't folders (authors@). */
+  /** Pages in the tree that aren't folders (authors). */
   href?: string;
   index?: boolean;
   /** Index groups carry no counts (an index isn't a pile of posts). */
@@ -146,6 +148,12 @@ const buildRow = (n: Node, ancestors: Node[]): TreeRow => {
 const tree = buildRow(root, []);
 ---
 
+<!-- Fold the pane before paint, so the grid doesn't jump. -->
+<script is:inline>
+  try {
+    if (localStorage.getItem("tree-hidden") === "1") document.documentElement.setAttribute("data-tree-hidden", "");
+  } catch {}
+</script>
 <div data-tree-scrim class="bg-canvas/70 fixed inset-0 z-40 hidden lg:hidden" aria-hidden="true"></div>
 <aside
   id="directory"
@@ -159,25 +167,37 @@ const tree = buildRow(root, []);
     className,
   ]}
 >
-  <div class="contents lg:sticky lg:top-topbar lg:block lg:max-h-[calc(100dvh-var(--spacing-topbar))] lg:overflow-y-auto lg:pb-4">
-    <div class="border-stroke flex items-center gap-2 border-b px-4 py-3.5 max-lg:h-[3.75rem] max-lg:py-0">
+  <!-- Folded (lg+): the strip that brings the pane back. -->
+  <div class="lg:sticky lg:top-topbar hidden flex-col items-center gap-5 pt-2.5 lg:tree-hidden:flex">
+    <button
+      type="button"
+      data-tree-show
+      aria-controls="directory-pane"
+      aria-expanded="false"
+      class="border-stroke-strong text-mono-sm text-fg-muted hover:text-fg hover:border-fg-subtle border px-2 py-[0.1875rem] leading-4 transition-colors"
+    >
+      <span aria-hidden="true">→</span>
+      <span class="sr-only">Show directory</span>
+    </button>
+    <p class="text-label text-fg [writing-mode:vertical-rl]" aria-hidden="true">Directory</p>
+  </div>
+  <div
+    id="directory-pane"
+    class="contents lg:sticky lg:top-topbar lg:block lg:max-h-[calc(100dvh-var(--spacing-topbar))] lg:overflow-y-auto lg:pb-4 lg:tree-hidden:hidden"
+  >
+    <div class="border-stroke flex items-center gap-2 border-b py-2.5 pr-3 pl-4 max-lg:h-[3.75rem] max-lg:py-0 max-lg:pr-4">
       <h2 class="text-label text-fg font-medium">Directory</h2>
+      {total !== undefined && <span class="text-mono-sm text-fg-subtle ml-auto min-w-0 truncate lg:hidden">{total} posts in ~/blog</span>}
+      <ThemeSwitch variant="toggle" class="ml-1 shrink-0 md:hidden" />
       <button
         type="button"
-        data-tree-mode-toggle
-        aria-controls="directory-tree"
-        class="text-mono-sm text-fg-subtle hover:text-fg ml-auto transition-colors max-lg:hidden"
+        data-tree-hide
+        aria-controls="directory-pane"
+        aria-expanded="true"
+        class="border-stroke-strong text-mono-sm text-fg-muted hover:text-fg hover:border-fg-subtle ml-auto border px-2 py-[0.1875rem] leading-4 transition-colors max-lg:hidden"
       >
-        collapse all
-      </button>
-      <ThemeSwitch variant="toggle" class="ml-auto md:hidden" />
-      <button
-        type="button"
-        data-tree-close
-        class="border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle grid size-10 place-items-center border transition-colors max-md:ml-2 md:ml-auto lg:hidden"
-      >
-        <Icon name="lucide:x" class="size-4" aria-hidden="true" />
-        <span class="sr-only">Close directory</span>
+        <span aria-hidden="true">←</span>
+        <span class="sr-only">Hide directory</span>
       </button>
     </div>
     <div class="px-4 py-3 lg:hidden">
@@ -204,11 +224,18 @@ const tree = buildRow(root, []);
       </section>
     </div>
     <p class="sr-only" role="status" data-tree-filter-status></p>
-    <div class="border-stroke text-mono-sm text-fg-subtle flex items-center gap-4 border-t px-4 py-3.5 lg:hidden">
+    <div class="border-stroke text-mono-sm text-fg-subtle flex items-center gap-4 border-t px-4 py-2.5 lg:border-b lg:py-3.5">
       <button type="button" data-tree-mode-toggle aria-controls="directory-tree" class="hover:text-fg transition-colors">
         collapse all
       </button>
-      {total !== undefined && <span class="ml-auto">{total} posts in ~/blog</span>}
+      <button
+        type="button"
+        data-tree-close
+        class="border-stroke-strong text-mono-md text-fg hover:border-fg-subtle ml-auto flex h-10 items-center gap-2 border pr-3 pl-3.5 transition-colors lg:hidden"
+      >
+        Close<span class="sr-only"> directory</span>
+        <Icon name="lucide:x" class="size-4" aria-hidden="true" />
+      </button>
     </div>
   </div>
 </aside>
@@ -304,6 +331,23 @@ const tree = buildRow(root, []);
       filterStatus.textContent = q ? `${matches} ${matches === 1 ? "folder" : "folders"} match` : "";
     };
     filter?.addEventListener("input", () => applyFilter(filter.value.trim().toLowerCase()));
+
+    // Fold to the strip and back (lg+), remembered across pages.
+    const hide = tree.querySelector<HTMLButtonElement>("[data-tree-hide]");
+    const show = tree.querySelector<HTMLButtonElement>("[data-tree-show]");
+    const setHidden = (hidden: boolean) => {
+      document.documentElement.toggleAttribute("data-tree-hidden", hidden);
+      hide?.setAttribute("aria-expanded", String(!hidden));
+      show?.setAttribute("aria-expanded", String(!hidden));
+      write("tree-hidden", hidden ? "1" : null);
+      (hidden ? show : hide)?.focus();
+    };
+    hide?.addEventListener("click", () => setHidden(true));
+    show?.addEventListener("click", () => setHidden(false));
+    if (document.documentElement.hasAttribute("data-tree-hidden")) {
+      hide?.setAttribute("aria-expanded", "false");
+      show?.setAttribute("aria-expanded", "false");
+    }
 
     // Drawer below lg.
     const toggle = document.querySelector<HTMLButtonElement>("[data-tree-toggle]");

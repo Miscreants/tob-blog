@@ -8,16 +8,16 @@ import { getPosts, relatedPosts, type Post } from "../lib/blog";
 
 interface Props {
   post: Post;
-  previous?: Post;
-  next?: Post;
+  /** Other posts from the same folder, for Keep reading. */
+  more?: Post[];
   /** h2/h3 headings, for the inline contents below xl. */
   headings?: { depth: number; slug: string; text: string }[];
 }
-const { post, previous, next, headings = [] } = Astro.props;
+const { post, more = [], headings = [] } = Astro.props;
 const related = relatedPosts(post, await getPosts(), 4);
 
-// The article column: header, body, then Keep reading (previous in folder +
-// related), a compact Explain with AI and Subscribe, in the board's order.
+// The article column: header, body, then Keep reading (more in this folder
+// + related), a compact Explain with AI and Subscribe, in the board's order.
 // 728px measure inside 48px gutters at the board width. Below xl, where the
 // rail is hidden, its "On this page" folds into a disclosure under the
 // header.
@@ -58,7 +58,7 @@ const related = relatedPosts(post, await getPosts(), 4);
   <ArticleBody class="mt-7 md:mt-10">
     <slot />
   </ArticleBody>
-  <KeepReading folder={post.data.location} previous={previous} next={next} related={related} class="mt-12" />
+  <KeepReading folder={post.data.location} more={more} related={related} class="mt-12" />
   <ExplainWithAI post={post} class="mt-10" />
   <div class="cq mt-12">
     <SubscribeForm id="subscribe" framed={false} />

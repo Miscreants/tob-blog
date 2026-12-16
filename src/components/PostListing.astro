@@ -1,18 +1,8 @@
 ---
 import { PAGE_SIZE, type PostSummary } from "../lib/blog";
-import { cellClass, columnClass, defaultDir, loadMoreClass, pathParts, rowClass, rowLinkClass, sortKeys, statusText, type SortKey } from "../lib/listing";
+import { cellClass, columnClass, defaultDir, pagerClass, pagerHtml, sortKeys, statusText, type SortKey } from "../lib/listing";
 import PostRow from "./PostRow.astro";
 import Button from "./Button.astro";
-
-export interface DirRow {
-  /** "../" for the parent, otherwise the subfolder name ("fuzzing/"). */
-  name: string;
-  href: string;
-  description: string;
-  location: string;
-  /** Newest post inside; omit for an empty folder. */
-  date?: string;
-}
 
 export interface EmptyFolder {
   /** Lowercase topic for the copy and the search button ("mutation testing"). */
@@ -22,8 +12,6 @@ export interface EmptyFolder {
 
 interface Props {
   posts: PostSummary[];
-  /** Folder rows above the posts on a folder page (parent + subfolders). */
-  dirs?: DirRow[];
   /** Current folder path, for the client's scope. */
   path?: string;
   /** Author whose posts these are (author pages): scope, and the AUTHOR
@@ -35,31 +23,30 @@ interface Props {
   totalPages: number;
   /** Posts in this listing across every page. */
   total: number;
-  /** A folder with nothing filed in it: shown instead of the status line. */
+  /** A folder with nothing filed in it: shown instead of the pager. */
   empty?: EmptyFolder;
-  /** Static lists (the 404's latest posts): no sorting, no Load more. */
+  /** Static lists (the 404's latest posts): no sorting, no pager. */
   static?: boolean;
   class?: string;
 }
-const { posts, dirs = [], path, author, year, page, totalPages, total, empty, static: isStatic = false, class: className } = Astro.props;
+const { posts, path, author, year, page, totalPages, total, empty, static: isStatic = false, class: className } = Astro.props;
 
-// The file listing: a sortable NAME / PUBLISHED / AUTHOR / LOCATION table, a
-// status line and Load more. A real <table>; narrow containers drop
-// LOCATION, then AUTHOR, then fold rows into cards.
+// The file listing: a sortable NAME / PUBLISHED / AUTHOR / LOCATION table and
+// a numbered pager. A real <table>; narrow containers drop LOCATION, then
+// AUTHOR, then fold rows into cards. A folder lists every post in it and its
+// subfolders, newest first.
 //
-// The server renders the default view (newest first, page n), and Load more
-// is a link to /page/<n+1>/, so it all works without JS. With JS, sorting and
-// Load more run against /listing.json and cover the whole folder; the state
-// lives in the query string (?sort=title&order=desc&page=2, where page is
-// how many pages are showing). Subfolder rows follow the date sort.
+// The server renders the default view (newest first) at /page/<n>/, so it
+// all works without JS. With JS, sorting runs against /listing.json and
+// covers the whole folder; a sorted view lives in the query string
+// (?sort=title&order=desc&page=2) on page 1's route.
 //
 // Rows: a click anywhere opens the post; ↑ / ↓ on a title move between rows.
 
 // Page 1 of this listing; further server pages hang off it as page/<n>/.
 const base = Astro.url.pathname.replace(/page\/\d+\/?$/, "");
 const routeHref = (n: number) => (n <= 1 ? base : `${base}page/${n}/`);
-const subfolders = dirs.filter((d) => d.name !== "../").length;
-const { base: cell, td, meta } = cellClass;
+const { base: cell } = cellClass;
 const th = `${cell} text-label text-fg-subtle py-3 text-left font-normal`;
 const labels: Record<SortKey, string> = { title: "Name", date: "Published", author: author ? "With" : "Author", location: "Location" };
 const from = (page - 1) * PAGE_SIZE + 1;
@@ -74,8 +61,8 @@ const from = (page - 1) * PAGE_SIZE + 1;
   data-author={author}
   data-year={year}
   data-page={page}
+  data-pages={totalPages}
   data-per-page={PAGE_SIZE}
-  data-subfolders={subfolders}
   class:list={["relative", className]}
 >
   <table class="w-full table-fixed border-collapse">
@@ -108,35 +95,8 @@ const from = (page - 1) * PAGE_SIZE + 1;
       </tr>
     </thead>
     <tbody data-listing-body class="border-stroke @max-lg:border-t">
-      {
-        dirs.map((d) => (
-          <tr class={rowClass} data-dir={d.name === "../" ? "parent" : "sub"} data-name={d.name} data-date={d.date ?? ""}>
-            <td class={td}>
-              {d.name !== "../" && (
-                <p class="text-mono-sm text-fg-subtle mb-2.5 @lg:hidden">
-                  {d.date ?? "–"}
-                </p>
-              )}
-              <a href={d.href} data-row-link class:list={["text-row-title truncate", rowLinkClass]}>
-                {d.name}
-                {d.name === "../" && <span class="sr-only"> (parent folder)</span>}
-              </a>
-              <p class="text-body-md @lg:text-lede text-fg-muted mt-2.5 text-pretty @lg:truncate">{d.description}</p>
-            </td>
-            <td class:list={[meta, "text-fg-subtle @max-lg:hidden"]}>
-              {d.date ? <time datetime={d.date}>{d.date}</time> : d.name !== "../" && <span aria-label="No posts">–</span>}
-            </td>
-            <td class:list={[meta, columnClass.author]} />
-            <td class:list={[meta, columnClass.location, "text-fg-muted"]}>
-              {pathParts(d.location).map((s, i) => (
-                <>{i > 0 && <wbr />}<span class="whitespace-nowrap">{s}</span></>
-              ))}
-            </td>
-          </tr>
-        ))
-      }
       {posts.map((p) => <PostRow post={p} author={author} />)}
-      <tr data-listing-empty hidden={posts.length > 0 || dirs.length > 0 || Boolean(empty)}>
+      <tr data-listing-empty hidden={posts.length > 0 || Boolean(empty)}>
         <td colspan="4" class="px-5 py-10 md:px-8">
           <p class="text-mono-md text-fg-subtle">No posts here yet.</p>
         </td>
@@ -160,13 +120,8 @@ const from = (page - 1) * PAGE_SIZE + 1;
       </div>
     ) : (
       !isStatic && (
-        <nav aria-label="More posts" class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 md:px-8">
-          <p class="text-mono-sm md:text-mono-md text-fg-subtle py-2" data-listing-summary>
-            {statusText({ folders: page === 1 ? subfolders : 0, total, shown: page * PAGE_SIZE, from })}
-          </p>
-          <a href={routeHref(page + 1)} data-load-more hidden={page >= totalPages} class:list={[loadMoreClass, "ml-auto"]}>
-            Load more
-          </a>
+        <nav aria-label="Pages" data-pager class={pagerClass}>
+          <Fragment set:html={pagerHtml({ page, total: totalPages, summary: statusText({ total, shown: page * PAGE_SIZE, from }), href: routeHref })} />
         </nav>
       )
     )
@@ -176,10 +131,10 @@ const from = (page - 1) * PAGE_SIZE + 1;
 
 <script>
   import type { PostSummary } from "../lib/blog";
-  import { columnClass, defaultDir, defaultState, skeletonRow, sortKeys, sortLabels, statusText, type ListingState, type SortKey } from "../lib/listing";
+  import { defaultDir, pagerHtml, sortKeys, sortLabels, statusText, type ListingState, type SortKey } from "../lib/listing";
   import { fillRow } from "../lib/rows";
 
-  // Fetched once per page view, on the first sort or Load more.
+  // Fetched once per page view, on the first sort.
   let index: Promise<PostSummary[]> | undefined;
   const loadIndex = () =>
     (index ??= fetch("/listing.json").then((r) => {
@@ -203,19 +158,14 @@ const from = (page - 1) * PAGE_SIZE + 1;
     const year = ds.year;
     const routePage = Number(ds.page) || 1;
     const perPage = Number(ds.perPage) || 20;
-    const subfolders = Number(ds.subfolders) || 0;
-    // Rows before this one belong to earlier /page/<n>/ routes.
-    const start = (routePage - 1) * perPage;
 
     const body = listing.querySelector<HTMLElement>("[data-listing-body]")!;
     const empty = listing.querySelector<HTMLElement>("[data-listing-empty]")!;
     const template = listing.querySelector<HTMLTemplateElement>("[data-row-template]")!;
-    const summary = listing.querySelector<HTMLElement>("[data-listing-summary]");
-    const more = listing.querySelector<HTMLAnchorElement>("[data-load-more]");
+    const pager = listing.querySelector<HTMLElement>("[data-pager]");
     const status = listing.querySelector<HTMLElement>("[data-listing-status]")!;
     const caption = listing.querySelector<HTMLElement>("[data-caption]")!;
     const rows = () => [...body.querySelectorAll<HTMLTableRowElement>("[data-row]")];
-    const metaColumns = [columnClass.date, columnClass.author, columnClass.location];
 
     // ---- URL state ----
     const parse = (): ListingState => {
@@ -237,12 +187,12 @@ const from = (page - 1) * PAGE_SIZE + 1;
       const str = q.toString();
       return str ? `?${str}` : "";
     };
-    const isDefault = (s: ListingState) => s.key === "date" && s.dir === "desc" && s.page === 1;
+    const isDefaultSort = (s: ListingState) => s.key === "date" && s.dir === "desc";
+    // The default sort has a static route per page; a sorted view stays on page 1's route.
+    const hrefFor = (s: ListingState, n: number) =>
+      isDefaultSort(s) ? (n <= 1 ? base : `${base}page/${n}/`) : `${base}${query({ ...s, page: n })}`;
 
-    // /page/<n>/ routes are always the default view; page 1 may carry a query.
     const initial = parse();
-    let state: ListingState = routePage > 1 ? defaultState(routePage) : initial;
-    let shownTotal = Number.POSITIVE_INFINITY;
 
     // ---- Controls ----
     const syncControls = (s: ListingState) => {
@@ -260,25 +210,6 @@ const from = (page - 1) * PAGE_SIZE + 1;
       caption.textContent = `Posts${path ? ` in /${path}` : ""}, sorted by ${sortLabels[s.key]}, ${order}`;
     };
 
-    // Subfolders follow the date sort (empty ones last) and the name sort;
-    // other columns leave them newest first. The parent row stays on top.
-    const sortDirs = (s: ListingState) => {
-      const subs = [...body.querySelectorAll<HTMLElement>('[data-dir="sub"]')];
-      if (!subs.length) return;
-      const byDate = (a: HTMLElement, b: HTMLElement) => (b.dataset.date ?? "").localeCompare(a.dataset.date ?? "");
-      subs.sort((a, b) => {
-        if (s.key === "title") return (s.dir === "asc" ? 1 : -1) * compare(a.dataset.name!, b.dataset.name!);
-        if (s.key === "date" && s.dir === "asc") {
-          if (!a.dataset.date || !b.dataset.date) return byDate(a, b);
-          return -byDate(a, b);
-        }
-        return byDate(a, b);
-      });
-      const parent = body.querySelector('[data-dir="parent"]');
-      const anchor = parent ? parent.nextSibling : body.firstChild;
-      subs.forEach((r) => body.insertBefore(r, anchor));
-    };
-
     const matchingFor = (all: PostSummary[], s: ListingState) => {
       const out = all.filter((p) =>
         author
@@ -293,22 +224,9 @@ const from = (page - 1) * PAGE_SIZE + 1;
       return out.sort((a, b) => sign * compare(value(a, s.key), value(b, s.key)) || b.date.localeCompare(a.date));
     };
 
-    const setStatus = (s: ListingState, total: number) => {
-      const shown = Math.min(total, s.page * perPage);
-      const text = statusText({ folders: start === 0 ? subfolders : 0, total, shown, from: start + 1 });
-      if (summary) summary.textContent = text;
-      status.textContent = text;
-      shownTotal = total;
-      if (more) {
-        more.hidden = shown >= total;
-        more.href = routePage > 1 ? `${base}page/${s.page + 1}/` : `${base}${query({ ...s, page: s.page + 1 })}`;
-      }
-    };
-
-    /** Redraws the listing for a sort (from page 1 of the folder). */
+    /** Redraws the rows and the pager for a sort and page. */
     const render = async (s: ListingState, { push = false } = {}) => {
       syncControls(s);
-      sortDirs(s);
       let all: PostSummary[];
       try {
         all = await loadIndex();
@@ -318,72 +236,47 @@ const from = (page - 1) * PAGE_SIZE + 1;
       const matching = matchingFor(all, s);
       const pages = Math.max(1, Math.ceil(matching.length / perPage));
       s = { ...s, page: Math.min(s.page, pages) };
-      state = s;
       rows().forEach((r) => r.remove());
-      matching.slice(start, s.page * perPage).forEach((p) => body.insertBefore(fillRow(template, p, { author }), empty));
-      empty.hidden = matching.length > 0 || !!body.querySelector("[data-dir]") || !summary;
-      setStatus(s, matching.length);
+      matching.slice((s.page - 1) * perPage, s.page * perPage).forEach((p) => body.insertBefore(fillRow(template, p, { author }), empty));
+      empty.hidden = matching.length > 0 || !pager;
+      const summary = statusText({ total: matching.length, shown: s.page * perPage, from: (s.page - 1) * perPage + 1 });
+      if (pager) pager.innerHTML = pagerHtml({ page: s.page, total: pages, summary, href: (n) => hrefFor(s, n) });
+      status.textContent = `${summary}, page ${s.page} of ${pages}`;
       if (push) history.pushState(null, "", `${base}${query(s)}`);
     };
 
-    /** Appends the next page under the rows already showing. */
-    const loadMore = async () => {
-      if (!more || more.getAttribute("aria-disabled") === "true") return;
-      const next = { ...state, page: state.page + 1 };
-      const skeletons = [skeletonRow(metaColumns), skeletonRow(metaColumns)];
-      skeletons.forEach((r) => body.insertBefore(r, empty));
-      more.setAttribute("aria-disabled", "true");
-      more.textContent = "Loading…";
-      body.setAttribute("aria-busy", "true");
-      let all: PostSummary[] | undefined;
-      try {
-        all = await loadIndex();
-      } catch {}
-      skeletons.forEach((r) => r.remove());
-      more.removeAttribute("aria-disabled");
-      more.textContent = "Load more";
-      body.removeAttribute("aria-busy");
-      if (!all) {
-        location.assign(more.href); // No index: fall back to the next server page.
-        return;
-      }
-      const matching = matchingFor(all, next);
-      const added = matching.slice(state.page * perPage, next.page * perPage).map((p) => fillRow(template, p, { author }));
-      added.forEach((r) => body.insertBefore(r, empty));
-      state = next;
-      setStatus(next, matching.length);
-      if (routePage === 1) history.replaceState(null, "", `${base}${query(next)}`);
-      // Keyboard users carry on from the first new row.
-      added[0]?.querySelector<HTMLElement>("[data-row-link]")?.focus({ preventScroll: true });
-    };
-
-    // A sort from the column heads. On a /page/<n>/ route the folder rows
-    // aren't in the DOM, so restart from page 1 of the listing instead.
+    // A sort from the column heads restarts at page 1 of the listing. On a
+    // /page/<n>/ route that means moving to page 1's route.
     listing.querySelectorAll<HTMLButtonElement>("[data-sort-key]").forEach((btn) =>
       btn.addEventListener("click", () => {
+        const current = routePage > 1 ? { key: "date" as SortKey, dir: "desc" as const } : parse();
         const key = btn.dataset.sortKey as SortKey;
-        const dir = key === state.key ? (state.dir === "asc" ? "desc" : "asc") : defaultDir(key);
+        const dir = key === current.key ? (current.dir === "asc" ? "desc" : "asc") : defaultDir(key);
         const next = { key, dir, page: 1 };
         if (routePage > 1) location.assign(`${base}${query(next)}#posts`);
         else render(next, { push: true });
       }),
     );
-    more?.addEventListener("click", (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    // Pages of a sorted view redraw in place; the default view's pages are real routes.
+    pager?.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-pager-page]");
+      if (!a || routePage > 1 || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      const s = parse();
+      if (isDefaultSort(s)) return;
       e.preventDefault();
-      if (state.page * perPage < shownTotal) loadMore();
+      render({ ...s, page: Number(a.dataset.pagerPage) }, { push: true }).then(() => listing.scrollIntoView({ block: "start" }));
     });
     window.addEventListener("popstate", () => {
       if (routePage === 1) render(parse());
     });
-    if (routePage === 1 && !isDefault(initial)) render(initial);
+    if (routePage === 1 && !(isDefaultSort(initial) && initial.page === 1)) render(initial);
 
     // ---- Keyboard: ↑ / ↓ between rows ----
     body.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-      const row = (e.target as HTMLElement).closest<HTMLTableRowElement>("[data-row], [data-dir]");
+      const row = (e.target as HTMLElement).closest<HTMLTableRowElement>("[data-row]");
       if (!row || !(e.target as HTMLElement).matches("[data-row-link]")) return;
-      const list = [...body.querySelectorAll<HTMLTableRowElement>("[data-row], [data-dir]")].filter((r) => !r.hidden);
+      const list = rows().filter((r) => !r.hidden);
       const next = list[list.indexOf(row) + (e.key === "ArrowDown" ? 1 : -1)];
       if (!next) return;
       e.preventDefault();

@@ -7,16 +7,15 @@ import { authorIndex, getPosts } from "../../lib/blog";
 import { plural } from "../../lib/listing";
 import { site } from "../../data/site";
 
-// ~/blog/authors@ — the Authors page (Figma V8 "Authors").
+// ~/blog/authors — the Authors page (Figma V8 "Authors").
 const authors = authorIndex(await getPosts());
 ---
 
 <BlogShell title={`Authors — ${site.name}`} description={`Everyone who has written for ${site.name}.`} folder="authors">
   <ListingHeader
-    trail={[{ label: "/authors@", href: "/authors/" }]}
+    trail={[{ label: "/authors", href: "/authors/" }]}
     meta={[plural(authors.length, "author")]}
     title="Authors"
-    lede="Everyone who has written for the blog, most recent first."
   />
   <AuthorListing authors={authors} />
   <SubscribeForm id="subscribe" />

@@ -2,12 +2,12 @@
 import PathCrumbs from "./PathCrumbs.astro";
 import PostRow from "./PostRow.astro";
 import { PAGE_SIZE } from "../lib/blog";
-import { cellClass, columnClass, loadMoreClass, sortKeys, type SortKey } from "../lib/listing";
+import { cellClass, columnClass, pagerClass, sortKeys, type SortKey } from "../lib/listing";
 
 // /search/?q=… — every match, folders and authors first, then posts by
 // relevance (lib/search.ts). The query only exists in the browser, so the
 // page ships an empty shell and the script fills it from /search.json,
-// reusing the listing's row template. Load more adds 20 at a time.
+// reusing the listing's row template, 20 posts a page (?page=n).
 const { base: cell } = cellClass;
 const th = `${cell} text-label text-fg-subtle py-3 text-left font-normal`;
 const labels: Record<SortKey, string> = { title: "Name", date: "Published", author: "Author", location: "Location" };
@@ -35,17 +35,14 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
       <tbody data-results-rows class="border-stroke @max-lg:border-t"></tbody>
     </table>
     <template data-row-template><PostRow /></template>
-    <nav aria-label="More results" class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 md:px-8">
-      <p class="text-mono-sm md:text-mono-md text-fg-subtle py-2" data-results-summary></p>
-      <a href="#" data-results-more hidden class:list={[loadMoreClass, "ml-auto"]}>Load more</a>
-    </nav>
+    <nav aria-label="Pages" data-results-pager class={pagerClass}></nav>
   </div>
   <p class="sr-only" role="status" data-results-status></p>
 </section>
 
 <script>
   import { loadIndex, search, type AuthorEntry, type FolderEntry } from "../lib/search";
-  import { cellClass, columnClass, pathParts, plural, rowClass, rowLinkClass, statusText } from "../lib/listing";
+  import { cellClass, columnClass, pagerHtml, pathParts, plural, rowClass, rowLinkClass, shortDate, statusText } from "../lib/listing";
   import { fillRow, highlight } from "../lib/rows";
 
   const root = document.querySelector<HTMLElement>("[data-search-results]");
@@ -55,7 +52,7 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
     const q = new URLSearchParams(location.search).get("q")?.trim() ?? "";
     const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const rows = $("[data-results-rows]");
-    const more = $<HTMLAnchorElement>("[data-results-more]");
+    const pager = $("[data-results-pager]");
     const template = $<HTMLTemplateElement>("[data-row-template]");
 
     // A folder or author row, drawn like the listing's folder rows.
@@ -69,7 +66,7 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
       a.append(...name);
       main.append(a, Object.assign(document.createElement("p"), { className: "text-body-md @lg:text-lede text-fg-muted mt-2.5 truncate", textContent: note }));
       const d = td(`${cellClass.meta} text-fg-subtle @max-lg:hidden`);
-      d.textContent = date || "–";
+      d.textContent = date ? shortDate(date) : "–";
       const loc = td(`${cellClass.meta} ${columnClass.location} text-fg-muted`);
       loc.append(...pathParts(where).flatMap((s, i) => [...(i ? [document.createElement("wbr")] : []), Object.assign(document.createElement("span"), { className: "whitespace-nowrap", textContent: s })]));
       tr.append(main, d, td(`${cellClass.meta} ${columnClass.author}`), loc);
@@ -77,7 +74,7 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
     };
     const folderRow = (f: FolderEntry, terms: string[]) =>
       entryRow(f.href, highlight(`${f.path}/`, terms), [plural(f.count, "post"), f.blurb].filter(Boolean).join(" · "), f.date, f.parent);
-    const authorRow = (a: AuthorEntry, terms: string[]) => entryRow(a.href, highlight(a.name, terms), plural(a.count, "post"), "", "~/blog/authors@");
+    const authorRow = (a: AuthorEntry, terms: string[]) => entryRow(a.href, highlight(a.name, terms), plural(a.count, "post"), "", "~/blog/authors");
 
     // The top-bar field and the mobile sheet carry the query.
     document.querySelectorAll<HTMLInputElement>("[data-search-input], [data-sheet-input]").forEach((i) => (i.value = q));
@@ -112,25 +109,37 @@ const labels: Record<SortKey, string> = { title: "Name", date: "Published", auth
         $("[data-results-status]").textContent = `No results for ${q}`;
         return;
       }
-      rows.append(...r.folders.map((f) => folderRow(f, r.terms)), ...r.authors.map((a) => authorRow(a, r.terms)));
-      let shown = 0;
-      const show = (n: number) => {
-        const added = r.posts.slice(shown, n).map((p) => fillRow(template, p, { terms: r.terms }));
-        rows.append(...added);
-        shown = Math.min(n, r.posts.length);
-        const lead = [r.folders.length && plural(r.folders.length, "folder"), r.authors.length && plural(r.authors.length, "author")].filter(Boolean).join(" · ");
-        const text = [lead, r.posts.length ? statusText({ total: r.posts.length, shown }) : ""].filter(Boolean).join(" · ");
-        $("[data-results-summary]").textContent = text;
-        $("[data-results-status]").textContent = text;
-        more.hidden = shown >= r.posts.length;
-        return added;
+      const pages = Math.max(1, Math.ceil(r.posts.length / perPage));
+      const lead = [r.folders.length && plural(r.folders.length, "folder"), r.authors.length && plural(r.authors.length, "author")].filter(Boolean).join(" · ");
+      const href = (n: number) => {
+        const u = new URL(location.href);
+        if (n > 1) u.searchParams.set("page", String(n));
+        else u.searchParams.delete("page");
+        return `${u.pathname}${u.search}`;
       };
-      show(perPage);
+      // Folders and authors lead page 1; posts follow, a page at a time.
+      const show = (page: number) => {
+        page = Math.min(Math.max(1, page), pages);
+        const from = (page - 1) * perPage;
+        rows.replaceChildren(
+          ...(page === 1 ? [...r.folders.map((f) => folderRow(f, r.terms)), ...r.authors.map((a) => authorRow(a, r.terms))] : []),
+          ...r.posts.slice(from, from + perPage).map((p) => fillRow(template, p, { terms: r.terms })),
+        );
+        const text = [lead, r.posts.length ? statusText({ total: r.posts.length, shown: from + perPage, from: from + 1 }) : ""].filter(Boolean).join(" · ");
+        pager.innerHTML = pagerHtml({ page, total: pages, summary: text, href });
+        $("[data-results-status]").textContent = pages > 1 ? `${text}, page ${page} of ${pages}` : text;
+      };
+      show(Number(new URLSearchParams(location.search).get("page")) || 1);
       $("[data-results-body]").hidden = false;
-      more.addEventListener("click", (e) => {
+      pager.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-pager-page]");
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        show(shown + perPage)[0]?.querySelector<HTMLElement>("[data-row-link]")?.focus({ preventScroll: true });
+        history.pushState(null, "", a.href);
+        show(Number(a.dataset.pagerPage));
+        root.scrollIntoView({ block: "start" });
       });
+      window.addEventListener("popstate", () => show(Number(new URLSearchParams(location.search).get("page")) || 1));
     };
     run();
   }

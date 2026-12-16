@@ -19,10 +19,10 @@ export interface Folder {
 export interface FolderGroup {
   /** Uppercase heading in the tree. */
   label: string;
-  /** Index groups are cross-cutting lists, marked @ in the tree (ls -F symlink). */
+  /** Index groups are cross-cutting lists: no counts in the tree. */
   kind: "topic" | "index" | "about";
   folders: Folder[];
-  /** Pages that sit in the tree but aren't folders (authors@). Drawn as
+  /** Pages that sit in the tree but aren't folders (authors). Drawn as
    *  index rows after the folders; posts can't be filed in them. */
   links?: { slug: string; href: string }[];
 }

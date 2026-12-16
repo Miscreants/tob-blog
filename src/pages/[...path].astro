@@ -7,20 +7,17 @@ import ListingView from "../components/ListingView.astro";
 import ArticleView from "../components/ArticleView.astro";
 import ArticleRail from "../components/ArticleRail.astro";
 import {
-  folderCounts,
   folderHref,
   folders,
   getPosts,
-  isoDate,
   paginate,
   PAGE_SIZE,
   postsIn,
-  sortKey,
   summarize,
   type Post,
 } from "../lib/blog";
 import { site } from "../data/site";
-import { plural, rowBlurb } from "../lib/listing";
+import { plural } from "../lib/listing";
 import { articleSchema } from "../lib/schema";
 
 // One route for the whole tree, mirroring a filesystem:
@@ -45,12 +42,14 @@ export const getStaticPaths = (async () => {
     if (folders.has(`${post.data.location}/${post.id}`) || post.id === "page") {
       throw new Error(`posts/${post.id}: slug collides with a folder or the pager`);
     }
-    // Neighbors within the post's own folder, by date.
+    // More in the post's own folder: the next older posts, topped up with
+    // newer ones when it is near the end.
     const siblings = posts.filter((p) => p.data.location === post.data.location);
     const i = siblings.indexOf(post);
+    const more = [...siblings.slice(i + 1), ...siblings.slice(0, i).reverse()].slice(0, 3);
     paths.push({
       params: { path: `${post.data.location}/${post.id}` },
-      props: { view: "post" as const, post, newer: siblings[i - 1], older: siblings[i + 1] },
+      props: { view: "post" as const, post, more },
     });
   }
   return paths;
@@ -58,7 +57,7 @@ export const getStaticPaths = (async () => {
 
 type Props =
   | { view: "folder"; folder: string; page: number }
-  | { view: "post"; post: Post; newer?: Post; older?: Post };
+  | { view: "post"; post: Post; more: Post[] };
 const props = Astro.props as Props;
 
 const posts = await getPosts();
@@ -69,38 +68,9 @@ if (props.view === "folder") {
   const node = folders.get(props.folder)!;
   const inFolder = postsIn(posts, node.path);
   const { items, total } = paginate(inFolder, props.page);
-  const counts = folderCounts(posts);
   const parent = node.parent ? folders.get(node.parent) : undefined;
-  const latest = (path: string) => {
-    const first = postsIn(posts, path)[0];
-    return first ? isoDate(new Date(sortKey(first))) : undefined;
-  };
-  const dirs =
-    props.page === 1
-      ? [
-          {
-            name: "../",
-            href: folderHref(parent?.path),
-            description: `Back to ${parent ? `${parent.path}/` : "~/blog"}`,
-            location: parent ? parent.path : "~/blog",
-          },
-          // Subfolders follow the listing's date sort: newest post first, empty last.
-          ...node.children
-            .map((c) => {
-              const child = folders.get(c)!;
-              return {
-                name: `${child.slug}/`,
-                href: folderHref(c),
-                description: [plural(counts[c], "post"), child.blurb && rowBlurb(child.blurb)].filter(Boolean).join(" · "),
-                location: c,
-                date: latest(c),
-              };
-            })
-            .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")),
-        ]
-      : [];
-  const sub = node.children.length;
-  const meta = [plural(inFolder.length, "post"), ...(sub ? [plural(sub, "subfolder")] : [])];
+  // Every post in the folder and its subfolders, newest first.
+  const meta = [plural(inFolder.length, "post")];
   listing = {
     folderTitle: node.title,
     folderPath: node.path,
@@ -110,7 +80,6 @@ if (props.view === "folder") {
     title: node.title,
     lede: node.blurb,
     posts: items.map(summarize),
-    dirs,
     page: props.page,
     totalPages: total,
     total: inFolder.length,
@@ -167,8 +136,7 @@ const schema =
     >
       <ArticleView
         post={props.post}
-        previous={props.older}
-        next={props.newer}
+        more={props.more}
         headings={article.headings.filter((h) => h.depth === 2 || h.depth === 3)}
       >
         <article.Content />

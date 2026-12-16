@@ -6,10 +6,9 @@ import { authorSlug, getPosts, initials, PAGE_SIZE, paginate, summarize } from "
 import { plural } from "../../lib/listing";
 import { site } from "../../data/site";
 
-// ~/blog/authors@/<name> — one author's posts (Figma V8 "Author"): initials,
-// name, and the listing with WITH (co-authors) in place of AUTHOR. Load more
-// runs on the client against /listing.json; /authors/<name>/page/<n>/ are
-// its no-JS fallback.
+// ~/blog/authors/<name> — one author's posts (Figma V8 "Author"): initials,
+// name, and the listing with WITH (co-authors) in place of AUTHOR, paged at
+// /authors/<name>/page/<n>/.
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
   const names = [...new Set(posts.flatMap((p) => p.data.authors))];
@@ -31,7 +30,7 @@ const { items, total } = paginate(posts, page);
 <BlogShell title={`${name} — ${site.name}`} description={`Posts by ${name} on ${site.name}.`} folder="authors">
   <ListingView
     trail={[
-      { label: "/authors@", href: "/authors/" },
+      { label: "/authors", href: "/authors/" },
       { label: `/${slug}`, href: `/authors/${slug}/` },
     ]}
     meta={[plural(posts.length, "post"), ...(page > 1 ? [`page ${page}`] : [])]}
@@ -39,7 +38,6 @@ const { items, total } = paginate(posts, page);
     title={name}
     lede={`Posts by ${name}, most recent first.`}
     posts={items.map(summarize)}
-    dirs={page === 1 ? [{ name: "../", href: "/authors/", description: "Back to ~/blog/authors@", location: "~/blog/authors@" }] : []}
     page={page}
     totalPages={total}
     author={name}
