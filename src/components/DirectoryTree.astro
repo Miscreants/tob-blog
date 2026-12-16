@@ -174,7 +174,7 @@ const tree = buildRow(root, []);
       data-tree-show
       aria-controls="directory-pane"
       aria-expanded="false"
-      class="border-stroke-strong text-mono-sm text-fg-muted hover:text-fg hover:border-fg-subtle border px-2 py-[0.1875rem] leading-4 transition-colors"
+      class="border-stroke-strong text-mono-sm text-fg-muted hover:text-fg hover:border-fg-subtle relative border px-2 py-[0.1875rem] leading-4 transition-colors"
     >
       <span aria-hidden="true">→</span>
       <span class="sr-only">Show directory</span>
@@ -194,7 +194,7 @@ const tree = buildRow(root, []);
         data-tree-hide
         aria-controls="directory-pane"
         aria-expanded="true"
-        class="border-stroke-strong text-mono-sm text-fg-muted hover:text-fg hover:border-fg-subtle ml-auto border px-2 py-[0.1875rem] leading-4 transition-colors max-lg:hidden"
+        class="border-stroke-strong text-mono-sm text-fg-muted hover:text-fg hover:border-fg-subtle relative ml-auto border px-2 py-[0.1875rem] leading-4 transition-colors max-lg:hidden"
       >
         <span aria-hidden="true">←</span>
         <span class="sr-only">Hide directory</span>
@@ -231,7 +231,7 @@ const tree = buildRow(root, []);
       <button
         type="button"
         data-tree-close
-        class="border-stroke-strong text-mono-md text-fg hover:border-fg-subtle ml-auto flex h-10 items-center gap-2 border pr-3 pl-3.5 transition-colors lg:hidden"
+        class="border-stroke-strong text-mono-md text-fg hover:border-fg-subtle relative ml-auto flex h-10 items-center gap-2 border pr-3 pl-3.5 transition-colors lg:hidden"
       >
         Close<span class="sr-only"> directory</span>
         <Icon name="lucide:x" class="size-4" aria-hidden="true" />

@@ -519,6 +519,22 @@
   }
   & h2 + h3 { margin-top: 1rem; }
 
+  /* KaTeX maths (rehype-katex). Wide display formulas scroll on their own
+     line instead of widening the page; long inline ones may break. */
+  & .katex {
+    color: var(--color-fg);
+    font-size: 1.1em;
+    /* Table headers set caps and weight; TeX must not inherit them. */
+    font-weight: normal;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  & .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.25rem;
+  }
+
   /* Self-linking h2/h3 (rehype-heading-links): the heading stays heading-
      coloured, a chain icon shows in the left gutter on hover and focus, and
      "Link copied" sits beside it after a click. */

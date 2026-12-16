@@ -19,11 +19,11 @@ This post will detail some of the work we did to ensure the implementations are 
 
 Division was the root cause of a timing attack called [KyberSlash](https://kyberslash.cr.yp.to/) that impacted early implementations of Kyber, which later became ML-KEM (FIPS-203). We wanted to avoid this risk entirely in our implementation.
 
-Each of the ML-DSA parameter sets (ML-DSA-44, ML-DSA-65, and ML-DSA-87) include several other parameters that affect the behavior of the algorithm. One of those is called $γ\_2$, the low-order rounding range.
+Each of the ML-DSA parameter sets (ML-DSA-44, ML-DSA-65, and ML-DSA-87) include several other parameters that affect the behavior of the algorithm. One of those is called $$γ_2$$, the low-order rounding range.
 
-$γ\_2$ is always an integer, but its value depends on the parameter set. For ML-DSA-44, $γ\_2$ is equal to 95232. For ML-DSA-65 and ML-DSA-87, $γ\_2$ is equal to 261888.
+$$γ_2$$ is always an integer, but its value depends on the parameter set. For ML-DSA-44, $$γ_2$$ is equal to 95232. For ML-DSA-65 and ML-DSA-87, $$γ_2$$ is equal to 261888.
 
-ML-DSA specifies an algorithm called `Decompose`, which converts a field element into two components ($r\_1$, $r\_0$) such that $(r\_1 \\cdot 2γ\_2) + r\_0$ equals the original field element. This requires dividing by $2γ\_2$ in one step and calculating the remainder of $2γ\_2$ in another.
+ML-DSA specifies an algorithm called `Decompose`, which converts a field element into two components ($$r_1$$, $$r_0$$) such that $$(r_1 \cdot 2γ_2) + r_0$$ equals the original field element. This requires dividing by $$2γ_2$$ in one step and calculating the remainder of $$2γ_2$$ in another.
 
 If you ask an AI to implement the `Decompose` algorithm for you, you will get something like this:
 
@@ -173,9 +173,9 @@ This [works as expected](https://godbolt.org/z/7n868x5sb), but it’s slow, sinc
 
 ### One neat optimization trick: Barrett reduction
 
-Since the value $γ\_2$ is fixed for a given parameter set, and the division and modulo operators are performed against $2γ\_2$, we can use Barrett reduction with precomputed values instead of division.
+Since the value $$γ_2$$ is fixed for a given parameter set, and the division and modulo operators are performed against $$2γ_2$$, we can use Barrett reduction with precomputed values instead of division.
 
-**Barrett reduction** involves multiplying by a reciprocal (in our case, $2^{64}/2γ\_2$) and then performing up to two corrective subtractions to obtain a remainder. The quotient is produced as a byproduct of this calculation.
+**Barrett reduction** involves multiplying by a reciprocal (in our case, $$2^{64}/2γ_2$$) and then performing up to two corrective subtractions to obtain a remainder. The quotient is produced as a byproduct of this calculation.
 
 ```go
 // Calculates (n/d, n%d) given (n, d)

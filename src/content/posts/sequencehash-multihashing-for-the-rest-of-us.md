@@ -13,7 +13,7 @@ Multihashing is one of those cryptographic tasks that’s easy not to think abou
 
 As part of our goal to “fix software, not bugs,” Trail of Bits is introducing [SequenceHash and its sister function SequenceMAC](https://github.com/C2SP/C2SP/blob/main/sequencehash.md), a pair of related hash constructions that bring secure multihashing to developers using hash functions other than Keccak. We hope SequenceHash and SequenceMAC will help cryptographers avoid attacks that take advantage of ambiguous input encodings. The specification is open source, and is now a [part](https://github.com/C2SP/C2SP/blob/main/sequencehash.md) of the Community Cryptography Specification Project (C2SP).
 
-SequenceHash and SequenceMAC behave similarly to NIST’s [TupleHash](https://csrc.nist.gov/pubs/sp/800/185/final), but have the advantage of not being tied to a single hash function. They also don’t require developers to implement fiddly computations that aren’t byte-aligned. Instead, SequenceHash and SequenceMAC work out of the box with nearly any secure cryptographic hash function you care to use, including SHA256/384/512, BLAKE, and RIPEMD. SequenceMAC supports keys 32 bytes or longer (up to the ridiculous limit of ${2}^{128}-1$ bytes).
+SequenceHash and SequenceMAC behave similarly to NIST’s [TupleHash](https://csrc.nist.gov/pubs/sp/800/185/final), but have the advantage of not being tied to a single hash function. They also don’t require developers to implement fiddly computations that aren’t byte-aligned. Instead, SequenceHash and SequenceMAC work out of the box with nearly any secure cryptographic hash function you care to use, including SHA256/384/512, BLAKE, and RIPEMD. SequenceMAC supports keys 32 bytes or longer (up to the ridiculous limit of $${2}^{128}-1$$ bytes).
 
 (It’s worth noting: SequenceHash and SequenceMAC rely on the security of the underlying hash for their own security. SequenceHash and SequenceMAC can’t magically make MD4 or SHA0 secure again. For the purposes of this document, it’s assumed that you have chosen a reasonable hash function like SHA256, not CRC32.)
 
@@ -64,7 +64,7 @@ Unfortunately, nobody seems to have landed on a consistent, standard solution to
 
 There are tools specific to Fiat-Shamir transforms, like [Merlin](https://merlin.cool/) and our own [decree](https://github.com/trailofbits/decree), but they don’t work so well for *general* multihashing.
 
-The most widely known standard for multihashing is TupleHash, defined in [NIST SP 800-185](https://csrc.nist.gov/pubs/sp/800/185/final). To be clear, TupleHash is great. It solves the multihashing problem in a straightforward way (length-prefix encoding), and it handles inputs of *effectively* unlimited size (if you’re regularly hashing more than ${2}^{2040}-1$ bits of input, Trail of Bits wants to party with you and your disrespect for physics). As a bonus, it naturally operates as an XOF. If TupleHash is available for you, it’s a *great* tool.
+The most widely known standard for multihashing is TupleHash, defined in [NIST SP 800-185](https://csrc.nist.gov/pubs/sp/800/185/final). To be clear, TupleHash is great. It solves the multihashing problem in a straightforward way (length-prefix encoding), and it handles inputs of *effectively* unlimited size (if you’re regularly hashing more than $${2}^{2040}-1$$ bits of input, Trail of Bits wants to party with you and your disrespect for physics). As a bonus, it naturally operates as an XOF. If TupleHash is available for you, it’s a *great* tool.
 
 TupleHash has a downside, though: it’s only defined to work with Keccak, the function that underpins SHA3. If you replace Keccak with another hash function, several of the important security features (like length-extension resistance) can go away. If you don’t have a Keccak implementation handy, you’re out of luck. Given that SHA3 and Keccak adoption have been pretty lackluster over the last decade, that leaves a lot of cryptographers out in the cold. This is especially true in the government contracting sector, where [CNSA 2.0](https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF) has mandated SHA384 and SHA512 for nearly everything.
 
@@ -80,17 +80,17 @@ SequenceHash offers four key features that prevent your hashed values from being
 
 ### Unambiguous input encoding
 
-Given two inputs $\\left({A,\\ B}\\right)$, you are guaranteed that there is no other sequence of inputs $\\left({{I}\_{1},\\ldots ,{I}\_{t}}\\right)$, for any length $t$, that will result in the same input to the underlying hash function.
+Given two inputs $$\left({A,\ B}\right)$$, you are guaranteed that there is no other sequence of inputs $$\left({{I}_{1},\ldots ,{I}_{t}}\right)$$, for any length $$t$$, that will result in the same input to the underlying hash function.
 
-In other words, the values you hash are guaranteed to be “semantically distinct.” There’s no chance of playing games with the beginnings and endings of inputs, and there’s no opportunity to mix up parts of $A$ with $B$ or vice versa.
+In other words, the values you hash are guaranteed to be “semantically distinct.” There’s no chance of playing games with the beginnings and endings of inputs, and there’s no opportunity to mix up parts of $$A$$ with $$B$$ or vice versa.
 
 SequenceHash helps cryptographers follow [the Horton principle](https://en.wikipedia.org/wiki/Horton_principle): you are hashing what you mean, and meaning what you hash.
 
 ### Length-extension prevention
 
-Several popular hash functions, including SHA256 and SHA512, are vulnerable to length extension attacks. If Alice has a secret value $A$ and sends $H\\left({A}\\right)$ to Bob, then Bob can craft a value $B$ such that he can compute $H\\left({A||B}\\right)$, even though he doesn’t know $A$.
+Several popular hash functions, including SHA256 and SHA512, are vulnerable to length extension attacks. If Alice has a secret value $$A$$ and sends $$H\left({A}\right)$$ to Bob, then Bob can craft a value $$B$$ such that he can compute $$H\left({A||B}\right)$$, even though he doesn’t know $$A$$.
 
-SequenceHash doesn’t have that issue. It uses a double-hash construction that prevents Bob from learning the information he needs to compute $H\\left({A||B}\\right)$.
+SequenceHash doesn’t have that issue. It uses a double-hash construction that prevents Bob from learning the information he needs to compute $$H\left({A||B}\right)$$.
 
 ### Built-in customization strings
 
@@ -108,11 +108,11 @@ One final cool feature of SequenceHash is that it has a keyed mode, SequenceMAC.
 
 Like TupleHash, SequenceHash uses length encoding to unambiguously encode its inputs. However, SequenceHash uses a simplified encoding. Instead of writing the number of bits to be hashed as a variable-length integer, SequenceHash encodes the number of bytes into a fixed-length, 128-bit integer. SequenceHash uses a length-suffix encoding for inputs. Like the length-prefix encoding system used by TupleHash, length-suffix encoding is unambiguous; however, suffix encoding allows implementers to develop streaming APIs when they need to support hashing data with length that isn’t known ahead of time.
 
-We chose a 128-bit length encoding for simplicity of implementation on 32- and 64-bit systems (padding with zeroes is easy), and because a ${2}^{128}-1$ byte limit exceeds all practical considerations for the time being *and* the foreseeable future. Two of the most popular hash functions in use today, SHA256 and SHA512, limit their inputs to ${2}^{61}$ and ${2}^{125}$ bytes, respectively, meaning that a ${2}^{128}-1$-byte limit exceeds the specified limits of the most popular underlying hash functions, anyway. If you’re pushing the edges of SequenceHash, you’ve already blown past the limits of SHA256 and SHA512.
+We chose a 128-bit length encoding for simplicity of implementation on 32- and 64-bit systems (padding with zeroes is easy), and because a $${2}^{128}-1$$ byte limit exceeds all practical considerations for the time being *and* the foreseeable future. Two of the most popular hash functions in use today, SHA256 and SHA512, limit their inputs to $${2}^{61}$$ and $${2}^{125}$$ bytes, respectively, meaning that a $${2}^{128}-1$$-byte limit exceeds the specified limits of the most popular underlying hash functions, anyway. If you’re pushing the edges of SequenceHash, you’ve already blown past the limits of SHA256 and SHA512.
 
 We use byte counts for simplicity. Nearly all hashing today is performed in software on strings of 8-, 16-, 32-, or 64-bit values. Systems using non-byte-length strings are very rare nowadays, and we believe it should be up to implementers of such systems to provide their own byte padding if they want to use SequenceHash.
 
-Like HMAC, SequenceHash uses a double-hash construction to prevent length extension attacks. This structure also allows us to support a keyed variant, SequenceMAC, which accepts keys up to ${2}^{128}-1$ bytes in length.
+Like HMAC, SequenceHash uses a double-hash construction to prevent length extension attacks. This structure also allows us to support a keyed variant, SequenceMAC, which accepts keys up to $${2}^{128}-1$$ bytes in length.
 
 One downside of the original HMAC construction is that it’s subject to what are known as “key pseudocollisions.” HMAC keys can be any length, but if they’re longer than a certain cutoff value (that depends on the hash), they get hashed before use. This means that every “long” key has a “short” representation that produces the exact same outputs. If you’re careful about specifying and enforcing key lengths in protocols, you can guard against this sort of problem, but if you’re not careful, somebody could present two versions of the “same” key in different contexts, allowing them to engage in shenanigans.
 
@@ -120,7 +120,7 @@ Another form of key pseudocollision is key extension. As far as HMAC is concerne
 
 The keyed variant of SequenceHash, SequenceMAC, incorporates key lengths into a header block that is part of the hash. As a result, HMAC-style long-key pseudocollisions are hard to find: if a key needs to be preprocessed by hashing, supplying the hash of the raw key is *not* the same as supplying the raw key. Trailing zeroes in a SequenceMAC key are semantically significant.
 
-SequenceHash and SequenceMAC support customization strings for domain separation, similar to TupleHash’s customization strings. Customization strings can be up to ${2}^{128}-1$ bytes in length, and they’re only integrated into the *outer* hash function, allowing developers to derive multiple hashes from the same set of inputs *without* rehashing everything.
+SequenceHash and SequenceMAC support customization strings for domain separation, similar to TupleHash’s customization strings. Customization strings can be up to $${2}^{128}-1$$ bytes in length, and they’re only integrated into the *outer* hash function, allowing developers to derive multiple hashes from the same set of inputs *without* rehashing everything.
 
 ## How do I use it?
 
@@ -224,7 +224,7 @@ Changing the key, or using `result_with_customizer` with different customization
 
 One important point is that SequenceMAC has a *minimum* key size of 32 bytes (256 bits). Coupled with a good 256-bit hash function, this corresponds to about a 128-bit security level against forgery attacks. As with HMAC, key sizes should generally be at least as long as the output of the hash.
 
-Additionally, while SequenceMAC supports keys up to ${2}^{128}-1$ bytes in length, it’s important to remember that “longer key” is not the same as “higher security.” The underlying hash function and the key-preprocessing step (which hashes keys longer than the underlying hash function’s block size) impose a hard cap on the total security SequenceMAC can provide. Using keys longer than the length of the hash output is generally not a good idea.
+Additionally, while SequenceMAC supports keys up to $${2}^{128}-1$$ bytes in length, it’s important to remember that “longer key” is not the same as “higher security.” The underlying hash function and the key-preprocessing step (which hashes keys longer than the underlying hash function’s block size) impose a hard cap on the total security SequenceMAC can provide. Using keys longer than the length of the hash output is generally not a good idea.
 
 For hash functions with outputs smaller than 256 bits (such as SHA224 or RIPEMD160), the security level should be equal to about half the hash length (112 bits for SHA224 and 80 bits for RIPEMD160), which does not match the security of the minimum key size. While SequenceMAC can be used with such hash functions, the SequenceMAC specification only *prohibits* short keys and *strongly discourages* the use of hash functions with short outputs.
 

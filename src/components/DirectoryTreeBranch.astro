@@ -56,7 +56,7 @@ const subtreeId = `tree-${row.key.replaceAll("/", "--").replace(":", "-")}`;
       // The label link stretches over the row (its ::after); the fork button
       // sits above it. Hover tints; keyboard focus tints and draws a 1px
       // hairline instead of the red ring.
-      "tree-line relative flex items-center pr-4 transition-colors",
+      "tree-line relative flex items-center overflow-hidden pr-4 transition-colors",
       "has-[[data-tree-link]:focus-visible]:outline has-[[data-tree-link]:focus-visible]:-outline-offset-1 has-[[data-tree-link]:focus-visible]:outline-stroke-strong",
       row.selected ? "bg-canvas border-intent border-l-2 pl-3.5" : "hover:bg-panel has-[[data-tree-link]:focus-visible]:bg-panel pl-4",
     ]}

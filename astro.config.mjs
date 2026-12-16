@@ -11,6 +11,8 @@ import { site } from './src/data/site.ts';
 import rehypeCodeFrame from './src/lib/rehype-code-frame.mjs';
 import rehypeTransparentImages from './src/lib/rehype-transparent-images.mjs';
 import rehypeHeadingLinks from './src/lib/rehype-heading-links.mjs';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 // Single source of truth for the production origin: this config derives `site`
 // from src/data/site.ts rather than repeating the domain. Two copies plus a
@@ -102,9 +104,13 @@ export default defineConfig({
   // language/copy header around each block; rehypeTransparentImages tags
   // diagrams on transparent backgrounds for their dark-mode backing;
   // rehypeHeadingLinks gives headings ids and makes h2/h3 copyable self-links.
+  // Maths is TeX between $$…$$ (a block when the $$ sit on their own lines),
+  // rendered to HTML at build by KaTeX. Single $ stays plain text, so prices
+  // in prose never turn into maths.
   markdown: {
     shikiConfig: { theme: 'css-variables' },
-    rehypePlugins: [rehypeHeadingLinks, rehypeCodeFrame, rehypeTransparentImages],
+    remarkPlugins: [[remarkMath, { singleDollarTextMath: false }]],
+    rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', strict: false }], rehypeHeadingLinks, rehypeCodeFrame, rehypeTransparentImages],
   },
   build: {
     // Inline page CSS into <head> instead of emitting render-blocking

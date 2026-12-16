@@ -41,7 +41,9 @@ This issue stems from a missing out-of-bounds check, which is specified in the [
 
 In the elliptic library, the check that `s` is in the range of `0 ≤ s < n`, to verify that it is not outside the order `n` of the generator point, is never performed. This vulnerability allows attackers to forge new valid signatures, `sig'`, though only for a known signature and message pair, `(msg, sig)`.
 
-$$ \\begin{aligned} \\text{Signature} &= (msg, sig) \\\\ sig &= (R||s) \\\\ s' \\bmod n &== s \\end{aligned} $$
+$$
+\begin{aligned} \text{Signature} &= (msg, sig) \\ sig &= (R||s) \\ s' \bmod n &== s \end{aligned}
+$$
 
 The following check needs to be implemented to prevent this forgery attack.
 

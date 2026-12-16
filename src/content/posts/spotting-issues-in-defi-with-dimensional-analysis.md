@@ -19,7 +19,13 @@ In this post, we’ll start with the basics of dimensional analysis in physics a
 
 We will start with two formulas:
 
-$$\\textit{Speed} = \\textit{distance} + \\textit{time}$$$$\\textit{Speed} = \\frac{\\textit{distance}}{\\textit{time}}$$
+$$
+\textit{Speed} = \textit{distance} + \textit{time}
+$$
+
+$$
+\textit{Speed} = \frac{\textit{distance}}{\textit{time}}
+$$
 
 Which of the two formulas is the correct way to calculate the speed of an object? Clearly, it’s the second one, but not just because you’ve memorized the correct formula. The deeper reason lies in *dimensions*.
 
@@ -29,11 +35,15 @@ Every other physical concept, like speed, force, or energy, is a *derived quanti
 
 For example, this is how speed is defined:
 
-$$\\textit{Speed} = \\textit{distance} / \\textit{time}$$
+$$
+\textit{Speed} = \textit{distance} / \textit{time}
+$$
 
 And this is how it’s represented in dimensional terms:
 
-$$\\textit{Speed}\\text{(meters/second)} = \\frac{\\textit{length}\\text{ (meters)}}{\\textit{time}\\text{ (seconds)}}$$
+$$
+\textit{Speed}\text{(meters/second)} = \frac{\textit{length}\text{ (meters)}}{\textit{time}\text{ (seconds)}}
+$$
 
 The golden rule is simple: **both sides of an equation must have the same dimension.**
 
@@ -41,7 +51,9 @@ And, just as important, **you can’t add or subtract quantities with different 
 
 So if we reason through the incorrect speed formula in terms of dimensions, we’ll get this:
 
-$$\\textit{Speed}\\text{ (meters/second)} = \\frac{\\textit{length}\\text{ (meters)}}{\\textit{time}\\text{ (seconds)}} = \\textit{length}\\text{ (meters)} + \\textit{time}\\text{ (seconds)}$$
+$$
+\textit{Speed}\text{ (meters/second)} = \frac{\textit{length}\text{ (meters)}}{\textit{time}\text{ (seconds)}} = \textit{length}\text{ (meters)} + \textit{time}\text{ (seconds)}
+$$
 
 This is clearly nonsense. If dimensions could scream, they would. So we can easily say that this formula can’t be used to calculate anything, speed or otherwise.
 
@@ -53,7 +65,9 @@ Now let’s shift the lens. Physics deals with meters, seconds, and kilograms, b
 
 Here’s where mistakes start to creep in. Imagine you’re coding [an AMM](https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works) and you write this:
 
-$$K = x + y$$
+$$
+K = x + y
+$$
 
 Does that look right? It shouldn’t.
 
@@ -61,21 +75,25 @@ Here, x might represent the number of “token A” and y the number of “token
 
 At this point, you might object: *“Wait, this is exactly how Curve Stable Pools work!”*
 
-And you’d be right. But the key is in the name: **stable**. In a stable pool, tokens are designed to maintain near-equal value. Under that assumption, token A and token B are treated as if they were the same “dimension.” This trick makes the formula workable in this special case. But outside of stable pools, blindly adding tokens together is as absurd as writing \\(\\textit{speed} = \\textit{distance} + \\textit{time}\\). Understanding homogeneous formulas helps you not only find issues but also understand why a formula is structured the way it is.
+And you’d be right. But the key is in the name: **stable**. In a stable pool, tokens are designed to maintain near-equal value. Under that assumption, token A and token B are treated as if they were the same “dimension.” This trick makes the formula workable in this special case. But outside of stable pools, blindly adding tokens together is as absurd as writing $$\textit{speed} = \textit{distance} + \textit{time}$$. Understanding homogeneous formulas helps you not only find issues but also understand why a formula is structured the way it is.
 
 In physics, **speed** is a derived quantity built from the fundamental quantities of **length** and **time**. DeFi has its own derived quantities: **liquidity**, for example, is built from **token balances**.
 
 For example, in a Uniswap v3 pool with reserves x and y, liquidity is calculated as follows:
 
-$$\\textit{Liquidity} = \\sqrt{x \\cdot y}$$
+$$
+\textit{Liquidity} = \sqrt{x \cdot y}
+$$
 
 Dimensionally, this calculation looks like this:
 
-$$\\textit{Liquidity} = \\sqrt{\[A\] \\cdot \[B\]}$$
+$$
+\textit{Liquidity} = \sqrt{[A] \cdot [B]}
+$$
 
 Here, \[A\] is a dimension that represents the number of token A, and \[B\] is a dimension that represents the number of token B.
 
-On its own, “token A × token B” doesn’t have a direct interpretation, just like “meters × seconds” doesn’t. But within the invariant equation \\(k = x \\cdot y\\), the \\(x \\cdot y\\) part defines a **conserved relationship** that governs swaps.
+On its own, “token A × token B” doesn’t have a direct interpretation, just like “meters × seconds” doesn’t. But within the invariant equation $$k = x \cdot y$$, the $$x \cdot y$$ part defines a **conserved relationship** that governs swaps.
 
 k and the liquidity are not base dimensions; they are derived ones, combining the balances of multiple tokens into a single pool-wide property.
 
@@ -85,39 +103,45 @@ k and the liquidity are not base dimensions; they are derived ones, combining th
 
 Suppose someone writes this incorrect formula in his protocol:
 
-$$\\textit{Price} = \\frac{\\text{number of token A}}{\\textit{liquidity}}$$
+$$
+\textit{Price} = \frac{\text{number of token A}}{\textit{liquidity}}
+$$
 
 We can easily spot the issue with dimensional analysis.
 
 This is an example of a correct and straightforward way to define a price:
 
-$$\\text{Price of B in terms of A} = \\frac{\\text{amount of A}}{\\text{amount of B}} = \\frac{\[A\]}{\[B\]}$$
+$$
+\text{Price of B in terms of A} = \frac{\text{amount of A}}{\text{amount of B}} = \frac{[A]}{[B]}
+$$
 
-If the formula \\(\\textit{Price} = \\frac{\\text{number of token A}}{\\textit{liquidity}}\\) were correct, the right side of the equation would have the same dimensions as the correct price definition above.
+If the formula $$\textit{Price} = \frac{\text{number of token A}}{\textit{liquidity}}$$ were correct, the right side of the equation would have the same dimensions as the correct price definition above.
 
 But dimensionally, the right side of the formula is as follows:
 
-$$\\frac{\[A\]}{\\sqrt{\[A\] \\cdot \[B\]}} = \\frac{\\sqrt{\[A\]} \\cdot \\sqrt{\[A\]}}{\\sqrt{\[A\] \\cdot \[B\]}} = \\sqrt{\\frac{\[A\]}{\[B\]}}$$
+$$
+\frac{[A]}{\sqrt{[A] \cdot [B]}} = \frac{\sqrt{[A]} \cdot \sqrt{[A]}}{\sqrt{[A] \cdot [B]}} = \sqrt{\frac{[A]}{[B]}}
+$$
 
 That’s not a price; it’s the *square root* of a price. The formula produces something, but it’s not a price.
 
-Consequently, we have different dimensions on the right and left sides of the formula. This means the formula \\(\\textit{Price} = \\frac{\\text{number of token A}}{\\textit{liquidity}}\\) is incorrect. This is discernible without further knowledge of the DEX.
+Consequently, we have different dimensions on the right and left sides of the formula. This means the formula $$\textit{Price} = \frac{\text{number of token A}}{\textit{liquidity}}$$ is incorrect. This is discernible without further knowledge of the DEX.
 
 ### Example 2
 
 Let’s take another example that is harder to spot without dimensional analysis. Which of these formulas is incorrect?
 
-1.  $$K = (\\text{number of token A})^2 \\cdot \\text{Price of B in terms of A}$$
-2.  $$K = \\frac{(\\text{number of token A})^2}{\\text{Price of B in terms of A}}$$
+1.  $$\displaystyle K = (\text{number of token A})^2 \cdot \text{Price of B in terms of A}$$
+2.  $$\displaystyle K = \frac{(\text{number of token A})^2}{\text{Price of B in terms of A}}$$
 
-Here is a tip: K is often defined as \\(\\text{number of token A} \\cdot \\text{number of token B}\\) .
+Here is a tip: K is often defined as $$\text{number of token A} \cdot \text{number of token B}$$ .
 
-Dimensionally, this means \\(K = \[A\] \\cdot \[B\]\\).
+Dimensionally, this means $$K = [A] \cdot [B]$$.
 
 Now that we have the dimensions of the left side of the equation, let’s check if one of the two formulas has the same dimensions on the right side.
 
-1.  $$K = \[A\]^2 \\cdot \\frac{\[A\]}{\[B\]} = \\frac{\[A\]^3}{\[B\]}$$
-2.  $$K = \\frac{\[A\]^2}{\\frac{\[A\]}{\[B\]}} = \[A\] \\cdot \[B\]$$
+1.  $$\displaystyle K = [A]^2 \cdot \frac{[A]}{[B]} = \frac{[A]^3}{[B]}$$
+2.  $$\displaystyle K = \frac{[A]^2}{\frac{[A]}{[B]}} = [A] \cdot [B]$$
 
 So we can see that the first formula can’t be valid, and the second one is dimensionally valid!
 

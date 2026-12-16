@@ -38,7 +38,9 @@ Secret sharing is a cryptographic protocol for splitting a secret key (or other 
 
 The high-level idea behind Shamir’s scheme is that for n users, you want at least t of them (where t ≤ n) to recover the secret by combining their shares. To achieve this, we generate a random polynomial p of degree t-1 over a finite group with the constant term set to the secret value.
 
-$$ p(x) = \\text{secret} + a\_1 x + a\_2 x^2 + \\cdots + a\_{t-1} x^{t-1} $$
+$$
+p(x) = \text{secret} + a_1 x + a_2 x^2 + \cdots + a_{t-1} x^{t-1}
+$$
 
 Then, we create the secret shares by evaluating the polynomial at n different points, one point for each user. One single point (or even a couple of points, depending on the value of t) reveals no information about the polynomial. However, if users combine enough points, they can recover the original polynomial using [polynomial interpolation](https://en.wikipedia.org/wiki/Polynomial_interpolation). Since the secret value is encoded in the polynomial, recovering the polynomial recovers the secret.
 
@@ -50,11 +52,15 @@ We are disclosing two bugs that affect Feldman’s verifiable secret sharing wit
 
 The first bug is related to how secret shares are generated. Since we defined the constant term of the polynomial as the secret value, it is essential that, when generating shares, the x-value of the polynomial point is non-zero. If we create shares at the 0 point, then the polynomial evaluates to the constant term, which leaks the secret value entirely:
 
-$$ \\begin{align}p(0) &= \\text{secret} + a\_1 \\cdot 0 + a\_2 \\cdot 0^2 + \\cdots + a\_{t-1} \\cdot 0^{t-1}\\\\ &= \\text{secret} \\end{align} $$
+$$
+\begin{align}p(0) &= \text{secret} + a_1 \cdot 0 + a_2 \cdot 0^2 + \cdots + a_{t-1} \cdot 0^{t-1}\\ &= \text{secret} \end{align}
+$$
 
 Most implementations avoid this possibility altogether by evaluating the polynomial at values (1, 2, …, n), where n is the number of shares needed. However, some implementations evaluate the polynomials at specific values; for instance, Binance’s implementation evaluates the polynomial at each user’s unique ID value. Implementations designed in this way must verify that these IDs are non-zero; most succeed in doing this. However, some implementations forget that these sharing schemes operate over a finite group, so this zero check has to be performed modulo the group’s order! If this check is not performed, the secret value is immediately leaked to malicious users who set their unique IDs equal to the group’s order. If the group order is q, then:
 
-$$ \\begin{align} p(q) &= \\text{secret} + a\_1 \\cdot q + a\_2 \\cdot q^2 + \\cdots + a\_{t-1} \\cdot q^{t-1} \\pmod q\\\\ &= \\text{secret} + a\_1 \\cdot 0 + a\_2 \\cdot 0^2 + \\cdots + a\_{t-1} \\cdot 0^{t-1} \\pmod q\\\\ &= \\text{secret} \\end{align} $$
+$$
+\begin{align} p(q) &= \text{secret} + a_1 \cdot q + a_2 \cdot q^2 + \cdots + a_{t-1} \cdot q^{t-1} \pmod q\\ &= \text{secret} + a_1 \cdot 0 + a_2 \cdot 0^2 + \cdots + a_{t-1} \cdot 0^{t-1} \pmod q\\ &= \text{secret} \end{align}
+$$
 
 The affected implementations checked that the user IDs used to generate these secret shares were non-zero but did not perform this check modulo the elliptic curve group order.
 

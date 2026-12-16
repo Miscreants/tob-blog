@@ -44,21 +44,21 @@ Now that we’ve introduced the challenges of electronic voting, let’s explore
 
 Encryption is a natural choice to preserve voter privacy and ensure that cast votes cannot be read by anyone else: by having the voting client encrypt ballots before they are returned, we protect them from being read in transit. But who controls the key we encrypt to? If we encrypt ballots to a public key controlled by the backend server, it could just decrypt each ballot when it is received, which would immediately reveal how users voted. (Even if the ballot is sent anonymously, the backend would still know how users at a particular voting station voted; it would just not be able to associate individual ballots with the corresponding voters.)
 
-One way of solving this problem is to threshold-share the keypair used for encryption, and split the private key between $N$ trusted election officials. This means that a predetermined quorum $t+1\\ \\leq N$ of the trustees have to be involved in order to decrypt ciphertexts. Using a homomorphic encryption scheme offers further protection for individual encrypted ballots: it allows the backend to compute an encrypted tally from the encrypted votes and only decrypt the final result. As long as $N-t$ election officials are honest, this protects the confidentiality of cast votes from the voting client to the inclusion in the final tally[^1].
+One way of solving this problem is to threshold-share the keypair used for encryption, and split the private key between $$N$$ trusted election officials. This means that a predetermined quorum $$t+1\ \leq N$$ of the trustees have to be involved in order to decrypt ciphertexts. Using a homomorphic encryption scheme offers further protection for individual encrypted ballots: it allows the backend to compute an encrypted tally from the encrypted votes and only decrypt the final result. As long as $$N-t$$ election officials are honest, this protects the confidentiality of cast votes from the voting client to the inclusion in the final tally[^1].
 
-| ${{E}\_{K}({x}\_{1}+\\ \\ldots \\ +{x}\_{N})\\ ={E}\_{K}({x}\_{1})\\ \\oplus \\ \\ldots \\ \\oplus {E}\_{K}({x}\_{N})}\_{}$ |
+| $${{E}_{K}({x}_{1}+\ \ldots \ +{x}_{N})\ ={E}_{K}({x}_{1})\ \oplus \ \ldots \ \oplus {E}_{K}({x}_{N})}_{}$$ |
 | --- |
 
-*With homomorphic encryption, the server can compute the encryption of the sum of the individual votes ${x}\_{i}$ as the sum of the encrypted votes ${E}\_{K}({x}\_{i})$.*
+*With homomorphic encryption, the server can compute the encryption of the sum of the individual votes $${x}_{i}$$ as the sum of the encrypted votes $${E}_{K}({x}_{i})$$.*
 
-Schemes like Helios and ElectionGuard use a version of exponential ElGamal to encrypt individual choices on the ballot[^2]. If the threshold-shared election key is $K\\ =\\ {g}^{k}$, the choice $x$ is encrypted as ${E}\_{K}(x)\\ =\\ ({g}^{r},\\ {K}^{r}{g}^{x})$, where $r$ is a random scalar. This scheme is additively homomorphic using pointwise multiplication of ciphertexts, as shown below.
+Schemes like Helios and ElectionGuard use a version of exponential ElGamal to encrypt individual choices on the ballot[^2]. If the threshold-shared election key is $$K\ =\ {g}^{k}$$, the choice $$x$$ is encrypted as $${E}_{K}(x)\ =\ ({g}^{r},\ {K}^{r}{g}^{x})$$, where $$r$$ is a random scalar. This scheme is additively homomorphic using pointwise multiplication of ciphertexts, as shown below.
 
-| ${E}\_{K}(x)\\ \\oplus {E}\_{K}(y)\\ {=}\_{}({g}^{r}{\\cdot g}^{s},{K}^{r}{g}^{x}\\cdot {K}^{s}{g}^{y})\\ =\\ ({g}^{r+s},\\ {K}^{r+s}{g}^{x+y})={E}\_{K}(x+y)$ |
+| $${E}_{K}(x)\ \oplus {E}_{K}(y)\ {=}_{}({g}^{r}{\cdot g}^{s},{K}^{r}{g}^{x}\cdot {K}^{s}{g}^{y})\ =\ ({g}^{r+s},\ {K}^{r+s}{g}^{x+y})={E}_{K}(x+y)$$ |
 | --- |
 
-*Exponential ElGamal is additively homomorphic if we define $\\oplus$ as pointwise multiplication of ciphertexts.*
+*Exponential ElGamal is additively homomorphic if we define $$\oplus$$ as pointwise multiplication of ciphertexts.*
 
-Note that decryption yields ${g}^{x}$ rather than $x$, which is typically hard to invert. However, since $x$ is comparatively small in this case, we can use brute force (or tables) to recover the exponent.
+Note that decryption yields $${g}^{x}$$ rather than $$x$$, which is typically hard to invert. However, since $$x$$ is comparatively small in this case, we can use brute force (or tables) to recover the exponent.
 
 As an example, if we use 0 to indicate *No* and 1 to indicate *Yes*, we can compute the number of *Yes*\-votes by summing the individual encrypted votes as described above, and then decrypting the encrypted tally to reveal the result. However, if we don’t ensure that individual ciphertexts are well-formed, a compromised client could simply encrypt the value 1,000,000 to vote *Yes* a million times. To prevent this, clients must include a zero-knowledge proof ensuring that the encrypted ballot contains a permitted value (or a permitted combination of values).
 
@@ -84,10 +84,10 @@ If the election record is public (and we can ensure that everyone shares a consi
 
 ElectionGuard extends this idea to allow voters to detect a change in any of the ballots cast before theirs by chaining ballot commitments generated on the same device. Without chaining, the commitment is essentially computed as a hash of the voter’s encrypted ballot. With chaining, ballot commitments are chained as follows:
 
-| ${c}\_{1}=H({c}\_{0}\\ ,\\ {B}\_{1})$ ${c}\_{2}=H({c}\_{1}\\ ,\\ {B}\_{2})$ ${c}\_{3}=H({c}\_{2\\ },\\ {B}\_{3})$ $\\vdots$ |
+| $${c}_{1}=H({c}_{0}\ ,\ {B}_{1})$$ $${c}_{2}=H({c}_{1}\ ,\ {B}_{2})$$ $${c}_{3}=H({c}_{2\ },\ {B}_{3})$$ $$\vdots$$ |
 | --- |
 
-*When ballot commitments are computed as a chain, the hash chain is published together with the election record. Here,* ${B}\_{i}$ *is voter $i$’s encrypted ballot.*
+*When ballot commitments are computed as a chain, the hash chain is published together with the election record. Here,* $${B}_{i}$$ *is voter $$i$$’s encrypted ballot.*
 
 This means that any changes are propagated forward, allowing voters to detect tampering with earlier votes cast using the same voting client.
 

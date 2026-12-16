@@ -1,16 +1,22 @@
 ---
+import katexCss from "katex/dist/katex.min.css?url";
+
 interface Props {
+  /** The post has TeX ($$…$$): load KaTeX's stylesheet and fonts. */
+  math?: boolean;
   class?: string;
 }
-const { class: className } = Astro.props;
+const { math = false, class: className } = Astro.props;
 
 // Wraps a rendered post body in the board's prose rhythm (prose-blog in
 // global.css) and wires the copy buttons rehype-code-frame puts on each code
 // block, and the h2/h3 self-links rehype-heading-links adds: a click or tap
 // moves to the section, copies its URL and shows "Link copied" beside the
-// heading (announced through the status line).
+// heading (announced through the status line). KaTeX's CSS is linked only
+// on posts with maths, so the other posts don't carry it.
 ---
 
+{math && <link rel="stylesheet" href={katexCss} />}
 <div data-article-body class:list={["prose-blog", className]}>
   <slot />
 </div>

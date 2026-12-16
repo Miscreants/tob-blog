@@ -55,7 +55,7 @@ const related = relatedPosts(post, await getPosts(), 4);
       </details>
     )
   }
-  <ArticleBody class="mt-7 md:mt-10">
+  <ArticleBody class="mt-7 md:mt-10" math={post.body?.includes("$$") ?? false}>
     <slot />
   </ArticleBody>
   <KeepReading folder={post.data.location} more={more} related={related} class="mt-12" />
