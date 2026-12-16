@@ -119,7 +119,8 @@ export const directory: FolderGroup[] = [
   {
     label: "About",
     kind: "about",
-    folders: [{ slug: "company", title: "Company", blurb: "News from Trail of Bits: people, events and announcements." }],
+    // No blurb: the client cut Company's subheader (12/16).
+    folders: [{ slug: "company", title: "Company" }],
     links: [{ slug: "authors", href: "/authors/" }],
   },
 ];

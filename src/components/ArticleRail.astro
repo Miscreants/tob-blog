@@ -41,11 +41,6 @@ const shareClass =
     className,
   ]}
 >
-  <script is:inline>
-    try {
-      if (localStorage.getItem("article-rail") === "closed") document.currentScript.parentElement.dataset.state = "closed";
-    } catch {}
-  </script>
   <div
     role="separator"
     tabindex="0"
@@ -198,10 +193,6 @@ const shareClass =
       rail.dataset.state = open ? "open" : "closed";
       toggle.setAttribute("aria-expanded", String(open));
       (open ? closeBtn : toggle).focus({ preventScroll: true });
-      try {
-        if (open) localStorage.removeItem("article-rail");
-        else localStorage.setItem("article-rail", "closed");
-      } catch {}
     };
     toggle.setAttribute("aria-expanded", String(rail.dataset.state === "open"));
     toggle.addEventListener("click", () => setOpen(true));
