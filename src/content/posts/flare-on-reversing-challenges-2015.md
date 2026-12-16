@@ -4,7 +4,7 @@ description: "This summer FireEye’s FLARE team hosted its second annual Flare-
 type: post
 location: program-analysis/reverse-engineering
 alsoIn: [vulnerabilities/exploits]
-authors: ["Trail of Bits"]
+authors: ["Sophia D'Antoine"]
 date: 2015-09-09
 featured: false
 ---

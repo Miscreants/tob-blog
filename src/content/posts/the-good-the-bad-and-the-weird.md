@@ -4,7 +4,7 @@ description: "Let’s automatically identify weird machines in software. Combati
 type: post
 location: program-analysis/static-analysis
 alsoIn: [vulnerabilities/exploits, programs/darpa]
-authors: ["Trail of Bits"]
+authors: ["Sophia D'Antoine"]
 date: 2018-10-26
 featured: false
 ---

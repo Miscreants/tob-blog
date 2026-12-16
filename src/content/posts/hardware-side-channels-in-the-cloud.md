@@ -4,7 +4,7 @@ description: "At REcon 2015, I demonstrated a new hardware side channel which ta
 type: talk
 location: cryptography/applied
 alsoIn: [vulnerabilities/exploits, company]
-authors: ["Trail of Bits"]
+authors: ["Sophia D'Antoine"]
 date: 2015-07-21
 featured: false
 ---

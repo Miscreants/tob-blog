@@ -4,7 +4,7 @@ description: "We’re publishing patching-bugs and regression-hunt, two plugins 
 type: post
 location: programs/patch-the-planet
 alsoIn: [ai/machine-learning, vulnerabilities/disclosures]
-authors: ["Trail of Bits"]
+authors: ["Anish Naik", "Marcelo Morales"]
 date: 2026-10-21
 featured: false
 ---

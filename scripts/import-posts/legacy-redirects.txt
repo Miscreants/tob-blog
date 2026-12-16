@@ -533,3 +533,6 @@
 /2026/11/02/backporting-security-fixes-at-scale-with-codex/ /programs/patch-the-planet/backporting-security-fixes-at-scale-with-codex/ 301
 /2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/ /cryptography/zero-knowledge/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/ 301
 /2026/11/06/after-binance-check-what-your-signing-systems-can-approve/ /blockchain/after-binance-check-what-your-signing-systems-can-approve/ 301
+/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/ /cryptography/post-quantum/answering-your-questions-about-anthropics-lattice-cryptography-results/ 301
+/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/ /programs/patch-the-planet/a-patching-playbook-built-from-500-merged-fixes/ 301
+/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ /vulnerabilities/disclosures/unpatched-critical-vulnerabilities-in-orjson/ 301
