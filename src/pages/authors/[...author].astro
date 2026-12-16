@@ -36,7 +36,6 @@ const { items, total } = paginate(posts, page);
     meta={[plural(posts.length, "post"), ...(page > 1 ? [`page ${page}`] : [])]}
     avatar={initials(name)}
     title={name}
-    lede={`Posts by ${name}, most recent first.`}
     posts={items.map(summarize)}
     page={page}
     totalPages={total}

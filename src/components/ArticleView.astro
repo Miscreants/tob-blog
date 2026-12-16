@@ -18,12 +18,13 @@ const related = relatedPosts(post, await getPosts(), 4);
 
 // The article column: header, body, then Keep reading (more in this folder
 // + related), a compact Explain with AI and Subscribe, in the board's order.
-// 728px measure inside 48px gutters at the board width. Below xl, where the
+// 728px measure inside 48px gutters at the board width, centered once the
+// directory or rail is hidden ("Everything collapsed"). Below xl, where the
 // rail is hidden, its "On this page" folds into a disclosure under the
 // header.
 ---
 
-<article class="mx-auto w-full max-w-[72.5rem] px-5 pt-6 pb-16 md:px-12 md:pt-10 2xl:px-20">
+<article class="mx-auto w-full max-w-[calc(45.5rem+2.5rem)] px-5 pt-6 pb-16 md:max-w-[calc(45.5rem+6rem)] md:px-12 md:pt-10 2xl:max-w-[calc(45.5rem+10rem)] 2xl:px-20">
   <ArticleHeader post={post} />
   {
     headings.length > 1 && (

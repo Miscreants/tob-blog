@@ -15,8 +15,8 @@ const { post, headings, class: className } = Astro.props;
 // card(s), each one link to the author's page, and Share as stacked buttons.
 // Below xl it is not rendered.
 //
-// Like the listing preview it can be resized from its left edge and collapsed
-// to the 40px strip; both are remembered.
+// It can be resized from its left edge and hidden to a 48px strip that
+// mirrors the hidden directory (→ hides, ← shows); both are remembered.
 const url = new URL(Astro.url.pathname, site.url).href;
 const text = encodeURIComponent(post.data.title);
 const share = [
@@ -61,19 +61,19 @@ const shareClass =
   </div>
 
   <div class="sticky top-topbar">
-    <!-- Closed strip. -->
-    <div class="hidden flex-col items-center gap-4 py-4 group-data-[state=closed]/rail:flex">
+    <!-- Closed strip, the hidden directory's mirror image. -->
+    <div class="hidden flex-col items-center gap-5 pt-2.5 group-data-[state=closed]/rail:flex">
       <button
         type="button"
         data-rail-toggle
         aria-expanded="false"
         aria-controls="article-rail-panel"
-        class="border-stroke-strong text-fg-subtle hover:text-fg hover:border-fg-subtle grid size-6 place-items-center border font-mono text-xs transition-colors"
+        class="border-stroke-strong text-mono-sm text-fg-muted hover:text-fg hover:border-fg-subtle relative border px-2 py-[0.1875rem] leading-4 transition-colors"
       >
-        <span aria-hidden="true">⇤</span>
-        <span class="sr-only">Open sidebar</span>
+        <span aria-hidden="true">←</span>
+        <span class="sr-only">Show sidebar</span>
       </button>
-      <p class="text-label text-fg-subtle [writing-mode:vertical-rl]" aria-hidden="true">About this post</p>
+      <p class="text-label text-fg [writing-mode:vertical-rl]" aria-hidden="true">{headings.length > 0 ? "On this page" : "About this post"}</p>
     </div>
 
     <!-- Open panel. Fixed width so it never reflows while the rail animates. -->
@@ -87,10 +87,10 @@ const shareClass =
         data-rail-close
         aria-expanded="true"
         aria-controls="article-rail-panel"
-        class="text-mono-sm border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle absolute top-6 right-7 border px-2 py-1 transition-colors"
+        class="text-mono-sm border-stroke-strong text-fg-muted hover:text-fg hover:border-fg-subtle absolute top-6 right-7 border px-2 py-1 leading-4 transition-colors"
       >
-        <span aria-hidden="true">✕</span>
-        <span class="sr-only">Close sidebar</span>
+        <span aria-hidden="true">→</span>
+        <span class="sr-only">Hide sidebar</span>
       </button>
       {headings.length > 0 && <TableOfContents headings={headings} selector="[data-article-body]" title="On this page" stickyOffset={0} class="rail-toc" />}
 
@@ -206,7 +206,7 @@ const shareClass =
     toggle.setAttribute("aria-expanded", String(rail.dataset.state === "open"));
     toggle.addEventListener("click", () => setOpen(true));
     closeBtn.addEventListener("click", () => setOpen(false));
-    // The whole closed strip opens it, not just the ⇤ button.
+    // The whole closed strip opens it, not just the ← button.
     rail.addEventListener("click", (e) => {
       if (rail.dataset.state === "closed" && !(e.target as HTMLElement).closest("button")) setOpen(true);
     });

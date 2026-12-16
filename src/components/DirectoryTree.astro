@@ -51,6 +51,10 @@ type Node = {
   children: Node[];
 };
 
+// Folders with no posts are left out of the tree (client, 12/16), unless
+// they're the page being viewed.
+const listed = (path: string) => (counts[path] ?? 0) > 0 || current === path || Boolean(current?.startsWith(`${path}/`));
+
 const folderNode = (path: string, index: boolean): Node => {
   const f = folders.get(path)!;
   return {
@@ -60,7 +64,7 @@ const folderNode = (path: string, index: boolean): Node => {
     path,
     index: index && f.depth === 0,
     counted: !index,
-    children: f.children.map((c) => folderNode(c, index)),
+    children: f.children.filter(listed).map((c) => folderNode(c, index)),
   };
 };
 
@@ -75,7 +79,7 @@ const root: Node = {
     kind: "group" as const,
     counted: false,
     children: [
-      ...g.folders.map((f) => folderNode(f.slug, g.kind === "index")),
+      ...g.folders.filter((f) => listed(f.slug)).map((f) => folderNode(f.slug, g.kind === "index")),
       ...(g.links ?? []).map((l) => ({ key: l.slug, label: l.slug, kind: "folder" as const, href: l.href, index: true, counted: false, children: [] })),
     ],
   })),

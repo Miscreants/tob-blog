@@ -70,9 +70,9 @@
   --spacing-site-margin: clamp(1rem, 1vw, 2rem);
 
   /* Shell geometry from the V8 board (1440 frame): tree 256, article rail
-     360, collapsed rail 40, top bar 56. */
+     360, collapsed rail 48 (as the hidden directory), top bar 56. */
   --spacing-tree: 16rem;
-  --spacing-rail-collapsed: 2.5rem;
+  --spacing-rail-collapsed: 3rem;
   --spacing-topbar: 3.5rem;
 
   /* Fluid-type anchors (unitless rem): MIN at 20rem → MAX at 90rem. */
