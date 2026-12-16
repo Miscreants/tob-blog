@@ -127,6 +127,27 @@ export const initials = (name: string) =>
 /** ISO calendar date, as the board prints it. */
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
+/** Opening of a text as plain words, so Markdown links, emphasis and quote styles don't count. */
+const opening = (s: string) =>
+  s
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`\\]/g, "")
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60)
+    .toLowerCase();
+
+/** True when the description only restates the post's first paragraph, rather than summarizing it. */
+export function descriptionRepeatsBody(post: Post) {
+  const first = (post.body ?? "")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .find((p) => p && !/^(#|!|<|\||```|>|[-*]\s|\d+\.|\$\$)/.test(p));
+  return !!first && opening(first) === opening(post.data.description);
+}
+
 export function paginate<T>(items: T[], page: number) {
   const total = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
   return { items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), page, total };
