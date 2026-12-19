@@ -17,7 +17,8 @@ const { post, more = [], headings = [] } = Astro.props;
 const related = relatedPosts(post, await getPosts(), 4);
 
 // The article column: header, body, then Keep reading (more in this folder
-// + related), a compact Explain with AI and Subscribe, in the board's order.
+// + related) and Explain with AI, both collapsed so the post's ending shows at
+// the bottom of the page, then Subscribe.
 // 728px measure inside 48px gutters at the board width, centered once the
 // directory or rail is hidden ("Everything collapsed"). Below xl, where the
 // rail is hidden, its "On this page" folds into a disclosure under the
@@ -60,7 +61,7 @@ const related = relatedPosts(post, await getPosts(), 4);
     <slot />
   </ArticleBody>
   <KeepReading folder={post.data.location} more={more} related={related} class="mt-12" />
-  <ExplainWithAI post={post} class="mt-10" />
+  <ExplainWithAI post={post} class="mt-3" />
   <div class="cq mt-12">
     <SubscribeForm id="subscribe" framed={false} />
   </div>

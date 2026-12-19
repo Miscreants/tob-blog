@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"section"> {
+  heading: string;
+  /** Labels the landmark; must be unique on the page. */
+  headingId: string;
+  /** Landmark for the panel: nav when the body is a list of links. */
+  as?: "section" | "nav";
+  open?: boolean;
+}
+const { heading, headingId, as: Tag = "section", open = false, class: className, ...rest } = Astro.props;
+
+// A framed panel that folds to its header bar, for the sections under an
+// article. Native <details>, so it needs no script and works without JS; the
+// whole bar is the target and the chip mirrors Featured's [–] collapse.
+---
+
+<Tag aria-labelledby={headingId} class={className} {...rest}>
+  <details open={open} class="group/panel border-stroke border">
+    <summary class="flex cursor-pointer list-none items-center gap-2.5 px-5 py-2 [&::-webkit-details-marker]:hidden">
+      <h2 id={headingId} class="text-label text-fg-subtle">{heading}</h2>
+      <span class="text-mono-sm border-stroke-strong text-fg-muted [summary:hover_&]:text-fg [summary:hover_&]:border-fg-subtle ml-auto border px-2 py-1 transition-colors">
+        <span class="group-open/panel:hidden"><span aria-hidden="true">[+]</span> expand</span>
+        <span class="hidden group-open/panel:inline"><span aria-hidden="true">[–]</span> collapse</span>
+      </span>
+    </summary>
+    <div class="border-stroke border-t">
+      <slot />
+    </div>
+  </details>
+</Tag>

@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import CollapsiblePanel from "./CollapsiblePanel.astro";
 import type { Post } from "../lib/blog";
 
 interface Props {
@@ -9,8 +10,8 @@ interface Props {
 const { post, class: className } = Astro.props;
 const { title, description, date } = post.data;
 
-// "Explain with AI", the compact V8 version: three ready-made prompts in a
-// terminal-style window (overview / go deeper / quiz me), the prompt clamped
+// "Explain with AI", a panel that starts collapsed: three ready-made prompts
+// behind tabs (overview / go deeper / quiz me), the prompt clamped
 // to three lines (Copy takes all of it), Copy prompt and Open in ChatGPT. Prompts
 // are templated from the post's frontmatter; a post can override them later
 // by adding fields to the schema. Simple ARIA tabs — no animation, so the
@@ -37,14 +38,8 @@ const prompts = [
 const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`;
 ---
 
-<section
-  aria-labelledby="explain-heading"
-  data-explain
-  class:list={["border-stroke flex flex-col gap-3 border-t pt-8", className]}
->
-  <h2 id="explain-heading" class="text-label text-fg font-medium">Explain with AI</h2>
-
-  <div class="bg-panel border-stroke-strong border">
+<CollapsiblePanel heading="Explain with AI" headingId="explain-heading" data-explain class={className}>
+  <div class="bg-panel">
     <div class="border-stroke flex items-stretch border-b">
       <div role="tablist" aria-label="Prompt" class="flex">
         {
@@ -56,14 +51,14 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
               aria-controls={`explain-panel-${p.id}`}
               aria-selected={i === 0 ? "true" : "false"}
               tabindex={i === 0 ? 0 : -1}
-              class="text-mono-md text-fg-subtle border-stroke hover:text-fg aria-selected:bg-panel-muted aria-selected:text-fg aria-selected:shadow-[inset_0_2px_0_var(--color-intent)] border-r px-3 py-1.5 leading-4 whitespace-nowrap transition-colors"
+              class="text-mono-md text-fg-subtle border-stroke hover:text-fg aria-selected:bg-panel-muted aria-selected:text-fg aria-selected:shadow-[inset_0_2px_0_var(--color-intent)] border-r px-3 py-2 leading-4 first:pl-5 sm:px-5 whitespace-nowrap transition-colors"
             >
               {p.label}
             </button>
           ))
         }
       </div>
-      <span class="text-mono-sm text-fg-subtle ml-auto self-center truncate px-3.5 max-sm:hidden" aria-hidden="true" data-prompt-file>
+      <span class="text-mono-sm text-fg-subtle ml-auto self-center truncate px-5 max-sm:hidden" aria-hidden="true" data-prompt-file>
         {prompts[0].id}.prompt
       </span>
     </div>
@@ -76,26 +71,25 @@ const chatUrl = (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`
           hidden={i !== 0}
           data-prompt={p.text}
           data-chat-url={chatUrl(p.text)}
-          class="px-4 py-3"
+          class="px-5 pt-4"
         >
           <p class="text-fg-muted line-clamp-3 font-mono text-[0.8125rem] leading-5">{p.text}</p>
         </div>
       ))
     }
+    <div class="flex flex-wrap gap-2 px-5 pt-4 pb-5">
+      <Button label="Copy prompt" withArrow={false} data-explain-copy />
+      <Button
+        href={chatUrl(prompts[0].text)}
+        target="_blank"
+        label="Open in ChatGPT ↗"
+        variant="secondary"
+        withArrow={false}
+        data-explain-open
+      />
+    </div>
   </div>
-
-  <div class="mt-1 flex flex-wrap gap-2">
-    <Button label="Copy prompt" withArrow={false} data-explain-copy />
-    <Button
-      href={chatUrl(prompts[0].text)}
-      target="_blank"
-      label="Open in ChatGPT ↗"
-      variant="secondary"
-      withArrow={false}
-      data-explain-open
-    />
-  </div>
-</section>
+</CollapsiblePanel>
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-explain]").forEach((root) => {
