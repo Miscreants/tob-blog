@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run redirects && astro build",
+    "redirects": "node scripts/build-redirects.mjs",
     "preview": "astro preview",
     "typecheck": "astro check --minimumFailingSeverity warning",
     "//spellcheck": "Whole repo, not just src — every page, every doc. Advisory by design: --no-exit-code means it reports and never fails a build. Deliberately NOT part of `check`; see docs/rules/content.md [content.copy].",
