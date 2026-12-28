@@ -4,6 +4,7 @@ import BlogShell from "../../layouts/BlogShell.astro";
 import ListingView from "../../components/ListingView.astro";
 import { authorSlug, getPosts, initials, PAGE_SIZE, paginate, summarize } from "../../lib/blog";
 import { plural } from "../../lib/listing";
+import { authorLinks } from "../../data/authors";
 import { site } from "../../data/site";
 
 // ~/blog/authors/<name> — one author's posts (Figma V8 "Author"): initials,
@@ -35,6 +36,7 @@ const { items, total } = paginate(posts, page);
     ]}
     meta={[plural(posts.length, "post"), ...(page > 1 ? [`page ${page}`] : [])]}
     avatar={initials(name)}
+    links={authorLinks[name]}
     title={name}
     posts={items.map(summarize)}
     page={page}

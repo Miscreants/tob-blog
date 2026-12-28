@@ -12,6 +12,8 @@ interface Props {
   author?: string;
   /** Initials box above the title (author pages). */
   avatar?: string;
+  /** Profile URLs under the title (author pages). */
+  links?: string[];
   year?: number;
   meta?: string[];
   title: string;
@@ -23,13 +25,33 @@ interface Props {
   total: number;
   empty?: EmptyFolder;
 }
-const { path, trail, author, avatar, year, meta, title, lede, posts, page, totalPages, total, empty } = Astro.props;
+const { path, trail, author, avatar, links, year, meta, title, lede, posts, page, totalPages, total, empty } = Astro.props;
 
 // Everything a listing page renders inside the shell — blog home, folder,
 // author, year archive — in the board's order: header, listing, subscribe.
 // Routes only resolve data and pass it here.
 ---
 
-<ListingHeader path={path} trail={trail} meta={meta} title={title} lede={lede} avatar={avatar} />
+<ListingHeader path={path} trail={trail} meta={meta} title={title} lede={lede} avatar={avatar}>
+  {
+    links && (
+      <ul class="flex flex-wrap gap-x-5 gap-y-1">
+        {links.map((href) => (
+          <li>
+            <a
+              href={href}
+              class="text-mono-md text-fg decoration-stroke-strong hover:decoration-fg underline underline-offset-3"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {href.replace(/^https:\/\/|\/$/g, "")}
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</ListingHeader>
 <PostListing posts={posts} path={path} author={author} year={year} page={page} totalPages={totalPages} total={total} empty={empty} />
 <SubscribeForm id="subscribe" />
