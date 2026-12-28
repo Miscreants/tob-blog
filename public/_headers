@@ -15,7 +15,6 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), camera=(), microphone=()
-  # Content-Security-Policy is intentionally NOT set by default: this site inlines
-  # CSS (inlineStylesheets:'always') and uses inline module scripts, so a strict
-  # CSP needs per-build hashes/nonces. Add a tuned policy per project, e.g.:
-  # Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  # Content-Security-Policy is added to dist/_headers after each build by
+  # src/lib/csp.mjs, which hashes the inline scripts. Edit the policy there.

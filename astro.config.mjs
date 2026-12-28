@@ -8,6 +8,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 import { site } from './src/data/site.ts';
+import csp from './src/lib/csp.mjs';
 import rehypeCodeFrame from './src/lib/rehype-code-frame.mjs';
 import rehypeTransparentImages from './src/lib/rehype-transparent-images.mjs';
 import rehypeHeadingLinks from './src/lib/rehype-heading-links.mjs';
@@ -121,6 +122,7 @@ export default defineConfig({
     icon(),
     mdx(),
     demoRoutes(),
+    csp(),
     sitemap({
       filter: (page) => {
         const { pathname } = new URL(page);
