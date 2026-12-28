@@ -25,6 +25,9 @@ const posts = defineCollection({
     /** Social share card, from src/assets/og/ (1200px wide at most). Falls
      *  back to site.ogImage. */
     image: image().optional(),
+    /** Scheduled release: the post stays out of builds until this moment.
+     *  Include the UTC offset, e.g. 2027-01-12T07:00:00-05:00. */
+    publishAt: z.coerce.date().optional(),
     draft: z.boolean().default(false),
   }),
 });

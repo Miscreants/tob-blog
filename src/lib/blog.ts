@@ -58,7 +58,10 @@ export const sortKey = (p: Post) => p.data.date.getTime();
  *  so does tagging a folder that has subfolders: posts live in leaf folders
  *  only, so a parent's count is always the sum of its children (du-style). */
 export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection("posts", (p) => import.meta.env.DEV || !p.data.draft);
+  // Dev shows everything. Builds leave out drafts and posts not yet due;
+  // .github/workflows/scheduled-publish.yml rebuilds when one falls due.
+  const live = (p: Post) => !p.data.draft && (p.data.publishAt ?? p.data.date).getTime() <= Date.now();
+  const posts = await getCollection("posts", (p) => import.meta.env.DEV || live(p));
   for (const p of posts) {
     for (const path of [p.data.location, ...p.data.alsoIn]) {
       if (!folders.has(path)) {
