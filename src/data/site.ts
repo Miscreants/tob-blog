@@ -12,7 +12,7 @@ export const site = {
   /** Default social-share image in /public. */
   ogImage: "/og.png",
   /** Organization logo in /public, for JSON-LD. */
-  logo: "/logo.png",
+  logo: "/apple-touch-icon.png",
   twitter: "@trailofbits",
   sameAs: [
     "https://x.com/trailofbits",

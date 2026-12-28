@@ -62,6 +62,10 @@ In LibraBFT, “nodes broadcast their states at least once per period of time \[
 
 HotStuff’s liveness theorem asserts that, under certain technical conditions including that the round leader is non-faulty, there exists a time bound within which all non-faulty nodes execute a command and move on to the next round. The liveness theorem is parameterized by two functions: Leader and NextView. Leader is a function of the round number and determines the leader of that round. The arguments of NextView are not given specifically, but include at least the round number. NextView determines when round timeout “interrupts” are generated.
 
+![HotStuff’s liveness theorem: after GST, there exists a bounded time period during which, if all correct replicas remain in the same view and the leader is correct, a decision is reached](../../assets/posts/librabft/hotstuff-liveness-theorem.png)
+
+*HotStuff’s liveness theorem*
+
 ![HotStuff’s liveness theorem: after GST, there exists a bounded time period during which, if all correct replicas remain in the same view and the leader is correct, a decision is reached](../../assets/posts/librabft/10a2f929efd2f25b668333c79e5ce3de-hu-4020e6ee953f4cfe.webp)
 
 LibraBFT’s liveness theorem has a similar form. However, there are two significant differences. First, LibraBFT’s analogs of the Leader and NextView functions are not left as parameters, but are given explicitly. Second, the time bound within which a command is executed is not merely to asserted to exist, but is also given explicitly.

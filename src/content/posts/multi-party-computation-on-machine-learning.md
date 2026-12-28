@@ -16,9 +16,9 @@ MPC enables multiple parties to perform analyses on private datasets without sha
 
 ## MPC Primer
 
-For MPC protocols, a group of parties, each with their own set of secret data, *x<sub>i</sub>*, share an input function, *f*, and each is able to obtain the output of *f(x<sub>1</sub>**,…,x<sub>n</sub>**)* without learning the private data of other parties.
+For MPC protocols, a group of parties, each with their own set of secret data, *x<sub>i</sub>*, share an input function, *f*, and each is able to obtain the output of <em>f(x<sub>1</sub>,…,x<sub>n</sub>)</em> without learning the private data of other parties.
 
-One of the first demonstrations of MPC was Yao’s Millionaire Problem, where two people want to determine who has more money without revealing the specific amounts they each have. Each person has a private bank account balance, *x**<sub>i</sub>*, and they want to compute *f(x**<sub>1</sub>**,x**<sub>2</sub>**) = x**<sub>1</sub>* *> x**<sub>2</sub>*. Yao demonstrated how to securely compute this, along with any other function, using garbled circuits.
+One of the first demonstrations of MPC was Yao’s Millionaire Problem, where two people want to determine who has more money without revealing the specific amounts they each have. Each person has a private bank account balance, <em>x<sub>i</sub></em>, and they want to compute <em>f(x<sub>1</sub>,x<sub>2</sub>) = x<sub>1</sub> &gt; x<sub>2</sub></em>. Yao demonstrated how to securely compute this, along with any other function, using garbled circuits.
 
 Each person may infer some information about the other’s data via the MPC function’s output. The leaked information is limited to whether the other party’s amount is greater or less than their own; the exact amount is never disclosed.
 
@@ -43,7 +43,7 @@ The goal of my project was to create a novel MPC tool that can train machine lea
 
 For three parties, each party will split their data into “[secret shares](https://en.wikipedia.org/wiki/Shamir%27s_Secret_Sharing)” and send them to the others. Secret shares must only reveal secret value information when they are all combined, otherwise all secret values must remain hidden. This property is formally defined as *privacy*, and is illustrated by the following:
 
-Let *n*\=3 parties. The parties agree to use the integers mod *p*, Z*<sub>p</sub>*, with *p*\=43, a random small prime. Party 1 has *x*<sub>1</sub>\=11 and wants to create secret shares for this value. Party 1 will then generate two random values in Z*<sub>p</sub>*, say *r*<sub>2</sub>\=21 and *r*<sub>3</sub> = 36, and send *r*<sub>2</sub> to Party 2 and *r*<sub>3</sub> to Party 3. Each party then stores the following values as their secret shares:
+Let *n*\=3 parties. The parties agree to use the integers mod *p*, Z<em><sub>p</sub></em>, with *p*\=43, a random small prime. Party 1 has *x*<sub>1</sub>\=11 and wants to create secret shares for this value. Party 1 will then generate two random values in Z<em><sub>p</sub></em>, say *r*<sub>2</sub>\=21 and *r*<sub>3</sub> = 36, and send *r*<sub>2</sub> to Party 2 and *r*<sub>3</sub> to Party 3. Each party then stores the following values as their secret shares:
 
 *share*<sub>1</sub> = (*x*<sub>1</sub> – *r*<sub>2</sub> – *r*<sub>3</sub>) mod 43 = 40 mod 43
 
@@ -59,7 +59,7 @@ Let’s build the secure addition and multiplication primitives for MPC.
 
 ## Addition
 
-Consider the case of *n*\=3, using field Z*<sub>p</sub>* and *p*\=43. Here, we will take the three input values to be *x*<sub>1</sub> = 11, *x*<sub>2</sub> = 12, *x*<sub>3</sub> = 13. Each party generates and distributes random values to obtain the following secret shares. Again, notice that:
+Consider the case of *n*\=3, using field Z<em><sub>p</sub></em> and *p*\=43. Here, we will take the three input values to be *x*<sub>1</sub> = 11, *x*<sub>2</sub> = 12, *x*<sub>3</sub> = 13. Each party generates and distributes random values to obtain the following secret shares. Again, notice that:
 
 (*share*<sub>1,i</sub> + *share*<sub>2,i</sub> + *share*<sub>3,i</sub>) mod 43 = *x<sub>i</sub>* mod 43:
 
@@ -95,7 +95,7 @@ Using Beaver Triples is a well-known method for multiplication that breaks the o
 
 Secret shares of Beaver Triples are created along with secret shares of the input values. Beaver Triples are two random values, *a* and *b,* along with their product, *ab = c*. Secret shares for each of these values are sent to the other parties, so each party has secret shares for *x*<sub>1</sub>*, x*<sub>2</sub>*, a, b,* and *c*.
 
-To compute *x**<sub>1</sub>* ✕ *x**<sub>2</sub>*, every party first computes shares of (x<sub>1</sub> – a) and (x<sub>2</sub> – b) to be broadcast to the other parties. The share of (x<sub>1</sub> – a) are obtained by scalar multiplying by -1 and adding the result to x<sub>1</sub>. The same is done for (x<sub>2</sub> – b). Once those shares are computed and broadcast, everyone can now compute yz. In the final step, parties obtain shares for yb and az through scalar multiplication, leaving everyone with the value yz and the secret shares for yb, az, and c.
+To compute <em>x<sub>1</sub></em> ✕ <em>x<sub>2</sub></em>, every party first computes shares of (x<sub>1</sub> – a) and (x<sub>2</sub> – b) to be broadcast to the other parties. The share of (x<sub>1</sub> – a) are obtained by scalar multiplying by -1 and adding the result to x<sub>1</sub>. The same is done for (x<sub>2</sub> – b). Once those shares are computed and broadcast, everyone can now compute yz. In the final step, parties obtain shares for yb and az through scalar multiplication, leaving everyone with the value yz and the secret shares for yb, az, and c.
 
 Secure addition is used on the shares for yb, az, and c, in order to obtain secret shares of (yb + az + c). Then, they perform a scalar addition with yz and their shares of (yb + az + c). Now, the shares for (yz + yb + az + c) = x<sub>1</sub> ✕ x<sub>2</sub> are obtained, and the protocol is completed.
 
