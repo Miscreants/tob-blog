@@ -27,7 +27,7 @@ To understand the types of issues that Circomspect can identify, let’s dig int
 
 ## Signed arithmetic in GF(p)
 
-Circom programs operate on variables called signals, which represent elements in the finite field `GF(p)` of integers modulo a prime number `p`. It is common to identify the elements in `GF(p)` with the unsigned integers in the half-open interval `[0, p)`. However, it is sometimes convenient to use field elements to represent signed quantities in the same way that we may use the elements in `[0, 2<sup>32</sup>)` to represent signed 32-bit integers. Mirroring the definition for two’s complement used to represent signed integer values, we define `val(x)` as follows:
+Circom programs operate on variables called signals, which represent elements in the finite field `GF(p)` of integers modulo a prime number `p`. It is common to identify the elements in `GF(p)` with the unsigned integers in the half-open interval `[0, p)`. However, it is sometimes convenient to use field elements to represent signed quantities in the same way that we may use the elements in <code>&#91;0, 2<sup>32</sup>)</code> to represent signed 32-bit integers. Mirroring the definition for two’s complement used to represent signed integer values, we define `val(x)` as follows:
 
 ![Definition of val(x) for two’s-complement-style signed representation in GF(p)](../../assets/posts/circomspect-static-analyzer-circom-more-passes/7d5317c5832a360b71d16fb104f2017c-hu-d96616fb1ec4bae3.webp)
 

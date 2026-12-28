@@ -140,6 +140,6 @@ As a Vim user with VS Code envy, I set out to build `mrva` to provide flexibilit
 
 I’ve heard it said that writing CodeQL queries requires a PhD in program analysis. Now, I’m not a doctor, but there are times when I’m working on a query and it feels that way. However, CodeQL is one of those tools where the deeper you dig, the more you will find, almost to limitless depth. For this reason, I’ve really enjoyed learning more about CodeQL and I’m looking forward to going deeper in the future. Despite my apprehension toward VS Code, none of this would be possible without GitHub and Microsoft, so I appreciate their investment in this tooling. The CodeQL database API, rich standard library of queries, and, of course, the tool itself make all of this possible.
 
-If you’d like to read more about our CodeQL work, then check out our CodeQL [blog posts](https://blog.trailofbits.com/categories/codeql/), [public queries](https://github.com/trailofbits/codeql-queries), and [Testing Handbook chapter](https://appsec.guide/docs/static-analysis/codeql/).
+If you’d like to read more about our CodeQL work, then check out our CodeQL [blog posts](/search/?q=codeql), [public queries](https://github.com/trailofbits/codeql-queries), and [Testing Handbook chapter](https://appsec.guide/docs/static-analysis/codeql/).
 
 [Contact us](https://www.trailofbits.com/contact/) if you’re interested in custom CodeQL work for your project.

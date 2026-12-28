@@ -45,7 +45,7 @@ We’ve updated ZKDocs with an explanation of the most common commitment scheme,
 
 Many aspects of cryptography often deal with random values and prime numbers; a common requirement for various protocols is needing to generate a random value between `0` and `p` for some prime `p`. While this may sound relatively straightforward, in practice it is tricky to do securely.
 
-The problem is that computers deal with bits and bytes. Typically, random number generators will produce a random number between `0` and `2<sup>n</sup>`, where `n` is the number of requested random bits. Unfortunately, `2<sup>n</sup>` is not a prime number and therefore cannot be directly used to generate a value between `0` and `p` for some `p`. This fundamental mismatch causes many people to generate their random numbers using the following obvious, simple, and INSECURE METHOD, which we detail in ZKDocs:
+The problem is that computers deal with bits and bytes. Typically, random number generators will produce a random number between `0` and <code>2<sup>n</sup></code>, where `n` is the number of requested random bits. Unfortunately, <code>2<sup>n</sup></code> is not a prime number and therefore cannot be directly used to generate a value between `0` and `p` for some `p`. This fundamental mismatch causes many people to generate their random numbers using the following obvious, simple, and INSECURE METHOD, which we detail in ZKDocs:
 
 ![ZKDocs screenshot showing insecure Python code that samples a value using randbits(256) % q, illustrating modulo bias in almost-uniform sampling](../../assets/posts/weve-added-more-content-to-zkdocs/0191d3720bb41f99cc7c6af7569b0071.png)
 

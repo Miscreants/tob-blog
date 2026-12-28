@@ -210,9 +210,7 @@ The following resources were not referenced, but were discovered while researchi
 
 Want the scoop on our open-source projects and other security innovations? [Contact us](https://www.trailofbits.com/contact/) or [sign up for our newsletter](http://eepurl.com/gPs_Rb)!
 
----
-
-1.  Adding additional certificates without this parsing error is still relatively trivial, but requires the attacker to modify more parts of the PE rather than just append to it. [↩](#fnref1)
-2.  For some definitions of helpful. [↩](#fnref2)
-3.  [The OID tree for Authenticode](https://oidref.com/1.3.6.1.4.1.311.2) shows lots of other interesting OIDs, most of which aren’t publicly documented. [↩](#fnref3)
-4.  I’ve submitted them, pending approval by the repository’s administrator. [↩](#fnref4)
+[^1]: Adding additional certificates without this parsing error is still relatively trivial, but requires the attacker to modify more parts of the PE rather than just append to it.
+[^2]: For some definitions of helpful.
+[^3]: [The OID tree for Authenticode](https://oidref.com/1.3.6.1.4.1.311.2) shows lots of other interesting OIDs, most of which aren’t publicly documented.
+[^4]: I’ve submitted them, pending approval by the repository’s administrator.

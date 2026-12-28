@@ -28,7 +28,7 @@ You can also generate coverage reports from an existing campaign with `--generat
 
 ## Why we built gosentry
 
-We started this project after we released [go-panikint](https://blog.trailofbits.com/2025/12/31/detect-gos-silent-arithmetic-bugs-with-go-panikint/) to improve Go fuzzing’s integer overflow detection. We realized that integer overflow detection wasn’t enough. Go’s fuzzing ecosystem was still missing techniques that Rust, C, and C++ researchers already use every day.
+We started this project after we released [go-panikint](/compilers/detect-gos-silent-arithmetic-bugs-with-go-panikint/) to improve Go fuzzing’s integer overflow detection. We realized that integer overflow detection wasn’t enough. Go’s fuzzing ecosystem was still missing techniques that Rust, C, and C++ researchers already use every day.
 
 We often faced these gaps in our own security work using Go’s vanilla fuzzer:
 
@@ -55,7 +55,7 @@ We designed it this way to avoid friction for developers and security researcher
 
 Another added value of gosentry is its capacity to turn more bad behaviors into failures that the vanilla Go fuzzer wouldn’t report.
 
-It includes compiler-inserted integer overflow checks by default and optional truncation checks through the [go-panikint](https://blog.trailofbits.com/2025/12/31/detect-gos-silent-arithmetic-bugs-with-go-panikint/) integration. It also lets you choose function calls that should stop the fuzzer. For example, you can use the `--panic-on` flag to stop fuzzing when `log.Fatal` is called. This flag is useful for codebases that log critical errors and keep going instead of panicking and reporting the bug to the user.
+It includes compiler-inserted integer overflow checks by default and optional truncation checks through the [go-panikint](/compilers/detect-gos-silent-arithmetic-bugs-with-go-panikint/) integration. It also lets you choose function calls that should stop the fuzzer. For example, you can use the `--panic-on` flag to stop fuzzing when `log.Fatal` is called. This flag is useful for codebases that log critical errors and keep going instead of panicking and reporting the bug to the user.
 
 It can also catch data race issues using the native Go race detector (`--catch-races`), and goroutine leaks through its [goleak](https://github.com/uber-go/goleak) integration (`--catch-leaks`). Finally, timeouts can be caught at fuzz-time to help detect issues like infinite loops.
 
@@ -147,7 +147,7 @@ The project is available on [GitHub](https://github.com/trailofbits/gosentry) an
 If you’d like to read more about fuzzing, check out the following resources:
 
 - Our [**fuzzing chapter**](https://appsec.guide/docs/fuzzing/) in the Testing Handbook
-- [**Continuously fuzzing Python C extensions**](https://blog.trailofbits.com/2024/02/23/continuously-fuzzing-python-c-extensions/)
-- [**Breaking the Solidity Compiler with a Fuzzer**](https://blog.trailofbits.com/2020/06/05/breaking-the-solidity-compiler-with-a-fuzzer/)
+- [**Continuously fuzzing Python C extensions**](/fuzzing-testing/fuzzing/continuously-fuzzing-python-c-extensions/)
+- [**Breaking the Solidity Compiler with a Fuzzer**](/blockchain/breaking-the-solidity-compiler-with-a-fuzzer/)
 
 As always, [**contact us**](https://trailofbits.com/contact/) if you need help with your next Go project or fuzzing campaign.

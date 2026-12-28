@@ -87,7 +87,7 @@ DARPA Challenge Sets for Linux, macOS, and Windows
 [https://github.com/trailofbits/cb-multios](https://github.com/trailofbits/cb-multios)
 
 Trail of Bits publications about the Cyber Grand Challenge  
-[https://blog.trailofbits.com/category/cyber-grand-challenge/](https://blog.trailofbits.com/category/cyber-grand-challenge/)
+[https://blog.trailofbits.com/category/cyber-grand-challenge/](/programs/darpa/)
 
 ### Errata
 

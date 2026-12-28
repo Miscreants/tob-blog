@@ -162,4 +162,4 @@ The osquery project is undoubtedly only made possible by the continuing involvem
 
 Now that we have integrated EndpointSecurity into osquery, the tool comes with a variety of new detection capabilities on macOS. It should now be much easier to add a file event monitor, kernel extension loading events, and even memory mapping events. The automated code-signing and packaging groundwork that we’ve laid for EndpointSecurity could pave the way for other permissioned/entitled macOS event monitoring frameworks, like [NetworkExtension](https://developer.apple.com/documentation/networkextension), to be integrated into osquery.
 
-Trail of Bits has been [at the forefront of osquery development for years](https://blog.trailofbits.com/categories/osquery/). Where do you want us to take the project next? [Drop us a line](https://www.trailofbits.com/contact/) to chat about how we can help implement your idea!
+Trail of Bits has been [at the forefront of osquery development for years](/search/?q=osquery). Where do you want us to take the project next? [Drop us a line](https://www.trailofbits.com/contact/) to chat about how we can help implement your idea!

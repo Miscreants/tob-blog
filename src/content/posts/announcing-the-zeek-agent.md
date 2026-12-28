@@ -10,7 +10,7 @@ image: ../../assets/og/announcing-the-zeek-agent.png
 featured: false
 ---
 
-*(This posting is cross-posted between the [Zeek blog](https://zeek.org/blog) and the [Trail of Bits blog](https://blog.trailofbits.com/)).*
+*(This posting is cross-posted between the [Zeek blog](https://zeek.org/blog) and the [Trail of Bits blog](/)).*
 
 The [Zeek Network Security Monitor](https://www.zeek.org/) provides a powerful open-source platform for network traffic analysis. However, from its network vantage point, Zeek lacks access to host-level semantics, such as the process and user accounts that are responsible for any connections observed. The new [Zeek Agent](https://github.com/zeek/zeek-agent) fills this gap by interfacing Zeek directly with your endpoints, providing semantic context that’s highly valuable for making security decisions. The agent collects endpoint data through custom probes and, optionally, by interfacing to [osquery](https://osquery.io) and making most of its tables available to Zeek.
 

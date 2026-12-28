@@ -110,7 +110,7 @@ There is no list of recommended steps to take when developing an extension, but 
 
 Without anywhere to submit our new feature, we created a new [repository](https://github.com/trailofbits/osquery-extensions) for our extensions. The EFIgy extension is the first item available. Expect more to follow.
 
-Using the repository is simple. However, you will have to clone the full source code of osquery first since the SDK is not part of the distributable package. Building the extension is easy. You only have to create a symbolic link of the source folders you want to compile inside the **osquery/external** folder, taking care to name the link according to the following scheme: **extension\_<name>**. You can then follow the usual build process for your platform, as the default **ALL** target will also build all extensions.
+Using the repository is simple. However, you will have to clone the full source code of osquery first since the SDK is not part of the distributable package. Building the extension is easy. You only have to create a symbolic link of the source folders you want to compile inside the **osquery/external** folder, taking care to name the link according to the following scheme: **extension\_\<name>**. You can then follow the usual build process for your platform, as the default **ALL** target will also build all extensions.
 
 ```bash
 cd /src/osquery-extensions

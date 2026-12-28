@@ -56,7 +56,7 @@ There are a number of intricacies involved in how the scoring algorithm combines
 
 ## General thoughts on AIxCC’s format RFC
 
-In general, we think AIxCC will help significantly advance the state of the art in automated vulnerability detection and remediation. This competition format is a major step beyond the [Cyber Grand Challenge](https://blog.trailofbits.com/categories/cyber-grand-challenge/) in terms of realism for several reasons—namely, the challenge problems 1) are made from real-world software and vulnerabilities, 2) include source code and are compiled to real-world binary formats, and 3) come in many different source languages for many different computing stacks.
+In general, we think AIxCC will help significantly advance the state of the art in automated vulnerability detection and remediation. This competition format is a major step beyond the [Cyber Grand Challenge](/programs/darpa/) in terms of realism for several reasons—namely, the challenge problems 1) are made from real-world software and vulnerabilities, 2) include source code and are compiled to real-world binary formats, and 3) come in many different source languages for many different computing stacks.
 
 Additionally, we think the focus on AI/ML–driven CRSs for this competition will help create new research areas by encouraging new approaches to software analysis problems that conventional approaches have been unable to solve (due to fundamental limits like the [halting problem](https://en.wikipedia.org/wiki/Halting_problem)).
 

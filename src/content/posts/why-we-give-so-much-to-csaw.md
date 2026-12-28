@@ -44,19 +44,13 @@ Participants must identify the security industry consultant working for the TV s
 
 ## T-shirt bounty for writeups
 
-For a few bribable teams willing to s![Trail of Bits CSAW t-shirt](../../assets/posts/why-we-give-so-much-to-csaw/938aa94699a5645d525caab9759c1385-hu-9b3df5e96ded7773.webp)hare their thought processes, we’re passing out these snazzy t-shirts for posting helpful writeups. We think it’s pretty cool to send these shirts all over the world, including England, Canada, Australia, and Singapore!
+![Trail of Bits CSAW t-shirt](../../assets/posts/why-we-give-so-much-to-csaw/938aa94699a5645d525caab9759c1385-hu-9b3df5e96ded7773.webp)
+
+For a few bribable teams willing to share their thought processes, we’re passing out these snazzy t-shirts for posting helpful writeups. We think it’s pretty cool to send these shirts all over the world, including England, Canada, Australia, and Singapore!
 
 Thanks and kudos to:
 
-| **bricks of gold**  
-[negasora](https://github.com/negasora/CTFWriteups/tree/master/CSAW%20Quals%202015/Bricks%20of%20Gold)  
-[team ascii\_overflow](http://www.truedigitalsecurity.com/blog/2015/09/22/csaw-2015-crypto-500-bricks-of-gold-writeup/) | **wyvern**  
-[yrp604](https://gist.github.com/yrp604/e61d4e08b7c13fdd5b63) | **sharpturn**  
-[nandy narwhals](http://nandynarwhals.org/2015/09/21/csaw-2015-sharpturn-forensics-400/)  
-[team K17](https://docs.google.com/document/d/1AhBXtDFHKGy-n9GI7BT1NUq2avS5xb5958NsTgRKtbc/edit)  
-[thehobn](https://github.com/thehobn/sharpturn)  
-[Lense](https://gist.github.com/Lense/0a5cc18f902f855b1a82)  
-[randomProgrammer](https://github.com/randomProgrammer/ctfwriteups/blob/master/CSAW2015%20-%20Sharpturn.md) |
+| **bricks of gold**<br>[negasora](https://github.com/negasora/CTFWriteups/tree/master/CSAW%20Quals%202015/Bricks%20of%20Gold)<br>[team ascii\_overflow](http://www.truedigitalsecurity.com/blog/2015/09/22/csaw-2015-crypto-500-bricks-of-gold-writeup/) | **wyvern**<br>[yrp604](https://gist.github.com/yrp604/e61d4e08b7c13fdd5b63) | **sharpturn**<br>[nandy narwhals](http://nandynarwhals.org/2015/09/21/csaw-2015-sharpturn-forensics-400/)<br>[team K17](https://docs.google.com/document/d/1AhBXtDFHKGy-n9GI7BT1NUq2avS5xb5958NsTgRKtbc/edit)<br>[thehobn](https://github.com/thehobn/sharpturn)<br>[Lense](https://gist.github.com/Lense/0a5cc18f902f855b1a82)<br>[randomProgrammer](https://github.com/randomProgrammer/ctfwriteups/blob/master/CSAW2015%20-%20Sharpturn.md) |
 | --- | --- | --- |
 
 ## Shaped the Policy competition

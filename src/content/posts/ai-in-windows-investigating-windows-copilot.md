@@ -57,14 +57,8 @@ Another interesting capability allows users to access hard-coded local operation
 | set\_focus\_session | Set a focus session for a requested number of minutes | A number of minutes | #win\_action(“set\_focus\_session”, “30”) |
 | set\_volume | Set the audio volume level to a specified value | A number between 0 and 100, representing volume percentage | #win\_action(“set\_volume”, “50”) |
 | set\_wallpaper | Personalize your background (i.e., open the Personalization > Background page in settings) | N/A | #win\_action(“set\_wallpaper”) |
-| snap\_window | Snap your active windows and share many app windows on a single screen | “left”, “right”, or “none”  
-  
-Choosing “none” allows you to select the layout you prefer. | #win\_action(“snap\_window”, “left”) |
-| start\_snipping\_tool | Take a screenshot using the Snipping Tool | (Optional)  
-  
-A number between 0 and 30 to specify a delay before the screenshot is taken  
-  
-Default: 3 seconds | #win\_action(“start\_snipping\_tool”, “5”) |
+| snap\_window | Snap your active windows and share many app windows on a single screen | “left”, “right”, or “none”<br>Choosing “none” allows you to select the layout you prefer. | #win\_action(“snap\_window”, “left”) |
+| start\_snipping\_tool | Take a screenshot using the Snipping Tool | (Optional)<br>A number between 0 and 30 to specify a delay before the screenshot is taken<br>Default: 3 seconds | #win\_action(“start\_snipping\_tool”, “5”) |
 
 Currently, while all these actions are local, they cannot be used while the machine is offline. As Copilot matures, we look forward to seeing what new capabilities it can provide.
 

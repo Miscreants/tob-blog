@@ -90,6 +90,17 @@ for (const line of legacy.split(/\r?\n/).filter((l) => l.startsWith("/"))) {
   dir(from, target.get(id));
 }
 
+// Files the old posts served beside themselves, linked from elsewhere.
+const FILES = {
+  "/2022/06/21/are-blockchains-decentralized/7539c81d4b8e441403714a6c53dc14d3.pdf": "are-blockchains-decentralized",
+  "/2022/06/24/managing-risk-in-blockchain-deployments/52da49b8dc3e0713b824ee9c0219bc80.pdf": "managing-risk-in-blockchain-deployments",
+  "/2019/08/06/better-encrypted-group-chat/18595291f1a79e121efc81b38a773ccf.zip": "better-encrypted-group-chat",
+  "/2019/08/06/better-encrypted-group-chat/384f0709b68758811f92ea39f00ea806.jpg": "better-encrypted-group-chat",
+  "/2017/11/06/hands-on-the-ethernaut-ctf/e47b0159cb19af5fd06e89b13625a400.zip": "hands-on-the-ethernaut-ctf",
+  "/2013/05/13/elderwood-and-the-department-of-labor-hack/f4a370150e70340b23c2e43b67d8b7f4.zip": "elderwood-and-the-department-of-labor-hack",
+};
+for (const [from, id] of Object.entries(FILES)) rules.set(from, `/posts/${id}/${path.posix.basename(from)}`);
+
 // ---- Listings, authors, feeds ----
 for (const [folder, cats] of Object.entries(CATEGORIES)) for (const c of cats) dir(`/categories/${c}/`, `/${folder}/`);
 for (const c of SEARCHED) dir(`/categories/${c}/`, `/search/?q=${c.replaceAll("-", "+")}`);

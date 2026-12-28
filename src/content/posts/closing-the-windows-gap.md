@@ -47,44 +47,44 @@ We’re hoping to help drag the CTF community kicking and screaming into Windows
 
 Releasing a Windows challenge last year at CSAW was very entertaining. There was plenty of complaining<sup>4</sup>:
 
-> <dwn> how is this windows challenge only 200 points omg  
-> <dwn> making the vuln obvious doesn’t make windows exploitation any easier ;\_;
+> \<dwn> how is this windows challenge only 200 points omg  
+> \<dwn> making the vuln obvious doesn’t make windows exploitation any easier ;\_;
 
-> <mserrano> RyanWithZombies: dude but its fuckin windows  
-> <mserrano> even I don’t use windows anymore  
+> \<mserrano> RyanWithZombies: dude but its fuckin windows  
+> \<mserrano> even I don’t use windows anymore  
 > <@RyanWithZombies> i warned you guys for months  
-> <mserrano> also man windows too hard
+> \<mserrano> also man windows too hard
 
-> <geohot> omg windows  
-> <geohot> is so hard  
-> <geohot> will do tomorrow  
-> <geohot> i don’t have windows vm
+> \<geohot> omg windows  
+> \<geohot> is so hard  
+> \<geohot> will do tomorrow  
+> \<geohot> i don’t have windows vm
 
-> <ebeip90> zomg a windows challenge  
-> <ebeip90> <3  
+> \<ebeip90> zomg a windows challenge  
+> \<ebeip90> <3  
 > \[ hours later \]  
-> <ebeip90> remember that part a long time ago when I said “Oh yay, a Windows challenge”?
+> \<ebeip90> remember that part a long time ago when I said “Oh yay, a Windows challenge”?
 
-> <ricky> Windows is hard  
-> <miton> ^
+> \<ricky> Windows is hard  
+> \<miton> ^
 
 Some praise:
 
 > <cai\_> i liked your windows one btw :)
 
-> <MMavipc> RyanWithZombies pls more windows pwning/rce
+> \<MMavipc> RyanWithZombies pls more windows pwning/rce
 
-> <CTFBroforce> I was so confused I have never done a windows exploit  
-> <CTFBroforce> this challenge is going to make me look into windows exploits  
-> <CTFBroforce> I dont know how to write windows shell code
+> \<CTFBroforce> I was so confused I have never done a windows exploit  
+> \<CTFBroforce> this challenge is going to make me look into windows exploits  
+> \<CTFBroforce> I dont know how to write windows shell code
 
-> <spq> thx for the help and the force to exploit windows with shellcode for the first time :)
+> \<spq> thx for the help and the force to exploit windows with shellcode for the first time :)
 
 It even caused some arguments among competitors:
 
-> <clockish> dudes, shut up, windows is hard  
-> <MMavipc> windows is easy  
-> <MMavipc> linux is hard
+> \<clockish> dudes, shut up, windows is hard  
+> \<MMavipc> windows is easy  
+> \<MMavipc> linux is hard
 
 We hope AppJailLauncher will be used to elicit more passionate responses over the next few years!
 

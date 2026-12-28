@@ -27,7 +27,7 @@ Given a hash function *H* and a set of messages *M̂ = {M*<sub>1</sub>*,M*<sub>2
 
 The issue we run into here is *ambiguous encoding*.
 
-What happens if the messages can contain the separator *S* as a substring? Suppose the message *M<sub>i</sub>* contains *S* as a substring. Split *M<sub>i</sub>* into *M<sub>i</sub> = M′**<sub>i</sub>*‖*S*‖ *M′′<sub>i</sub>* and define *M̃ = {M*<sub>1</sub>*,…,M′<sub>i</sub>,M′′<sub>i</sub>,…,M<sub>n</sub>}*. Then we have *YoloMultiHash(M̂) = YoloMultiHash(M̃)*. That’s two semantically distinct inputs that lead to the same hash value. This is akin to breaking the collision resistance requirement of a good hash function, which is a *Very Bad Thing* (<sup>tm</sup>).
+What happens if the messages can contain the separator *S* as a substring? Suppose the message *M<sub>i</sub>* contains *S* as a substring. Split *M<sub>i</sub>* into *M<sub>i</sub> = M′<sub>i</sub>*‖*S*‖*M′′<sub>i</sub>* and define *M̃ = {M*<sub>1</sub>*,…,M′<sub>i</sub>,M′′<sub>i</sub>,…,M<sub>n</sub>}*. Then we have *YoloMultiHash(M̂) = YoloMultiHash(M̃)*. That’s two semantically distinct inputs that lead to the same hash value. This is akin to breaking the collision resistance requirement of a good hash function, which is a *Very Bad Thing* (<sup>tm</sup>).
 
 This is not a hypothetical issue, either: [it has been used to break the security of widely used libraries](https://www.verichains.io/tsshock/).
 

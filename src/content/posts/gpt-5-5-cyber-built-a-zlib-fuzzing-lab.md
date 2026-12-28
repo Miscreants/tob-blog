@@ -12,7 +12,7 @@ featured: false
 
 We’re running [Patch the Planet](https://trailofbits.com/patch-the-planet), an ongoing collaboration with OpenAI that pairs Trail of Bits engineers directly with more than 30 open-source projects. Its goal is to front-run a serious problem facing open-source maintainers: highly capable models like GPT-5.5-Cyber will soon create a firehose of bug reports, and OSS maintainers are already spread thin. Our plan is to point OpenAI’s latest models at real codebases, find the security bugs first, work with maintainers to patch them, and find ways to decrease the burden on maintainers in the long run.
 
-We’ll publish field reports like this one as the initiative progresses; follow along via the [Patch the Planet](https://blog.trailofbits.com/tags/patch-the-planet/) tag.
+We’ll publish field reports like this one as the initiative progresses; follow along via the [Patch the Planet](/programs/patch-the-planet/) tag.
 
 The expertise barrier that kept bespoke fuzzing campaigns out of reach for most attackers is gone. **We watched GPT-5.5-Cyber build in a single day what would have taken weeks for a skilled security researcher**: harnesses across a dozen entrypoints, sanitizer and variant builds, seeds, and multiple findings currently undergoing coordinated disclosure.
 

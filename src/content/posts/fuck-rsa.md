@@ -21,7 +21,7 @@ RSA is a public-key cryptosystem that has two primary use cases. The first is pu
 
 To set up RSA, Alice needs to choose two primes `p` and `q` that will generate the group of integers modulo `N = pq`. She then needs to choose a public exponent `e` and private exponent `d` such that `ed = 1 mod (p-1)(q-1)`. Basically, `e` and `d` need to be inverses of each other.
 
-Once these parameters have been chosen, another user, Bob, can send Alice a message `M` by computing `C = M<sup>e</sup> (mod N)`. Alice can then decrypt the ciphertext by computing `M = C<sup>d</sup> (mod N)`. Conversely, if Alice wants to sign a message `M`, she computes `S = M<sup>d</sup> (mod N)`, which any user can verify was signed by her by checking `M = S<sup>e</sup> (mod N)`.
+Once these parameters have been chosen, another user, Bob, can send Alice a message `M` by computing <code>C = M<sup>e</sup> (mod N)</code>. Alice can then decrypt the ciphertext by computing <code>M = C<sup>d</sup> (mod N)</code>. Conversely, if Alice wants to sign a message `M`, she computes <code>S = M<sup>d</sup> (mod N)</code>, which any user can verify was signed by her by checking <code>M = S<sup>e</sup> (mod N)</code>.
 
 That’s the basic idea. We’ll get to padding—essential for both use cases—in a bit, but first let’s see what can go wrong during parameter selection.
 

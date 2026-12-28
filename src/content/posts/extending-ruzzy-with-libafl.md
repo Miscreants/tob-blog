@@ -12,7 +12,7 @@ featured: false
 
 LibAFL is all the rage in the fuzzing community these days, especially with LLVM’s libFuzzer being placed in [maintenance mode](https://llvm.org/docs/LibFuzzer.html#status). Written in Rust, [LibAFL claims](https://www.s3.eurecom.fr/docs/ccs22_fioraldi.pdf) improved performance, modularity, state-of-the-art fuzzing techniques, and [libFuzzer compatibility](https://github.com/AFLplusplus/LibAFL/tree/0.15.4/crates/libafl_libfuzzer). For these reasons, I set out to add LibAFL support to [Ruzzy](https://github.com/trailofbits/ruzzy), our coverage-guided fuzzer for pure Ruby code and Ruby C extensions. This gives Ruby developers and security researchers access to a more advanced and actively maintained fuzzing engine without changing how they write their fuzzing harnesses.
 
-Ruzzy was [originally built](https://blog.trailofbits.com/2024/03/29/introducing-ruzzy-a-coverage-guided-ruby-fuzzer/) on top of LLVM’s libFuzzer, so using LibAFL’s compatibility layer should be easy enough. However, digging around in the internals of complex systems is never quite as simple as it seems. In this post, I will investigate some of the deep plumbing inside these fuzzing engines, take a detour into executable and linkable format (ELF) files, and ultimately add LibAFL support to Ruzzy.
+Ruzzy was [originally built](/fuzzing-testing/fuzzing/introducing-ruzzy-a-coverage-guided-ruby-fuzzer/) on top of LLVM’s libFuzzer, so using LibAFL’s compatibility layer should be easy enough. However, digging around in the internals of complex systems is never quite as simple as it seems. In this post, I will investigate some of the deep plumbing inside these fuzzing engines, take a detour into executable and linkable format (ELF) files, and ultimately add LibAFL support to Ruzzy.
 
 ## Building with libafl\_libfuzzer
 
@@ -341,7 +341,7 @@ We recently released [version 0.8.0](https://github.com/trailofbits/ruzzy/blob/m
 If you’d like to read more about fuzzing, check out the following resources:
 
 - Our [fuzzing chapter](https://appsec.guide/docs/fuzzing/) in the Testing Handbook
-- [Continuously fuzzing Python C extensions](https://blog.trailofbits.com/2024/02/23/continuously-fuzzing-python-c-extensions/)
-- [Breaking the Solidity Compiler with a Fuzzer](https://blog.trailofbits.com/2020/06/05/breaking-the-solidity-compiler-with-a-fuzzer/)
+- [Continuously fuzzing Python C extensions](/fuzzing-testing/fuzzing/continuously-fuzzing-python-c-extensions/)
+- [Breaking the Solidity Compiler with a Fuzzer](/blockchain/breaking-the-solidity-compiler-with-a-fuzzer/)
 
 As always, [contact us](https://trailofbits.com/contact/) if you need help with your next Ruby project or fuzzing campaign.

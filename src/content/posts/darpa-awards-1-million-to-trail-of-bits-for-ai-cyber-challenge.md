@@ -31,7 +31,7 @@ For background on the challenge, see our two previous posts on the AIxCC:
 
 ## The guiding principles for building our CRS
 
-In addition to competing in the AIxCC’s spiritual predecessor, the [Cyber Grand Challenge (CGC)](https://blog.trailofbits.com/categories/cyber-grand-challenge/), our team at Trail of Bits has been working to apply AI/ML techniques to critical cybersecurity problems for many years. These experiences have heavily influenced our approach to the AIxCC. While we’ll be waiting until later in the competition to share specific details, we would like to share the guiding principles for building our AI/ML-driven CRS that have come from this work:
+In addition to competing in the AIxCC’s spiritual predecessor, the [Cyber Grand Challenge (CGC)](/programs/darpa/), our team at Trail of Bits has been working to apply AI/ML techniques to critical cybersecurity problems for many years. These experiences have heavily influenced our approach to the AIxCC. While we’ll be waiting until later in the competition to share specific details, we would like to share the guiding principles for building our AI/ML-driven CRS that have come from this work:
 
 ### CRS architecture is key to achieving scalability, resiliency, and versatility
 

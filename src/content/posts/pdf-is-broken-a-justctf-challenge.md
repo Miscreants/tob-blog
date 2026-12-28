@@ -119,7 +119,7 @@ endobj
 
 and manually decoding the stream contents. Binwalk will even automatically decode the first stream because it can decode the Flate compression. That contains:
 
-> `pip3 install [polyfile](https://github.com/trailofbits/polyfile)`  
+> <code>pip3 install <a href="https://github.com/trailofbits/polyfile">polyfile</a></code>  
 > Also check out the `` `--html` `` option!  
 > But you’ll need to “fix” this PDF first!
 

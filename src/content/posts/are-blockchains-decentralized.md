@@ -17,7 +17,7 @@ We believe the risks inherent in blockchains and cryptocurrencies have been poor
 
 In response to recent market turmoil and plummeting prices, proponents of cryptocurrency point to the technology’s fundamentals as sound. Are they?
 
--   [Read the report](https://blog.trailofbits.com/2022/06/21/are-blockchains-decentralized/7539c81d4b8e441403714a6c53dc14d3.pdf)
+-   [Read the report](/posts/are-blockchains-decentralized/7539c81d4b8e441403714a6c53dc14d3.pdf)
 -   [Listen to our podcast about this report](https://trailofbits.audio/episodes/immutable)
 -   [Follow along on Twitter](https://twitter.com/trailofbits/status/1539171350027423744)
 

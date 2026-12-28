@@ -33,26 +33,26 @@ Before jumping into VDF constructions, let’s examine why an “obvious” but 
 There are currently three candidate constructions that satisfy the VDF requirements. Each one has its own potential downsides. The first was outlined in the [original VDF paper](https://eprint.iacr.org/2018/601.pdf) by Boneh, et al. and uses injective rational maps. However, evaluating this VDF requires a somewhat large amount of parallel processing, leading the authors to refer to it as a “weak VDF.” Later, [Pietrzak](https://eprint.iacr.org/2018/627.pdf) and [Wesolowski](https://eprint.iacr.org/2018/623.pdf) independently arrived at extremely similar constructions based on repeated squaring in groups of unknown order. At a high level, here’s how the Pietrzak scheme works.
 
 1.  To set up the VDF, choose a time parameter `T`, a finite abelian group `G` of unknown order, and a hash function `H` from bytes to elements of `G`.
-2.  Given an input `x`, let `g = H(x)` evaluate the VDF by computing `y = g<sup>2<sup>T</sup></sup>`
+2.  Given an input `x`, let `g = H(x)` evaluate the VDF by computing <code>y = g<sup>2<sup>T</sup></sup></code>
 
 The repeated squaring computation is not parallelizable and reveals nothing about the end result until the last squaring. These properties are both due to the fact that we do not know the order of `G`. That knowledge would allow attackers to use group theory based attacks to speed up the computation.
 
-Now, suppose someone asserts that the output of the VDF is some number `z` (which may or may not be equal to `y`). This is equivalent to showing that `z = v<sup>2<sup>(T/2)</sup></sup>` and `v = g<sup>2<sup>(T/2)</sup></sup>`. Since both of the previous equations have the same exponent, they can be verified simultaneously by checking a random linear combination, e.g., `v<sup>r</sup> z = (g<sup>r</sup> v)<sup>2<sup>(T/2)</sup></sup>`, for a random `r` in `{1, … , 2<sup>λ</sup>}`(where λ is the security parameter). More formally, the prover and verifier perform the following interactive proof scheme:
+Now, suppose someone asserts that the output of the VDF is some number `z` (which may or may not be equal to `y`). This is equivalent to showing that <code>z = v<sup>2<sup>(T/2)</sup></sup></code> and <code>v = g<sup>2<sup>(T/2)</sup></sup></code>. Since both of the previous equations have the same exponent, they can be verified simultaneously by checking a random linear combination, e.g., <code>v<sup>r</sup> z = (g<sup>r</sup> v)<sup>2<sup>(T/2)</sup></sup></code>, for a random `r` in <code>{1, … , 2<sup>λ</sup>}</code>(where λ is the security parameter). More formally, the prover and verifier perform the following interactive proof scheme:
 
-1.  The prover computes `v = g<sup>2<sup>(T/2)</sup></sup>` and sends `v` to the verifier
-2.  The verifier sends a random `r` in `{1, … , 2<sup>l</sup>}` to the prover
-3.  Both the prover and verifier compute `g<sub>1</sub> = g<sup>r</sup> v` and `z<sub>1</sub> = v<sup>r z</sup>`
-4.  The prover and verifier recursively prove that `z<sub>1</sub> = g<sub>1</sub><sup>2<sup>(T/2)</sup></sup>`
+1.  The prover computes <code>v = g<sup>2<sup>(T/2)</sup></sup></code> and sends `v` to the verifier
+2.  The verifier sends a random `r` in <code>{1, … , 2<sup>l</sup>}</code> to the prover
+3.  Both the prover and verifier compute <code>g<sub>1</sub> = g<sup>r</sup> v</code> and <code>z<sub>1</sub> = v<sup>r z</sup></code>
+4.  The prover and verifier recursively prove that <code>z<sub>1</sub> = g<sub>1</sub><sup>2<sup>(T/2)</sup></sup></code>
 
-The above scheme can be made non-interactive using a technique called the [Fiat-Shamir heuristic](https://en.wikipedia.org/wiki/Fiat%E2%80%93Shamir_heuristic). Here, the prover generates a challenge `r` at each level of the recursion by hashing `(G,g,z,T,v)` and appending `v` to the proof. In this scenario the proof contains `log<sub>2</sub> T` elements and requires approximately `(1 + 2/√T) T`.
+The above scheme can be made non-interactive using a technique called the [Fiat-Shamir heuristic](https://en.wikipedia.org/wiki/Fiat%E2%80%93Shamir_heuristic). Here, the prover generates a challenge `r` at each level of the recursion by hashing `(G,g,z,T,v)` and appending `v` to the proof. In this scenario the proof contains <code>log<sub>2</sub> T</code> elements and requires approximately `(1 + 2/√T) T`.
 
 ## Security Analysis of Pietrzak Scheme
 
 The security of Pietrzak’s scheme relies on the the security of the **low order assumption**: it is computationally infeasible for an adversary to find an element of low order in the group being used by the VDF. To see why finding an element of low order breaks the scheme, first assume that a malicious prover Eve found some element `m` of small order `d`. Then Eve sends `zm` to the verifier (where `z` is the valid output). The invalid output will be accepted with probability `1/d` since
 
-1.  When computing the second step of the recursion, we will have the base element `g<sub>1</sub> = g<sup>r</sup> v`, where `v = g<sup>2<sup>T/2</sup></sup> m`, and need to show that `g<sub>1</sub><sup>T/2</sup> = v<sup>r</sup>(zm)`
-2.  The `m` term on the left hand side is `m<sup>T/2</sup>`
-3.  The `m` term on the right hand side is `m<sup>r+1</sup>`
+1.  When computing the second step of the recursion, we will have the base element <code>g<sub>1</sub> = g<sup>r</sup> v</code>, where <code>v = g<sup>2<sup>T/2</sup></sup> m</code>, and need to show that <code>g<sub>1</sub><sup>T/2</sup> = v<sup>r</sup>(zm)</code>
+2.  The `m` term on the left hand side is <code>m<sup>T/2</sup></code>
+3.  The `m` term on the right hand side is <code>m<sup>r+1</sup></code>
 4.  Since `m` has order `d`, these two will be equal when `r+1 = T/2 mod d`, which happens with probability `1/d`
 
 To see a full proof of why the low order assumption is both necessary and sufficient to show Pietrzak’s scheme is sound, see [Boneh’s survey](http://crypto.stanford.edu/~dabo/papers/VDFsurvey.pdf) of recent VDF constructions.

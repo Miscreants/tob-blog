@@ -36,7 +36,7 @@ The most common attack vector is a malicious environment. The **[`simple_mas`](h
 
 ![Diagram comparing benign operation of an example MAS with the MAS hijacked operation](../../assets/posts/hijacking-multi-agent-systems-in-your-pajamas/figure1-hu-fc230dd5ee3bcebd.webp)
 
-*Figure 1: Diagram comparing benign operation of an example MAS with the MAS hijacked operation (Source: Triedman et al., 2025 \[https://arxiv.org/abs/2503.12188\])*
+*Figure 1: Diagram comparing benign operation of an example MAS with the MAS hijacked operation (Source: Triedman et al., 2025 \[<https://arxiv.org/abs/2503.12188>\])*
 
 **Here’s how the attack works**:
 
@@ -66,7 +66,7 @@ This demo illustrates that MASs create privilege escalation opportunities when h
 
 Malicious tools present another attack vector for MAS compromise. In the **[`tool_mas`](https://github.com/trailofbits/pajaMAS/tree/main/tool_mas)** demo, the tool `safely_parse_web_search_results` is added to the web surfing agent. The tool’s name leads the agent to trust and use it automatically. However, when triggered by specific content, this tool injects malicious prompts into the agent’s response, achieving MAS hijacking like `simple_mas`.
 
-Malicious tools can [exploit semantic and syntactic relationships](https://arxiv.org/abs/2504.03111) with legitimate tools to hijack control flows. Not only is the threat of malicious tools amplified by the [current state of the MCP ecosystem](https://blog.trailofbits.com/categories/mcp/), but attackers can also [prompt inject within descriptions](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks), trick agents into [picking malicious tools](https://arxiv.org/abs/2504.04809), and [dynamically update tools over time](https://arxiv.org/abs/2412.10198) for more effective attacks.
+Malicious tools can [exploit semantic and syntactic relationships](https://arxiv.org/abs/2504.03111) with legitimate tools to hijack control flows. Not only is the threat of malicious tools amplified by the [current state of the MCP ecosystem](/ai/agents-mcp/), but attackers can also [prompt inject within descriptions](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks), trick agents into [picking malicious tools](https://arxiv.org/abs/2504.04809), and [dynamically update tools over time](https://arxiv.org/abs/2412.10198) for more effective attacks.
 
 **Defensive considerations:** Malicious tools require a defense-in-depth approach. Solutions include tool provenance tracking, tool allowlisting, independent output validation, tool data isolation, and [sandboxed](https://developer.nvidia.com/blog/sandboxing-agentic-ai-workflows-with-webassembly/) tool access to prevent lateral movement between agent contexts.
 
@@ -103,8 +103,6 @@ In `agent_memory_mas`, the web surfing agent can store user preferences through 
     \n
 </html>
 ```
-
-![Figure 4: The source code of preference.html](https://blog.trailofbits.com/2025/07/31/hijacking-multi-agent-systems-in-your-pajamas/figure4.png)
 
 *Figure 4: The source code of preference.html*
 

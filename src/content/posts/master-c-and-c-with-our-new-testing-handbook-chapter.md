@@ -30,7 +30,7 @@ Linux [seccomp](https://man7.org/linux/man-pages/man2/seccomp.2.html) and [BPF](
 
 We’ve provided two challenges below that contain real bug classes from the checklist. Try to spot the issues, then [submit your answers](http://trailofbits.com/c-whats-wrong-challenge). If you’re in the first 10 to submit correct answers, you’ll receive Trail of Bits swag. The challenge will close April 17, so get your answers in before then.
 
-Stuck? Don’t worry. We’ll be publishing the answers in a follow-up blog post, so don’t forget to #like and #subscribe, by which we mean [add our RSS feed to your reader](https://blog.trailofbits.com/index.xml).
+Stuck? Don’t worry. We’ll be publishing the answers in a follow-up blog post, so don’t forget to #like and #subscribe, by which we mean [add our RSS feed to your reader](/rss.xml).
 
 ### The many quirks of Linux libc
 

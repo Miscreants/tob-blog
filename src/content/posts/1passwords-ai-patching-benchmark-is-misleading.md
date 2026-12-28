@@ -128,7 +128,7 @@ Failed checks give the agent specific problems to investigate and repair before 
 
 To try post-patch-validation, [install the skill](https://github.com/trailofbits/skills/tree/main/plugins/post-patch-validation#installation) and give your agent the vulnerability report and the vulnerable and patched revisions:
 
-“Use post-patch-validation to validate the patch in HEAD against <vulnerable-commit>, using the vulnerability report in <report-path>.”
+“Use post-patch-validation to validate the patch in HEAD against \<vulnerable-commit>, using the vulnerability report in \<report-path>.”
 
 [Review-walkthrough](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough) helps engineers review the patches they are responsible for merging. It turns a branch’s complete diff into an interactive walkthrough that explains the changes in a logical reading order. Review findings appear beside the relevant code, where engineers can inspect them and draft their own comments. The walkthrough can also prepare a GitHub review for submission. Follow the [quick start](https://github.com/trailofbits/skills/tree/main/plugins/review-walkthrough#quick-start) to generate a walkthrough for your branch.
 

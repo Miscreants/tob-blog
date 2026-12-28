@@ -89,4 +89,4 @@ If you want our help modifying osquery’s code base for your organization, [con
 
 ## Learn more about porting applications to Windows
 
-We will be writing about the techniques we applied to port osquery to Windows soon. Follow us on [Twitter](https://twitter.com/trailofbits) and [subscribe to our blog](https://blog.trailofbits.com/feed/) with your favorite RSS reader for more updates.
+We will be writing about the techniques we applied to port osquery to Windows soon. Follow us on [Twitter](https://twitter.com/trailofbits) and [subscribe to our blog](/rss.xml) with your favorite RSS reader for more updates.

@@ -194,5 +194,5 @@ Then, you may want to move on to these resources:
 -   Bruce Schneier’s [Attack Trees](https://www.schneier.com/academic/archives/1999/12/attack_trees.html)
 
 [^1]: The [SDLC](https://en.wikipedia.org/wiki/Systems_development_life_cycle) is a common process flow (we hope you use it!) to organize the work of creating and maintaining a system into several lifecycle phases: requirement gathering, design, development, testing, maintenance, and reevaluation.
-[^2]: [Threat modeling](/2025/02/25/how-threat-modeling-could-have-prevented-the-1.5b-bybit-hack/#attack-mechanics-and-failed-controls) could have identified risks to Bybit in the design and implementation phase, helping its developers to keep their customers’ funds secure from the start, by design.
+[^2]: [Threat modeling](/blockchain/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) could have identified risks to Bybit in the design and implementation phase, helping its developers to keep their customers’ funds secure from the start, by design.
 [^3]: If you consider the threat model to be confidential information, review the security and privacy assertions of the tool or hosting method.

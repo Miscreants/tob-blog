@@ -19,7 +19,7 @@ One exciting WASM development is the [Bytecode Alliance](https://hacks.mozilla.o
 
 ### Ethereum WASM (EWASM)
 
-WASM is also poised to have a positive impact on our Ethereum [smart contract analysis](https://blog.trailofbits.com/categories/blockchain/) work. As part of the Ethereum 2.0 improvements, the Ethereum foundation plans to replace the Ethereum Virtual Machine (EVM) language with Ethereum-flavored WebAssembly ([EWASM](https://medium.com/chainsafe-systems/ethereum-2-0-a-complete-guide-ewasm-394cac756baf)). EWASM will look somewhat different from regular WASM, but we think that having some experience developing WASM tools will make it easy to upgrade our existing EVM tools when the transition does take place.
+WASM is also poised to have a positive impact on our Ethereum [smart contract analysis](/blockchain/) work. As part of the Ethereum 2.0 improvements, the Ethereum foundation plans to replace the Ethereum Virtual Machine (EVM) language with Ethereum-flavored WebAssembly ([EWASM](https://medium.com/chainsafe-systems/ethereum-2-0-a-complete-guide-ewasm-394cac756baf)). EWASM will look somewhat different from regular WASM, but we think that having some experience developing WASM tools will make it easy to upgrade our existing EVM tools when the transition does take place.
 
 ## Using WASM in Manticore
 

@@ -26,7 +26,8 @@ At Trail of Bits, one of our core pillars is strengthening the security communit
 
 Dan Guido explained, “There’s just too much code to look through, and it’s too complex to find all the vulnerabilities all over the globe. We’re writing more software every day and we’re becoming more dependent on software, but the number of security engineers has not scaled with the need to perform that work. AI is an opportunity that might help us find and fix security issues that are now pervasive and increasing in number.”
 
-<iframe src="https://player.vimeo.com/video/986446186?h=45c364c938" title="Embedded content" loading="lazy" allowfullscreen=""></iframe>  
+<iframe src="https://player.vimeo.com/video/986446186?h=45c364c938" title="Embedded content" loading="lazy" allowfullscreen=""></iframe>
+
 [Watch other interviews about the competition](https://aicyberchallenge.com/education/)
 
 Our work on Buttercup aims to address these challenges, reinforcing our belief that securing open-source software is essential for a safer world. By developing advanced AI-driven solutions, Trail of Bits is not only competing for innovation but also contributing to a broader mission of securing the systems we all depend on.

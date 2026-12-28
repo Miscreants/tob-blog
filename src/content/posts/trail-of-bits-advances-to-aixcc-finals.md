@@ -40,7 +40,7 @@ The competition used an achievements-based leaderboard that showed which teams w
 
 Our CEO, Dan Guido, live-tweeted the competition as it unfolded, providing insights and interpreting the achievements for the community.
 
-> Buttercup (the [@trailofbits](https://twitter.com/trailofbits?ref_src=twsrc%5Etfw) CRS) scores the FIRST POINT in the AIxCC! Let's GOOOO![https://t.co/Z6uMA6iCQA](https://t.co/Z6uMA6iCQA) [pic.twitter.com/D4ldKcYDhT](https://t.co/D4ldKcYDhT)
+> Buttercup (the [@trailofbits](https://twitter.com/trailofbits?ref_src=twsrc%5Etfw) CRS) scores the FIRST POINT in the AIxCC! Let's GOOOO\! [https://t.co/Z6uMA6iCQA](https://t.co/Z6uMA6iCQA) [pic.twitter.com/D4ldKcYDhT](https://t.co/D4ldKcYDhT)
 > 
 > — Dan Guido (@dguido) [August 9, 2024](https://twitter.com/dguido/status/1821963437934887330?ref_src=twsrc%5Etfw)
 

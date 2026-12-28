@@ -31,7 +31,7 @@ In addition to the IoCs previously published in [SEAL’s advisory on ELUSIVE CO
 -   X: @KOanhHa
 -   X: @EditorStacy
 -   Email: bloombergconferences\[@\]gmail.com
--   Zoom URL: https://us06web\[.\]zoom\[.\]us/j/84525670750
+-   Zoom URL: https&#58;//us06web\[.\]zoom\[.\]us/j/84525670750
 -   Calendly URL: calendly\[.\]com/bloombergseries
 -   Calendly URL: calendly\[.\]com/cryptobloomberg
 

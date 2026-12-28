@@ -143,7 +143,7 @@ To prevent similar issues of this type, add Golang’s native fuzz tests for Cad
 
 ## Golang Security for the Community
 
-We *love* writing and reviewing Golang codebases at Trail of Bits. Indeed, we are constantly working on Golang-related [(Semgrep) resources](https://appsec.guide/docs/static-analysis/semgrep/), [rules](https://github.com/trailofbits/semgrep-rules/tree/main/go), and [blog posts](https://blog.trailofbits.com/?s=go&submit=Search) and look forward to any opportunity to take on pet audits (like this) and [client projects](https://github.com/trailofbits/publications#security-reviews) where we examine Golang codebases.
+We *love* writing and reviewing Golang codebases at Trail of Bits. Indeed, we are constantly working on Golang-related [(Semgrep) resources](https://appsec.guide/docs/static-analysis/semgrep/), [rules](https://github.com/trailofbits/semgrep-rules/tree/main/go), and [blog posts](/search/?q=go) and look forward to any opportunity to take on pet audits (like this) and [client projects](https://github.com/trailofbits/publications#security-reviews) where we examine Golang codebases.
 
 Our aim in publishing our findings is to help protect others who may consider implementing a solution similar to the one we explored and to help them make informed decisions about their security infrastructure.
 

@@ -26,7 +26,7 @@ This all works well enough for everyday development, but falls short for a few s
 
 Most build systems have their own caches and intermediate management mechanisms (with [varying degrees](https://apenwarr.ca/log/20181113) of soundness). What normal build systems *can’t* do is cache intermediates between *separate* projects: Each project’s build is hermetic, even when two projects build nearly identical source dependencies.
 
-That’s where tools like [`ccache`](https://ccache.dev/) and [`sccache`](https://github.com/mozilla/sccache) come in: both supply a global intermediate cache by wrapping individual build tools and diverting from a normal tool invocation if a particular input’s output already exists[<sup>1</sup>](#fn1).
+That’s where tools like [`ccache`](https://ccache.dev/) and [`sccache`](https://github.com/mozilla/sccache) come in: both supply a global intermediate cache by wrapping individual build tools and diverting from a normal tool invocation if a particular input’s output already exists[^1].
 
 ### Static analysis
 
@@ -52,7 +52,7 @@ C and C++ are complex languages that are [hard, if not impossible, to write safe
 
 To protect us, we have our compilers add mitigations (ASLR, W^X, Control Flow Integrity) and additional instrumentation ([ASan](https://clang.llvm.org/docs/AddressSanitizer.html), [MSan](https://clang.llvm.org/docs/MemorySanitizer.html), [UBSan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)).
 
-Unfortunately, build complexity gets in our way once again: when stitching multiple builds together, it’s easy to accidentally drop (or incorrectly add, for release configurations) our hardening flags[<sup>2</sup>](#fn2). So, we’d like a way to predicate a particular build’s success or failure on the presence (or absence) of our desired flags, no matter how many nested build systems we invoke. That means injecting and/or removing flags just like with performance profiling, so wrapping is once again an appealing solution.
+Unfortunately, build complexity gets in our way once again: when stitching multiple builds together, it’s easy to accidentally drop (or incorrectly add, for release configurations) our hardening flags[^2]. So, we’d like a way to predicate a particular build’s success or failure on the presence (or absence) of our desired flags, no matter how many nested build systems we invoke. That means injecting and/or removing flags just like with performance profiling, so wrapping is once again an appealing solution.
 
 ## Build tools are a mess
 
@@ -71,7 +71,7 @@ Unfortunately, this is easier said than done:
     
 -   Clang, the (relative) newcomer, makes a [strong effort](https://clang.llvm.org/docs/DriverInternals.html#gcc-compatibility) to be compatible with the `gcc` and `g++` compiler frontends. To that end, *most* of the options that need to be modeled for correctly wrapping GCC frontends are the same for the Clang frontends. That being said, `clang` and `clang++` add their *own* options, some of which overlap in functionality with the common GCC ones. By way of example: The `clang` and `clang++` frontends support `-Oz` for aggressive code size optimization beyond the (GCC-supported) `-Os`.
     
--   Finally, the weird ones: There’s Intel’s [ICC](https://en.wikipedia.org/wiki/Intel_C%2B%2B_Compiler), which apparently likewise [makes an effort](https://software.intel.com/sites/default/files/m/d/4/1/d/8/icc.txt) to be GCC-compatible. And then there’s Microsoft’s [`cl.exe`](https://docs.microsoft.com/en-us/cpp/build/reference/compiler-options?view=msvc-160) frontend for MSVC which, to the best of my understanding, is functionally incompatible[<sup>3</sup>](#fn3).
+-   Finally, the weird ones: There’s Intel’s [ICC](https://en.wikipedia.org/wiki/Intel_C%2B%2B_Compiler), which apparently likewise [makes an effort](https://software.intel.com/sites/default/files/m/d/4/1/d/8/icc.txt) to be GCC-compatible. And then there’s Microsoft’s [`cl.exe`](https://docs.microsoft.com/en-us/cpp/build/reference/compiler-options?view=msvc-160) frontend for MSVC which, to the best of my understanding, is functionally incompatible[^3].
     
 
 Closer inspection also reveals a few falsehoods that programmers frequently believe about their C and C++ compilers:
@@ -265,6 +265,6 @@ We’ve already written [some actions](https://trailofbits.github.io/blight/blig
 
 ---
 
-[^1]: This, it turns out, is nontrivial: Compilation flags can affect the ABI, so a sound compilation cache must correctly model the various flags passed to the compiler and only hit the intermediate cache if two (likely different) sets of flags from separate invocations are not incompatible.[↩︎](#fnref1)
-[^2]: Another use case: Companies usually want to strip their application binaries of all symbol and debug information before release, to hamper reverse engineering. Doing so is usually part of a release checklist and *should* be enforced by the build system, and yet companies [repeatedly](https://kobyk.wordpress.com/2008/10/29/oops-microsoft-private-symbols-accidently-leaked-in-visual-studio-2010-ctp-vm-image/) [manage](https://www.retroreversing.com/xbox-game-debug-symbols) to leak debug and symbol information. A build tool wrapper could provide another layer of assurance.[↩︎](#fnref2)
-[^3]: In a rare divergence for Microsoft, `cl.exe` *does* allow you to use `-opt` instead of `/opt` for all command-line options. Unfortunately, most of `cl.exe`’s options bear no resemblance to GCC or Clang’s, so it doesn’t make much of a difference.[↩︎](#fnref3)
+[^1]: This, it turns out, is nontrivial: Compilation flags can affect the ABI, so a sound compilation cache must correctly model the various flags passed to the compiler and only hit the intermediate cache if two (likely different) sets of flags from separate invocations are not incompatible.
+[^2]: Another use case: Companies usually want to strip their application binaries of all symbol and debug information before release, to hamper reverse engineering. Doing so is usually part of a release checklist and *should* be enforced by the build system, and yet companies [repeatedly](https://kobyk.wordpress.com/2008/10/29/oops-microsoft-private-symbols-accidently-leaked-in-visual-studio-2010-ctp-vm-image/) [manage](https://www.retroreversing.com/xbox-game-debug-symbols) to leak debug and symbol information. A build tool wrapper could provide another layer of assurance.
+[^3]: In a rare divergence for Microsoft, `cl.exe` *does* allow you to use `-opt` instead of `/opt` for all command-line options. Unfortunately, most of `cl.exe`’s options bear no resemblance to GCC or Clang’s, so it doesn’t make much of a difference.

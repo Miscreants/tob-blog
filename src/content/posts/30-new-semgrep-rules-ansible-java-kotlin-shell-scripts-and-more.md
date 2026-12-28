@@ -54,7 +54,7 @@ Semgrep is a static analysis tool for finding code patterns. This includes secur
 semgrep scan --config p/trailofbits /path/to/code
 ```
 
-This post will not go into all the details of each rule presented above. The basics of Semgrep have already been discussed extensively by both [Trail of Bits](https://blog.trailofbits.com/categories/semgrep/) and the broader security community, so this post will discuss two lesser-known Semgrep features in more depth: `generic` mode and YAML support.
+This post will not go into all the details of each rule presented above. The basics of Semgrep have already been discussed extensively by both [Trail of Bits](/search/?q=semgrep) and the broader security community, so this post will discuss two lesser-known Semgrep features in more depth: `generic` mode and YAML support.
 
 ## generic mode
 

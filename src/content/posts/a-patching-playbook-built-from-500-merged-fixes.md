@@ -22,6 +22,10 @@ Before you start, do the following:
 
 We created this playbook by analyzing our engineers’ experiences with maintainers who reviewed their patches. It’s the result of about 33,500 upstream commits we checked for breakage, thousands of our engineers’ Codex sessions, and the threat models, guides, and skills that maintainers improved or adopted from our work.
 
+<video loop="" muted="" playsinline="" preload="metadata" controls="" aria-label="The four-step patching playbook"><source src="/posts/a-patching-playbook-built-from-500-merged-fixes/patching-playbook.mp4" type="video/mp4"></video>
+
+*The four-step patching playbook, from threat modeling to maintainer review.*
+
 **1\. Give your agent a threat model**
 
 With a threat model, agents can check a bug report’s assumptions about how the software is used and what an attacker can control. It allows agents to rank findings accurately by risk, so an engineer can close weak findings and prioritize the most urgent patches.

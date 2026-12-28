@@ -45,7 +45,7 @@ There are many ways to solve Magic. We’ll present three methods to demonstrate
 
 This is not an exhaustive list of the approaches you could take with Manticore. There is a saying, ‘there are many ways to skin a cat;’ Manticore is a cat-skinning machine.
 
-Function addresses will be extracted using [Binary Ninja](https://blog.trailofbits.com/category/binary-ninja/). All strategies require an address for the terminating hook that prints out the solution. The latter two strategies need the addresses of the character-checking functions.
+Function addresses will be extracted using [Binary Ninja](/search/?q=binary+ninja). All strategies require an address for the terminating hook that prints out the solution. The latter two strategies need the addresses of the character-checking functions.
 
 ### Address extraction with the Binary Ninja API
 

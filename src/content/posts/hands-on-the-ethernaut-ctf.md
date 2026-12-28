@@ -86,7 +86,7 @@ You can visualize this dispatcher using our open source disassembler [Ethersplay
 
 *Ethersplay shows the EVM dispatcher structure(\*)*
 
-(\*) For simplification, the Owner inheritance was removed from the source code. You can find the solidity file and the runtime bytecode here: [fallback](https://blog.trailofbits.com/2017/11/06/hands-on-the-ethernaut-ctf/e47b0159cb19af5fd06e89b13625a400.zip)
+(\*) For simplification, the Owner inheritance was removed from the source code. You can find the solidity file and the runtime bytecode here: [fallback](/posts/hands-on-the-ethernaut-ctf/e47b0159cb19af5fd06e89b13625a400.zip)
 
 ### Solution
 

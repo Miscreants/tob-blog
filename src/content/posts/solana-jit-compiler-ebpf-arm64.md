@@ -88,7 +88,7 @@ Solana programs are designed to run with a specific ‘compute budget’, which 
 -   If a conditional branch is not actually taken, the updates to the instruction meter are undone.
 -   Additional instruction meter checks are inserted at certain thresholds in long linear sequences of instructions.
 
-The instruction meter has been the source of multiple bugs in the past (e.g., check out [pull request 203](http://pull%20request%20203) and [pull request 263](https://github.com/solana-labs/rbpf/pull/263)).
+The instruction meter has been the source of multiple bugs in the past (e.g., check out [pull request 203](https://github.com/solana-labs/rbpf/pull/203) and [pull request 263](https://github.com/solana-labs/rbpf/pull/263)).
 
 ### Calls and “syscalls”
 

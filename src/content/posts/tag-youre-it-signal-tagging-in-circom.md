@@ -31,7 +31,7 @@ template OR() {
 }
 ```
 
-*[`*circomlib/circuits/gates.circom#37–43*`](https://github.com/iden3/circomlib/blob/cff5ab6288b55ef23602221694a6a38a0239dcc0/circuits/gates.circom#L37-L43)*
+*[<code><em>circomlib/circuits/gates.circom#37–43</em></code>](https://github.com/iden3/circomlib/blob/cff5ab6288b55ef23602221694a6a38a0239dcc0/circuits/gates.circom#L37-L43)*
 
 Assume that we are writing a ZK circuit that requires proof of authentication whenever either of two values (e.g., outgoing value transfers) is nonzero. An engineer might write this template to enforce the authentication requirement.
 
@@ -357,7 +357,7 @@ We will look at two issues from our [review of Succinct Labs’ Telepathy](https
 
 [Telepathy](https://docs.telepathy.xyz/) is an implementation of the [Ethereum sync committee light client protocol](https://github.com/ethereum/annotated-spec/blob/master/altair/sync-protocol.md), using zkSNARKs written in Circom to accelerate verification of aggregate BLS signatures. The exact details of ETH2.0 light clients and BLS aggregation are not required to understand the bugs, but a refresher on elliptic curves and some notes on big-integer arithmetic in Circom will be useful.
 
-The ETH2.0 light client protocol uses [aggregate BLS signatures](https://www.ietf.org/archive/id/draft-irtf-cfrg-bls-signature-05.html) over the [BLS12-381 curve](https://hackmd.io/@benjaminion/bls12-381)<sup>1</sup>. Public keys are points `(X, Y)` on the BLS12-381 curve, where `Y<sup>2</sup> = X<sup>3</sup> + 4 mod Q` where `Q` is a 381-bit prime. Notice that the coordinates of the BLS public keys are 381 bits, while Circom signals can represent at most 254 bits. In order to represent a single public key coordinate, circom-pairing uses seven Circom signals (called “limbs”), each holding a 55-bit value. In order to ensure that representations of big integers are unique and to prevent overflow during arithmetic operations, the developer must ensure that the value of each limb is less than 2<sup>55</sup>.
+The ETH2.0 light client protocol uses [aggregate BLS signatures](https://www.ietf.org/archive/id/draft-irtf-cfrg-bls-signature-05.html) over the [BLS12-381 curve](https://hackmd.io/@benjaminion/bls12-381)<sup>1</sup>. Public keys are points `(X, Y)` on the BLS12-381 curve, where <code>Y<sup>2</sup> = X<sup>3</sup> + 4 mod Q</code> where `Q` is a 381-bit prime. Notice that the coordinates of the BLS public keys are 381 bits, while Circom signals can represent at most 254 bits. In order to represent a single public key coordinate, circom-pairing uses seven Circom signals (called “limbs”), each holding a 55-bit value. In order to ensure that representations of big integers are unique and to prevent overflow during arithmetic operations, the developer must ensure that the value of each limb is less than 2<sup>55</sup>.
 
 Ethereum blocks contain commitments to the sync committee public keys in compressed form, meaning that the keys are stored as an `X` coordinate plus one extra bit to indicate the sign of `Y`.<sup>2</sup> In order to perform arithmetic operations with the curve points, the Telepathy circuits require the prover to provide the `Y` coordinate corresponding to the public key `X` coordinate. This `Y` value is then validated by the `SubgroupCheckG1WithValidX` template, which in turn enforces that the curve equation holds.
 
@@ -374,7 +374,7 @@ for (var i = 0; i < SYNC_COMMITTEE_SIZE; i++) {
 }
 ```
 
-*[`*telepathy-circuits/circuits/rotate.circom#L101-L109*`](https://github.com/succinctlabs/telepathy-circuits/blob/e10586bf0f6bde8225621d70a8d39d26143e9f86/circuits/rotate.circom#L101-L109)*
+*[<code><em>telepathy-circuits/circuits/rotate.circom#L101-L109</em></code>](https://github.com/succinctlabs/telepathy-circuits/blob/e10586bf0f6bde8225621d70a8d39d26143e9f86/circuits/rotate.circom#L101-L109)*
 
 However, `PointOnCurve` assumes that the inputs are properly formatted big integers—in particular that each of the `k` limbs of `Y` is less than 2<sup>n</sup>. This check is never enforced, however, leading to uncontrolled overflow in the intermediate computations. Using this vulnerability, a malicious prover can cause the protocol to become stuck in an irrecoverable state, freezing the light client and any bridge funds depending on continued operation.
 
@@ -390,7 +390,7 @@ template SubgroupCheckG1WithValidX(n, k){
 }
 ```
 
-*[`*telepathy-circuits/circuits/pairing/bls12_381_hash_to_G2.circom#L723-L731*`](https://github.com/succinctlabs/telepathy-circuits/blob/e10586bf0f6bde8225621d70a8d39d26143e9f86/circuits/pairing/bls12_381_hash_to_G2.circom#L723-L731)*
+*[<code><em>telepathy-circuits/circuits/pairing/bls12&#95;381&#95;hash&#95;to&#95;G2.circom#L723-L731</em></code>](https://github.com/succinctlabs/telepathy-circuits/blob/e10586bf0f6bde8225621d70a8d39d26143e9f86/circuits/pairing/bls12_381_hash_to_G2.circom#L723-L731)*
 
 Using signal tags could have prevented this bug (TOB-SUCCINCT-1) and two others (TOB-SUCCINCT-2, TOB-SUCCINCT-14) that we found during the review. Properly formed big integer values should have a `maxbits` tag with a value corresponding to the size of the limbs (in this case, 55). BLS12-381 coordinates should additionally have a `fp` tag indicating that they are reduced modulo the base field prime. Together these two tags, used to indicate preconditions for templates that expect big integers and reduced finite field elements, would have prevented three major missing constraints in the final circuit.
 

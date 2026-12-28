@@ -34,47 +34,54 @@ CoBRA uses a worklist-based orchestrator that classifies each input expression a
 
 Most MBA expressions in the wild are **linear**: sums of bitwise terms like `(x & y)`, `(x | y)`, and `~x`, each multiplied by a constant. For these, the orchestrator evaluates the expression on all Boolean inputs to produce a signature, then races multiple recovery techniques against each other and picks the cheapest verified result. Here’s what that looks like for `(x ^ y) + 2 * (x & y)`:
 
-| CoBRA linear simplification flow: (x ^ y) + 2 \* (x & y) |
-| :-: |
-| *Step 1: Classification*  
-Input expression is identified as **Linear MBA** |
-| ↓ |
-| *Step 2: Truth Table Generation*  
-Evaluate on all boolean inputs → `[0, 1, 1, 2] truth table` |
-| ↓ |
-| *Step 3a: Pattern Match*  
-Scan identity database | *Step 3b: ANF Conversion*  
-Bitwise normal form | *Step 3c: Interpolation*  
-Solve basis coefficients |
-| ↓ |
-| *Step 4: Competition*  
-Compare candidate results → **Winner: x + y** (Lowest Cost) |
-| ↓ |
-| *Step 5: Verification*  
-Spot-check against random 64-bit inputs or prove with Z3 → **Pass** |
+<table>
+<thead>
+<tr><th colspan="3" align="center">CoBRA linear simplification flow: (x ^ y) + 2 * (x &amp; y)</th></tr>
+</thead>
+<tbody>
+<tr><td colspan="3" align="center"><em>Step 1: Classification</em><br>Input expression is identified as <strong>Linear MBA</strong></td></tr>
+<tr><td colspan="3" align="center">↓</td></tr>
+<tr><td colspan="3" align="center"><em>Step 2: Truth Table Generation</em><br>Evaluate on all boolean inputs → <code>[0, 1, 1, 2] truth table</code></td></tr>
+<tr><td colspan="3" align="center">↓</td></tr>
+<tr>
+<td align="center"><em>Step 3a: Pattern Match</em><br>Scan identity database</td>
+<td align="center"><em>Step 3b: ANF Conversion</em><br>Bitwise normal form</td>
+<td align="center"><em>Step 3c: Interpolation</em><br>Solve basis coefficients</td>
+</tr>
+<tr><td colspan="3" align="center">↓</td></tr>
+<tr><td colspan="3" align="center"><em>Step 4: Competition</em><br>Compare candidate results → <strong>Winner: x + y</strong> (Lowest Cost)</td></tr>
+<tr><td colspan="3" align="center">↓</td></tr>
+<tr><td colspan="3" align="center"><em>Step 5: Verification</em><br>Spot-check against random 64-bit inputs or prove with Z3 → <strong>Pass</strong></td></tr>
+</tbody>
+</table>
 
 When constant masks appear (like `x & 0xFF`), the expression enters CoBRA’s **semi-linear** pipeline, which breaks it down into its smallest bitwise building blocks, recovers structural patterns, and reconstructs a simplified result through bit-partitioned assembly. For expressions involving products of bitwise subexpressions (like `(x & y) * (x | y)`), a decomposition engine extracts **polynomial** cores and solves residuals.
 
 **Mixed** expressions that combine products with bitwise operations often contain repeated subexpressions. A lifting pass replaces these with temporary variables, simplifying the inner pieces first, then solving the expression that connects them. Here’s what that looks like for a product identity `(x & y) * (x | y) + (x & ~y) * (~x & y)`:
 
-| CoBRA mixed simplification flow: (x & y) \* (x | y) + (x & ~y) \* (~x & y) |
-| :-: |
-| *Step 1: Classification*  
-Input is identified as **Mixed MBA** |
-| ↓ |
-| *Step 2: Decompose*  
-Decompose into subexpressions  
-↓ |
-| (x & y) \* (x | y) | (x & ~y) \* (~x & y) |
-| ↓ | ↓ |
-| *Step 3: Lift & Solve*  
-Lift products, solve inner pieces |
-| ↓ |
-| *Step 4: Collapse Identity*  
-Collapse product identity → **x \* y** |
-| ↓ |
-| *Step 5: Verification*  
-Spot-check against random 64-bit inputs or prove with Z3 → **Pass** |
+<table>
+<thead>
+<tr><th colspan="2" align="center">CoBRA mixed simplification flow: (x &amp; y) * (x | y) + (x &amp; ~y) * (~x &amp; y)</th></tr>
+</thead>
+<tbody>
+<tr><td colspan="2" align="center"><em>Step 1: Classification</em><br>Input is identified as <strong>Mixed MBA</strong></td></tr>
+<tr><td colspan="2" align="center">↓</td></tr>
+<tr><td colspan="2" align="center"><em>Step 2: Decompose</em><br>Decompose into subexpressions<br>↓</td></tr>
+<tr>
+<td align="center">(x &amp; y) * (x | y)</td>
+<td align="center">(x &amp; ~y) * (~x &amp; y)</td>
+</tr>
+<tr>
+<td align="center">↓</td>
+<td align="center">↓</td>
+</tr>
+<tr><td colspan="2" align="center"><em>Step 3: Lift &amp; Solve</em><br>Lift products, solve inner pieces</td></tr>
+<tr><td colspan="2" align="center">↓</td></tr>
+<tr><td colspan="2" align="center"><em>Step 4: Collapse Identity</em><br>Collapse product identity → <strong>x * y</strong></td></tr>
+<tr><td colspan="2" align="center">↓</td></tr>
+<tr><td colspan="2" align="center"><em>Step 5: Verification</em><br>Spot-check against random 64-bit inputs or prove with Z3 → <strong>Pass</strong></td></tr>
+</tbody>
+</table>
 
 Regardless of which pipeline an expression passes through, the final step is the same: CoBRA verifies every result against random inputs or proves equivalence with Z3. No simplification is returned unless it is confirmed correct.
 

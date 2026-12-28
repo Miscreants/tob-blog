@@ -55,7 +55,7 @@ This phase requires no special tools—just basic note-taking and documentation.
 
 | ID | Invariant | Components | Testing strategy |
 | --- | --- | --- | --- |
-|  | <English description> | <contracts/functions involved> | <fuzzing, formal verification, unit test, manual review> |
+|  | \<English description> | \<contracts/functions involved> | \<fuzzing, formal verification, unit test, manual review> |
 
 The English description can be as simple as how you describe it verbally. However, a good practice for complex invariants is to describe them through a Hoare Triple-like format (pre-condition, command, post-condition). Despite the formal-sounding name, a Hoare Triple simply captures three key elements:
 

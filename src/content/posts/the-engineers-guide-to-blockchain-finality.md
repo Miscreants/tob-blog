@@ -139,15 +139,15 @@ For delayed-finality chains, as illustrated in the previous example, block delay
 
 #### Ethereum proof-of-stake
 
-The Ethereum JSON RPC defines a “default block” parameter for various endpoints that should be set to “finalized” to query the most recent finalized block. To obtain the most recent finalized block, use `[eth_getBlockByNumber](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth_getblockbynumber)([“finalized”](https://ethereum.org/en/developers/docs/apis/json-rpc/#default-block), …)`. This parameter may be used for other endpoints, such as `eth_call`, `eth_getBalance`, and `eth_getLogs`.
+The Ethereum JSON RPC defines a “default block” parameter for various endpoints that should be set to “finalized” to query the most recent finalized block. To obtain the most recent finalized block, use <code><a href="https://ethereum.org/en/developers/docs/apis/json-rpc/#eth_getblockbynumber">eth&#95;getBlockByNumber</a>(<a href="https://ethereum.org/en/developers/docs/apis/json-rpc/#default-block">“finalized”</a>, …)</code>. This parameter may be used for other endpoints, such as `eth_call`, `eth_getBalance`, and `eth_getLogs`.
 
 #### Polkadot
 
-Call `chain.[getFinalizedHead](https://polkadot.js.org/docs/substrate/rpc/#getfinalizedhead-h256)()` to get the block hash of the latest finalized block, then use `chain.[getBlock](https://polkadot.js.org/docs/substrate/rpc/#getblockhash-blockhash-signedblock)()` to get the block associated with the hash.
+Call <code>chain.<a href="https://polkadot.js.org/docs/substrate/rpc/#getfinalizedhead-h256">getFinalizedHead</a>()</code> to get the block hash of the latest finalized block, then use <code>chain.<a href="https://polkadot.js.org/docs/substrate/rpc/#getblockhash-blockhash-signedblock">getBlock</a>()</code> to get the block associated with the hash.
 
 #### Solana
 
-Use the `[getBlocks](https://docs.solana.com/api/http#getblock)()` RPC method with the commitment level set as `finalized`.
+Use the <code><a href="https://docs.solana.com/api/http#getblock">getBlocks</a>()</code> RPC method with the commitment level set as `finalized`.
 
 ### When provable finality lies
 
@@ -187,7 +187,7 @@ Both Arbitrum and Optimism nodes implement the Ethereum JSON RPC, including the 
 
 #### StarkNet
 
-StarkNet’s sequencer provider has a `[getTransactionStatus()](https://www.starknetjs.com/docs/API/Provider/sequencerProvider#gettransactionstatus)` function that reports the transaction’s status in the [StarkNet transaction lifecycle](https://docs.starknet.io/documentation/architecture_and_concepts/Blocks/transaction-life-cycle/). Transactions whose `tx_status` is `ACCEPTED_ON_L1` may be considered final.
+StarkNet’s sequencer provider has a <code><a href="https://www.starknetjs.com/docs/API/Provider/sequencerProvider#gettransactionstatus">getTransactionStatus()</a></code> function that reports the transaction’s status in the [StarkNet transaction lifecycle](https://docs.starknet.io/documentation/architecture_and_concepts/Blocks/transaction-life-cycle/). Transactions whose `tx_status` is `ACCEPTED_ON_L1` may be considered final.
 
 #### ZkSync Classic
 

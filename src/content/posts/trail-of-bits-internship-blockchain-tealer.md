@@ -39,7 +39,7 @@ I was surprised by this interview process. It was entirely different from many o
 
 As I prepared for my first internship, I realized that I was not familiar with many of the tools and concepts that I would be working with. For example, I hadn’t worked with the Algorand blockchain or static analysis tools, and I wasn’t very experienced in Git or GitHub. I was worried that I was going to fail in my internship if I didn’t put in the effort to learn these tools and concepts before my internship started.
 
-My internship was supposed to start on December 13, 2021, so I started my preparation on the first day of December. I read through various resources to learn about [static analysis](https://blog.trailofbits.com/?s=static+analysis&submit=Search), the [Algorand blockchain](https://developer.algorand.org/docs/), [Git](https://git-scm.com/book/en/v2), and GitHub during the first 10 days of December. I was able to see the results of my preparation when I found issues in Tealer’s parsing of Teal code compared to the developer docs, even before the start of my internship!
+My internship was supposed to start on December 13, 2021, so I started my preparation on the first day of December. I read through various resources to learn about [static analysis](/search/?q=static+analysis), the [Algorand blockchain](https://developer.algorand.org/docs/), [Git](https://git-scm.com/book/en/v2), and GitHub during the first 10 days of December. I was able to see the results of my preparation when I found issues in Tealer’s parsing of Teal code compared to the developer docs, even before the start of my internship!
 
 ## During the internship
 

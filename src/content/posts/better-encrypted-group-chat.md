@@ -191,7 +191,7 @@ Errors found in mlspp include missing important fields (missing protocol version
 
 *\*cracks knuckles\**
 
-I thought it would be nice to have an MLS implementation that has a clear API (thanks to molasses’ careful design and Rust’s strong typing), memory-safe semantics (thanks to the Rust borrow checker), thorough documentation (thanks to cargo doc and molasses’ current 43% comment-code ratio), and good performance (thanks to [ZERO-COST-ABSTRACTIONS](https://blog.trailofbits.com/2019/08/06/better-encrypted-group-chat/384f0709b68758811f92ea39f00ea806.jpg)). Of course, none of these features make up for the fact that molasses is not formally verified like MLS\* and may never be, but hey, nobody ever complained that cotton isn’t as bulletproof as kevlar, cuz those are for different things.
+I thought it would be nice to have an MLS implementation that has a clear API (thanks to molasses’ careful design and Rust’s strong typing), memory-safe semantics (thanks to the Rust borrow checker), thorough documentation (thanks to cargo doc and molasses’ current 43% comment-code ratio), and good performance (thanks to [ZERO-COST-ABSTRACTIONS](/posts/better-encrypted-group-chat/384f0709b68758811f92ea39f00ea806.jpg)). Of course, none of these features make up for the fact that molasses is not formally verified like MLS\* and may never be, but hey, nobody ever complained that cotton isn’t as bulletproof as kevlar, cuz those are for different things.
 
 ### How can I help?
 
@@ -217,4 +217,4 @@ Footnotes:
 8.  The all-caps “SHOULD” means something specific in IETF RFCs. Its meaning is governed by not one but two RFCs, which are referred to as [Best Current Practice 14](https://tools.ietf.org/html/bcp14). The linguistic conventions of RFCs are super cool and alone make it worth skimming a few specs and paying attention to their “conventions and terminology” sections. [TLS](https://tools.ietf.org/html/rfc8446) is as good a place to start as any.
 9.  If you want a particularly nice reading experience, you should compile the [spec](https://github.com/mlswg/mls-protocol) yourself from source. It really is appreciably better.
 
-SVGs of the images in this post are [available](https://blog.trailofbits.com/2019/08/06/better-encrypted-group-chat/18595291f1a79e121efc81b38a773ccf.zip).
+SVGs of the images in this post are [available](/posts/better-encrypted-group-chat/18595291f1a79e121efc81b38a773ccf.zip).

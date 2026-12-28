@@ -60,7 +60,7 @@ We’ll also need to update an existing message—`ManticoreStateList`. MUI plug
 
 ![Diagram showing the ManticoreStateList message updated with a new paused\_states attribute](../../assets/posts/manticore-gui-plugin-binary-ninja-ghidra/6d4aa3f6f2b260c97d20febe7f976930.png)
 
-*The existing `*ManticoreStateList*` message is updated with a new `*paused_states*` attribute.*
+*The existing <code><em>ManticoreStateList</em></code> message is updated with a new <code><em>paused&#95;states</em></code> attribute.*
 
 With that, we can proceed to generate the Python service interface code and mypy type stubs! During my summer internship, I used the command runner [just](https://github.com/casey/just) to abstract away this work for developers, so we can run the `just generate` command to…just generate the required code!
 
@@ -82,7 +82,7 @@ One additional benefit of our approach is that we can write tests for our RPCs w
 
 ![Test code directly calling methods on the Servicer class](../../assets/posts/manticore-gui-plugin-binary-ninja-ghidra/d3943291e3a1f203ff133b180ff47080.png)
 
-*Writing tests is as simple as directly calling the `*Servicer*`’s methods.*
+*Writing tests is as simple as directly calling the <code><em>Servicer</em></code>’s methods.*
 
 Once we’re done, we can use our trusty command runner to “`just build`” the shiv binary, which will give us a fresh server binary that we can use in our plugins.
 

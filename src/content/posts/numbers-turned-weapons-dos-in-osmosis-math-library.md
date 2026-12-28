@@ -40,7 +40,7 @@ fn PowApprox(a,b) {
 }
 ```
 
-However, there’s a problem with this implementation. The `while` loop runs until `term` is sufficiently small, but it does not have a bound on the maximum number of iterations. If we hand-pick values of `a` and `b`, we can make this loop take a very large number of iterations to terminate. In particular, calculating `1.99999999999999<sup>0.1</sup>` using `PowApprox` takes over two million iterations, running for over 800 milliseconds on an M1 processor.
+However, there’s a problem with this implementation. The `while` loop runs until `term` is sufficiently small, but it does not have a bound on the maximum number of iterations. If we hand-pick values of `a` and `b`, we can make this loop take a very large number of iterations to terminate. In particular, calculating <code>1.99999999999999<sup>0.1</sup></code> using `PowApprox` takes over two million iterations, running for over 800 milliseconds on an M1 processor.
 
 This very long runtime is not accounted for in the gas costs of transactions that use the `PowApprox` function. This means that if an attacker can craft a transaction that calls `PowApprox(1.99999999999999, 0.1)`, they can take up just under a second of runtime on an Osmosis node without having to pay very much gas in exchange. By doing this repeatedly, they can bring the whole chain to a halt.
 
