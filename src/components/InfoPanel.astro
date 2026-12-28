@@ -1,5 +1,5 @@
 ---
-import { about, socialLinks, subscribeAction } from "../data/site";
+import { about, socialLinks } from "../data/site";
 import { getPosts, yearCounts, yearHref } from "../lib/blog";
 import GitHub from "../assets/icons/social/github.svg";
 import HackerNews from "../assets/icons/social/hacker-news.svg";
@@ -36,7 +36,7 @@ const heading = "text-label text-fg-subtle font-medium tracking-[0.045rem]";
   <section aria-labelledby={`${id}-subscribe`} class="flex flex-col gap-3">
     <h3 id={`${id}-subscribe`} class={heading}>Subscribe</h3>
     <p class="text-body-sm text-fg-muted">Get regular updates from the Trail of Bits team.</p>
-    <form method="post" action={subscribeAction || undefined} class="flex flex-col gap-3">
+    <form data-newsletter class="flex flex-col gap-3">
       <label for={`${id}-email`} class="sr-only">Email address</label>
       <input
         id={`${id}-email`}
@@ -55,6 +55,7 @@ const heading = "text-label text-fg-subtle font-medium tracking-[0.045rem]";
         Subscribe <span aria-hidden="true">→</span>
       </button>
     </form>
+    <p data-newsletter-status role="status" tabindex="-1" class="outline-none text-body-sm text-fg-muted data-[state=error]:text-error empty:hidden"></p>
   </section>
 
   <nav aria-labelledby={`${id}-social`} class="flex flex-col gap-3">

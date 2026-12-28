@@ -1,5 +1,5 @@
 ---
-import { socialLinks, subscribeAction } from "../data/site";
+import { socialLinks } from "../data/site";
 
 interface Props {
   /** framed: full-bleed strip with a top rule, under a listing. Unframed:
@@ -14,8 +14,7 @@ const { framed = true, id, class: className } = Astro.props;
 // The newsletter form and the "find us" links: the line and form on the
 // left, links on the right once the container is wide enough. Below md the
 // board labels it SUBSCRIBE and drops the links (they're in the directory
-// drawer's Info). The endpoint is site.subscribeAction; until a provider is
-// chosen the form validates in the browser and posts nowhere.
+// drawer's Info). lib/newsletter.ts submits it to HubSpot.
 const inputId = `${id ?? "subscribe"}-email`;
 const links = socialLinks.filter((s) => !s.infoOnly);
 // Form and links go side by side from 4xl, where all the links fit on one
@@ -36,7 +35,7 @@ const links = socialLinks.filter((s) => !s.infoOnly);
     <h2 id={`${inputId}-heading`} class="text-label text-fg font-medium md:sr-only">Subscribe</h2>
     <p class="text-body-sm md:text-lede text-fg-muted @2xl:whitespace-nowrap">Get regular updates from the Trail of Bits team.</p>
 
-    <form method="post" action={subscribeAction || undefined} class="flex w-full">
+    <form data-newsletter class="flex w-full">
       <label for={inputId} class="sr-only">Email address</label>
       <input
         id={inputId}
@@ -55,6 +54,7 @@ const links = socialLinks.filter((s) => !s.infoOnly);
         Subscribe <span aria-hidden="true">→</span>
       </button>
     </form>
+    <p data-newsletter-status role="status" tabindex="-1" class="outline-none text-body-sm text-fg-muted data-[state=error]:text-error empty:hidden"></p>
   </div>
 
   <nav aria-label="Find us" class="max-md:hidden @4xl:self-end @4xl:pb-2.5">

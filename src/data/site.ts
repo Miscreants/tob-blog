@@ -10,7 +10,7 @@ export const site = {
   description:
     "Research, tools and field notes from the engineers at Trail of Bits. Browse by folder, filter by post type, or search the whole tree.",
   /** Default social-share image in /public. */
-  ogImage: "/og.jpg",
+  ogImage: "/og.png",
   /** Organization logo in /public, for JSON-LD. */
   logo: "/logo.png",
   twitter: "@trailofbits",
@@ -47,8 +47,12 @@ export const legalLinks = [
   { label: "Vulnerability Disclosure", href: "https://www.trailofbits.com/vulnerability-disclosure-policy" },
 ];
 
-/**
- * Newsletter endpoint. Unset until the list provider is chosen — the forms
- * render and validate, but post nowhere.
- */
-export const subscribeAction = "";
+/** The HubSpot form behind every newsletter signup (lib/newsletter.ts). Both
+ *  ids are public; they are the ones the old blog submitted to. */
+export const newsletter = {
+  portalId: "22554992",
+  formId: "d1082f9e-fe94-4a9a-9790-14a064b75e1e",
+};
+
+/** Plausible's site script. Layout loads it on the production host only. */
+export const plausibleScript = "https://plausible.io/js/pa-ihytgnxzqJNq39r3XVtHz.js";

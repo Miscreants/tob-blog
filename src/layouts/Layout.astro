@@ -6,6 +6,7 @@ import geistUrl from "../assets/fonts/Geist-Variable.woff2?url";
 import geistMonoUrl from "../assets/fonts/GeistMono-Variable.woff2?url";
 import lecturisUrl from "../assets/fonts/FHLecturis-Regular.woff2?url";
 import Seo from "../components/Seo.astro";
+import { plausibleScript, site } from "../data/site";
 
 interface Props {
   title?: string;
@@ -36,6 +37,7 @@ const {
   theme = fm.theme ?? "light",
 } = Astro.props;
 const gtagId = import.meta.env.PUBLIC_GTAG_ID;
+const productionHost = new URL(site.url).hostname;
 ---
 
 <html lang="en" data-theme={theme}>
@@ -66,6 +68,20 @@ const gtagId = import.meta.env.PUBLIC_GTAG_ID;
     <link rel="alternate" type="application/rss+xml" title="The Trail of Bits Blog" href="/rss.xml" />
     <Seo title={title} description={description} ogType={ogType} image={image} noindex={noindex} jsonLd={jsonLd} />
 
+    <!-- Plausible, cookieless. Only on the production host, so staging and
+         local visits never reach the client's stats. -->
+    <script is:inline define:vars={{ plausibleScript, productionHost }}>
+      if (location.hostname === productionHost) {
+        window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); };
+        plausible.init = plausible.init || function (options) { plausible.o = options || {}; };
+        plausible.init();
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = plausibleScript;
+        document.head.append(script);
+      }
+    </script>
+
     {gtagId && (
       <>
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${gtagId}`}></script>
@@ -86,5 +102,8 @@ const gtagId = import.meta.env.PUBLIC_GTAG_ID;
       Skip to main content
     </a>
     <slot />
+    <script>
+      import "../lib/newsletter";
+    </script>
   </body>
 </html>
