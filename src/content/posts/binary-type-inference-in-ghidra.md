@@ -154,6 +154,6 @@ We would also like to thank the team at FKIE-CAD behind [CWE Checker](https://gi
 
 This research was conducted by Trail of Bits based upon work supported by DARPA under Contract No. HR001121C0111 (Distribution Statement A, Approved for Public Release: Distribution Unlimited). Any opinions, findings and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the United States Government or DARPA.
 
-<sup>1</sup>Instructions for how to use the plugin to reproduce this demo are available [here](https://github.com/trailofbits/BTIGhidra/blob/main/DEMO.md).
+<small><sup>1</sup>Instructions for how to use the plugin to reproduce this demo are available [here](https://github.com/trailofbits/BTIGhidra/blob/main/DEMO.md).</small>
 
-<sup>2</sup>A strongly connected component of a graph is a set of nodes in a directed graph where there exists a path from each node in the set to every other node in the set. Conceptually an SCC of functions separates the call graphs into groups of functions that do not recursively call each other.
+<small><sup>2</sup>A strongly connected component of a graph is a set of nodes in a directed graph where there exists a path from each node in the set to every other node in the set. Conceptually an SCC of functions separates the call graphs into groups of functions that do not recursively call each other.</small>

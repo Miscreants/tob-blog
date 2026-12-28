@@ -48,19 +48,21 @@ For those who are unfamiliar with Rellic’s refinement passes, we provide descr
 **Dead statement elimination**  
 This pass removes statements from the AST that do not cause any side effects. For example, “null” statements (lone semicolons) and several types of expressions can be safely removed.
 
-| Original | Refined |
-| --- | --- |
-| 
-```
+<table>
+<thead><tr><th>Original</th><th>Refined</th></tr></thead>
+<tbody>
+<tr><td>
+
+```text marks
 void foo() {
     int a;
     a = 3;
-    a;
+    <s class="tint-red">a;</s>
     bar(a);
 }
 ```
 
- | 
+</td><td>
 
 ```
 void foo() {
@@ -70,21 +72,25 @@ void foo() {
 }
 ```
 
- |
+</td></tr>
+</tbody>
+</table>
 
 **Z3 condition simplification**  
 This pass uses the Z3 SMT solver to improve the quality of `if` and `while` conditions by reducing their size as much as possible. It works in a recursive manner by inspecting the syntax tree of each condition and pruning any branch that it finds to be trivially true or false.
 
-| Original | Refined |
-| --- | --- |
-| 
-```
-if(1U && x == 3) {
+<table>
+<thead><tr><th>Original</th><th>Refined</th></tr></thead>
+<tbody>
+<tr><td>
+
+```text marks
+if(<s class="tint-red">1U &&</s> x == 3) {
     foo(x);
 }
 ```
 
- | 
+</td><td>
 
 ```
 if(x == 3) {
@@ -92,71 +98,79 @@ if(x == 3) {
 }
 ```
 
- |
-| 
+</td></tr>
+<tr><td>
 
-```
-if(x != 3 || x == 3) {
+```text marks
+if(<s class="tint-red">x != 3 || x == 3</s>) {
     foo(x);
 }
 ```
 
- | 
+</td><td>
 
-```
-if(1U) {
+```text marks
+if(<span class="tint-green">1U</span>) {
     foo(x);
 }
 ```
 
- |
+</td></tr>
+</tbody>
+</table>
 
 **Nested condition propagation**  
 As the name suggests, this pass propagates conditions from parent statements to their children. In practical terms, this means that conditions in parent `if` and `while` statements are assumed to be true in nested `if` and `while` statements.
 
-| Original | Refined |
-| --- | --- |
-| 
-```
+<table>
+<thead><tr><th>Original</th><th>Refined</th></tr></thead>
+<tbody>
+<tr><td>
+
+```text marks
 if(x == 0) {
-    if(x == 0 && y == 1) {
+    if(<s class="tint-red">x == 0</s> && y == 1) {
         bar();
     }
 }
 ```
 
- | 
+</td><td>
 
-```
+```text marks
 if(x == 0) {
-    if(1U && y == 1) {
+    if(<span class="tint-green">1U</span> && y == 1) {
         bar();
     }
 }
 ```
 
- |
+</td></tr>
+</tbody>
+</table>
 
 **Nested scope combination**  
 This one is pretty simple: any statement that appears in a compound statement or in a trivially true `if` statement can be extracted and put into the parent scope. This pass works on the assumption that all local variables have been declared at the beginning of the function.
 
-| Original | Refined |
-| --- | --- |
-| 
-```
+<table>
+<thead><tr><th>Original</th><th>Refined</th></tr></thead>
+<tbody>
+<tr><td>
+
+```text marks
 void foo() {
     int x;
     int y;
-    {
+    <s class="tint-red">{</s>
         x = 1;
-    }
-    if(1U) {
+    <s class="tint-red">}</s>
+    <s class="tint-red">if(1U) {</s>
         y = 1;
-    }
+    <s class="tint-red">}</s>
 }
 ```
 
- | 
+</td><td>
 
 ```
 void foo() {
@@ -167,86 +181,100 @@ void foo() {
 }
 ```
 
- |
+</td></tr>
+</tbody>
+</table>
 
 **Condition-based refinement**  
 This pass recognizes when a scope contains two adjacent `if` statements that have opposite conditions and merges them into an `if-else` statement.
 
-| Original | Refined |
-| --- | --- |
-| 
-```
+<table>
+<thead><tr><th>Original</th><th>Refined</th></tr></thead>
+<tbody>
+<tr><td>
+
+```text marks
 if(a == 42) {
     foo();
 }
-if(!(a == 42)) {
+<s class="tint-red">if(!(a == 42))</s> {
     bar();
 }
 ```
 
- | 
+</td><td>
 
-```
+```text marks
 if(a == 42) {
     foo();
-} else {
+} <span class="tint-green">else</span> {
     bar();
 }
 ```
 
- |
+</td></tr>
+</tbody>
+</table>
 
 **Reachability-based refinement**  
 Similar to the condition-based refinement pass, this one recognizes when successive `if` statements have exclusive but not opposite reaching conditions and rearranges them into `if-else-if` statements.
 
-| Original | Refined |
-| --- | --- |
-| 
-```
+<table>
+<thead><tr><th>Original</th><th>Refined</th></tr></thead>
+<tbody>
+<tr><td>
+
+```text marks
 if(a == 42) {
     foo();
 }
-if(!(a == 42) && b == 13) {
+if(<s class="tint-red">!(a == 42) &&</s> b == 13) {
     bar();
 }
 ```
 
- | 
+</td><td>
 
-```
+```text marks
 if(a == 42) {
     foo();
-} else if(b == 13) {
+} <span class="tint-green">else</span> if(b == 13) {
     bar();
 }
 ```
 
- |
+</td></tr>
+</tbody>
+</table>
 
 **Loop refinement**  
 This pass recognizes `if` statements that should be responsible for terminating infinite `while` loops. It refactors the code to create loops with conditions.
 
-| Original | Refined |
-| --- | --- |
-| 
-```
-while(true) {
-    if(a == 42) {
-        break;
-    }
+<table>
+<thead><tr><th>Original</th><th>Refined</th></tr></thead>
+<tbody>
+<tr><td>
+
+```text marks
+while(<s class="tint-red">true</s>) {
+    <s class="tint-red">if(a == 42) {</s>
+        <s class="tint-red">break;</s>
+    <s class="tint-red">}</s>
     foo();
 }
 ```
 
- | 
+</td><td>
 
-```
-while(!(a == 42)) {
+```text marks
+while(<span class="tint-green">!(a == 42)</span>) {
     foo();
 }
 ```
 
- |
+</td></tr>
+</tbody>
+</table>
 
 **Expression combination**  
 This pass performs a number of simplifications, such as turning pointer arithmetic into array accesses and removing superfluous casts.

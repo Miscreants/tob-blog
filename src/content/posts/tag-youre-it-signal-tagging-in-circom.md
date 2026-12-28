@@ -400,5 +400,5 @@ Circom tags are a powerful feature for preventing bugs due to type confusion, mi
 
 Tags are not a full solution to ZK circuit security. There are many other types of logic, arithmetic, and integration bugs that can compromise the security of your system. Don’t hesitate to [contact us](https://www.trailofbits.com/contact/) with any questions, and reach out if you would like us to [review, specify, or implement](https://www.trailofbits.com/services/software-assurance/#cryptography) any ZK circuit or protocol.
 
-<sup>1</sup>The “BLS” acronyms in BLS signatures (Boneh–Lynn–Shacham) and BLS curves (Barreto-Lynn-Scott) overlap only for Ben Lynn, whose [thesis on pairings](https://web.archive.org/web/20230326220407/https://crypto.stanford.edu/pbc/thesis.pdf) is an excellent resource.  
-<sup>2</sup>For any X there are at most two corresponding Y values, of the form sqrt(X<sup>3</sup> + 4), -sqrt(X<sup>3</sup> + 4).
+<small><sup>1</sup>The “BLS” acronyms in BLS signatures (Boneh–Lynn–Shacham) and BLS curves (Barreto-Lynn-Scott) overlap only for Ben Lynn, whose [thesis on pairings](https://web.archive.org/web/20230326220407/https://crypto.stanford.edu/pbc/thesis.pdf) is an excellent resource.</small>  
+<small><sup>2</sup>For any X there are at most two corresponding Y values, of the form sqrt(X<sup>3</sup> + 4), -sqrt(X<sup>3</sup> + 4).</small>

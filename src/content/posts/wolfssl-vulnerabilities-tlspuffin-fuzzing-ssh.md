@@ -54,7 +54,7 @@ if (ticLen > SESSION_TICKET_LEN) {
 }
 ```
 
-[ssl.c:13442](https://github.com/wolfSSL/wolfssl/blob/e722c15be860794179082a05d09e6a90dc77ccf0/src/ssl.c)
+<p align="right"><a href="https://github.com/wolfSSL/wolfssl/blob/e722c15be860794179082a05d09e6a90dc77ccf0/src/ssl.c">ssl.c:13442</a></p>
 
 This allocation leads to the initialization of `cacheTicBuff`, as `ticBuff` is already initialized, `cacheSession->ticketLenAlloc` is 0, and `ticLen` is 700:
 
@@ -65,7 +65,7 @@ if (ticBuff != NULL && cacheSession->ticketLenAlloc < ticLen) {
 }
 ```
 
-[ssl.c:13500](https://github.com/wolfSSL/wolfssl/blob/e722c15be860794179082a05d09e6a90dc77ccf0/src/ssl.c)
+<p align="right"><a href="https://github.com/wolfSSL/wolfssl/blob/e722c15be860794179082a05d09e6a90dc77ccf0/src/ssl.c">ssl.c:13500</a></p>
 
 The `cacheTicBuff` is set to the ticket of a previous session, `cacheSession->ticket`. The memory to which `cacheTicBuff` points is not allocated on the heap; in fact, `cacheTicBuff` points to `cacheSession->_staticTicket`. This is problematic because the `cacheTicBuff` is later freed if it is not null.
 
@@ -74,7 +74,7 @@ if (cacheTicBuff != NULL)
      XFREE(cacheTicBuff, NULL, DYNAMIC_TYPE_SESSION_TICK);
 ```
 
-[ssl.c:13557](https://github.com/wolfSSL/wolfssl/blob/e722c15be860794179082a05d09e6a90dc77ccf0/src/ssl.c)
+<p align="right"><a href="https://github.com/wolfSSL/wolfssl/blob/e722c15be860794179082a05d09e6a90dc77ccf0/src/ssl.c">ssl.c:13557</a></p>
 
 The process terminates by executing the `XFREE` function, as the passed pointer is not allocated on the heap.
 
@@ -86,7 +86,7 @@ The fuzzer discovered the vulnerability in about one hour. The fuzzer modified t
 
 *![Visualized exploit for DOSC CVE-2022-38153](../../assets/posts/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/bb5626a93f5689ac1228a6a3d3169522.png)*
 
-*Visualized exploit for DOSC ([CVE-2022-38153](https://www.cve.org/CVERecord?id=CVE-2022-38153)). Each box represents a TLS message. Each message is composed of different fields like a protocol version or a vector of cipher suites. The visualization was generated using the tlspuffin fuzzer and mirrors the structure of the DY attacker traces which will be introduced in the next section.*
+<p align="center"><em>Visualized exploit for DOSC (<a href="https://www.cve.org/CVERecord?id=CVE-2022-38153">CVE-2022-38153</a>). Each box represents a TLS message. Each message is composed of different fields like a protocol version or a vector of cipher suites. The visualization was generated using the tlspuffin fuzzer and mirrors the structure of the DY attacker traces which will be introduced in the next section.</em></p>
 
 A single execution of the above trace is not enough to reach the vulnerable code. As the bug resides in the session cache of wolfSSL, we need to let the client cache fill up in order to trigger the crash. Empirically, we discovered that about 30 prior connections are needed to reliably crash them. The reason for the random behavior is that the cache consists of multiple rows or buckets; the default compilation configuration of wolfSSL contains 11 buckets. Based on the hash of the TLS session ID, sessions are stored in one of these buckets. The DoS is triggered only if the current bucket already contains a previous session.
 
@@ -135,7 +135,7 @@ static void RefineSuites(WOLFSSL* ssl, Suites* peerSuites)
 }
 ```
 
-[tls13.c:4355](https://raw.githubusercontent.com/wolfSSL/wolfssl/v5.4.0-stable/src/ssl.c)
+<p align="right"><a href="https://raw.githubusercontent.com/wolfSSL/wolfssl/v5.4.0-stable/src/ssl.c">tls13.c:4355</a></p>
 
 The `RefineSuites` function expects a `struct WOLFSSL` that contains a list of acceptable ciphers suites at `ssl->suites`, as well as an array of peer cipher suites. Both inputs are bounded by `WOLFSSL_MAX_SUITE_SZ`, which is equal to 150 cipher suites or 300 bytes.
 
@@ -189,7 +189,7 @@ In the below Dolev-Yao trace T, we model one specific execution of the Needham-S
 
 *![Dolev-Yao attack trace for the Needham-Schröder protocol](../../assets/posts/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/f41c04aaed3bc1d8552b5e406434d84e.png)*
 
-*Dolev-Yao attack trace for the Needham-Schröder protocol*
+<p align="center"><em>Dolev-Yao attack trace for the Needham-Schröder protocol</em></p>
 
 Let’s now describe the semantics of trace `T`. (A deep understanding of the steps of this protocol is not needed. This example should just give you a feeling about the expressiveness of the Dolev-Yao model and what a Dolev-Yao trace is.)
 
@@ -207,7 +207,7 @@ Before providing an example for a modern cryptographic protocol, I quickly want 
 
 *![Overview of the phases of a TLS handshake](../../assets/posts/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/242a79f7a8b1eb0741d2cc8f2e45417b.png)*
 
-*Overview of the phases of a TLS handshake*
+<p align="center"><em>Overview of the phases of a TLS handshake</em></p>
 
 1.  **Key exchange**: Establish shared keys and select the cryptographic methods and parameters. Both messages in this phase are not encrypted.
     
@@ -228,7 +228,7 @@ The tlspuffin fuzzer implements Dolev-Yao traces and allows their execution in c
 
 *![Structure of tlspuffin fuzzer](../../assets/posts/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/c836784767e79284796a6bce3aec2153.png)*
 
-*Structure of tlspuffin. It follows the best-practices defined by [LibAFL](https://github.com/AFLplusplus/LibAFL).*
+<p align="center"><em>Structure of tlspuffin. It follows the best-practices defined by <a href="https://github.com/AFLplusplus/LibAFL">LibAFL</a>.</em></p>
 
 The design of tlspuffin is based on the evolutionary fuzzer [LibAFL](https://github.com/AFLplusplus/LibAFL). The fuzzer uses several concepts, which are illustrated in the following sections. We will follow traces on their journey from being picked from a **seed corpus** until they are **mutated, executed, observed**, and eventually become an attack trace.
 

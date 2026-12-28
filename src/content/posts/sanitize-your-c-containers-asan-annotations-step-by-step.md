@@ -35,10 +35,10 @@ int main() {
 
 *Figure 1: [Example of container overflow detection](https://godbolt.org/#g:!\(\(g:!\(\(g:!\(\(h:codeEditor,i:\(filename:) (Note: we do not show MSVC on CompilerExplorer since it does not have [ASan installed yet](https://github.com/compiler-explorer/compiler-explorer/issues/6662))*
 
-```
-==1==ERROR: AddressSanitizer: container-overflow on address 0x502000000010 at pc
-0x000000401315 bp 0x7ffdd7e0c670 sp 0x7ffdd7e0c668
-READ of size 1 at 0x502000000010 thread T0
+```text marks
+<span class="tint-red">==1==ERROR: AddressSanitizer: container-overflow on address 0x502000000010 at pc</span>
+<span class="tint-red">0x000000401315 bp 0x7ffdd7e0c670 sp 0x7ffdd7e0c668</span>
+<span class="tint-blue">READ of size 1 at 0x502000000010 thread T0</span>
     #0 0x401314 in main /app/example.cpp:10
     #1 0x7a47d5229d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
     #2 0x7a47d5229e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)
@@ -46,10 +46,10 @@ READ of size 1 at 0x502000000010 thread T0
 …
 
 Shadow bytes around the buggy address:
-=>0x502000000000: fa fa[fc]fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x502000000000: <strong><span class="tint-red">fa fa</span></strong>[<strong><span class="tint-blue">fc</span></strong>]<strong><span class="tint-red">fa fa fa fa fa fa fa fa fa fa fa fa fa</span></strong>
 
 Shadow byte legend (one shadow byte represents 8 application bytes):
-  Container overflow:      fc
+  Container overflow:      <strong><span class="tint-blue">fc</span></strong>
 ```
 
 *Figure 2: ASan detecting the bug from figure 1. The output is truncated to show only relevant information.*

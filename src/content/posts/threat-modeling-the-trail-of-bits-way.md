@@ -52,37 +52,9 @@ A lightweight threat modeling engagement results in an end-to-end, high-level ov
 
 | **Scenario** | **Actor(s)** | **Component(s)** |
 | --- | --- | --- |
-| **An environment variable affects the Pacman package manager’s libcurl dependency.** For instance, Pacman redirects its HTTP connections through the proxy defined in the `http_proxy` environment variable. If an attacker injects an environment variable into Pacman’s runtime environment — a difficult prospect, given that it runs as root during installs — they could cause Pacman to exhibit exploitable or undesirable behavior. | 
--   Local root
-
- | 
-
--   Pacman package manager
-
- |
-| **An attacker attempts a substitution attack, bumping versions on a popular package through a compromised local network repository or remote repository.** Pacman will always install the latest version of a package across all repositories it has access to. As such, if a user has both local and remote repositories enabled, an attacker who can introduce an identically named, higher-versioned package into one of the remote repositories can easily induce the user to install this version of the package. Similar attacks may also be possible via DNS confusion (e.g. if an attacker registers a domain that shadows a local network domain name). See [this GitHub blog post](https://github.blog/2021-02-12-avoiding-npm-substitution-attacks/) on substitution attacks against npm. | 
-
--   Repository administrator
--   External attacker
-
- | 
-
--   Pacman package manager
--   Local network repository
--   Remote network repository
-
- |
-| **An attacker compromises a packaging key and produces different but valid signatures for a package to introduce malicious changes.** In this case, Pacman would install the new package version normally, and the user would be entirely unaware. Currently, there is no way to enable a warning when a package’s signature changes. | 
-
--   Packager
--   Internal attacker
-
- | 
-
--   Pacman package manager
--   Packaging keys
-
- |
+| **An environment variable affects the Pacman package manager’s libcurl dependency.** For instance, Pacman redirects its HTTP connections through the proxy defined in the `http_proxy` environment variable. If an attacker injects an environment variable into Pacman’s runtime environment — a difficult prospect, given that it runs as root during installs — they could cause Pacman to exhibit exploitable or undesirable behavior. | <ul><li>Local root</li></ul> | <ul><li>Pacman package manager</li></ul> |
+| **An attacker attempts a substitution attack, bumping versions on a popular package through a compromised local network repository or remote repository.** Pacman will always install the latest version of a package across all repositories it has access to. As such, if a user has both local and remote repositories enabled, an attacker who can introduce an identically named, higher-versioned package into one of the remote repositories can easily induce the user to install this version of the package. Similar attacks may also be possible via DNS confusion (e.g. if an attacker registers a domain that shadows a local network domain name). See [this GitHub blog post](https://github.blog/2021-02-12-avoiding-npm-substitution-attacks/) on substitution attacks against npm. | <ul><li>Repository administrator</li><li>External attacker</li></ul> | <ul><li>Pacman package manager</li><li>Local network repository</li><li>Remote network repository</li></ul> |
+| **An attacker compromises a packaging key and produces different but valid signatures for a package to introduce malicious changes.** In this case, Pacman would install the new package version normally, and the user would be entirely unaware. Currently, there is no way to enable a warning when a package’s signature changes. | <ul><li>Packager</li><li>Internal attacker</li></ul> | <ul><li>Pacman package manager</li><li>Packaging keys</li></ul> |
 
 **Table 1:** Example threat scenarios from our 2023 assessment of Arch Linux Pacman
 

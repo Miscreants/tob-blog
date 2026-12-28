@@ -44,7 +44,7 @@ This all goes smoothly and gives us our desired output: `libFuzzer.a`. Next, we 
 
 To accomplish the desired flexibility in Ruzzy, we simply need to prioritize an ENV variable, if present, that specifies the `fuzzer_no_main` library path, then fall back to Clang’s defaults if not:
 
-```ruby
+```ruby {1,3,5,11,17}
 FUZZER_NO_MAIN_LIB_ENV = 'FUZZER_NO_MAIN_LIB'
 ...
 fuzzer_no_main_lib = ENV.fetch(FUZZER_NO_MAIN_LIB_ENV, nil)
@@ -75,7 +75,7 @@ _Figure 2: Allowing an ENV override for the fuzzing library (ext/cruzzy/extconf.
 
 Now, let’s build Ruzzy with LibAFL’s `libFuzzer.a`:
 
-```dockerfile
+```dockerfile {5}
 # Copy LibAFL's libFuzzer.a from builder stage
 COPY --from=libafl-builder /libafl/crates/libafl_libfuzzer_runtime/ libFuzzer.a /usr/lib/libFuzzer.a
 
@@ -92,7 +92,7 @@ _Figure 3: Building Ruzzy with LibAFL using a custom FUZZER\_NO\_MAIN\_LIB (Dock
 
 However, this produces the following error:
 
-```text
+```text {7-9}
 INFO -- : Using FUZZER_NO_MAIN_LIB=/usr/lib/libFuzzer.a
 DEBUG -- : Search for libclang_rt.asan.a using clang-21: success=true exists=false
 DEBUG -- : Search for libclang_rt.asan-aarch64.a using clang-21: success=true exists=true
@@ -110,15 +110,15 @@ _Figure 4: Failure linking libFuzzer.a_
 
 The key error here is “`.preinit_array` section is not allowed in DSO.” This was a new one for me. What is a `.preinit_array` section, and what is this error trying to tell me? The relevant [ELF documentation](https://refspecs.linuxbase.org/elf/gabi4+/ch5.dynamic.html#init_fini) states the following:
 
-> Finally, an executable file may have pre-initialization functions. These functions are executed after the dynamic linker has built the process image and performed relocations but before any shared object initialization functions. Pre-initialization functions are not permitted in shared objects.
+> Finally, <mark>an executable file may have pre-initialization functions.</mark> These functions are executed after the dynamic linker has built the process image and performed relocations but before any shared object initialization functions. <mark>Pre-initialization functions are not permitted in shared objects.</mark>
 >
 > …
 >
-> The DT\_PREINIT\_ARRAY table is processed only in an executable file; it is ignored if contained in a shared object.
+> The DT\_PREINIT\_ARRAY table is processed <mark>only in an executable file; it is ignored if contained in a shared object.</mark>
 
 So dynamic shared objects (DSOs) cannot contain a `.preinit_array` section. This is exactly what the error told us. `.init`, `.ctors`, `.init_array`, and `.preinit_array` are all mechanisms for running code before `main` starts in an ELF binary. Exploring each of these and the order in which they’re run is beyond the scope of this post (see [this explanation](https://maskray.me/blog/2021-11-07-init-ctors-init-array)), but suffice it to say we need to sidestep this `libafl_libfuzzer` implementation detail. Here’s how LibAFL and libFuzzer differ in this regard:
 
-```shell
+```shell {2-3,8,12,16}
 $ objdump -h /usr/lib/libFuzzer.a | grep 'init_array'
 3100 .init_array   00000228  ...
 5047 .preinit_array 00000008  ...
@@ -215,7 +215,7 @@ As for the proper fix I mentioned earlier, we did propose it upstream in [this p
 
 Ruzzy includes its own [“dummy” C extension](https://github.com/trailofbits/ruzzy/blob/v0.7.0/ext/dummy/dummy.c) for testing the fuzzer and making sure everything is working as expected. We can use this to test out our LibAFL changes and make sure they’re working properly. After building the fuzzer and finally being able to start it, I got the following error:
 
-```text
+```text {3,18-20}
 $ docker run --rm ruzzy-libafl -runs=100000
 thread '<unnamed>' (9) panicked at src/fuzz.rs:275:5:
 No maps available; cannot fuzz!
@@ -260,7 +260,7 @@ Back to the error at hand: why is LibAFL saying “No maps available; cannot fuz
 
 So coverage `init` functions are called at DSO load time, after which the fuzzing engine may or may not check for their existence depending on implementation. To fully understand the cause of this error, we have to go back and better understand how Ruzzy runs its “dummy” C extension. The Ruzzy Docker image runs the “dummy” code by default via its entrypoint:
 
-```shell
+```shell {4}
 #!/bin/bash
 
 LD_PRELOAD=$(ruby -e 'require "ruzzy"; print Ruzzy::ASAN_PATH') \
@@ -271,7 +271,7 @@ _Figure 8: Docker image entrypoint (entrypoint.sh)_
 
 `Ruzzy.dummy` corresponds to the following code:
 
-```ruby
+```ruby {2,5,14-15}
 def fuzz(test_one_input, args = DEFAULT_ARGS)
   c_fuzz(test_one_input, args)  # STEP 3: Call Ruzzy.c_fuzz (in C extension)
 end
@@ -318,7 +318,7 @@ _Figure 10: Ruzzy.dummy initialization patch_
 
 With the `ld` and initialization patches, LibAFL finally works (!):
 
-```text
+```text {6,8}
 $ docker run --rm ruzzy-libafl -runs=100000
 ...
        (CLIENT) corpus: 3, objectives: 0, executions: 7593, exec/sec: 0.000,

@@ -72,14 +72,14 @@ To form a good baseline, we also evaluated GPT-4o and GPT 3.5 Turbo (from [OpenA
 
 The partial line completion benchmark measures how accurately a model completes a partial line of code. A scenario where you’d use this is when typing a function invocation and would like the model to automatically populate correct arguments. Below is a visual representation of partial line completion: imagine you had just finished typing `require(`. Which model would insert the right code?
 
-```
-    function transferOwnership(address newOwnerAddress) external {
-        require(                       
-        _ownerAddress = newOwnerAddress
-    }
+```text marks
+    <mark class="tint-blue">function transferOwnership(address newOwnerAddress) external {</mark>
+        <mark class="tint-blue">require(</mark><mark class="tint-green">                       </mark>
+        <mark class="tint-orange">_ownerAddress = newOwnerAddress</mark>
+    <mark class="tint-orange">}</mark>
 ```
 
-*Figure 1: Blue is the prefix given to the model, green is the unknown text the model should write, and orange is the suffix given to the model. In this case, the correct completion is msg.sender == \_ownerAddress);.*
+*Figure 1: <mark class="tint-blue">Blue</mark> is the prefix given to the model, <mark class="tint-green">green</mark> is the unknown text the model should write, and <mark class="tint-orange">orange</mark> is the suffix given to the model. In this case, the correct completion is <mark class="tint-green">msg.sender == \_ownerAddress);</mark>.*
 
 The most interesting takeaway from partial line completion results is that many local code models are better at this task than the large commercial models. This could, potentially, be changed with better prompting (we’re leaving the task of discovering a better prompt to the reader).
 
@@ -91,15 +91,15 @@ The most interesting takeaway from partial line completion results is that many 
 
 The whole line completion benchmark measures how accurately a model completes a whole line of code, given the prior line and the next line. A scenario where you’d use this is when you type the name of a function and would like the LLM to fill in the function body. This style of benchmark is often used to test code models’ fill-in-the-middle capability, because complete prior-line and next-line context mitigates whitespace issues that make evaluating code completion difficult. Below is a visual representation of this task.
 
-```
-    function transferOwnership(address newOwnerAddress) external {
-                                         
-        _ownerAddress = newOwnerAddress;
-    }
+```text marks
+    <mark class="tint-blue">function transferOwnership(address newOwnerAddress) external {</mark>
+<mark class="tint-green">                                         </mark>
+        <mark class="tint-orange">_ownerAddress = newOwnerAddress;</mark>
+    <mark class="tint-orange">}</mark>
 ```
 
-*Figure 3: Blue is the prefix given to the model, green is the unknown text the model should write, and orange is the suffix given to the model. In this case, the correct completion is:  
-require(msg.sender == \_ownerAddress);.*
+*Figure 3: <mark class="tint-blue">Blue</mark> is the prefix given to the model, <mark class="tint-green">green</mark> is the unknown text the model should write, and <mark class="tint-orange">orange</mark> is the suffix given to the model. In this case, the correct completion is:  
+<mark class="tint-green">require(msg.sender == \_ownerAddress);</mark>.*
 
 The large models take the lead in this task, with Claude3 Opus narrowly beating out ChatGPT 4o. The best local models are quite close to the best hosted commercial offerings, however. Local models’ capability varies widely; among them, DeepSeek derivatives occupy the top spots.
 

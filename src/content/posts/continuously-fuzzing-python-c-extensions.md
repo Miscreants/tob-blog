@@ -137,7 +137,7 @@ This installs the `cbor2` package from GitHub rather than from [PyPI](https://py
 
 The `CBOR2_BUILD_C_EXTENSION` environment variable instructs `setup.py` to ensure the C extension is built:
 
-```python
+```python {3}
  30    cpython = platform.python_implementation() == "CPython"
  31    windows = sys.platform.startswith("win")
  32    use_c_ext = os.environ.get("CBOR2_BUILD_C_EXTENSION", None)
@@ -214,7 +214,7 @@ if __name__ == "__main__":
 
 Remember, we are fuzzing only the C extension, not the Python code. Two features of the harness enable that behavior: importing `_cbor2` instead of `cbor2`, and the `try`/`except` block around the `loads` call. Looking again at `setup.py`, we see that `_cbor2` is the Python module name for the C extension:
 
-```python
+```python {3,16}
  47    if build_c_ext:
  48        _cbor2 = Extension(
  49            "_cbor2",
@@ -296,7 +296,7 @@ Segmentation fault: 11
 
 The crash happens in the `Py_DECREF` call in `decode_definite_string`:
 
-```c
+```c {1,9-10,14}
  640    PyObject *ret = NULL;
  641    char *buf;
  642

@@ -617,6 +617,30 @@
     border: 1px solid var(--color-stroke);
     color: var(--color-fg);
   }
+  & small { font-size: 0.85em; }
+  /* Geist Mono's ligatures swallow spaces and signs: ==1==, x == 3. */
+  & :is(pre, code) { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+  /* Marks inside code (shiki-marks.mjs) and prose. A tint colors text; on a
+     <mark> it colors the background. */
+  & .line--marked {
+    display: inline-block;
+    min-width: 100%;
+    background: color-mix(in srgb, var(--color-syntax-func) 18%, transparent);
+  }
+  & .tint-red { --tint: var(--color-syntax-keyword); }
+  & .tint-blue { --tint: var(--color-syntax-func); }
+  & .tint-green { --tint: var(--color-syntax-string); }
+  & .tint-orange { --tint: var(--color-syntax-number); }
+  & .tint-purple { --tint: var(--color-syntax-type); }
+  & .tint-gray { --tint: var(--color-fg-subtle); }
+  & [class*="tint-"]:not(mark),
+  & pre [class*="tint-"]:not(mark) > span:not([class]) { color: var(--tint) !important; }
+  & mark {
+    color: inherit;
+    background: color-mix(in srgb, var(--tint, var(--color-syntax-number)) 32%, transparent);
+  }
+
   & blockquote {
     padding-left: 1rem;
     border-left: 2px solid var(--color-intent);
@@ -633,6 +657,8 @@
   & table { width: 100%; border-collapse: collapse; @apply text-body-2xs; }
   & th, & td { border: 1px solid var(--color-stroke); padding: 0.5em 0.75em; text-align: left; }
   & th { @apply text-label; color: var(--color-fg-subtle); background: var(--color-panel); }
+  & td :is(ul, ol) { font-size: inherit; line-height: inherit; }
+  & td > .code-frame { margin-block: 0.25rem; }
 }
 
 /* A path that ellipsizes from the left, keeping its last segment

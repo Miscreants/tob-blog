@@ -142,6 +142,6 @@ At the end of the day, it’s important to evaluate every assumption and restric
 
 Most prominent encrypted-channel libraries handle this safely, but if you find you need to implement a solution like this, consider [reaching out to us](https://www.trailofbits.com/contact/) for a cryptographic review.
 
-<sup>1</sup>Although this is a faithful description of counter-mode encryption, many functions that are called “pseudorandom” are completely unsuitable for use in encryption. Whenever possible, use well-vetted stream ciphers and follow industry best practices.  
+<small><sup>1</sup>Although this is a faithful description of counter-mode encryption, many functions that are called “pseudorandom” are completely unsuitable for use in encryption. Whenever possible, use well-vetted stream ciphers and follow industry best practices.</small>  
 <sup>2</sup>Some encryption schemes have various restrictions beyond just avoiding nonce reuse – in some schemes, having overly long messages can lead to nonce-reuse-like issues. Some schemes have different recommendations depending on whether you generate nonces randomly or with a counter. In general, please use a well-vetted encryption implementation and ensure that you follow all recommendations in the relevant specification or standard.  
 <sup>3</sup>This requires decreasing the effective nonce size by 1 bit, so in general, we don’t recommend it!

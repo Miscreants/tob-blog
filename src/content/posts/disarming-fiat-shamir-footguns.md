@@ -149,4 +149,4 @@ In short, the Decree struct helps programmers to define, enforce, and understand
 
 So [give it a shot](https://github.com/trailofbits/decree), and let us know what you think.
 
-<sup>1</sup> Many of the more complicated proof systems have multiple instances of this structure. That’s okay; our ideas here extend to those systems.
+<small><sup>1</sup> Many of the more complicated proof systems have multiple instances of this structure. That’s okay; our ideas here extend to those systems.</small>

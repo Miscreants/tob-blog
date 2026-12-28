@@ -128,7 +128,7 @@ A simple example of a VRF is given in Section 4 of [Goldberg, Reyzin, Papadopoul
 
 We now briefly explain what it means for a LibraBFT block to be “committed.” In LibraBFT, blocks and quorum certificates alternate to form a chain:
 
-B<sub>0</sub> ← C<sub>0</sub> ← B<sub>1</sub> ← C<sub>1</sub> ← B<sub>2</sub> ← C<sub>2</sub> ← ⋯
+<p align="center">B<sub>0</sub> ← C<sub>0</sub> ← B<sub>1</sub> ← C<sub>1</sub> ← B<sub>2</sub> ← C<sub>2</sub> ← ⋯</p>
 
 These blocks (certificates) need not be proposed (assembled) in contiguous rounds; there could be arbitrarily large gaps between them. A block is said to be “committed” when: (1) it appears below two other blocks, (2) all three blocks have associated quorum certificates, and (3) the blocks were proposed in contiguous rounds.
 
@@ -140,7 +140,7 @@ We now explain how LibraBFT’s proposed use of VRFs in leader elections is enab
 
 Suppose that in contiguous rounds *i*\-2, *i*\-1, and *i*, blocks B<sub>m-2</sub>, B<sub>m-1</sub>, and B<sub>m</sub> are proposed. Further suppose that the leader for round *i* assembles a quorum certificate C<sub>m</sub> and broadcasts it to all other nodes. Thus, at the start of round *i*+1, the most recently committed block is B<sub>m-2</sub>:
 
-B<sub>0</sub> ← C<sub>0</sub> ← ⋯ ← B<sub>m-2</sub> ← C<sub>m-2</sub> ← B<sub>m-1</sub> ← C<sub>m-1</sub> ← B<sub>m</sub> ← C<sub>m</sub>
+<p align="center">B<sub>0</sub> ← C<sub>0</sub> ← ⋯ ← B<sub>m-2</sub> ← C<sub>m-2</sub> ← B<sub>m-1</sub> ← C<sub>m-1</sub> ← B<sub>m</sub> ← C<sub>m</sub></p>
 
 But suppose that the leader for round i does not receive a block proposal for round *i*+1 within a reasonable timeframe. If the leader for round i could send a timeout message to just one other node, to whom should she send it? (Note that the leader for round *i* plays no special role in detecting or announcing the timeout of round *i*+1.)
 

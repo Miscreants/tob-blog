@@ -47,18 +47,18 @@ Let’s see ASan in practice on a simple buggy C++ program that reads data from 
 
 *Figure 1: [Example program](https://godbolt.org/#g:!\(\(g:!\(\(g:!\(\(h:codeEditor,i:\(filename:) that has an out-of-bounds bug on the stack since it reads the fifth item from the buf array while it has only 4 elements (example.cpp)*
 
-```
-$ clang++ -fsanitize=address -O0 -g3 ./example.cpp
-$ ./a.out
-buf[0] = H
-buf[1] = e
-buf[2] = y
-buf[3] =
+```text marks
+<strong>$ clang++ -fsanitize=address -O0 -g3 ./example.cpp
+$ ./a.out</strong>
+buf[<span class="tint-blue">0</span>] = H
+buf[<span class="tint-blue">1</span>] = e
+buf[<span class="tint-blue">2</span>] = y
+buf[<span class="tint-blue">3</span>] =
 Program stderr
-=================================================================
+<span class="tint-red">=================================================================
 ==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000014 at pc
 0x5591ad37f523 bp 0x7ffe6acc8e70 sp 0x7ffe6acc8e68
-READ of size 1 at 0x502000000014 thread T0
+<span class="tint-purple">READ <span class="tint-blue">of size 1 at 0x502000000014</span> thread T0</span></span>
     #0 0x5591ad37f522 in out_of_bounds(char const*) /app/example.cpp:5:45
     #1 0x5591ad37f59a in main /app/example.cpp:10:4
     #2 0x7f8882a29d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId:
@@ -73,9 +73,9 @@ c289da5071a3399de893d2af81d6a30c62646e1e)
 
 When ASan detects a bug, it prints out a best guess of the error type that has occurred, a [backtrace](https://www.gnu.org/software/libc/manual/html_node/Backtraces.html) where it happened in the code, and other location information (e.g., where the related memory was allocated or freed).
 
-```
-0x502000000014 is located 0 bytes after 4-byte region [0x502000000010,0x502000000014)
-allocated by thread T0 here:
+```text marks
+<span class="tint-green">0x502000000014 is located 0 bytes after 4-byte region [0x502000000010,0x502000000014)</span>
+<span class="tint-purple">allocated by thread T0</span> here:
     #0 0x555e42ab02bd in operator new[](unsigned long)
 /root/llvm-project/compiler-rt/lib/asan/asan_new_delete.cpp:98:3
     #1 0x555e42ab2571 in main /app/example.cpp:9:16
@@ -109,8 +109,8 @@ It is also worth noting that ASan can detect many different types of errors like
 
 *Figure 4: Example program that uses a buffer that was freed ([built with -fsanitize=address -O0 -g](https://godbolt.org/#g:!\(\(g:!\(\(g:!\(\(h:codeEditor,i:\(filename:)3)*
 
-```
-READ of size 4 at 0x603000000040 thread T0
+```text marks
+<span class="tint-blue">READ of size 4 at 0x603000000040</span> thread <span class="tint-purple">T0</span>
     #0 0x401201 in increment_value(int*) /app/example.cpp:8
     #1 0x401248 in main /app/example.cpp:14
     #2 0x7fa090a29d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId:
@@ -120,9 +120,9 @@ c289da5071a3399de893d2af81d6a30c62646e1e)
     #4 0x4010c4 in _start (/app/output.s+0x4010c4) (BuildId:
 66da66c1949dd7dbdd05b93a0dddc29539db8671)
 
-0x603000000040 is located 0 bytes inside of 32-byte region
-[0x603000000040,0x603000000060)
-freed by thread T0 here:
+<span class="tint-blue">0x603000000040 is located 0 bytes inside of 32-byte region
+[0x603000000040,0x603000000060)</span>
+<span class="tint-purple">freed by thread T0</span> here:
     #0 0x7fa0911e36e8 in operator delete[](void*)
 (/opt/compiler-explorer/gcc-13.2.0/lib64/libasan.so.8+0xdd6e8) (BuildId:
 53df075b42b04e0fd573977feeb6ac6e330cfaaa)
@@ -130,7 +130,7 @@ freed by thread T0 here:
     #2 0x7fa090a29d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId:
 c289da5071a3399de893d2af81d6a30c62646e1e)
 
-previously allocated by thread T0 here:
+<span class="tint-purple">previously allocated by thread T0</span> here:
     #0 0x7fa0911e2cd8 in operator new[](unsigned long)
 (/opt/compiler-explorer/gcc-13.2.0/lib64/libasan.so.8+0xdccd8) (BuildId:
 53df075b42b04e0fd573977feeb6ac6e330cfaaa)
@@ -158,26 +158,26 @@ Shadow memory is allocated at a high address of the program, and ASan modifies i
 
 The shadow memory values detail whether a given granule can be fully or partially addressable (accessible by the process), or whether the memory should not be touched by the process. In the latter case, we call this memory “poisoned,” and the corresponding shadow memory byte value details the reason why ASan thinks so. The shadow memory values legend is printed by ASan along with its reports. Figure 7 shows this legend.
 
-```
+```text marks
 Shadow byte legend (one shadow byte represents 8 application bytes):
  Addressable:           00
  Partially addressable: 01 02 03 04 05 06 07
- Heap left redzone:       fa
- Freed heap region:       fd
- Stack left redzone:      f1
- Stack mid redzone:       f2
- Stack right redzone:     f3
- Stack after return:      f5
- Stack use after scope:   f8
- Global redzone:          f9
- Global init order:       f6
- Poisoned by user:        f7
- Container overflow:      fc
- Array cookie:            ac
- Intra object redzone:    bb
- ASan internal:           fe
- Left alloca redzone:     ca
- Right alloca redzone:    cb
+ Heap left redzone:       <span class="tint-red">fa</span>
+ Freed heap region:       <span class="tint-purple">fd</span>
+ Stack left redzone:      <span class="tint-red">f1</span>
+ Stack mid redzone:       <span class="tint-red">f2</span>
+ Stack right redzone:     <span class="tint-red">f3</span>
+ Stack after return:      <span class="tint-purple">f5</span>
+ Stack use after scope:   <span class="tint-purple">f8</span>
+ Global redzone:          <span class="tint-red">f9</span>
+ Global init order:       <span class="tint-blue">f6</span>
+ Poisoned by user:        <span class="tint-blue">f7</span>
+ Container overflow:      <span class="tint-blue">fc</span>
+ Array cookie:            <span class="tint-red">ac</span>
+ Intra object redzone:    <span class="tint-orange">bb</span>
+ ASan internal:           <span class="tint-orange">fe</span>
+ Left alloca redzone:     <span class="tint-blue">ca</span>
+ Right alloca redzone:    <span class="tint-blue">cb</span>
 ```
 
 *Figure 7: Shadow memory legend (the values are displayed in hexadecimal format)*
@@ -206,14 +206,14 @@ int main() {
 
 Running the program with ASan, as in figure 9, shows us that the problematic memory access hit the “stack right redzone” as marked by the “\[f3\]” shadow memory byte. Note that ASan marked this byte with the arrow before the address and the brackets around the value.
 
-```
-$ gcc -fsanitize=address -O0 -g3 ./example.cpp && ./a.out
+```text marks
+<strong>$ gcc -fsanitize=address -O0 -g3 ./example.cpp && ./a.out</strong>
 …
 SUMMARY: AddressSanitizer: stack-buffer-overflow (/root/a.out+0x12b2) in main
 Shadow bytes around the buggy address:
   0x1000593a1dc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  0x1000593a1dd0: 00 00 00 00 00 00 00 00 f1 f1 f1 f1 01 f2 02 f2
-=>0x1000593a1de0: 00 04[f3]f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x1000593a1dd0: 00 00 00 00 00 00 00 00 <strong><span class="tint-red">f1 f1 f1 f1</span> 01 <span class="tint-red">f2</span> 02 <span class="tint-red">f2</span></strong>
+=>0x1000593a1de0: <strong>00 04[<span class="tint-red">f3</span>]<span class="tint-red">f3</span></strong> 00 00 00 00 00 00 00 00 00 00 00 00
   0x1000593a1df0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 ```
 
@@ -460,19 +460,19 @@ This makes poisoning and unpoisoning memory quite simple. The following is an ex
 
 The program allocates a buffer on heap, poisons the whole buffer (through user poisoning), and then accesses an element from the buffer. [This access is detected](https://godbolt.org/#g:!\(\(g:!\(\(g:!\(\(h:codeEditor,i:\(filename:'1',fontScale:14,fontUsePx:'0',j:1,lang:c%2B%2B,selection:\(endColumn:2,endLineNumber:11,positionColumn:1,positionLineNumber:1,selectionStartColumn:2,selectionStartLineNumber:11,startColumn:1,startLineNumber:1\),source:'%23include+%3Csanitizer/asan_interface.h%3E%0A%23include+%3Ciostream%3E%0A%0Aconstexpr+size_t+N+%3D+32%3B%0A%0Aint+main\(\)+%7B%0A++++size_t+*tab+%3D+new+size_t%5BN%5D%3B%0A++++ASAN_POISON_MEMORY_REGION\(tab,+sizeof\(size_t\)+*+N\)%3B%0A++++std::cout+%3C%3C+tab%5B3%5D+%3C%3C+std::endl%3B%0A++++delete%5B%5D+tab%3B%0A%7D'\),l:'5',n:'0',o:'C%2B%2B+source+%231',t:'0'\)\),k:33.333333333333336,l:'4',n:'0',o:'',s:0,t:'0'\),\(g:!\(\(h:compiler,i:\(compiler:clang1500,deviceViewOpen:'1',filters:\(b:'0',binary:'1',binaryObject:'1',commentOnly:'0',demangle:'0',directives:'0',execute:'0',intel:'0',libraryCode:'0',trim:'1'\),flagsViewOpen:'1',fontScale:14,fontUsePx:'0',j:1,lang:c%2B%2B,libs:!\(\),options:'-std%3Dc%2B%2B20+-O3+-stdlib%3Dlibc%2B%2B+-fsanitize%3Daddress',selection:\(endColumn:1,endLineNumber:1,positionColumn:1,positionLineNumber:1,selectionStartColumn:1,selectionStartLineNumber:1,startColumn:1,startLineNumber:1\),source:1\),l:'5',n:'0',o:'+x86-64+clang+15.0.0+\(Editor+%231\)',t:'0'\)\),k:33.333333333333336,l:'4',n:'0',o:'',s:0,t:'0'\),\(g:!\(\(h:output,i:\(compilerName:'x86-64+clang+16.0.0',editorid:1,fontScale:14,fontUsePx:'0',j:1,wrap:'1'\),l:'5',n:'0',o:'Output+of+x86-64+clang+15.0.0+\(Compiler+%231\)',t:'0'\)\),k:33.33333333333333,l:'4',n:'0',o:'',s:0,t:'0'\)\),l:'2',n:'0',o:'',t:'0'\)\),version:4) as forbidden, and the program reports a “Poisoned by user” error (**`f7`**). The figure below shows the buffer (poisoned by user) as well as the heap redzone (**`fa`**).
 
-```
-==1==ERROR: AddressSanitizer: use-after-poison on address 0x611000000058 at
-pc 0x5631065208c7 bp 0x7ffdb03c1750 sp 0x7ffdb03c1748
-READ of size 8 at 0x611000000058 thread T0
+```text marks
+<span class="tint-red">==1==ERROR: AddressSanitizer: use-after-poison on address 0x611000000058 at
+pc 0x5631065208c7 bp 0x7ffdb03c1750 sp 0x7ffdb03c1748</span>
+<span class="tint-blue">READ of size 8 at 0x611000000058 thread T0</span>
    #0 0x5631065208c6 in main /app/example.cpp:9:18
    #1 0x7f02cb2d5082 in __libc_start_main
 (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId:
 1878e6b475720c7c51969e69ab2d276fae6d1dee)
    #2 0x56310645f35d in _start (/app/output.s+0x2135d)
 
-0x611000000058 is located 24 bytes inside of 256-byte region
-[0x611000000040,0x611000000140)
-allocated by thread T0 here:
+<span class="tint-green">0x611000000058 is located 24 bytes inside of 256-byte region
+[0x611000000040,0x611000000140)</span>
+<span class="tint-purple">allocated by thread T0 here:</span>
    #0 0x56310651e22d in operator new[](unsigned long)
 /root/llvm-project/compiler-rt/lib/asan/asan_new_delete.cpp:98:3
    #1 0x56310652075d in main /app/example.cpp:7:19
@@ -483,10 +483,10 @@ allocated by thread T0 here:
 SUMMARY: AddressSanitizer: use-after-poison /app/example.cpp:9:18 in main
 Shadow bytes around the buggy address:
   [...]
-=>0x0c227fff8000: fa fa fa fa fa fa fa fa f7 f7 f7[f7]f7 f7 f7 f7
+=>0x0c227fff8000: <span class="tint-red">fa fa fa fa fa fa fa fa</span> f7 f7 f7<span class="tint-red">[</span>f7<span class="tint-red">]</span>f7 f7 f7 f7
   0x0c227fff8010: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
-  0x0c227fff8020: f7 f7 f7 f7 f7 f7 f7 f7 fa fa fa fa fa fa fa fa
-  0x0c227fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c227fff8020: f7 f7 f7 f7 f7 f7 f7 f7 <span class="tint-red">fa fa fa fa fa fa fa fa</span>
+  0x0c227fff8030: <span class="tint-red">fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa</span>
 ```
 
 *Figure 21: A part of the error message generated by program from figure 20 while compiled with ASan*

@@ -59,13 +59,13 @@ Why up to 26 bytes? See above! x86\_64 decoders will only accept up to 15 bytes,
 
 so, a maximal instruction candidate, shown in purple (with dummy displacement and immediate values, shown in grey) like…
 
-`f0 f2 2e 67 46 0f 3a 7a 22 8e 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f`
+<code><span class="tint-purple">f0 f2 2e 67 46 0f 3a 7a 22 8e</span> <span class="tint-gray">00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f</span></code>
 
 *Figure 3: A maximal instruction candidate.*
 
 … yields 12 “window” candidates for actual fuzzing.
 
-`f0 f2 2e 67 46 0f 3a 7a 22 8e 00 01 02 03 04   f2 2e 67 46 0f 3a 7a 22 8e 00 01 02 03 04 05   2e 67 46 0f 3a 7a 22 8e 00 01 02 03 04 05 06   67 46 0f 3a 7a 22 8e 00 01 02 03 04 05 06 07   46 0f 3a 7a 22 8e 00 01 02 03 04 05 06 07 08   0f 3a 7a 22 8e 00 01 02 03 04 05 06 07 08 09   3a 7a 22 8e 00 01 02 03 04 05 06 07 08 09 0a   7a 22 8e 00 01 02 03 04 05 06 07 08 09 0a 0b   22 8e 00 01 02 03 04 05 06 07 08 09 0a 0b 0c   8e 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d   00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e   01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f   `
+<code><span class="tint-purple">f0 f2 2e 67 46 0f 3a 7a 22 8e</span> <span class="tint-gray">00 01 02 03 04</span><br><span class="tint-purple">f2 2e 67 46 0f 3a 7a 22 8e</span> <span class="tint-gray">00 01 02 03 04 05</span><br><span class="tint-purple">2e 67 46 0f 3a 7a 22 8e</span> <span class="tint-gray">00 01 02 03 04 05 06</span><br><span class="tint-purple">67 46 0f 3a 7a 22 8e</span> <span class="tint-gray">00 01 02 03 04 05 06 07</span><br><span class="tint-purple">46 0f 3a 7a 22 8e</span> <span class="tint-gray">00 01 02 03 04 05 06 07 08</span><br><span class="tint-purple">0f 3a 7a 22 8e</span> <span class="tint-gray">00 01 02 03 04 05 06 07 08 09</span><br><span class="tint-purple">3a 7a 22 8e</span> <span class="tint-gray">00 01 02 03 04 05 06 07 08 09 0a</span><br><span class="tint-purple">7a 22 8e</span> <span class="tint-gray">00 01 02 03 04 05 06 07 08 09 0a 0b</span><br><span class="tint-purple">22 8e</span> <span class="tint-gray">00 01 02 03 04 05 06 07 08 09 0a 0b 0c</span><br><span class="tint-purple">8e</span> <span class="tint-gray">00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d</span><br><span class="tint-gray">00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e</span><br><span class="tint-gray">01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f</span><br></code>
 
 *Figure 4: Extracted instruction candidates.*
 

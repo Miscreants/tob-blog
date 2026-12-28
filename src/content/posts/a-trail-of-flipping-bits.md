@@ -46,7 +46,7 @@ So an attacker can have the enclave generate an arbitrary number of signing keys
 
 The attack is not specific to ECDSA, so understanding all the specific mathematics behind ECDSA is not required. The only important background needed to understand the attack is an understanding of how ECDSA key pairs are constructed. The private key corresponds to a number (also called a scalar) *d*. To obtain the corresponding public key *Q*, the private key is multiplied by the base point *G* of the specific elliptic curve you want to use.
 
-*Q* = *d* · *G*
+<p align="center"><em>Q</em> = <em>d</em> · <em>G</em></p>
 
 By leveraging the broken AES-GCM authentication, the attacker can flip bits in the encrypted private key and have the enclave decrypt it and use it to sign a message. As the encryption part of AES-GCM is essentially counter mode, flipping bits in the encrypted private key will cause the same bit flips in the corresponding plaintext private key.
 
@@ -58,9 +58,9 @@ What happens when we flip the least significant bit of the private key? A zero b
 
 That’s great, but how can we know which of these two options happened without knowing the private key? Well, if we generate a signature with the flipped private key, we can verify the signature using a modified public key by adding or subtracting the generator. If it verifies with the added generator, we know that the private key bit was zero, whereas if it verifies with the subtracted generator, we know that the private key bit was one.
 
-(*d* + 1) · *G* = *d* · *G* + *G* = *Q* + *G*
+<p align="center">(<em>d</em> + 1) · <em>G</em> = <em>d</em> · <em>G</em> + <em>G</em> = <em>Q</em> + <em>G</em></p>
 
-(*d* – 1) · *G* = *d* · *G* – *G* = *Q* – *G*
+<p align="center">(<em>d</em> – 1) · <em>G</em> = <em>d</em> · <em>G</em> – <em>G</em> = <em>Q</em> – <em>G</em></p>
 
 We can now repeat the process to recover other bits of the private key. Instead of adding or subtracting one, we’ll be adding or subtracting a power of two from the private key. By adding or subtracting the corresponding multiples of the generator from the public key, we learn a new bit of the private key. It’s not strictly necessary to recover one bit at a time. You can flip multiple bits and try signature verification based on all the possible effects these flipped bits can have on the private key.
 

@@ -43,7 +43,7 @@ This issue consists of two parts: an incorrect array’s length validation in `v
 
 In the `validateCompressedIndices` function, the message index (unsigned integer) is cast to a signed integer and then validated to be less than the Bls `len`; otherwise, the function returns an error.
 
-```go
+```go {14}
 func (c *client) validateCompressedIndices(chain []*BSTipSet) error {
     resLength := len(chain)
     for tipsetIdx := 0; tipsetIdx < resLength; tipsetIdx++ {
@@ -79,7 +79,7 @@ When [`checkMsgMeta(ts, cm.Bls, cm.Secpk, cm.BlsIncludes, cm.SecpkIncludes)`](ht
 -   `cm.Bls / allbmsgs` is the slice of the `CompactedMessages` struct containing the messages
 -   `cm.BlsIncludes / bmi` contains the indexes to match a specific message in the `Bls` slice.
 
-```go
+```go {9,14}
 func checkMsgMeta(ts *types.TipSet, allbmsgs []*types.Message, allsmsgs []*types.SignedMessage, bmi, smi [][]uint64) error {
     for bi, b := range ts.Blocks() {
         if msgc := len(bmi[bi]) + len(smi[bi]); msgc > build.BlockMessageLimit {

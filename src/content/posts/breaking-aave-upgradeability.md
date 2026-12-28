@@ -39,7 +39,7 @@ _addressesProvider = provider;
 }
 ```
 
-[LendingPool.sol#L90-L92](https://github.com/aave/protocol-v2/blob/eea6d38f243b909fc3cf82a581c45b8bc3d2390e/contracts/protocol/lendingpool/LendingPool.sol#L90-L92)
+<p align="center"><a href="https://github.com/aave/protocol-v2/blob/eea6d38f243b909fc3cf82a581c45b8bc3d2390e/contracts/protocol/lendingpool/LendingPool.sol#L90-L92">LendingPool.sol#L90-L92</a></p>
 
 The *initializer* modifier prevents *initialize* from being called multiple times. It requires that the following condition is true:
 
@@ -50,7 +50,7 @@ require(
 );
 ```
 
-[VersionedInitializable.sol#L32-L50](https://github.com/aave/protocol-v2/blob/eea6d38f243b909fc3cf82a581c45b8bc3d2390e/contracts/protocol/libraries/aave-upgradeability/VersionedInitializable.sol#L32-L50)
+<p align="center"><a href="https://github.com/aave/protocol-v2/blob/eea6d38f243b909fc3cf82a581c45b8bc3d2390e/contracts/protocol/libraries/aave-upgradeability/VersionedInitializable.sol#L32-L50">VersionedInitializable.sol#L32-L50</a></p>
 
 Here:
 
@@ -86,7 +86,7 @@ address collateralManager = _addressesProvider.getLendingPoolCollateralManager()
     );
 ```
 
-[LendingPool.sol#L424-L450](https://github.com/aave/protocol-v2/blob/eea6d38f243b909fc3cf82a581c45b8bc3d2390e/contracts/protocol/lendingpool/LendingPool.sol#L424-L450)
+<p align="center"><a href="https://github.com/aave/protocol-v2/blob/eea6d38f243b909fc3cf82a581c45b8bc3d2390e/contracts/protocol/lendingpool/LendingPool.sol#L424-L450">LendingPool.sol#L424-L450</a></p>
 
 This lets anyone initiate the *LendingPool* logic contract, set a controlled addresses provider, and execute arbitrary code, including *selfdestruct*.
 
@@ -114,7 +114,7 @@ function _delegate(address implementation) internal {
          let result := delegatecall(gas, implementation, 0, calldatasize, 0, 0)
 ```
 
-[Proxy.sol#L30-L54](https://github.com/aave/aave-protocol/blob/e8d020e9752fbd4807a3b55f9cf98a88dcfb674d/contracts/libraries/openzeppelin-upgradeability/Proxy.sol#L30-L54)
+<p align="center"><a href="https://github.com/aave/aave-protocol/blob/e8d020e9752fbd4807a3b55f9cf98a88dcfb674d/contracts/libraries/openzeppelin-upgradeability/Proxy.sol#L30-L54">Proxy.sol#L30-L54</a></p>
 
 If the proxy delegatecalls to a destroyed lending pool logic contract, the proxy will return success, while no code was executed.
 

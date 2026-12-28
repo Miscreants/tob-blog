@@ -83,25 +83,7 @@ We shared an early version of Algo at Black Hat this year and [people](https://t
 
 | Algo’s Features | Anti-features |
 | --- | --- |
-| 
--   Supports only IKEv2
--   Supports only a single cipher suite w/ AES-GCM, SHA2 HMAC, and P-256 DH
--   Generates mobileconfig profiles to auto-configure Apple devices
--   Provides helper scripts to add and remove users
--   Blocks ads with a local DNS resolver and HTTP proxy
--   Based on current versions of Ubuntu and strongSwan
--   Installs to DigitalOcean, Amazon, Google, Azure or your own server
-
- | 
-
--   Does not support legacy cipher suites nor protocols like L2TP, IKEv1, or RSA
--   Does not install Tor, OpenVPN, or other risky servers
--   Does not depend on the security of TLS
--   Does not require client software on most platforms
--   Does not claim to provide anonymity or censorship avoidance
--   Does not claim to protect you from the FSB, MSS, DGSE, or FSM
-
- |
+| <ul><li>Supports only IKEv2</li><li>Supports only a single cipher suite w/ AES-GCM, SHA2 HMAC, and P-256 DH</li><li>Generates mobileconfig profiles to auto-configure Apple devices</li><li>Provides helper scripts to add and remove users</li><li>Blocks ads with a local DNS resolver and HTTP proxy</li><li>Based on current versions of Ubuntu and strongSwan</li><li>Installs to DigitalOcean, Amazon, Google, Azure or your own server</li></ul> | <ul><li>Does not support legacy cipher suites nor protocols like L2TP, IKEv1, or RSA</li><li>Does not install Tor, OpenVPN, or other risky servers</li><li>Does not depend on the security of TLS</li><li>Does not require client software on most platforms</li><li>Does not claim to provide anonymity or censorship avoidance</li><li>Does not claim to protect you from the FSB, MSS, DGSE, or FSM</li></ul> |
 
 ### Designed to be disposable
 

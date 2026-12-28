@@ -97,14 +97,14 @@ def f(a):
 
 In SSA form is:
 
-```
-def f(a0):
-  if a0 < 5:
-    a1 = a0 * 2
+```text marks
+def f(a<sub>0</sub>):
+  if a<sub>0</sub> < 5:
+    a<sub>1</sub> = a<sub>0</sub> * 2
   else:
-    a2 = a0 - 5
-  a3 = Φ(a1, a2) // meaning “a3 is either a1 or a2”
-  return a3
+    a<sub>2</sub> = a<sub>0</sub> - 5
+  a<sub>3</sub> = Φ(a<sub>1</sub>, a<sub>2</sub>) // meaning “a<sub>3</sub> is either a<sub>1</sub> or a<sub>2</sub>”
+  return a<sub>3</sub>
 ```
 
 So, let’s look at our same example again through the lens of SSA MLIL. Here’s fillBuffer in SSA MLIL:

@@ -63,6 +63,8 @@ export async function getPosts(): Promise<Post[]> {
   const live = (p: Post) => !p.data.draft && (p.data.publishAt ?? p.data.date).getTime() <= Date.now();
   const posts = await getCollection("posts", (p) => import.meta.env.DEV || live(p));
   for (const p of posts) {
+    // Astro only logs a post whose Markdown fails to render, then ships it blank.
+    if (p.body?.trim() && !p.rendered?.html.trim()) throw new Error(`posts/${p.id}: the body failed to render; see the error logged above`);
     for (const path of [p.data.location, ...p.data.alsoIn]) {
       if (!folders.has(path)) {
         throw new Error(`posts/${p.id}: folder "${path}" is not in src/data/directory.ts`);

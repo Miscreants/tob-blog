@@ -12,6 +12,7 @@ import csp from './src/lib/csp.mjs';
 import rehypeCodeFrame from './src/lib/rehype-code-frame.mjs';
 import rehypeTransparentImages from './src/lib/rehype-transparent-images.mjs';
 import rehypeHeadingLinks from './src/lib/rehype-heading-links.mjs';
+import shikiMarks from './src/lib/shiki-marks.mjs';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -105,11 +106,12 @@ export default defineConfig({
   // language/copy header around each block; rehypeTransparentImages tags
   // diagrams on transparent backgrounds for their dark-mode backing;
   // rehypeHeadingLinks gives headings ids and makes h2/h3 copyable self-links.
+  // shikiMarks adds highlighted lines and inline formatting to code fences.
   // Maths is TeX between $$…$$ (a block when the $$ sit on their own lines),
   // rendered to HTML at build by KaTeX. Single $ stays plain text, so prices
   // in prose never turn into maths.
   markdown: {
-    shikiConfig: { theme: 'css-variables' },
+    shikiConfig: { theme: 'css-variables', transformers: [shikiMarks()] },
     remarkPlugins: [[remarkMath, { singleDollarTextMath: false }]],
     rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', strict: false }], rehypeHeadingLinks, rehypeCodeFrame, rehypeTransparentImages],
   },

@@ -70,12 +70,7 @@ For example, the *x \* y = k* invariant may be expressed following this schema; 
 | ID | Invariants | Components | Testing Strategy |
 | --- | --- | --- | --- |
 | ToB0 | The balance of any user must never exceed the total supply of the token | `MyToken` | Fuzzing |
-| ToB1 | 
--   If the pool has no fee (*pre-condition*)
--   Call the swap function (*command*)
--   *x \\\* y = k* has not changed (*post-condition*)
-
- | `MyAMM` | Fuzzing |
+| ToB1 | <ul><li>If the pool has no fee (*pre-condition*)</li><li>Call the swap function (*command*)</li><li>*x \\\* y = k* has not changed (*post-condition*)</li></ul> | `MyAMM` | Fuzzing |
 | ToB2 | The function computing the interest earned over time is an increasing monotonic function | `Lending.compute_interest` | Formal verification |
 
 *Figure 1: Examples of invariants*

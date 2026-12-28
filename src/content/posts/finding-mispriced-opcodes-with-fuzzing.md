@@ -141,4 +141,4 @@ However, there are some downsides: If `oss-fuzz` discovers critical issues, Goog
 
 If Trail of Bits can help you with fuzzing, please [reach out](https://www.trailofbits.com/contact/)!
 
-<sup>1</sup> For more on fuzz-driven development, see [this CppCon 2017 talk by Kostya Serebryany of Google](https://github.com/CppCon/CppCon2017/blob/master/Demos/Fuzz%20Or%20Lose/Fuzz%20Or%20Lose%20-%20Kostya%20Serebryany%20-%20CppCon%202017.pdf).
+<small><sup>1</sup> For more on fuzz-driven development, see [this CppCon 2017 talk by Kostya Serebryany of Google](https://github.com/CppCon/CppCon2017/blob/master/Demos/Fuzz%20Or%20Lose/Fuzz%20Or%20Lose%20-%20Kostya%20Serebryany%20-%20CppCon%202017.pdf).</small>

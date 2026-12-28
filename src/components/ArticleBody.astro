@@ -13,7 +13,8 @@ const { math = false, class: className } = Astro.props;
 // block, and the h2/h3 self-links rehype-heading-links adds: a click or tap
 // moves to the section, copies its URL and shows "Link copied" beside the
 // heading (announced through the status line). KaTeX's CSS is linked only
-// on posts with maths, so the other posts don't carry it.
+// on posts with maths, so the other posts don't carry it. Keep the katex
+// version in step with rehype-katex's, or exponents lose their sizing.
 ---
 
 {math && <link rel="stylesheet" href={katexCss} />}

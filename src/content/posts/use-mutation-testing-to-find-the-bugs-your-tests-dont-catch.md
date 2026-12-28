@@ -111,9 +111,9 @@ After the campaign finishes, you will have a report with all uncaught mutants an
 
 The output will be presented in the following format:
 
-```none
-INFO:Slither-Mutate:Mutating contract ContractName
-INFO:Slither-Mutate:[Mutator] Line FileLine: 'original line' ==> 'mutated line' --> UNCAUGHT
+```none marks
+INFO:Slither-Mutate:Mutating contract <em>ContractName</em>
+INFO:Slither-Mutate:[<em>Mutator</em>] Line <em>FileLine</em>: '<em>original line</em>' ==> '<em>mutated line</em>' --> UNCAUGHT
 ```
 
 This shows an example of an uncaught mutant at line `FileLine` of contract `ContractName`. If you replace the `original line` with the `mutated line`, the test suite executes and doesn’t detect any test failures. There are several mutators available, and each one has a unique alias. For example, `Mutator` will be “CR” if a mutant is caught by the “Comment Replacement” mutator, which comments out entire lines. `slither-mutate --list-mutators` shows the complete list of available mutators and their aliases.

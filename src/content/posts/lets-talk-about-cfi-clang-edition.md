@@ -96,19 +96,19 @@ Attackers may be clever enough to point the new function pointer to a valid func
 
 #### Example Output
 
-```
- $ ./no_cfi_icall 2
+```text marks
+ <strong>$ ./no_cfi_icall 2</strong>
  Calling a function:
  CFI should protect transfer to here
  In float_arg: (0.000000)
- $ ./cfi_icall 2
+ <strong>$ ./cfi_icall 2</strong>
  Calling a function:
  cfi_icall.c:83:12: runtime error: control flow integrity check for type 'int (int)' failed during indirect function call (cfi_icall+0x424610): note: (unknown) defined here
- $ ./no_cfi_icall 3
+ <strong>$ ./no_cfi_icall 3</strong>
  Calling a function:
  CFI ensures control flow only transfers to potentially valid destinations
  In not_entry_point: (2)
- $ ./cfi_icall 3
+ <strong>$ ./cfi_icall 3</strong>
  Calling a function:
  cfi_icall.c:83:12: runtime error: control flow integrity check for type 'int (int)' failed during indirect function call
  (cfi_icall+0x424730): note: (unknown) defined here
@@ -124,8 +124,8 @@ Attackers may be clever enough to point the new function pointer to a valid func
     
 -   Indirect call protection does not detect calls to the same function signature. Think of changing a call from `delete_user(const char *username)` to `make_admin(const char *username)`. We show this limitation in cfi\_icall option 1:
     
-    ```
-     $ ./cfi_icall 1
+    ```text marks
+     <strong>$ ./cfi_icall 1</strong>
      Calling a function:
      CFI will not protect transfer to here
      In bad_int_arg: (1)
@@ -140,12 +140,12 @@ So when would a bug like this ever occur? The classic example is type confusion 
 
 #### Example Output
 
-```
- $ ./no_cfi_vcall
+```text marks
+ <strong>$ ./no_cfi_vcall</strong>
  Derived::printMe
  CFI Prevents this control flow
  Evil::makeAdmin
- $ ./cfi_vcall
+ <strong>$ ./cfi_vcall</strong>
  Derived::printMe
  cfi_vcall.cpp:45:5: runtime error: control flow integrity check for type 'Derived' failed during virtual call (vtable address 0x00000042eb20)
  0x00000042eb20: note: vtable is of type 'Evil'
@@ -169,8 +169,8 @@ Situations fixed by cfi-nvcall may arise from memory corruption, type confusion,
 
 #### Example Output
 
-```
- $ ./no_cfi_nvcall
+```text marks
+ <strong>$ ./no_cfi_nvcall</strong>
  Admin check:
  Account name is: admin
  Would do admin work in context of: admin
@@ -180,7 +180,7 @@ Situations fixed by cfi-nvcall may arise from memory corruption, type confusion,
  Account name is: user
  CFI Should prevent the actions below:
  Would do admin work in context of: user
- $ ./cfi_nvcall
+ <strong>$ ./cfi_nvcall</strong>
  Admin check:
  Account name is: admin
  Would do admin work in context of: admin
@@ -212,11 +212,11 @@ When would this violation ever happen? A common use of `void*` pointers is to pa
 
 #### Example Output
 
-```
- $ ./no_cfi_unrelated_cast
+```text marks
+ <strong>$ ./no_cfi_unrelated_cast</strong>
  I am in fooStuff
  And I would execute: system("/bin/sh")
- $ ./cfi_unrelated_cast
+ <strong>$ ./cfi_unrelated_cast</strong>
  cfi_unrelated_cast.cpp:55:19: runtime error: control flow integrity check for type 'Foo' failed during cast to unrelated type (vtable address 0x00000042ec40)
  0x00000042ec40: note: vtable is of type 'Bar'
  00 00 00 00 70 71 42 00 00 00 00 00 a0 71 42 00 00 00 00 00 00 00 00 00 00 00 00 00 88 ec 42 00
@@ -236,11 +236,11 @@ The potential causes of this issue are the same as most other issues on this lis
 
 #### Example Output
 
-```
- $ ./no_cfi_derived_cast
+```text marks
+ <strong>$ ./no_cfi_derived_cast</strong>
  I am: derived class, my member variable is: 12345678
  I am: base class, my member variable is: 7fffb6ca1ec8
- $ ./cfi_derived_cast
+ <strong>$ ./cfi_derived_cast</strong>
  I am: derived class, my member variable is: 12345678
  cfi_derived_cast.cpp:32:21: runtime error: control flow integrity check for type 'Derived' failed during base-to-derived cast (vtable address 0x00000042ef80)
  0x00000042ef80: note: vtable is of type 'Base'
@@ -264,10 +264,10 @@ If all of the above conditions are met, the base class and the derived class hav
 
 #### Example Output
 
-```
- $ ./no_cfi_cast_strict
+```text marks
+ <strong>$ ./no_cfi_cast_strict</strong>
  Base: func
- $ ./cfi_cast_strict
+ <strong>$ ./cfi_cast_strict</strong>
  cfi_cast_strict.cpp:22:18: runtime error: control flow integrity check for type 'Derived' failed during base-to-derived cast (vtable address 0x00000042e790)
  0x00000042e790: note: vtable is of type 'Base'
  00 00 00 00 10 6d 42 00 00 00 00 00 20 6d 42 00 00 00 00 00 50 6d 42 00 00 00 00 00 90 c3 f0 00

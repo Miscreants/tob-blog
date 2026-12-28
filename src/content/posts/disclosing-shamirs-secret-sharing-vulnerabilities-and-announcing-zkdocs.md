@@ -53,13 +53,13 @@ We are disclosing two bugs that affect Feldman’s verifiable secret sharing wit
 The first bug is related to how secret shares are generated. Since we defined the constant term of the polynomial as the secret value, it is essential that, when generating shares, the x-value of the polynomial point is non-zero. If we create shares at the 0 point, then the polynomial evaluates to the constant term, which leaks the secret value entirely:
 
 $$
-\begin{align}p(0) &= \text{secret} + a_1 \cdot 0 + a_2 \cdot 0^2 + \cdots + a_{t-1} \cdot 0^{t-1}\\ &= \text{secret} \end{align}
+\begin{align*}p(0) &= \text{secret} + a_1 \cdot 0 + a_2 \cdot 0^2 + \cdots + a_{t-1} \cdot 0^{t-1}\\ &= \text{secret} \end{align*}
 $$
 
 Most implementations avoid this possibility altogether by evaluating the polynomial at values (1, 2, …, n), where n is the number of shares needed. However, some implementations evaluate the polynomials at specific values; for instance, Binance’s implementation evaluates the polynomial at each user’s unique ID value. Implementations designed in this way must verify that these IDs are non-zero; most succeed in doing this. However, some implementations forget that these sharing schemes operate over a finite group, so this zero check has to be performed modulo the group’s order! If this check is not performed, the secret value is immediately leaked to malicious users who set their unique IDs equal to the group’s order. If the group order is q, then:
 
 $$
-\begin{align} p(q) &= \text{secret} + a_1 \cdot q + a_2 \cdot q^2 + \cdots + a_{t-1} \cdot q^{t-1} \pmod q\\ &= \text{secret} + a_1 \cdot 0 + a_2 \cdot 0^2 + \cdots + a_{t-1} \cdot 0^{t-1} \pmod q\\ &= \text{secret} \end{align}
+\begin{align*} p(q) &= \text{secret} + a_1 \cdot q + a_2 \cdot q^2 + \cdots + a_{t-1} \cdot q^{t-1} \pmod q\\ &= \text{secret} + a_1 \cdot 0 + a_2 \cdot 0^2 + \cdots + a_{t-1} \cdot 0^{t-1} \pmod q\\ &= \text{secret} \end{align*}
 $$
 
 The affected implementations checked that the user IDs used to generate these secret shares were non-zero but did not perform this check modulo the elliptic curve group order.

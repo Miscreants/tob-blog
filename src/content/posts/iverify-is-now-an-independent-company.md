@@ -23,8 +23,6 @@ At the helm are four Trail of Bits alumni: Matthias Frielingsdorf, Jelmer de Hen
 
 We couldn’t agree more. Thank you to the team and everyone who has contributed to iVerify’s success. We’re excited to watch from the sidelines as iVerify leads the cause in safeguarding individual and organizational device security.
 
-###
-
 Read the [entire press release](https://www.iverify.io/post/4m-seed-raise-mercenary-spyware) to learn more about iVerify’s product offerings and plans for growth, and check out additional coverage from around the web:
 
 -   [Why The Chainsmokers Invest in—and Party With—Niche Cybersecurity Companies](https://www.wired.com/story/the-chainsmokers-alex-pall-cybersecurity-investing/)

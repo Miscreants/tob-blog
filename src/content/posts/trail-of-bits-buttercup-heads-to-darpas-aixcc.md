@@ -28,7 +28,7 @@ Dan Guido explained, “There’s just too much code to look through, and it’s
 
 <iframe src="https://player.vimeo.com/video/986446186?h=45c364c938" title="Embedded content" loading="lazy" allowfullscreen=""></iframe>
 
-[Watch other interviews about the competition](https://aicyberchallenge.com/education/)
+<p align="center"><a href="https://aicyberchallenge.com/education/"><em>Watch other interviews about the competition</em></a></p>
 
 Our work on Buttercup aims to address these challenges, reinforcing our belief that securing open-source software is essential for a safer world. By developing advanced AI-driven solutions, Trail of Bits is not only competing for innovation but also contributing to a broader mission of securing the systems we all depend on.
 
