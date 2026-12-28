@@ -18,7 +18,7 @@ Unlike decentralized stablecoins and many other blockchain systems, the integrit
 
 However, unlike banks, stablecoin users have few protections in the event of a computer security breach or compromise that impacts the issuer’s liabilities or ability to pay them. For this reason, institutions and users planning on holding or transacting in these assets should perform rigorous due diligence on the issuer’s security practices or else face the existential risk that their holdings become worthless.
 
-In the past, Trail of Bits introduced [“the Rekt Test”](/blockchain/can-you-pass-the-rekt-test/) as a simple framework for assessing the basic security posture of blockchain projects. Building on that philosophy, this post will introduce a Rekt Test for custodial stablecoin issuers, focusing on the specific risks issuers face and offering a set of due diligence questions to help evaluate an issuer’s operational resilience.
+In the past, Trail of Bits introduced [“the Rekt Test”](/post/can-you-pass-the-rekt-test/) as a simple framework for assessing the basic security posture of blockchain projects. Building on that philosophy, this post will introduce a Rekt Test for custodial stablecoin issuers, focusing on the specific risks issuers face and offering a set of due diligence questions to help evaluate an issuer’s operational resilience.
 
 ## The Custodial Stablecoin Rekt Test
 
@@ -168,7 +168,7 @@ Mature stablecoin issuers implement dependency integrity verification through:
 
 **Software bill of materials (SBOM).** Issuers should maintain complete inventories of all software components to quickly identify if they are impacted when vulnerabilities are discovered.
 
-**Cryptographic verification.** Issuers should validate signatures and checksums for all dependencies before installation or execution. Some package managers support digital attestations, such as [PyPI’s PEP 740](/secure-engineering/supply-chain/attestations-a-new-generation-of-signatures-on-pypi/). Using package managers with similar functionality can help further reduce the risk of dependency compromise.
+**Cryptographic verification.** Issuers should validate signatures and checksums for all dependencies before installation or execution. Some package managers support digital attestations, such as [PyPI’s PEP 740](/post/attestations-a-new-generation-of-signatures-on-pypi/). Using package managers with similar functionality can help further reduce the risk of dependency compromise.
 
 **Dependency pinning.** Issuers should use specific, verified versions of dependencies rather than automatically updating to potentially compromised newer versions. New dependency updates should be reviewed and vetted to reduce the risk of malicious code being introduced.
 

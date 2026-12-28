@@ -9,7 +9,7 @@ date: 2020-03-18
 featured: false
 ---
 
-A few weeks ago, we went to the 24th [Financial Cryptography](https://fc20.ifca.ai/) (FC) conference and the [Workshop on Trusted Smart Contracts](https://fc20.ifca.ai/wtsc/) (WTSC), where we presented our work on [smart contract bug categorization](https://arxiv.org/abs/1911.07567) (see our [executive summary](/blockchain/246-findings-from-our-smart-contract-audits-an-executive-summary/)) and a poster on [Echidna](https://github.com/crytic/echidna). Although FC is not a blockchain conference, it featured several blockchain-oriented presentations this year and in previous years. And despite issues stemming from world-traveling restrictions, the organizers pulled off an excellent conference for 2020.
+A few weeks ago, we went to the 24th [Financial Cryptography](https://fc20.ifca.ai/) (FC) conference and the [Workshop on Trusted Smart Contracts](https://fc20.ifca.ai/wtsc/) (WTSC), where we presented our work on [smart contract bug categorization](https://arxiv.org/abs/1911.07567) (see our [executive summary](/post/246-findings-from-our-smart-contract-audits-an-executive-summary/)) and a poster on [Echidna](https://github.com/crytic/echidna). Although FC is not a blockchain conference, it featured several blockchain-oriented presentations this year and in previous years. And despite issues stemming from world-traveling restrictions, the organizers pulled off an excellent conference for 2020.
 
 Here are some of the conference papers we recommend checking out:
 
@@ -175,4 +175,4 @@ This paper proposes a post-quantum blind signature schema. Blaze aims to improve
 
 ## Submit your research to our Crytic Research Prize
 
-FC is one of the peer-reviewed conferences recommended in our [Crytic $10k cash prize](/company/announcing-the-crytic-10k-research-prize/). If you are working on program analysis for smart contracts, try any of our open-source tools (including [Slither](https://github.com/crytic/slither/), [Echidna](https://github.com/crytic/echidna), [Manticore](https://github.com/trailofbits/manticore)) and submit your work for our Crytic prize! We are happy to provide technical support to anyone using our tools for academic research—just [contact us](mailto:trent.brunson@trailofbits.com).
+FC is one of the peer-reviewed conferences recommended in our [Crytic $10k cash prize](/post/announcing-the-crytic-10k-research-prize/). If you are working on program analysis for smart contracts, try any of our open-source tools (including [Slither](https://github.com/crytic/slither/), [Echidna](https://github.com/crytic/echidna), [Manticore](https://github.com/trailofbits/manticore)) and submit your work for our Crytic prize! We are happy to provide technical support to anyone using our tools for academic research—just [contact us](mailto:trent.brunson@trailofbits.com).

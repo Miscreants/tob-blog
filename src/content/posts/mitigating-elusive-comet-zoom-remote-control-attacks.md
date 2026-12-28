@@ -22,7 +22,7 @@ Two separate Twitter accounts approached our CEO with invitations to participate
 
 *X DMs between Dan Guido (Trail of Bits CEO) and sockpuppet accounts from ELUSIVE COMET*
 
-The ELUSIVE COMET methodology mirrors the techniques behind the recent $1.5 billion Bybit hack in February, where attackers manipulated legitimate workflows rather than exploiting code vulnerabilities. This reinforces our perspective that the blockchain industry has entered [the era of operational security failures](/blockchain/the-1-5b-bybit-hack-the-era-of-operational-security-failures-has-arrived/), where human-centric attacks now pose greater risks than technical vulnerabilities.
+The ELUSIVE COMET methodology mirrors the techniques behind the recent $1.5 billion Bybit hack in February, where attackers manipulated legitimate workflows rather than exploiting code vulnerabilities. This reinforces our perspective that the blockchain industry has entered [the era of operational security failures](/post/the-1-5b-bybit-hack-the-era-of-operational-security-failures-has-arrived/), where human-centric attacks now pose greater risks than technical vulnerabilities.
 
 ## New ELUSIVE COMET IoCs
 

@@ -22,7 +22,7 @@ Once connected to your GitHub repository, Crytic will continuously:
 -   Run our static analyzer [Slither](https://github.com/crytic/slither/), which detects the most common smart contracts vulnerabilities and will save you from critical mistakes.
 -   Run your Truffle tests to ensure that no functional bugs are added while developing your project.
 
-Slither will analyze your codebase for more than 60 security flaws, including reentrancy, integer overflows, race conditions, and many others. Half of these flaw-detectors are private and were not available to the public. They can detect flaws for which public knowledge is limited and that no other tool can find. The recent [GridLock bug](/blockchain/avoiding-smart-contract-gridlock-with-slither/) would have been detected ahead of time using Crytic!
+Slither will analyze your codebase for more than 60 security flaws, including reentrancy, integer overflows, race conditions, and many others. Half of these flaw-detectors are private and were not available to the public. They can detect flaws for which public knowledge is limited and that no other tool can find. The recent [GridLock bug](/post/avoiding-smart-contract-gridlock-with-slither/) would have been detected ahead of time using Crytic!
 
 We built this platform for developers, so we integrated it with GitHub. It will watch every commit and branch to ensure that bugs are not added during development. In addition, Crytic will run the checks on every PR to facilitate your code review.
 
@@ -76,7 +76,7 @@ We are constantly improving Crytic. Expect to see new bug detectors and new feat
 -   [Echidna](https://github.com/crytic/echidna) and [Manticore](https://github.com/trailofbits/manticore) integration: to ensure your code is checked for custom security properties.
 -   Automatic bug repair: Crytic will propose patches to fix the issues it finds.
 -   [Slither printer integration](https://github.com/crytic/slither/wiki/Printer-documentation): to help visualize the underlying details of your code.
--   Delegatecall proxy [checker](https://github.com/crytic/slither/wiki/Upgradeability-Checks): to prevent you from making critical—and all too common—mistakes in your [upgradeability process](/blockchain/contract-upgrade-anti-patterns/).
+-   Delegatecall proxy [checker](https://github.com/crytic/slither/wiki/Upgradeability-Checks): to prevent you from making critical—and all too common—mistakes in your [upgradeability process](/post/contract-upgrade-anti-patterns/).
 
 Questions? Bring them to TruffleCon, and pose them to us at our booth or at our Friday workshop [on automated vulnerability detection tools](https://trufflecon2019.sched.com/event/RFQL/how-to-build-secure-smart-contracts-a-deep-dive-into-automated-tools?iframe=no&w=100%25&sidebar=yes&bg=no)!
 

@@ -9,7 +9,7 @@ date: 2017-11-22
 featured: false
 ---
 
-If you’re building real applications with blockchain technology and are worried about security, consider this meetup essential. [Join us on December 12th](https://www.meetup.com/Empire-Hacking/events/240792977/) for a special edition of [Empire Hacking](/company/empire-hacking/) focused entirely on the security of Ethereum.
+If you’re building real applications with blockchain technology and are worried about security, consider this meetup essential. [Join us on December 12th](https://www.meetup.com/Empire-Hacking/events/240792977/) for a special edition of [Empire Hacking](/post/empire-hacking/) focused entirely on the security of Ethereum.
 
 ## Why attend?
 
@@ -19,7 +19,7 @@ We’ve become one of the industry’s [most trusted providers](https://www.trai
 
 ## Who will be speaking?
 
--   **Sophia D’Antoine** of Trail of Bits will discuss Solidity and Ethereum challenges in recent [CTF competitions](/blockchain/hands-on-the-ethernaut-ctf/) and the tools required to exploit them.
+-   **Sophia D’Antoine** of Trail of Bits will discuss Solidity and Ethereum challenges in recent [CTF competitions](/post/hands-on-the-ethernaut-ctf/) and the tools required to exploit them.
 -   **John Maurelian** of [Consensys Diligence](https://media.consensys.net/introducing-consensys-diligence-cf38f83948c) will discuss his highlights from Devcon3 about the latest developments in Ethereum security.
 -   **Mark Mossberg** will be sharing how Trail of Bits finds bugs in EVM bytecode with our symbolic execution engine, [Manticore](https://github.com/trailofbits/manticore).
 -   **Paul Makowski** will share his upcoming security-focused Ethereum token, [PolySwarm](https://polyswarm.io/), which uses blockchain technology to address deficiencies in the threat intelligence industry.

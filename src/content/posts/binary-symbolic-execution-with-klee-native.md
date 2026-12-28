@@ -23,7 +23,7 @@ Now for the downside of operating in bitcode. Typically, KLEE is used on program
 
 ## KLEE-Native runs on binary program snapshots
 
-First, we focused on getting bitcode for any program, and the approach we took was to operate on bitcode lifted from machine code, as opposed to compiled source. Using a dynamic approach based on snapshots like with [GRR](/fuzzing-testing/fuzzing/shin-grr-make-fuzzing-fast-again/), we can start KLEE-Native deep into a program’s execution, which isn’t possible with mainline KLEE.
+First, we focused on getting bitcode for any program, and the approach we took was to operate on bitcode lifted from machine code, as opposed to compiled source. Using a dynamic approach based on snapshots like with [GRR](/post/shin-grr-make-fuzzing-fast-again/), we can start KLEE-Native deep into a program’s execution, which isn’t possible with mainline KLEE.
 
 ### Snapshotting
 

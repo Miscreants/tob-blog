@@ -50,7 +50,7 @@ Exploiting the Nintendo 3DS
 
 Trail of Bits Cyber Grand Challenge (CGC) Demo
 
--   Ryan Stortz, one of our security engineers, described the high-level architecture of the system we built to fight and destroy insecure software as part of a DARPA competition, how [well](/programs/darpa/how-we-fared-in-the-cyber-grand-challenge/) it worked, and difficulties we overcame during the development process.
+-   Ryan Stortz, one of our security engineers, described the high-level architecture of the system we built to fight and destroy insecure software as part of a DARPA competition, how [well](/post/how-we-fared-in-the-cyber-grand-challenge/) it worked, and difficulties we overcame during the development process.
 
 OS X Malware
 
@@ -64,7 +64,7 @@ OS X Malware
 
 The PointsTo Use-After-Free Detector
 
--   Peter Goodman, our very own dynamic binary translator, presented the design of [PointsTo](/program-analysis/static-analysis/the-problem-with-dynamic-program-analysis/), an LLVM-based static analysis system that automatically finds use-after-free vulnerabilities in large codebases.
+-   Peter Goodman, our very own dynamic binary translator, presented the design of [PointsTo](/post/the-problem-with-dynamic-program-analysis/), an LLVM-based static analysis system that automatically finds use-after-free vulnerabilities in large codebases.
 
 Protecting Virtual Function Calls in COTS C++ Binaries
 
@@ -78,7 +78,7 @@ Protecting Virtual Function Calls in COTS C++ Binaries
 
 Exploiting Out-of-Order Execution for Covert Cross-VM Communication
 
--   Sophia D’Antoine, one of our security engineers, demonstrated a novel [side channel](/cryptography/applied/hardware-side-channels-in-the-cloud/) that exploits out-of-order execution to enable cross-VM communication.
+-   Sophia D’Antoine, one of our security engineers, demonstrated a novel [side channel](/post/hardware-side-channels-in-the-cloud/) that exploits out-of-order execution to enable cross-VM communication.
 
 Experiments building and visualizing hypergraphs of security data
 

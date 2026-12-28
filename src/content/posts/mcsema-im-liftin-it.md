@@ -13,9 +13,9 @@ featured: false
 
 ## Growth stage
 
-[We use McSema](https://github.com/trailofbits/mcsema#using-mcsema) on a daily basis. It lets us find and retroactively harden binary programs against security bugs, independently validate vendor source code, and generate application tests with high code coverage. It is part of ongoing research, both in academia and in DARPA programs. We (and [others](https://twitter.com/trailofbits/status/619145936422457344)) are constantly extending it to [analyze](/compilers/close-encounters-with-symbolic-execution-part-2/) increasingly complex programs.
+[We use McSema](https://github.com/trailofbits/mcsema#using-mcsema) on a daily basis. It lets us find and retroactively harden binary programs against security bugs, independently validate vendor source code, and generate application tests with high code coverage. It is part of ongoing research, both in academia and in DARPA programs. We (and [others](https://twitter.com/trailofbits/status/619145936422457344)) are constantly extending it to [analyze](/post/close-encounters-with-symbolic-execution-part-2/) increasingly complex programs.
 
-You could say that McSema has been on a growth spurt since we [open-sourced](/compilers/mcsema-is-officially-open-source/) it in 2014. Back then, LLVM 3.5 was new and shiny and that’s what McSema used. And that’s what it used in 2015. And in 2016. McSema stretched and grew, but some things stagnated. Over time an ache developed — a desire to modernize and to polish things off. Last week we massaged those growing pains away during our McSema usability hackathon.
+You could say that McSema has been on a growth spurt since we [open-sourced](/post/mcsema-is-officially-open-source/) it in 2014. Back then, LLVM 3.5 was new and shiny and that’s what McSema used. And that’s what it used in 2015. And in 2016. McSema stretched and grew, but some things stagnated. Over time an ache developed — a desire to modernize and to polish things off. Last week we massaged those growing pains away during our McSema usability hackathon.
 
 ## Paying dividends
 

@@ -32,8 +32,8 @@ I look forward to continuing our work with the committee. Trail of Bits’s bloc
 
 To examine our prior foundational work in the fields of blockchain, cryptography, and AI/ML research, please visit the links below or [our GitHub page](https://github.com/crytic).
 
--   [Are blockchains decentralized?](/company/are-blockchains-decentralized/)
--   [246 findings from our smart contract audits](/blockchain/246-findings-from-our-smart-contract-audits-an-executive-summary/)
+-   [Are blockchains decentralized?](/post/are-blockchains-decentralized/)
+-   [246 findings from our smart contract audits](/post/246-findings-from-our-smart-contract-audits-an-executive-summary/)
 -   [Guidelines and best practices to write secure smart contracts](https://secure-contracts.com/)
 -   [ZKDocs](https://www.zkdocs.com/): interactive documentation on zero-knowledge proofs
--   [Toward comprehensive risk assessments and assurance of AI-based systems](/company/ai-security-safety-audit-assurance-heidy-khlaaf-odd/)
+-   [Toward comprehensive risk assessments and assurance of AI-based systems](/post/ai-security-safety-audit-assurance-heidy-khlaaf-odd/)

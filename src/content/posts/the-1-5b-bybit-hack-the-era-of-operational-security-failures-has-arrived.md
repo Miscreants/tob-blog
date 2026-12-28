@@ -74,10 +74,10 @@ Organizations must adopt new processes and controls that operate under the assum
 
 These principles aren’t new - they represent hard-won lessons from years of security incidents in both traditional finance and cryptocurrency. Trail of Bits has consistently advocated for this comprehensive approach to security, providing concrete guidance through several key publications:
 
--   [10 Rules for the Secure Use of Cryptocurrency Hardware Wallets](/blockchain/10-rules-for-the-secure-use-of-cryptocurrency-hardware-wallets/) (2018) - Our foundational guidance on hardware wallet security that specifically warned about the risks of hardware wallet compromise and the need for high-assurance workstations - precisely the type of issues exploited in today’s attack.
--   [Managing Operational Risk in Blockchain Deployments](/company/managing-risk-in-blockchain-deployments/) (2022) - A comprehensive framework highlighting the risks of centralized infrastructure and providing concrete guidance for implementing defense-in-depth approaches to protect high-value cryptocurrency operations.
--   [The Rekt Test - our simple framework for assessing basic security controls](/blockchain/can-you-pass-the-rekt-test/) (2023) - Our simple but thorough framework for assessing basic security controls, emphasizing the critical importance of proper key management, infrastructure separation, and incident response planning - all factors that proved critical in today’s incident.
--   [Preventing Account Takeovers in Cryptocurrency Exchanges](/blockchain/preventing-account-takeover-on-centralized-cryptocurrency-exchanges-in-2025/) (2025) - A detailed analysis of attack patterns targeting cryptocurrency exchanges that predicted the industry’s pivot from technical exploits toward operational attacks.
+-   [10 Rules for the Secure Use of Cryptocurrency Hardware Wallets](/post/10-rules-for-the-secure-use-of-cryptocurrency-hardware-wallets/) (2018) - Our foundational guidance on hardware wallet security that specifically warned about the risks of hardware wallet compromise and the need for high-assurance workstations - precisely the type of issues exploited in today’s attack.
+-   [Managing Operational Risk in Blockchain Deployments](/post/managing-risk-in-blockchain-deployments/) (2022) - A comprehensive framework highlighting the risks of centralized infrastructure and providing concrete guidance for implementing defense-in-depth approaches to protect high-value cryptocurrency operations.
+-   [The Rekt Test - our simple framework for assessing basic security controls](/post/can-you-pass-the-rekt-test/) (2023) - Our simple but thorough framework for assessing basic security controls, emphasizing the critical importance of proper key management, infrastructure separation, and incident response planning - all factors that proved critical in today’s incident.
+-   [Preventing Account Takeovers in Cryptocurrency Exchanges](/post/preventing-account-takeover-on-centralized-cryptocurrency-exchanges-in-2025/) (2025) - A detailed analysis of attack patterns targeting cryptocurrency exchanges that predicted the industry’s pivot from technical exploits toward operational attacks.
 
 These publications show a clear pattern that’s echoed by recent attacks: sophisticated attackers are increasingly targeting operational security vulnerabilities rather than technical flaws.
 
@@ -93,7 +93,7 @@ Tay [@tayvano\_](https://twitter.com/tayvano_/status/1847877033701122395), a ren
 
 Organizations must protect themselves through a comprehensive defense strategy combining isolation, verification, detection, and robust operational security controls. However, the time for basic security measures has passed. Organizations holding significant cryptocurrency assets must take immediate action:
 
--   Conduct a thorough operational risk assessment using established frameworks like our “[Managing Operational Risk in Blockchain Deployments](/company/managing-risk-in-blockchain-deployments/)”
+-   Conduct a thorough operational risk assessment using established frameworks like our “[Managing Operational Risk in Blockchain Deployments](/post/managing-risk-in-blockchain-deployments/)”
 -   Implement dedicated, air-gapped signing infrastructure
 -   Engage with security teams experienced in defending against sophisticated state actors
 -   Build and regularly test incident response plans

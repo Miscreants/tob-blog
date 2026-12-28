@@ -10,7 +10,7 @@ image: ../../assets/og/a-walk-down-memory-lane.png
 featured: false
 ---
 
-Admit it. Every now and then someone does something, and you think: “I also had that idea!” You feel validated — a kindred spirit has had the same intuitions, the same insights, and even drawn the same conclusions. I was reminded of this feeling recently when I came across a [paper](http://www.s3.eurecom.fr/docs/raid16_muench.pdf) describing how to use Intel’s hardware transactional memory to enforce [control](/compilers/lets-talk-about-cfi-clang-edition/)–[flow](/compilers/lets-talk-about-cfi-microsoft-edition/) [integrity](/compilers/the-challenges-of-deploying-security-mitigations/).
+Admit it. Every now and then someone does something, and you think: “I also had that idea!” You feel validated — a kindred spirit has had the same intuitions, the same insights, and even drawn the same conclusions. I was reminded of this feeling recently when I came across a [paper](http://www.s3.eurecom.fr/docs/raid16_muench.pdf) describing how to use Intel’s hardware transactional memory to enforce [control](/post/lets-talk-about-cfi-clang-edition/)–[flow](/post/lets-talk-about-cfi-microsoft-edition/) [integrity](/post/the-challenges-of-deploying-security-mitigations/).
 
 [![Diagram of using hardware transactional memory checks and balances to enforce control-flow integrity](../../assets/posts/a-walk-down-memory-lane/b63be2a628cea9cb8b72782f518df928.png)](http://www.s3.eurecom.fr/docs/raid16_muench.pdf)
 
@@ -44,7 +44,7 @@ Time to feel good again. Trail of Bits got me a sweet laptop when I joined in 20
 
 ### The concurrency tax
 
-The stated purpose of hardware transactional memory (HTM) is to enable lock-free and highly concurrent algorithms. For example, let’s say that I want to find [use-after free](https://cwe.mitre.org/data/definitions/416.html) bugs. A solid approach to this problem is to represent a program using a [points-to](/program-analysis/static-analysis/the-problem-with-dynamic-program-analysis/) graph. Use-after-free bugs exist if there is a path through the program’s points-to graph that goes from a free to a use.
+The stated purpose of hardware transactional memory (HTM) is to enable lock-free and highly concurrent algorithms. For example, let’s say that I want to find [use-after free](https://cwe.mitre.org/data/definitions/416.html) bugs. A solid approach to this problem is to represent a program using a [points-to](/post/the-problem-with-dynamic-program-analysis/) graph. Use-after-free bugs exist if there is a path through the program’s points-to graph that goes from a free to a use.
 
 Scaling this approach is challenging, but my laptop has many cores and so my imaginary doppelganger can throw some concurrency at the problem and hope for the best. Consider two threads that are working together to update the points-to graph. They propagate information from node to node, figuring out what pointers point where. If they both want to update the same node at the same time, then they need to synchronize so that one thread’s updates don’t clobber the other’s.
 

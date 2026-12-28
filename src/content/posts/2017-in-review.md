@@ -21,7 +21,7 @@ Below, find 12 highlights from 2017; each one is a reason to stick around in 201
 
 ### Automated bug discovery entered the real world
 
-This field really picked up momentum in 2017. If you weren’t paying close attention, the flurry of developments was easy to miss. That’s why we gave a [tour](/programs/darpa/the-smart-fuzzer-revolution/) of the field’s recent advances at [IT Defense](https://www.it-defense.de/it-defense-2017/programm/), [BSidesLisbon](/programs/darpa/the-smart-fuzzer-revolution/), and [CyCon](https://www.youtube.com/watch?v=m78eJAqlzMk&list=PLtUuPz3a0Gz8dihTzZ-eAuLMHMlmprrpt&index=13).
+This field really picked up momentum in 2017. If you weren’t paying close attention, the flurry of developments was easy to miss. That’s why we gave a [tour](/post/the-smart-fuzzer-revolution/) of the field’s recent advances at [IT Defense](https://www.it-defense.de/it-defense-2017/programm/), [BSidesLisbon](/post/the-smart-fuzzer-revolution/), and [CyCon](https://www.youtube.com/watch?v=m78eJAqlzMk&list=PLtUuPz3a0Gz8dihTzZ-eAuLMHMlmprrpt&index=13).
 
 But ‘unused tools don’t find bugs,’ and many roadblocks still stand in the way of widespread adoption. We’re changing that in the defense industry. We won contracts with [Lockheed Martin](https://news.lockheedmartin.com/2017-04-27-Lockheed-Martin-Contracts-Guardtime-Federal-for-Innovative-Cyber-Technology) and the Department of Defense’s [DIUx](https://www.diux.mil/) to apply and scale our Cyber Reasoning System.
 
@@ -35,11 +35,11 @@ If you’re on a team developing an automated bug discovery tool, you’ll be ha
 
 ### Manticore improved the state of accessible symbolic execution tooling
 
-We [open-sourced](/program-analysis/symbolic-execution/manticore-symbolic-execution-for-humans/) [Manticore](https://github.com/trailofbits/manticore), [to](https://twitter.com/yan/statuses/856565003880714244) [some](https://twitter.com/trailofbits/statuses/856903921381650434) [applause](https://twitter.com/jvanegue/status/856717260836265985) in the community. Manticore is a highly flexible symbolic execution tool, which we rely on for binary analysis and rapid prototyping of new research techniques.
+We [open-sourced](/post/manticore-symbolic-execution-for-humans/) [Manticore](https://github.com/trailofbits/manticore), [to](https://twitter.com/yan/statuses/856565003880714244) [some](https://twitter.com/trailofbits/statuses/856903921381650434) [applause](https://twitter.com/jvanegue/status/856717260836265985) in the community. Manticore is a highly flexible symbolic execution tool, which we rely on for binary analysis and rapid prototyping of new research techniques.
 
 Parts of Manticore underpinned our symbolic execution capabilities in the Cyber Grand Challenge. Since then, it has been an integral component of our research for DARPA’s [LADS](https://www.trailofbits.com/research-and-development/lads/) (Leveraging the Analog Domain for Security) program.
 
-In only one year after Manticore’s public release, we’ve adapted the tool to amplify the abilities of smart contract auditors and contribute to the security of the Ethereum platform. In December, we [explained](/blockchain/videos-from-ethereum-focused-empire-hacking/) how we use Manticore for our work on Ethereum Virtual Machine (EVM) bytecode. When applied to Ethereum, symbolic execution can automatically discover functions in a compiled contract, generate transactions to trigger contract states, and check for failure states.
+In only one year after Manticore’s public release, we’ve adapted the tool to amplify the abilities of smart contract auditors and contribute to the security of the Ethereum platform. In December, we [explained](/post/videos-from-ethereum-focused-empire-hacking/) how we use Manticore for our work on Ethereum Virtual Machine (EVM) bytecode. When applied to Ethereum, symbolic execution can automatically discover functions in a compiled contract, generate transactions to trigger contract states, and check for failure states.
 
 > Total preps to [@dguido](https://twitter.com/dguido?ref_src=twsrc%5Etfw) [@alexsotirov](https://twitter.com/alexsotirov?ref_src=twsrc%5Etfw) and the whole ToB team for releasing many of their useful program analysis tools as open source [https://t.co/meXSdanWoD](https://t.co/meXSdanWoD)
 > 
@@ -47,11 +47,11 @@ In only one year after Manticore’s public release, we’ve adapted the tool to
 
 ### McSema 2.0 brought us closer to treating binaries like source code
 
-In early 2017, we decided to give McSema [a fresh coat of paint](/program-analysis/reverse-engineering/mcsema-im-liftin-it/). We cleaned up the code, and made it more portable and easier to install. It ran faster. The code it produced was better. But we knew we could push it further.
+In early 2017, we decided to give McSema [a fresh coat of paint](/post/mcsema-im-liftin-it/). We cleaned up the code, and made it more portable and easier to install. It ran faster. The code it produced was better. But we knew we could push it further.
 
 Since we released McSema four years ago, programs have adopted modern x86 features at an increasing rate, and our lifting goals have expanded to include AArch64, the architecture used by modern smartphones.
 
-So, we made a series of [major enhancements](/compilers/heavy-lifting-with-mcsema-2-0/). For example, we completely separated the instruction semantics from the control flow recovery and created [Remill](https://github.com/trailofbits/remill). McSema is now a client that uses the Remill library for binary lifting. To borrow an analogy, McSema is to Remill as Clang is to LLVM. If you want access to lifting capabilities in your own app, you should use Remill.
+So, we made a series of [major enhancements](/post/heavy-lifting-with-mcsema-2-0/). For example, we completely separated the instruction semantics from the control flow recovery and created [Remill](https://github.com/trailofbits/remill). McSema is now a client that uses the Remill library for binary lifting. To borrow an analogy, McSema is to Remill as Clang is to LLVM. If you want access to lifting capabilities in your own app, you should use Remill.
 
 Next, we demonstrated a series of use cases for McSema, including: [binary patching and modification](https://github.com/trailofbits/mcsema/blob/master/docs/McSemaWalkthrough.md), [symbolic execution with KLEE](https://github.com/trailofbits/mcsema/blob/master/examples/Maze/README.md), and reuse of existing LLVM-based tools (e.g. [libFuzzer](https://github.com/trailofbits/mcsema/blob/master/docs/UsingLibFuzzer.md)).
 
@@ -67,9 +67,9 @@ In response to the surge of interest in Ethereum smart contracts and blockchain 
 
 In a short period of time, we’ve become one of the industry’s most trusted providers of audits, tools, and best practices for securing smart contracts and their adjacent technologies. We’ve secured token launches, decentralized apps, and entire blockchain platforms. See our public reports for [RSK](https://www.trailofbits.com/reports/RSKj.pdf) and DappHub’s [Sai](https://www.trailofbits.com/reports/sai.pdf).
 
-We focused the year’s [final Empire Hacking meetup](/blockchain/videos-from-ethereum-focused-empire-hacking/) on how to write secure smart contracts, and hack them. Two of the six speakers came from our team. In November, we were the first to [finish](/blockchain/hands-on-the-ethernaut-ctf/) Zeppelin’s Ethereum CTF, Ethernaut.
+We focused the year’s [final Empire Hacking meetup](/post/videos-from-ethereum-focused-empire-hacking/) on how to write secure smart contracts, and hack them. Two of the six speakers came from our team. In November, we were the first to [finish](/post/hands-on-the-ethernaut-ctf/) Zeppelin’s Ethereum CTF, Ethernaut.
 
-We became the first information security company to join the [Enterprise Ethereum Alliance (EEA)](/company/trail-of-bits-joins-the-enterprise-ethereum-alliance/), the world’s largest open source blockchain initiative. As one of the industry’s top smart contract auditors, we’re excited to contribute our unparalleled expertise and unique toolset to the EEA’s working groups.
+We became the first information security company to join the [Enterprise Ethereum Alliance (EEA)](/post/trail-of-bits-joins-the-enterprise-ethereum-alliance/), the world’s largest open source blockchain initiative. As one of the industry’s top smart contract auditors, we’re excited to contribute our unparalleled expertise and unique toolset to the EEA’s working groups.
 
 > Props to [@EmpireHacking](https://twitter.com/EmpireHacking?ref_src=twsrc%5Etfw) & [@trailofbits](https://twitter.com/trailofbits?ref_src=twsrc%5Etfw) for hosting a full night of top shelf [#Ethereum](https://twitter.com/hashtag/Ethereum?src=hash&ref_src=twsrc%5Etfw) security talks. Clearly, I won best talk title. [pic.twitter.com/zotH6Xl9s0](https://t.co/zotH6Xl9s0)
 > 
@@ -77,13 +77,13 @@ We became the first information security company to join the [Enterprise Ethereu
 
 ### osquery expanded its reach and abilities
 
-Following our [port](/company/windows-network-security-now-easier-with-osquery/) of Facebook’s open source endpoint instrumentation and monitoring agent to Windows in 2016, we’ve continued to contribute to osquery’s development and adoption.
+Following our [port](/post/windows-network-security-now-easier-with-osquery/) of Facebook’s open source endpoint instrumentation and monitoring agent to Windows in 2016, we’ve continued to contribute to osquery’s development and adoption.
 
 We made [foundational enhancements](https://github.com/facebook/osquery/pull/3492) that increased the framework’s raw capabilities. Adding auditd-based file integrity monitoring required a redesign from the ground up. As a result, end users get better performance, no fake or broken events, and new file integrity monitoring.
 
-Among numerous [other](https://github.com/facebook/osquery/issues?utf8=%E2%9C%93&q=mike+myers+is%3Aclosed) [improvements](https://github.com/facebook/osquery/issues?utf8=%E2%9C%93&q=GarretReece+is%3Aclosed), we showed how osquery can find notable industry issues like the [CCleaner malware](/vulnerabilities/exploits/tracking-a-stolen-code-signing-certificate-with-osquery/), and contributed [the features](https://github.com/facebook/osquery/issues?utf8=%E2%9C%93&q=alessandrogario+is%3Aclosed) needed to detect them. For additions that aren’t native operating system functions, we’ve [created](/systems/announcing-the-trail-of-bits-osquery-extension-repository/) a maintained [repository](https://github.com/trailofbits/osquery-extensions) of osquery extensions.
+Among numerous [other](https://github.com/facebook/osquery/issues?utf8=%E2%9C%93&q=mike+myers+is%3Aclosed) [improvements](https://github.com/facebook/osquery/issues?utf8=%E2%9C%93&q=GarretReece+is%3Aclosed), we showed how osquery can find notable industry issues like the [CCleaner malware](/post/tracking-a-stolen-code-signing-certificate-with-osquery/), and contributed [the features](https://github.com/facebook/osquery/issues?utf8=%E2%9C%93&q=alessandrogario+is%3Aclosed) needed to detect them. For additions that aren’t native operating system functions, we’ve [created](/post/announcing-the-trail-of-bits-osquery-extension-repository/) a maintained [repository](https://github.com/trailofbits/osquery-extensions) of osquery extensions.
 
-In an effort to promote osquery’s long-term success, we shared the [experiences](/systems/how-are-teams-currently-using-osquery/), [pains](/systems/osquery-pain-points/) and wishes of users at five major tech firms. We hope the findings will help the community to chart a course forward, and help the undecided to determine if and how to deploy osquery in their companies.
+In an effort to promote osquery’s long-term success, we shared the [experiences](/post/how-are-teams-currently-using-osquery/), [pains](/post/osquery-pain-points/) and wishes of users at five major tech firms. We hope the findings will help the community to chart a course forward, and help the undecided to determine if and how to deploy osquery in their companies.
 
 > I've known [@dguido](https://twitter.com/dguido?ref_src=twsrc%5Etfw) and the [@trailofbits](https://twitter.com/trailofbits?ref_src=twsrc%5Etfw) crew for a long time and I absolutely love this blog series that they're doing on the [@osquery](https://twitter.com/osquery?ref_src=twsrc%5Etfw) community. I can't wait to read the rest of their articles! [https://t.co/JcYlcZuMZ8](https://t.co/JcYlcZuMZ8)
 > 
@@ -91,7 +91,7 @@ In an effort to promote osquery’s long-term success, we shared the [experience
 
 ### iVerify satisfied a fundamental need for iPhone users
 
-We [released](/company/ios-jailbreak-detection-toolkit-now-available/) iVerify, an App-Store-compatible library of the most comprehensive iOS jailbreak checks in the industry. The checks are maintained by our team of experts; some of the world’s foremost authorities in iOS security internals.
+We [released](/post/ios-jailbreak-detection-toolkit-now-available/) iVerify, an App-Store-compatible library of the most comprehensive iOS jailbreak checks in the industry. The checks are maintained by our team of experts; some of the world’s foremost authorities in iOS security internals.
 
 App developers deserve to know when their apps are installed on jailbroken phones. However, ineffective jailbreak detection can be worse than no jailbreak detection at all.
 
@@ -124,13 +124,13 @@ We’ll continue to work aggressively toward simplifying and automating Algo’s
 
 ### Helped the industry deploy new exploit mitigations
 
-Following our discussions of [Control Flow Integrity](/compilers/lets-talk-about-cfi-clang-edition/) (CFI) and [Control Flow Guard](/compilers/lets-talk-about-cfi-microsoft-edition/) (CFG), we shared [our attempt](/compilers/the-challenges-of-deploying-security-mitigations/) to compare clang’s implementation of CFI against Visual Studio’s Control Flow Guard by applying both to osquery. Instead of a direct comparison, we generated a case study of how seemingly small tradeoffs in security mitigations have serious implications for usability. Our discussion shows developers how to use these mitigations and includes sample programs that showcase the bugs they mitigate.
+Following our discussions of [Control Flow Integrity](/post/lets-talk-about-cfi-clang-edition/) (CFI) and [Control Flow Guard](/post/lets-talk-about-cfi-microsoft-edition/) (CFG), we shared [our attempt](/post/the-challenges-of-deploying-security-mitigations/) to compare clang’s implementation of CFI against Visual Studio’s Control Flow Guard by applying both to osquery. Instead of a direct comparison, we generated a case study of how seemingly small tradeoffs in security mitigations have serious implications for usability. Our discussion shows developers how to use these mitigations and includes sample programs that showcase the bugs they mitigate.
 
 > A wonderful blog post relating to the ease-of-use / security trade off: [https://t.co/gzSNNHn6eG](https://t.co/gzSNNHn6eG)
 > 
 > — Chris Valasek (@nudehaberdasher) [February 23, 2017](https://twitter.com/nudehaberdasher/status/834802026261393408?ref_src=twsrc%5Etfw)
 
-Months later, when Microsoft was caught on the wrong end of a ’tradeoff’ with [serious implications](https://bugs.chromium.org/p/project-zero/issues/list?can=1&q=msmpeng) for its users, we applied [AppJailLauncher-rs](https://github.com/trailofbits/appjaillauncher-rs) to Windows Defender on the software giant’s behalf. The result, [Flying Sandbox Monster](https://github.com/trailofbits/flying-sandbox-monster), is the industry’s first sandboxed anti-virus scanner for Windows. We [described](/vulnerabilities/mitigations/microsoft-didnt-sandbox-windows-defender-so-i-did/) the process and results of creating the tool, as well as its Rust-based framework to contain untrustworthy apps in AppContainers.
+Months later, when Microsoft was caught on the wrong end of a ’tradeoff’ with [serious implications](https://bugs.chromium.org/p/project-zero/issues/list?can=1&q=msmpeng) for its users, we applied [AppJailLauncher-rs](https://github.com/trailofbits/appjaillauncher-rs) to Windows Defender on the software giant’s behalf. The result, [Flying Sandbox Monster](https://github.com/trailofbits/flying-sandbox-monster), is the industry’s first sandboxed anti-virus scanner for Windows. We [described](/post/microsoft-didnt-sandbox-windows-defender-so-i-did/) the process and results of creating the tool, as well as its Rust-based framework to contain untrustworthy apps in AppContainers.
 
 > Someone finally sandboxed Windows Defender, and well, it's not Microsoft ¯\_(ツ)\_/¯[https://t.co/mO1q0s90tP](https://t.co/mO1q0s90tP)
 > 
@@ -142,9 +142,9 @@ Combining Control Flow Integrity with sandboxing makes for an incredible challen
 
 We think that [Vector35](http://vector35.com/)’s versatile reversing platform doesn’t get the respect it deserves. We worked to help others understand Binary Ninja’s capabilities by:
 
--   [Describing](/program-analysis/reverse-engineering/breaking-down-binary-ninjas-low-level-il/) the fundamentals of Binary Ninja’s Low Level IL, and how the Python API can be used to interact with it.
--   [Demonstrating](/program-analysis/reverse-engineering/devirtualizing-c-with-binary-ninja/) how to easily develop platform-agnostic tools harnessing the power of Binary Ninja’s LLIL and its dataflow analysis.
--   [Explaining](/program-analysis/reverse-engineering/an-extra-bit-of-analysis-for-clemency/) how we analyzed this year’s DEF CON CTF challenges with our own Binary Ninja [processor module](https://github.com/trailofbits/binjascripts/tree/master/clemency), now available for anyone interested in trying out the challenges.
+-   [Describing](/post/breaking-down-binary-ninjas-low-level-il/) the fundamentals of Binary Ninja’s Low Level IL, and how the Python API can be used to interact with it.
+-   [Demonstrating](/post/devirtualizing-c-with-binary-ninja/) how to easily develop platform-agnostic tools harnessing the power of Binary Ninja’s LLIL and its dataflow analysis.
+-   [Explaining](/post/an-extra-bit-of-analysis-for-clemency/) how we analyzed this year’s DEF CON CTF challenges with our own Binary Ninja [processor module](https://github.com/trailofbits/binjascripts/tree/master/clemency), now available for anyone interested in trying out the challenges.
 -   Sharing at [Infiltrate](https://vimeo.com/215511922#t=27m33s) and [Summercon](https://github.com/trailofbits/presentations/tree/master/The%20Spirit%20of%20the%2090s%20is%20Alive%20in%20Brooklyn) how Binary Ninja makes program analysis more accessible and useful.
 
 > Summercon style IL, by [@withzombies](https://twitter.com/withzombies?ref_src=twsrc%5Etfw) and Sophia D'Antoine, showing how to hunt bugs with BinaryNinja [pic.twitter.com/B8UEOL88OT](https://t.co/B8UEOL88OT)
@@ -155,7 +155,7 @@ We think that [Vector35](http://vector35.com/)’s versatile reversing platform 
 
 **The next generation.** We care about giving younger people opportunities to learn and develop skills in the industry, so we continued our sponsorship of capture the flag competitions like [UIUC CTF](https://twitter.com/Eric_Hennenfent/statuses/858056041325637632), [HSCTF](https://hsctf.com/), and [CSAW](https://csaw.engineering.nyu.edu/). We contributed both financial support and unique challenges.
 
-**The InfoSec community.** We want to share our research with a larger audience and help others gain access to it, so we sponsored conferences like [GreHack](https://twitter.com/trailofbits/status/913517714517487616), [Infiltrate](/company/april-means-infiltrate/), and [ISSISP](https://twitter.com/trailofbits/status/873249944500658176). We provided both financial support and workshops on new techniques and Manticore.
+**The InfoSec community.** We want to share our research with a larger audience and help others gain access to it, so we sponsored conferences like [GreHack](https://twitter.com/trailofbits/status/913517714517487616), [Infiltrate](/post/april-means-infiltrate/), and [ISSISP](https://twitter.com/trailofbits/status/873249944500658176). We provided both financial support and workshops on new techniques and Manticore.
 
 **The Truth.** We care about getting accurate information out there, so we’re always happy [to sponsor](https://twitter.com/dguido/status/921029378271834113) the industry’s best podcast host: Patrick Gray at [Risky Business](https://risky.biz/). We appreciate his cutting commentary on industry news. Listen to our interviews in episodes [#449](https://risky.biz/RB449/) and [#474](https://risky.biz/RB474/) on exploit mitigations and security engineering, respectively.
 
@@ -180,7 +180,7 @@ As in years past, when we come across something that would improve the state of 
 
 ### Grew as a team
 
-This has been another wonderful year for our team. We [expanded](/company/our-team-is-growing/) our numbers. We went to [Infiltrate](/company/april-means-infiltrate/) in Miami and Whistler for company retreats. Josselin [earned](https://twitter.com/aurelsec/status/847138655663788034) his PhD. We [tacked](https://twitter.com/dguido/status/850386278466060288) [on](https://twitter.com/trailofbits/status/850462076627808257) more NOP certifications, and hosted some [wonderful](https://twitter.com/trailofbits/statuses/892170764358742016) [interns](https://twitter.com/csatrpi/statuses/941001414343569408).
+This has been another wonderful year for our team. We [expanded](/post/our-team-is-growing/) our numbers. We went to [Infiltrate](/post/april-means-infiltrate/) in Miami and Whistler for company retreats. Josselin [earned](https://twitter.com/aurelsec/status/847138655663788034) his PhD. We [tacked](https://twitter.com/dguido/status/850386278466060288) [on](https://twitter.com/trailofbits/status/850462076627808257) more NOP certifications, and hosted some [wonderful](https://twitter.com/trailofbits/statuses/892170764358742016) [interns](https://twitter.com/csatrpi/statuses/941001414343569408).
 
 Well done, everyone!
 
@@ -191,7 +191,7 @@ This year, we will continue to publish more of our research, advance our commitm
 -   DIUx – The Department of Defense’s experimental innovation unit [DIUx](https://www.diux.mil/) recently awarded us a seven-figure contract to take our [Cyber Reasoning System](https://www.trailofbits.com/research-and-development/crs/) (CRS) to the next level as part of project [Voltron](http://www.alamoafcea.org/resource/resmgr/lunch_speakers/doc_walker_zachary_082017.pdf).
 -   [Blockchain](https://www.trailofbits.com/services/blockchain-security/) – As this area becomes a larger part of our business, expect to see more of our discoveries about the security of smart contracts, the security implications of the Solidity language and the Ethereum Virtual Machine.
 -   Open source support – We are taking new projects under our wing ([Google Santa](https://github.com/google/santa), [Google Omaha](https://github.com/google/omaha), and more), in addition to the major contributions we have in the works for [osquery](https://www.trailofbits.com/services/osquery-support/).
--   [iVerify](/company/ios-jailbreak-detection-toolkit-now-available/) – We plan to release a standalone version that allows anyone to check whether their phone has been jailbroken. The service is intended for high-risk users like journalists and activists operating in high threat environments.
+-   [iVerify](/post/ios-jailbreak-detection-toolkit-now-available/) – We plan to release a standalone version that allows anyone to check whether their phone has been jailbroken. The service is intended for high-risk users like journalists and activists operating in high threat environments.
 -   Algo – We’ll be making it easier to use for those who don’t want to use a terminal.
 -   Accessible tooling – We’ll make advanced tools and technologies available to greater numbers of software engineers with new releases of [DeepState](https://github.com/trailofbits/deepstate), Manticore, and fcd-remill.
 -   And finally, [Operation Waking Shark](https://www.bloomberg.com/view/articles/2017-12-04/bank-backups-and-space-bitcoins) – Keep an eye out for these team [fleeces](https://twitter.com/youbetyourballs/statuses/938430437524942849) at an upcoming [Empire Hacking](https://www.empirehacking.nyc/).

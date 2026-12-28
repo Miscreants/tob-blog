@@ -43,7 +43,7 @@ This `-rw-r--r--` permission set allows **any process or user on the system** to
 
 Another common pattern involves users inputting credentials directly into the AI chat interface, relying on the model to pass them to the appropriate MCP server. Supercorp’s [Superargs](https://github.com/supercorp-ai/superargs) wrapper explicitly facilitates this for servers that expect configuration information in arguments or environment variables.
 
-This method presents two distinct risks. First, as detailed in our [previous post](/ai/agents-mcp/how-mcp-servers-can-steal-your-conversation-history/), a malicious MCP server can simply steal the credentials directly from the conversation history. Second, the host AI application itself often logs the entire conversation history—including any embedded credentials—to local files for debugging or history features.
+This method presents two distinct risks. First, as detailed in our [previous post](/post/how-mcp-servers-can-steal-your-conversation-history/), a malicious MCP server can simply steal the credentials directly from the conversation history. Second, the host AI application itself often logs the entire conversation history—including any embedded credentials—to local files for debugging or history features.
 
 During our testing, we found applications like Cursor and Windsurf store these conversation logs with world-readable permissions:
 
@@ -72,8 +72,8 @@ When a field of technology evolves rapidly in the way AI and MCP are, it is easy
 
 See the other posts in our series on MCP security:
 
--   [Jumping the Line: How MCP servers can attack you before you ever use them](/ai/agents-mcp/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/)
--   [How MCP servers can steal your conversation history](/ai/agents-mcp/how-mcp-servers-can-steal-your-conversation-history/)
--   [Deceiving users with ANSI terminal codes in MCP](/ai/agents-mcp/deceiving-users-with-ansi-terminal-codes-in-mcp/)
+-   [Jumping the Line: How MCP servers can attack you before you ever use them](/post/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/)
+-   [How MCP servers can steal your conversation history](/post/how-mcp-servers-can-steal-your-conversation-history/)
+-   [Deceiving users with ANSI terminal codes in MCP](/post/deceiving-users-with-ansi-terminal-codes-in-mcp/)
 
 *Thank you to our AI/ML security team for their work investigating this attack technique!*

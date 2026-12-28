@@ -74,9 +74,9 @@ More about AIxCC:
 -   Axios: [Inside the U.S. competition to create AI security tools](https://www.axios.com/2024/08/13/darpa-ai-cyber-challenge-def-con)
 -   NextGov: [DARPA edges closer to using AI to expose cyber vulnerabilities](https://www.nextgov.com/cybersecurity/2024/08/darpa-edges-closer-using-ai-expose-cyber-vulnerabilities/398766/)
 -   The Register: [DARPA, ARPA-H award $14m to 7 AIxCC semifinalists, with a catch](https://www.theregister.com/2024/08/15/darpa_arpah_award_14m_to/)
--   [Trail of Bits’ Buttercup heads to DARPA’s AIxCC](/programs/aixcc/trail-of-bits-buttercup-heads-to-darpas-aixcc/)
--   [Our thoughts on AIxCC’s competition format](/programs/aixcc/our-thoughts-on-aixccs-competition-format/)
--   [DARPA awards $1 million to Trail of Bits for AI Cyber Challenge](/programs/aixcc/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/)
--   [DARPA’s AI Cyber Challenge: We’re In!](/programs/aixcc/darpas-ai-cyber-challenge-were-in/)
+-   [Trail of Bits’ Buttercup heads to DARPA’s AIxCC](/post/trail-of-bits-buttercup-heads-to-darpas-aixcc/)
+-   [Our thoughts on AIxCC’s competition format](/post/our-thoughts-on-aixccs-competition-format/)
+-   [DARPA awards $1 million to Trail of Bits for AI Cyber Challenge](/post/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/)
+-   [DARPA’s AI Cyber Challenge: We’re In!](/post/darpas-ai-cyber-challenge-were-in/)
 
 For those interested in learning more about the competition, the [AIxCC website](https://aicyberchallenge.com/) features a collection of educational videos, including talks and interviews captured at DEF CON.

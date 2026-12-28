@@ -16,7 +16,7 @@ During my Trail of Bits winternship and springternship, I had the pleasure of wo
 
 ## What is PrivacyRaven?
 
-[PrivacyRaven](/ai/machine-learning/privacyraven-has-left-the-nest/) is a machine-learning assurance and research tool that simulates privacy attacks against trained machine-learning models. It supports model extraction and label-only membership inference attacks, with support for model inversion currently in development.
+[PrivacyRaven](/post/privacyraven-has-left-the-nest/) is a machine-learning assurance and research tool that simulates privacy attacks against trained machine-learning models. It supports model extraction and label-only membership inference attacks, with support for model inversion currently in development.
 
 In a model extraction attack, a user attempts to steal or extract a trained deep-learning model that outputs either a probability vector corresponding to each class or a simple classification. For instance, consider a classifier that detects particular emotions in human faces. This classifier will return either a vector specifying the likelihood of each emotion or simply the most likely emotion as its classification. Importantly, the user will have only black-box query access to the classifier and will not receive any other information about it.
 

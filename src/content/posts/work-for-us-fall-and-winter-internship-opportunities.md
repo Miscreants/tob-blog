@@ -46,8 +46,8 @@ EJ: People will never stop asking you about Trail of Bits.
 
 We always have a variety of projects going on, and tools that could be honed. Your project will be an offshoot of our work, such as:
 
--   Our Cyber Reasoning System (CRS) -which we developed for the Cyber Grand Challenge and currently used for paid engagements- has potential to do a lot more. This is a really complicated distributed system with a multitude of open source components at play, including [symbolic executors](/programs/darpa/engineering-solutions-to-hard-program-analysis-problems/), x86 lifting, dynamic binary translation, and more.
--   [PointsTo](/program-analysis/static-analysis/the-problem-with-dynamic-program-analysis/), an LLVM-based static analysis that discovers object life-cycle (e.g. use-after-free) vulnerabilities in large software projects such as web browsers and network servers. Learn more.
+-   Our Cyber Reasoning System (CRS) -which we developed for the Cyber Grand Challenge and currently used for paid engagements- has potential to do a lot more. This is a really complicated distributed system with a multitude of open source components at play, including [symbolic executors](/post/engineering-solutions-to-hard-program-analysis-problems/), x86 lifting, dynamic binary translation, and more.
+-   [PointsTo](/post/the-problem-with-dynamic-program-analysis/), an LLVM-based static analysis that discovers object life-cycle (e.g. use-after-free) vulnerabilities in large software projects such as web browsers and network servers. Learn more.
 -   [McSema](https://github.com/trailofbits/mcsema), an open-source framework that performs static translation of x86 and x86-64 binaries to the LLVM intermediate representation. McSema enables existing LLVM-based program analysis tools to operate on binary code. See the code.
 -   [MAST](https://github.com/trailofbits/presentations/tree/master/iOS%20Application%20Security), a collection of several whole-program transformations using the LLVM compiler infrastructure as a platform for iOS software obfuscation and protection.
 

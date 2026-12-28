@@ -14,7 +14,7 @@ In just a couple of weeks, tens of thousands of students and professionals from 
 
 ## CSAW holds a special place in our hearts.
 
-We are proud of our roots in academia and research, and we believe it’s important to [promote cyber security education](/company/education-initiative-spotlight-build-it-break-it/) for [all students](/company/nyu-womens-cybersecurity-symposium/). We’ve been involved in CSAW since its inception. Dan and Yan competed as students, and went on to play a central role in the early years. Since then, our employees have contributed to events, particularly CTF challenges; our favorite flavor of CSAW. (Special kudos to Ryan and Sophia for all the time and effort they’ve contributed). In fact, several of our staff competed as students before joining our team. Here’s looking at you, Sophia and Sam. Finally, we feel fortunate to have met our most recent intern, Loren, through the affiliated [CSAW Summer Program for Women](/company/education-initiative-spotlight-csaw-summer-program-for-women/).
+We are proud of our roots in academia and research, and we believe it’s important to [promote cyber security education](/post/education-initiative-spotlight-build-it-break-it/) for [all students](/post/nyu-womens-cybersecurity-symposium/). We’ve been involved in CSAW since its inception. Dan and Yan competed as students, and went on to play a central role in the early years. Since then, our employees have contributed to events, particularly CTF challenges; our favorite flavor of CSAW. (Special kudos to Ryan and Sophia for all the time and effort they’ve contributed). In fact, several of our staff competed as students before joining our team. Here’s looking at you, Sophia and Sam. Finally, we feel fortunate to have met our most recent intern, Loren, through the affiliated [CSAW Summer Program for Women](/post/education-initiative-spotlight-csaw-summer-program-for-women/).
 
 Part of what makes the CTF so great is that it incorporates diverse contributions by an array of collaborators. The resulting depth of expertise is hard to match.
 
@@ -63,6 +63,6 @@ Submissions were judged by a panel of [experts in the field](https://csaw.engine
 
 ## No more THREADS
 
-After three years of running [THREADS](https://www.trailofbits.com/threads/), we’ve decided to refocus our contribution to CSAW on the competitions. We hope you’ll join us in helping motivate and educate students of every academic level. (If you’re out of your school years and in New York, you might be interested in coming to our [Empire Hacking](/company/empire-hacking/) meetup.)
+After three years of running [THREADS](https://www.trailofbits.com/threads/), we’ve decided to refocus our contribution to CSAW on the competitions. We hope you’ll join us in helping motivate and educate students of every academic level. (If you’re out of your school years and in New York, you might be interested in coming to our [Empire Hacking](/post/empire-hacking/) meetup.)
 
 May the best teams win.

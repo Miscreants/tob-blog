@@ -16,7 +16,7 @@ Exciting news: We’re hosting the second annual QueryCon on June 20th-21st in N
 
 QueryCon has become the foremost event for the osquery and osql open-source community. QueryCon brings together core maintainers, developers, and end-users to teach, discuss, and collaborate on Facebook’s award-winning open-source endpoint detection tool.
 
-[Last year’s inaugural conference](/systems/querycon-2018-our-talks-and-takeaways/) (hosted by [Kolide](https://kolide.com/) in San Francisco) boasted 120 attendees, 16 speakers, and talk topics ranging from ‘super features’ to ‘the extensions skunkworks’ to ‘catching everything with osquery events.’ This year, we’re switching coasts and growing the event in honor of the growing community. Join us for what is sure to be a great event!
+[Last year’s inaugural conference](/post/querycon-2018-our-talks-and-takeaways/) (hosted by [Kolide](https://kolide.com/) in San Francisco) boasted 120 attendees, 16 speakers, and talk topics ranging from ‘super features’ to ‘the extensions skunkworks’ to ‘catching everything with osquery events.’ This year, we’re switching coasts and growing the event in honor of the growing community. Join us for what is sure to be a great event!
 
 ## Event details
 
@@ -42,7 +42,7 @@ Would you like to be a featured speaker at this year’s QueryCon? You’re in l
 
 ## About Trail of Bits
 
-It’s no secret that we are huge fans of [osquery](https://osquery.io/). From when we [ported osquery to Windows](/company/windows-network-security-now-easier-with-osquery/) in 2016 to our launch of our [osquery extension repo](/systems/announcing-the-trail-of-bits-osquery-extension-repository/) last year, we’ve been one of the leading contributors to the tool’s development.
+It’s no secret that we are huge fans of [osquery](https://osquery.io/). From when we [ported osquery to Windows](/post/windows-network-security-now-easier-with-osquery/) in 2016 to our launch of our [osquery extension repo](/post/announcing-the-trail-of-bits-osquery-extension-repository/) last year, we’ve been one of the leading contributors to the tool’s development.
 
 Trail of Bits helps secure the world’s most targeted organizations and products. We combine high-end security research with a real-world attacker mentality to reduce risk and fortify code.
 

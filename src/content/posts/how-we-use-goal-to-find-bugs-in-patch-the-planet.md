@@ -62,7 +62,7 @@ Putting two competing outcomes in one `/goal` prompt results in uneven optimizat
 
 This was our experience while using `/goal` to audit zlib. Codex kept gravitating to the same part of the codebase, fuzzing the areas the model found first without reaching the rest. Our initial instinct was to fix that in the prompt by adding coverage requirements, but Codex then switched its optimization to coverage, and we saw lackluster vulnerability hunting.
 
-What worked instead was moving coverage out of the prompt entirely. We asked Codex to first identify the five most promising attack surfaces after scouring through the entire codebase. Then we created a separate `/goal` session to find bugs in each section. We also added one fully open-ended session alongside them to roam the parts of the codebase the other agents weren’t assigned. This approach worked [drastically better](/fuzzing-testing/fuzzing/gpt-5-5-cyber-built-a-zlib-fuzzing-lab/).
+What worked instead was moving coverage out of the prompt entirely. We asked Codex to first identify the five most promising attack surfaces after scouring through the entire codebase. Then we created a separate `/goal` session to find bugs in each section. We also added one fully open-ended session alongside them to roam the parts of the codebase the other agents weren’t assigned. This approach worked [drastically better](/post/gpt-5-5-cyber-built-a-zlib-fuzzing-lab/).
 
 ![“Figure 3: Rust maintainers assumed we had a team of engineers working on finding bugs. It was just one engineer with a strong handle on Codex’s /goal.”](../../assets/posts/how-we-use-goal-to-find-bugs-in-patch-the-planet/goal-ptp-figure-3-hu-2a14b2f59f76ba60.webp)
 

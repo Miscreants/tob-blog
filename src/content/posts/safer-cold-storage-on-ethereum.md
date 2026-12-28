@@ -57,7 +57,7 @@ By preventing wallet contracts from blindly executing whatever the multisig requ
 
 ## Implementing defense in depth
 
-To protect your cold storage infrastructure, it’s important to have multiple layers of security controls, also known as defense in depth. We discuss several of these strategies in greater detail in [Maturing your smart contracts beyond private key risk](/blockchain/maturing-your-smart-contracts-beyond-private-key-risk/).
+To protect your cold storage infrastructure, it’s important to have multiple layers of security controls, also known as defense in depth. We discuss several of these strategies in greater detail in [Maturing your smart contracts beyond private key risk](/post/maturing-your-smart-contracts-beyond-private-key-risk/).
 
 ### 1\. Role-separated multisignature architecture
 
@@ -86,7 +86,7 @@ All critical actions should enforce mandatory delays. Here is a model for these 
 
 *Figure 2: Timelocks and role separation create defense in depth for smart contracts*
 
-This corresponds to [maturity level 3](/blockchain/maturing-your-smart-contracts-beyond-private-key-risk/#level-3-enhanced-controls---timelocks-and-role-separation) in the [aforementioned blog post](/blockchain/maturing-your-smart-contracts-beyond-private-key-risk/).
+This corresponds to [maturity level 3](/post/maturing-your-smart-contracts-beyond-private-key-risk/#level-3-enhanced-controls---timelocks-and-role-separation) in the [aforementioned blog post](/post/maturing-your-smart-contracts-beyond-private-key-risk/).
 
 ### 3\. Progressive rate limiting
 
@@ -142,5 +142,5 @@ For more on smart contract security and custody solutions:
 
 -   Follow Benjamin Samuels on X: [@thebensams](https://x.com/thebensams)
 -   Watch: [The $1.5B Problem: How Exchanges Can Build Safer Cold Storage](https://www.youtube.com/live/4SwmYyXDr4w)
--   Read: [The Custodial Stablecoin Rekt Test](/blockchain/the-custodial-stablecoin-rekt-test/)
--   Read: [Maturing your smart contracts beyond private key risk](/blockchain/maturing-your-smart-contracts-beyond-private-key-risk/)
+-   Read: [The Custodial Stablecoin Rekt Test](/post/the-custodial-stablecoin-rekt-test/)
+-   Read: [Maturing your smart contracts beyond private key risk](/post/maturing-your-smart-contracts-beyond-private-key-risk/)

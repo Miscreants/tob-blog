@@ -9,7 +9,7 @@ date: 2016-10-04
 featured: false
 ---
 
-Last month our [Cyber Reasoning System](/programs/darpa/how-we-fared-in-the-cyber-grand-challenge/) (CRS) -developed for DARPA’s [Cyber Grand Challenge](https://cgc.darpa.mil/)– audited a much larger amount of code in less time, in greater detail, and at a lower cost than a human could.
+Last month our [Cyber Reasoning System](/post/how-we-fared-in-the-cyber-grand-challenge/) (CRS) -developed for DARPA’s [Cyber Grand Challenge](https://cgc.darpa.mil/)– audited a much larger amount of code in less time, in greater detail, and at a lower cost than a human could.
 
 Our CRS audited [zlib](https://github.com/madler/zlib) for the Mozilla [Secure Open Source](https://wiki.mozilla.org/MOSS/Secure_Open_Source) (SOS) Fund. To our knowledge, this is the first instance of a paid, automated security audit by a CRS.
 

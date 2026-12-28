@@ -13,7 +13,7 @@ For months, Facebook has been heavily refactoring the entire osquery codebase, m
 
 Worse still, the project’s new inward focus has greatly delayed the review of community contributions — effectively stalling development of features or fixes for the needs of the community — without a clear end in sight. Lacking a roadmap or predictable release cycle, user confidence in the project has fallen. Enterprises are postponing their planned osquery deployments and searching for alternative solutions.
 
-[Many of the most secure organizations](/systems/how-are-teams-currently-using-osquery/) in the world have already invested in making osquery the absolute best endpoint management solution for their needs. Being forced to look elsewhere would be a waste of their investment, and leave them relying on less effective alternatives. That is why we are announcing the community-oriented osquery fork: [osql](https://osql.io/).
+[Many of the most secure organizations](/post/how-are-teams-currently-using-osquery/) in the world have already invested in making osquery the absolute best endpoint management solution for their needs. Being forced to look elsewhere would be a waste of their investment, and leave them relying on less effective alternatives. That is why we are announcing the community-oriented osquery fork: [osql](https://osql.io/).
 
 ## What are the goals of osql?
 
@@ -59,4 +59,4 @@ In the longer term, thanks to CMake’s support for building on various platform
 
 ## Want More? Let’s Talk
 
-When we originally [ported osquery to Windows](/company/windows-network-security-now-easier-with-osquery/), we didn’t imagine it would become so big, or that it would outgrow what Facebook alone could maintain. A whole community of organizations now deploy and depend on osquery. That’s why we’ve launched [osql](https://osql.io/), the community-oriented osquery fork. If you are part of this community and are interested in porting to other platforms, need special features from the project, or want some customization done to the core, [join our osquery/osql support group](/systems/announcing-the-trail-of-bits-osquery-support-group/) or [contact us](https://www.trailofbits.com/contact/)!
+When we originally [ported osquery to Windows](/post/windows-network-security-now-easier-with-osquery/), we didn’t imagine it would become so big, or that it would outgrow what Facebook alone could maintain. A whole community of organizations now deploy and depend on osquery. That’s why we’ve launched [osql](https://osql.io/), the community-oriented osquery fork. If you are part of this community and are interested in porting to other platforms, need special features from the project, or want some customization done to the core, [join our osquery/osql support group](/post/announcing-the-trail-of-bits-osquery-support-group/) or [contact us](https://www.trailofbits.com/contact/)!

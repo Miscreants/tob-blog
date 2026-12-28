@@ -20,7 +20,7 @@ Comet is a web browser that provides LLM-powered agentic browsing capabilities. 
 
 ## ML-centered threat modeling
 
-To understand Comet’s AI attack surface, we developed an ML-centered threat model based on our well-established process, called [TRAIL](/secure-engineering/assurance/threat-modeling-the-trail-of-bits-way/). We broke the browser down into two primary trust zones: the user’s local machine (containing browser profiles, cookies, and browsing data) and Perplexity’s servers (hosting chat and agent sessions).
+To understand Comet’s AI attack surface, we developed an ML-centered threat model based on our well-established process, called [TRAIL](/post/threat-modeling-the-trail-of-bits-way/). We broke the browser down into two primary trust zones: the user’s local machine (containing browser profiles, cookies, and browsing data) and Perplexity’s servers (hosting chat and agent sessions).
 
 ![Figure 1: The two primary trust zones](../../assets/posts/using-threat-modeling-and-prompt-injection-to-audit-comet/using-threat-modeling-and-prompt-injection-to-audit-comet-image-1-hu-ec7b70f1e49.webp)
 

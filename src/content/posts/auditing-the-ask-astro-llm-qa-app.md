@@ -10,7 +10,7 @@ image: ../../assets/og/auditing-the-ask-astro-llm-qa-app.jpg
 featured: false
 ---
 
-Today, we present the second of our open-source AI security audits: a look at security issues we found in an open-source retrieval augmented generation (RAG) application that could lead to chatbot output poisoning, inaccurate document ingestion, and potential denial of service. This audit follows up on our previous work that identified [11 security vulnerabilities in YOLOv7](/ai/machine-learning/assessing-the-security-posture-of-a-widely-used-vision-model-yolov7/), a popular computer vision framework.
+Today, we present the second of our open-source AI security audits: a look at security issues we found in an open-source retrieval augmented generation (RAG) application that could lead to chatbot output poisoning, inaccurate document ingestion, and potential denial of service. This audit follows up on our previous work that identified [11 security vulnerabilities in YOLOv7](/post/assessing-the-security-posture-of-a-widely-used-vision-model-yolov7/), a popular computer vision framework.
 
 Specifically, we found four issues in [Ask Astro](https://github.com/astronomer/ask-astro), a retrieval augmented generation (RAG) open-source chatbot application modeled after Venture Capital firm A16Z’s [reference architecture for RAG applications](https://a16z.com/emerging-architectures-for-llm-applications/). RAG is one of the most effective techniques for enhancing a large language model (LLM) with information not contained in its training data set using a context knowledge base.
 

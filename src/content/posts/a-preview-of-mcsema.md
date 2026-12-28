@@ -118,4 +118,4 @@ Translating floating point operations is a tricky, difficult business. Seemingly
 
 For a more detailed look at McSema, attend Artem and Andrew’s talk at REcon and keep following the Trail of Bits blog for more announcements.
 
-EDIT: [McSema is now open-source](https://github.com/trailofbits/mcsema). See [our announcement](/compilers/mcsema-is-officially-open-source/) for more information.
+EDIT: [McSema is now open-source](https://github.com/trailofbits/mcsema). See [our announcement](/post/mcsema-is-officially-open-source/) for more information.

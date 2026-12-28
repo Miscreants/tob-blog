@@ -31,7 +31,7 @@ The Fiat-Shamir transform allows Peggy to generate challenges but with the follo
 -   Once Peggy has generated a challenge, she cannot modify her commitment values.
 -   Once Victor has the commitment information, he can reproduce the same challenge value Peggy generates.
 
-The basic mechanism of the Fiat-Shamir transform is to feed all of the public parts of the proof (called a *transcript* of the proof) into a hash function, and use the output of the hash function to generate challenges. We have another [blog post](/cryptography/zero-knowledge/serving-up-zero-knowledge-proofs/) that describes this in better detail.
+The basic mechanism of the Fiat-Shamir transform is to feed all of the public parts of the proof (called a *transcript* of the proof) into a hash function, and use the output of the hash function to generate challenges. We have another [blog post](/post/serving-up-zero-knowledge-proofs/) that describes this in better detail.
 
 Having a complete transcript is critical to the secure generation of challenges. This means that implementers need to clearly *specify* and *enforce* transcript requirements.
 
@@ -53,7 +53,7 @@ The optimal situation occurs when authors provide a detailed specification for s
 
 When authors wave their hands and say little more than “This protocol can be made interactive using the Fiat-Shamir transform,” the nitty-gritty details are left to the implementer. For savvy cryptographers who are up to date with the literature and understand the subtleties of the Fiat-Shamir transform, this is labor-intensive, but workable. For less experienced developers, however, this is a recipe for disaster.
 
-The worst of both worlds is when authors are hand-wavy, but try to give unproven examples. One of [our other blog posts](/cryptography/zero-knowledge/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/) includes a good example of this: the Bulletproofs paper. The authors’ original paper referenced the Fiat-Shamir transform, and suggested what a challenge generation might look like. Many cryptographers used that example as the basis for their Bulletproofs implementation, and it turned out to be wrong.
+The worst of both worlds is when authors are hand-wavy, but try to give unproven examples. One of [our other blog posts](/post/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/) includes a good example of this: the Bulletproofs paper. The authors’ original paper referenced the Fiat-Shamir transform, and suggested what a challenge generation might look like. Many cryptographers used that example as the basis for their Bulletproofs implementation, and it turned out to be wrong.
 
 ### Lack of enforcement
 

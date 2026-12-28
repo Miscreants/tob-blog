@@ -11,7 +11,7 @@ featured: false
 
 Over 642 brilliant cryptographic minds gathered for Real World Crypto 2020, an annual conference that brings together cryptographic researchers with developers implementing cryptography in the wild. Overall, RWC 2020 was an impressive conference that demonstrated some amazing work. Here we explore three major themes that emerged:
 
-1.  **Crypto bugs are everywhere..**.Whether it’s a somewhat unsurprising Bleichenbacher attack on TLS, or cryptographic side-channel attacks on (supposedly) secure hardware, there are a lot of cryptographic vulnerabilities out there. This became abundantly clear [this past week](/cryptography/applied/exploiting-the-windows-cryptoapi-vulnerability/).
+1.  **Crypto bugs are everywhere..**.Whether it’s a somewhat unsurprising Bleichenbacher attack on TLS, or cryptographic side-channel attacks on (supposedly) secure hardware, there are a lot of cryptographic vulnerabilities out there. This became abundantly clear [this past week](/post/exploiting-the-windows-cryptoapi-vulnerability/).
 2.  <strong>…so we need more cryptographers on projects…</strong> When designing, implementing, and reviewing cryptographic systems, the more cryptographers involved, the better. RWC 2020 featured big examples of how well collaboration can work, and how badly important systems can fail without it.
 3.  **…but cryptographic capabilities are growing fast!** Advanced cryptography is becoming more practical, as shown by new multi-party computation frameworks and improvements to ZK-proofs. Plus we saw exciting new applications in Apple’s Find My protocol for finding offline devices, message authentication for satellites to prevent spoofing, and more.
 
@@ -23,7 +23,7 @@ Let’s dig in!
 
 Yet another Bleichenbacher attack was presented: [The 9 Lives of Bleichenbacher’s CAT:](https://eprint.iacr.org/2018/1173.pdf)
 
-[New Cache ATtacks on TLS Implementations](https://eprint.iacr.org/2018/1173.pdf). (Which brings us to a fourth theme: Cryptographers still love using tortured puns and silly acronyms.) The attack leverages [Bleichenbacher’s attack](https://link.springer.com/content/pdf/10.1007%2FBFb0055716.pdf) on PKCS#1 v1.5 padding for [RSA](/company/fuck-rsa/) key exchanges. Specifically, the attack takes advantage of the fact that many companies reuse certificates across multiple servers, so the Bleichenbacher attack can be parallelized and thus completed before the 30-second session timeout occurs.
+[New Cache ATtacks on TLS Implementations](https://eprint.iacr.org/2018/1173.pdf). (Which brings us to a fourth theme: Cryptographers still love using tortured puns and silly acronyms.) The attack leverages [Bleichenbacher’s attack](https://link.springer.com/content/pdf/10.1007%2FBFb0055716.pdf) on PKCS#1 v1.5 padding for [RSA](/post/fuck-rsa/) key exchanges. Specifically, the attack takes advantage of the fact that many companies reuse certificates across multiple servers, so the Bleichenbacher attack can be parallelized and thus completed before the 30-second session timeout occurs.
 
 Unfortunately, this insecure padding scheme is still supported by ~6% of the internet; further, a man-in-the-middle downgrade attack can be performed, so any server that supports a vulnerable implementation can be broken 100% of the time (and this works even if the client does not support RSA key exchange).
 

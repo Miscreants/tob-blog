@@ -125,7 +125,7 @@ Furthermore, use the [Trail of Bits Testing Handbook](https://appsec.guide/), a 
 
 ## Useful links
 
-For more on creating custom rules, read our blogs on [machine learning libraries](/ai/machine-learning/semgrep-maching-learning-static-analysis/) and [discovering goroutine leaks](/program-analysis/static-analysis/discovering-goroutine-leaks-with-semgrep/).  
+For more on creating custom rules, read our blogs on [machine learning libraries](/post/semgrep-maching-learning-static-analysis/) and [discovering goroutine leaks](/post/discovering-goroutine-leaks-with-semgrep/).  
 We’ve compiled a list of additional resources to further assist you in your Semgrep adoption process. These links provide a variety of perspectives and detailed information about the tool, its applications, and the community that supports it:
 
 -   [Languages](https://semgrep.dev/docs/supported-languages/#language-maturity) and [technologies](https://semgrep.dev/docs/contributing/contributing-to-semgrep-rules-repository/#technology) supported by Semgrep

@@ -10,7 +10,7 @@ image: ../../assets/og/revisiting-2000-cuts-using-binary-ninjas-new-decompiler.j
 featured: false
 ---
 
-It’s been four years since my blog post “[2000 cuts with Binary Ninja](/program-analysis/reverse-engineering/2000-cuts-with-binary-ninja/).” Back then, [Binary Ninja](https://binary.ninja) was in a private beta and the blog post response surprised its developers at [Vector35](https://www.vector35.com). Over the past few years I’ve largely preferred to use IDA and HexRays for reversing, and then use Binary Ninja for any scripting. My main reason for sticking with HexRays? Well, it’s an interactive decompiler, and Binary Ninja didn’t have a decompiler…until today!
+It’s been four years since my blog post “[2000 cuts with Binary Ninja](/post/2000-cuts-with-binary-ninja/).” Back then, [Binary Ninja](https://binary.ninja) was in a private beta and the blog post response surprised its developers at [Vector35](https://www.vector35.com). Over the past few years I’ve largely preferred to use IDA and HexRays for reversing, and then use Binary Ninja for any scripting. My main reason for sticking with HexRays? Well, it’s an interactive decompiler, and Binary Ninja didn’t have a decompiler…until today!
 
 Today, Vector35 released their decompiler to their [development branch](https://docs.binary.ninja/getting-started.html#updates), so I thought it’d be fun to revisit the 2000 cuts challenges using the new decompiler APIs.
 

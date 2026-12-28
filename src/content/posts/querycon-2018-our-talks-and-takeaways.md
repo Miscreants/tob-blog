@@ -11,7 +11,7 @@ featured: false
 
 Sometimes a conference just gets it right. Good talks, single track, select engaged attendees, and no sales talks. It’s a recipe for success that Kolide got right on its very first try with [QueryCon](https://querycon.io/), the first-ever osquery conference.
 
-It’s no secret that we are huge fans of [osquery](https://osquery.io/), Facebook’s [award-winning](https://www.oreilly.com/ideas/2017-oreilly-defender-awards) open source endpoint detection tool. From when we [ported](/company/windows-network-security-now-easier-with-osquery/) osquery to Windows in 2016 to our launch of our osquery [extension repo](/systems/announcing-the-trail-of-bits-osquery-extension-repository/) this year, we’ve been one of the leading contributors to the tool’s development. This is why we were delighted Kolide invited us to participate in QueryCon!
+It’s no secret that we are huge fans of [osquery](https://osquery.io/), Facebook’s [award-winning](https://www.oreilly.com/ideas/2017-oreilly-defender-awards) open source endpoint detection tool. From when we [ported](/post/windows-network-security-now-easier-with-osquery/) osquery to Windows in 2016 to our launch of our osquery [extension repo](/post/announcing-the-trail-of-bits-osquery-extension-repository/) this year, we’ve been one of the leading contributors to the tool’s development. This is why we were delighted Kolide invited us to participate in QueryCon!
 
 The two-day conference, hosted at the beautiful Palace of the Fine Arts in San Francisco, drew over 120 attendees and 16 speakers. The attendance list was a Who’s Who in Big Tech security; teams from Facebook, Airbnb, Yelp, Atlassian, Adobe, Netflix, Salesforce, and more. It was great to meet face-to-face. We’ve been collaborating with some of these teams on osquery for years. It was also exciting to see the widespread adoption of the technology manifested in person. Though some of the teams attending were there to learn about the tech before deploying, the majority seemed to be committed adopters.
 
@@ -37,7 +37,7 @@ We gleaned some clear takeaways that are likely common for a first meetup of a n
 
 -   We need to define and broadcast osquery’s guiding principles;
 -   We need to solidify some best practices for effective collaboration;
--   We need to tackle [technical debt](/systems/what-do-you-wish-osquery-could-do/).
+-   We need to tackle [technical debt](/post/what-do-you-wish-osquery-could-do/).
 
 However, we didn’t determine how these will get done. Facebook was clear in defining its role in this process. Their small dedicated osquery team will continue to put in the hard work of testing, managing versions, and holding the community to high standards for both written code and community inclusion. However, it’s up to the community to take care of the rest.
 

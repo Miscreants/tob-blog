@@ -10,7 +10,7 @@ image: ../../assets/og/real-world-crypto-2023-recap.jpg
 featured: false
 ---
 
-Last month, hundreds of cryptographers descended upon Tokyo for the first Real World Crypto Conference in Asia. As in [previous years](/cryptography/applied/themes-from-real-world-crypto-2022/), we dispatched a handful of our researchers and engineers to present and attend the conference.
+Last month, hundreds of cryptographers descended upon Tokyo for the first Real World Crypto Conference in Asia. As in [previous years](/post/themes-from-real-world-crypto-2022/), we dispatched a handful of our researchers and engineers to present and attend the conference.
 
 What sets RWC apart from other conferences is that it strongly emphasizes research, collaborations, and advancements in cryptography that affect real-world systems. This year, we happened to notice a couple items that we’ll highlight. First, many talks detailed the painstaking process that is secure cryptographic protocol development. Second, PQC is on the rise and is steadlily advancing from theory into practice. Lastly, sometimes the most interesting cryptographic flaws aren’t even cryptographic flaws: bad RNGs and multi-threading can just as easily break your cryptography.
 

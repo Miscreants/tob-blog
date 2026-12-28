@@ -79,7 +79,7 @@ Opening the application in a hex editor (our particular choice is [HxD](http://m
 
 ![Hex editor showing the SmartAssembly obfuscator string](../../assets/posts/flare-on-reversing-challenges-2015/33265ef14c5959ff10a8b6e10fbd896e-hu-6f290e64e54ec903.webp)
 
-SmartAssembly is an obfuscator (much like Trail of Bits’ [MAST](/compilers/remastering-applications-by-obfuscating-during-compilation/)) for .NET applications. Luckily, [de4dot](http://de4dot.com/) is a tool to deobfuscate SmartAssembly protected applications. Deobfuscated, tools such as .NET Reflector can decompile the Common Intermediate Language (CIL) assembly back into C#. Using this, we find a password verification function.
+SmartAssembly is an obfuscator (much like Trail of Bits’ [MAST](/post/remastering-applications-by-obfuscating-during-compilation/)) for .NET applications. Luckily, [de4dot](http://de4dot.com/) is a tool to deobfuscate SmartAssembly protected applications. Deobfuscated, tools such as .NET Reflector can decompile the Common Intermediate Language (CIL) assembly back into C#. Using this, we find a password verification function.
 
 ![Decompiled password verification function in .NET Reflector](../../assets/posts/flare-on-reversing-challenges-2015/01bc69ef88b0e52e52cbd000148e7524-hu-10ca419dddf4c5ca.webp)
 

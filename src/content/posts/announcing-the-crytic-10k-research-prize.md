@@ -9,7 +9,7 @@ date: 2019-11-13
 featured: false
 ---
 
-At Trail of Bits, we make a significant effort to stay up to date with the academic world. We frequently evaluate our work through [peer-reviewed conferences](https://github.com/trailofbits/publications#academic-papers), and we love to attend academic events (see our recent [ICSE](/blockchain/trail-of-bits-icse-2019-recap/) and [Crypto](/cryptography/applied/crypto-2019-takeaways/) recaps).
+At Trail of Bits, we make a significant effort to stay up to date with the academic world. We frequently evaluate our work through [peer-reviewed conferences](https://github.com/trailofbits/publications#academic-papers), and we love to attend academic events (see our recent [ICSE](/post/trail-of-bits-icse-2019-recap/) and [Crypto](/post/crypto-2019-takeaways/) recaps).
 
 However, we consistently see one recurring issue at these academic events: a lack of reliable tools and experiments. Researchers have no incentive to maintain tools, and, most of the time, don’t have the necessary engineering resources. That’s where Trail of Bits comes in: We spend considerable effort to maintain our research-oriented, open-source tools because we want researchers to benefit from our work.
 

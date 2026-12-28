@@ -39,7 +39,7 @@ This required creativity in a short timespan. With only 24 hours’ head start, 
 
 With an implemented processor module, we could view and interact with the challenges, define functions with automated analyses, and control how assembly instructions were represented.
 
-We also tried to write an [LLIL lifter](/program-analysis/reverse-engineering/breaking-down-binary-ninjas-low-level-il/). This was not possible. You could either have consistent register math or consistent memory addresses, but not both. The weird three-byte register widths and the doubled memory addresses were incompatible. All was not lost, since enough instructions were liftable to locate strings with the dataflow analysis.
+We also tried to write an [LLIL lifter](/post/breaking-down-binary-ninjas-low-level-il/). This was not possible. You could either have consistent register math or consistent memory addresses, but not both. The weird three-byte register widths and the doubled memory addresses were incompatible. All was not lost, since enough instructions were liftable to locate strings with the dataflow analysis.
 
 ![Binary Ninja’s graph view allowed us to rapidly analyze control flow structures](../../assets/posts/an-extra-bit-of-analysis-for-clemency/fcfee3b9cda9cccee84b3611704c1d8a-hu-42f097f734203878.webp)
 

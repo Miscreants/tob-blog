@@ -10,15 +10,15 @@ image: ../../assets/og/escaping-well-configured-vscode-extensions-for-profit.jpg
 featured: false
 ---
 
-[In part one](/vulnerabilities/exploits/vscode-extension-escape-vulnerability/) of this two-part series, we escaped Webviews in real-world misconfigured VSCode extensions. But can we still escape extensions if they are well-configured?
+[In part one](/post/vscode-extension-escape-vulnerability/) of this two-part series, we escaped Webviews in real-world misconfigured VSCode extensions. But can we still escape extensions if they are well-configured?
 
 In this post, we’ll demonstrate how I bypassed a Webview’s `localResourceRoots` by exploiting small URL parsing differences between the browser—i.e., the [Electron](https://www.electronjs.org/)\-created Chromium instance where VSCode and its Webviews run—and other VSCode logic and an over-reliance on the browser to do path normalization. This bypass allows an attacker with JavaScript execution inside a Webview to read files anywhere in the system, including those outside the `localResourceRoots`. Microsoft assigned this bug `CVE-2022-41042` and awarded us a bounty of $7,500 (about $2,500 per minute of bug finding).
 
 ## Finding the issue
 
-While exploiting the vulnerabilities detailed in the [last post](/vulnerabilities/exploits/vscode-extension-escape-vulnerability/), I wondered if there could be bugs in VSCode itself that would allow us to bypass any security feature that limits what a Webview can do. In particular, I was curious if we could still exploit the bug we found in the SARIF Viewer extension (vulnerability 1 [in part 1](/vulnerabilities/exploits/vscode-extension-escape-vulnerability/)) if there were stricter rules in the Webview’s `localResourceRoots` option.
+While exploiting the vulnerabilities detailed in the [last post](/post/vscode-extension-escape-vulnerability/), I wondered if there could be bugs in VSCode itself that would allow us to bypass any security feature that limits what a Webview can do. In particular, I was curious if we could still exploit the bug we found in the SARIF Viewer extension (vulnerability 1 [in part 1](/post/vscode-extension-escape-vulnerability/)) if there were stricter rules in the Webview’s `localResourceRoots` option.
 
-From [last post](/vulnerabilities/exploits/vscode-extension-escape-vulnerability/)’s SARIF viewer exploit, we learned that you can always exfiltrate files using DNS prefetches if you have the following preconditions:
+From [last post](/post/vscode-extension-escape-vulnerability/)’s SARIF viewer exploit, we learned that you can always exfiltrate files using DNS prefetches if you have the following preconditions:
 
 -   You can execute JavaScript in a Webview. This enables you to add `link` tags to the DOM.
 -   The CSP’s `connect-src` directive has the `.vscode-resource.vscode-cdn.net` source. This enables you to `fetch` local files.

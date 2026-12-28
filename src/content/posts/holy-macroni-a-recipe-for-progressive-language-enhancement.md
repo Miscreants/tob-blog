@@ -189,7 +189,7 @@ fahrenheit convert(celsius C) {
 
 *Figure 15: C code snippet presenting macro-implemented syntax for unsafe regions*
 
-This snippet demonstrates our safety API’s syntax: we call the `unsafe` macro before potentially unsafe regions of code. All code not listed in an unsafe region will be subject to strong type checking, while we can use the `unsafe` macro to [call out](/program-analysis/static-analysis/siderophile-expose-your-crates-unsafety/) regions of lower-level code that we deliberately want to leave as-is. That’s progressive!
+This snippet demonstrates our safety API’s syntax: we call the `unsafe` macro before potentially unsafe regions of code. All code not listed in an unsafe region will be subject to strong type checking, while we can use the `unsafe` macro to [call out](/post/siderophile-expose-your-crates-unsafety/) regions of lower-level code that we deliberately want to leave as-is. That’s progressive!
 
 The `unsafe` macro provides the syntax only for our safety API, though, and not the logic. To make this [leaky](https://en.wikipedia.org/wiki/Leaky_abstraction) abstraction watertight, we would need to transform the macro-marked `if` statement into an operation in our theoretical `safety` dialect:
 

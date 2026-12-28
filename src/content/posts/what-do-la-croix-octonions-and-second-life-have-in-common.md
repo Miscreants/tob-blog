@@ -10,7 +10,7 @@ image: ../../assets/og/what-do-la-croix-octonions-and-second-life-have-in-common
 featured: false
 ---
 
-This year for CSAW CTF, Trail of Bits contributed two cryptography problems. In the [first problem](/cryptography/applied/csaw-ctf-crypto-challenge-breaking-dsa/), you could combine two bugs to break DSA much like the Playstation 3 firmware hackers. The other challenge–-weirder and mathier–-was split into two parts: one for the qualifiers, one in finals. This challenge, “Holywater,” was some of the most fun I’ve ever had making a CTF problem.
+This year for CSAW CTF, Trail of Bits contributed two cryptography problems. In the [first problem](/post/csaw-ctf-crypto-challenge-breaking-dsa/), you could combine two bugs to break DSA much like the Playstation 3 firmware hackers. The other challenge–-weirder and mathier–-was split into two parts: one for the qualifiers, one in finals. This challenge, “Holywater,” was some of the most fun I’ve ever had making a CTF problem.
 
 The qualifier challenge was a pretty textbook CTF cryptography challenge. Contestants began with a script and a text file of past outputs (preserved on [Github](https://github.com/trailofbits/ctf-challenges/tree/master/csaw-2018/holywater)), and had to recover a secret passphrase. Spoilers follow below the (extremely relevant) image, if you’d like to try it yourself.
 
@@ -18,7 +18,7 @@ Before diving into my own solution, I first want to commend [Galhacktic Trendset
 
 ![La Croix can in Second Life](../../assets/posts/what-do-la-croix-octonions-and-second-life-have-in-common/b65e6036fce3b626018048bb9c112246-hu-9de822bb94275912.webp)
 
-The challenge’s python file didn’t make that easy. It was called “lattice.py,” which might immediately suggest it has something to do with [lattice cryptography](/cryptography/applied/a-guide-to-post-quantum-cryptography/). The method names included, among other things “isogeny,” “gaussian,” and “wobble.” Even the above writeup acknowledges some confusion about the terms’ meanings.
+The challenge’s python file didn’t make that easy. It was called “lattice.py,” which might immediately suggest it has something to do with [lattice cryptography](/post/a-guide-to-post-quantum-cryptography/). The method names included, among other things “isogeny,” “gaussian,” and “wobble.” Even the above writeup acknowledges some confusion about the terms’ meanings.
 
 In reality, more or less every name in that file is a red herring. It implements [HK17 key exchange](https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/HK17.zip), a proposed new post-quantum key exchange mechanism that was proven totally unworkable by [Li, Liu, Pan, and Xie](https://eprint.iacr.org/2017/1259.pdf). The mathematical construction underlying HK17 is not lattices or isogenies, but octonions! Octonions are eight-dimensional hypercomplex numbers used in theoretical physics with a number of counterintuitive properties.
 

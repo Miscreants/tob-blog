@@ -26,7 +26,7 @@ These four recommendations address the risks exposed by the attack. We also prov
 
 ### 1\. Reduce access to signing infrastructure
 
-Document every service and API that can request wallet signatures, who can call it, and what it can authorize, including transfers, delegation, and arbitrary data. Review this inventory whenever wallet functionality changes on supported chains. Separate signing infrastructure from everyday business systems and verify transaction details through an independent system. Use our [TRAIL method](/secure-engineering/assurance/threat-modeling-the-trail-of-bits-way/) to trace how a compromised laptop or server could reach signing.
+Document every service and API that can request wallet signatures, who can call it, and what it can authorize, including transfers, delegation, and arbitrary data. Review this inventory whenever wallet functionality changes on supported chains. Separate signing infrastructure from everyday business systems and verify transaction details through an independent system. Use our [TRAIL method](/post/threat-modeling-the-trail-of-bits-way/) to trace how a compromised laptop or server could reach signing.
 
 **Verify the result:**
 
@@ -45,7 +45,7 @@ Configure signing services to recognize requests that change account authority. 
 
 ### 3\. Limit damage even if signing is compromised
 
-Even after delegation, the original EOA key can still transfer funds or change the delegate. This means that if the key is compromised, an attacker can bypass limits enforced by the delegate. Protect those assets with separate custody controls that the operational key cannot change. Our [cold-storage guidance](/blockchain/safer-cold-storage-on-ethereum/) describes independently enforced limits, monitored delays on sensitive actions, and a separate configuration authority.
+Even after delegation, the original EOA key can still transfer funds or change the delegate. This means that if the key is compromised, an attacker can bypass limits enforced by the delegate. Protect those assets with separate custody controls that the operational key cannot change. Our [cold-storage guidance](/post/safer-cold-storage-on-ethereum/) describes independently enforced limits, monitored delays on sensitive actions, and a separate configuration authority.
 
 **Verify the result:**
 

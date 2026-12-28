@@ -10,7 +10,7 @@ image: ../../assets/og/try-our-new-dimensional-analysis-claude-plugin.jpg
 featured: false
 ---
 
-We’re releasing a new [Claude plugin](https://github.com/trailofbits/skills/tree/main/plugins/dimensional-analysis) for developing and auditing code that implements dimensional analysis, a technique we explored in our most recent [blog post](/blockchain/spotting-issues-in-defi-with-dimensional-analysis/). Most LLM-based security skills ask the model to find bugs. Our new dimensional-analysis plugin for Claude Code takes a different approach: it uses the LLM to annotate your codebase with dimensional types, then flags mismatches mechanically. In testing against real audit findings, it achieved 93% recall versus 50% for baseline prompts.
+We’re releasing a new [Claude plugin](https://github.com/trailofbits/skills/tree/main/plugins/dimensional-analysis) for developing and auditing code that implements dimensional analysis, a technique we explored in our most recent [blog post](/post/spotting-issues-in-defi-with-dimensional-analysis/). Most LLM-based security skills ask the model to find bugs. Our new dimensional-analysis plugin for Claude Code takes a different approach: it uses the LLM to annotate your codebase with dimensional types, then flags mismatches mechanically. In testing against real audit findings, it achieved 93% recall versus 50% for baseline prompts.
 
 You can download and use our new `dimensional-analysis` plugin by running these commands:
 
@@ -34,7 +34,7 @@ We tested `dimensional-analysis` against a set of dimensional mismatch issues fo
 
 ## How it works
 
-If you haven’t already, read our first [blog post](/blockchain/spotting-issues-in-defi-with-dimensional-analysis/) on the dimensional analysis technique. The plugin works over four main phases: dimension discovery, dimension annotation, dimension propagation, and dimension validation.
+If you haven’t already, read our first [blog post](/post/spotting-issues-in-defi-with-dimensional-analysis/) on the dimensional analysis technique. The plugin works over four main phases: dimension discovery, dimension annotation, dimension propagation, and dimension validation.
 
 In the first phase, a subagent performs dimension discovery, with the goal of identifying a vocabulary of fundamental base units that every numerical term in the system is composed of. During this process, it also identifies a set of common derived units for quick reference by later agents.
 

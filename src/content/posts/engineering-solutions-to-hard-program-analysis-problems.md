@@ -23,7 +23,7 @@ GRR is a high speed, full-system emulator that we use to fuzz program binaries. 
 
 *Note: GRR is pronounced with two fists held in the air*
 
-During DARPA’s [Cyber Grand Challenge](/programs/darpa/how-we-fared-in-the-cyber-grand-challenge/), we went web-scale and performed *tens of billions* of input mutations and program executions — in only 24 hours! Below are the challenges we faced when making this fuzzer, and how we solved those problems.
+During DARPA’s [Cyber Grand Challenge](/post/how-we-fared-in-the-cyber-grand-challenge/), we went web-scale and performed *tens of billions* of input mutations and program executions — in only 24 hours! Below are the challenges we faced when making this fuzzer, and how we solved those problems.
 
 1.  **Throughput.** Typically, program fuzzing is split into discrete steps. A sample input is given to an input “mutator” which produces input variants. In turn, each variant is separately tested against the program in the hopes that the program will crash or execute new code. GRR internalizes these steps, and while doing so, completely eliminates disk I/O and program analysis ramp-up times, which represent a significant portion of where time is spent during a fuzzing campaign with other common tools.
 2.  **Transparency.** Transparency requires that the program being fuzzed cannot observe or interfere with GRR. GRR achieves transparency via perfect isolation. GRR can “host” multiple 32-bit x86 processes in memory within its 64-bit address space. The instructions of each hosted process are dynamically rewritten as they execute, guaranteeing safety while maintaining operational and behavioral transparency.

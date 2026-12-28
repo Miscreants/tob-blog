@@ -325,4 +325,4 @@ You can watch the whole process in action:
 
 [![Asciinema recording of the DeepState red-black tree fuzzer finding and reducing a bug](../../assets/posts/fuzzing-an-api-with-deepstate-part-1/58b3ef8ec0d6aa699326b91338cf51ff.svg)](https://asciinema.org/a/220517)
 
-In [Part 2](/fuzzing-testing/fuzzing/fuzzing-an-api-with-deepstate-part-2/), we’ll look at how to assess the quality of our testing: is our DeepState testing as effective as John’s fuzzer? Are both approaches unable to find certain subtle bugs? And what about symbolic execution?
+In [Part 2](/post/fuzzing-an-api-with-deepstate-part-2/), we’ll look at how to assess the quality of our testing: is our DeepState testing as effective as John’s fuzzer? Are both approaches unable to find certain subtle bugs? And what about symbolic execution?

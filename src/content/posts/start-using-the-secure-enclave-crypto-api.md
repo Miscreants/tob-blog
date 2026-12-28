@@ -22,7 +22,7 @@ The required attribute was entirely undocumented. The key format was incompatibl
 
 We approached this as a reverse-engineering challenge. Ryan Stortz applied his considerable skill and our collective knowledge of the iOS platform to figure out how to use this new API.
 
-Once Ryan finished a working set of tools to harness the Secure Enclave, we took the next step. We released a service based on this feature: [Tidas](/company/tidas-a-new-service-for-building-password-less-apps/).
+Once Ryan finished a working set of tools to harness the Secure Enclave, we took the next step. We released a service based on this feature: [Tidas](/post/tidas-a-new-service-for-building-password-less-apps/).
 
 When your app is installed on a new device, the Tidas SDK generates a unique encryption key identifying the user and registers it with the Tidas web service. This key is stored on the client device in the Secure Enclave and is protected by Touch ID, requiring the user to use their fingerprint to unlock it. Client sign-in generates a digitally-signed session token that your backend can pass to the Tidas web service to verify the user’s identity. The entire authentication process is handled by our easy-to-use SDK and avoids transmitting users’ sensitive data. They retain their privacy. You minimize your liability.
 

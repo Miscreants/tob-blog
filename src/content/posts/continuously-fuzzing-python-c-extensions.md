@@ -353,6 +353,6 @@ Fuzzing is a great testing methodology for uncovering hard-to-find bugs and secu
 
 In this post, we walked you through setting up a fuzzing environment and harness for Python C extensions and then went over the process of integrating a project into OSS-Fuzz and adding a CIFuzz GitHub Actions workflow. In the end, we found some interesting memory corruption bugs in the `cbor2` Python library and made the open-source software community a little bit more secure.
 
-If you’d like to read more about our work on fuzzing, we have used its capabilities in several ways, such as [fuzzing x86\_64 instruction decoders](/fuzzing-testing/fuzzing/destroying-x86-64-instruction-decoders-with-differential-fuzzing/), [breaking the Solidity compiler with a fuzzer](/blockchain/breaking-the-solidity-compiler-with-a-fuzzer/), and [fuzzing wolfSSL with tlspuffin](/fuzzing-testing/fuzzing/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/).
+If you’d like to read more about our work on fuzzing, we have used its capabilities in several ways, such as [fuzzing x86\_64 instruction decoders](/post/destroying-x86-64-instruction-decoders-with-differential-fuzzing/), [breaking the Solidity compiler with a fuzzer](/post/breaking-the-solidity-compiler-with-a-fuzzer/), and [fuzzing wolfSSL with tlspuffin](/post/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/).
 
 [Contact us](https://www.trailofbits.com/contact/) if you’re interested in custom fuzzing for your project.

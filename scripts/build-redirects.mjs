@@ -1,6 +1,5 @@
 // Writes public/_redirects: every URL of the old Hugo blog → its page here.
-// Runs before `astro build`. Post targets are looked up from each post's
-// current `location`, so re-filing a post never leaves a stale redirect.
+// Runs before `astro build`, and fails if a redirect points at a missing post.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -78,9 +77,7 @@ const dir = (from, to) => {
 const target = new Map();
 for (const file of fs.readdirSync(POSTS)) {
   const id = file.replace(/\.mdx?$/, "");
-  const location = fs.readFileSync(path.join(POSTS, file), "utf8").match(/^location:\s*["']?([^"'\s]+)/m)?.[1];
-  if (!location) throw new Error(`${file}: no location`);
-  target.set(id, `/${location}/${id}/`);
+  target.set(id, `/post/${id}/`);
 }
 const legacy = fs.readFileSync(path.join(ROOT, "scripts/import-posts/legacy-redirects.txt"), "utf8");
 for (const line of legacy.split(/\r?\n/).filter((l) => l.startsWith("/"))) {
@@ -106,6 +103,7 @@ for (const [folder, cats] of Object.entries(CATEGORIES)) for (const c of cats) d
 for (const c of SEARCHED) dir(`/categories/${c}/`, `/search/?q=${c.replaceAll("-", "+")}`);
 dir("/categories/", "/");
 dir("/tags/", "/");
+dir("/post/", "/");
 dir("/tags/patch-the-planet/", "/programs/patch-the-planet/");
 for (const [from, to] of Object.entries(AUTHORS)) dir(`/authors/${from}/`, `/authors/${to}/`);
 for (let y = 2012; y <= 2026; y++) dir(`/${y}/`, `/archive/${y}/`);

@@ -16,7 +16,7 @@ At Trail of Bits, we frequently encounter products and services that use cloud p
 
 ## Introduction
 
-At the time this post is published, Google Cloud Platform’s cryptography offerings are decidedly fewer than those of Amazon Web Services, which we [discussed in the previous entry to this series](/cryptography/applied/cloud-cryptography-demystified-amazon-web-services/).
+At the time this post is published, Google Cloud Platform’s cryptography offerings are decidedly fewer than those of Amazon Web Services, which we [discussed in the previous entry to this series](/post/cloud-cryptography-demystified-amazon-web-services/).
 
 Intuitively, less stuff can be good: with fewer services and software to keep track of, your users’ complexity and cognitive load are minimized. However, this does come with the risk that your service or software becomes a sort of Swiss army knife: adequate at several things, but excellent at nothing.
 

@@ -10,7 +10,7 @@ image: ../../assets/og/fuzzing-in-the-year-2000.jpg
 featured: false
 ---
 
-It is time for the second installment of our efforts to reproduce original fuzzing research on modern systems. If you haven’t yet, please [read the first part](/fuzzing-testing/fuzzing/fuzzing-like-its-1989/). This time we tackle fuzzing on Windows by reproducing the results of “[An Empirical Study of the Robustness of Windows NT Applications Using Random Testing](http://pages.cs.wisc.edu/~bart/fuzz/fuzz-nt.html)” (aka ‘the NT Fuzz Report’) by Justin E. Forrester and Barton P. Miller, published in 2000.
+It is time for the second installment of our efforts to reproduce original fuzzing research on modern systems. If you haven’t yet, please [read the first part](/post/fuzzing-like-its-1989/). This time we tackle fuzzing on Windows by reproducing the results of “[An Empirical Study of the Robustness of Windows NT Applications Using Random Testing](http://pages.cs.wisc.edu/~bart/fuzz/fuzz-nt.html)” (aka ‘the NT Fuzz Report’) by Justin E. Forrester and Barton P. Miller, published in 2000.
 
 The NT Fuzz Report tested 33 applications on Windows NT and an early release copy of Windows 2000 for susceptibility to malformed window messages and randomly generated mouse and keyboard events. Since Dr. Miller [published the fuzzer code](ftp://ftp.cs.wisc.edu/paradyn/fuzz/fuzz-nt-src.zip), we used **the exact same tools** as the original authors to find bugs in modern Windows applications.
 

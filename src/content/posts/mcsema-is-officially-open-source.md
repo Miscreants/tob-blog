@@ -9,7 +9,7 @@ date: 2014-08-07
 featured: false
 ---
 
-We are proud to announce that [McSema is now open source](https://github.com/trailofbits/mcsema)! McSema is a framework for analyzing and transforming machine-code programs to LLVM bitcode. It supports translation of x86 machine code, including integer, floating point, and SSE instructions. We previously covered some features of McSema in [an earlier blog post](/compilers/a-preview-of-mcsema/) and in [our talk at ReCON 2014](https://www.trailofbits.com/resources/McSema.pdf).
+We are proud to announce that [McSema is now open source](https://github.com/trailofbits/mcsema)! McSema is a framework for analyzing and transforming machine-code programs to LLVM bitcode. It supports translation of x86 machine code, including integer, floating point, and SSE instructions. We previously covered some features of McSema in [an earlier blog post](/post/a-preview-of-mcsema/) and in [our talk at ReCON 2014](https://www.trailofbits.com/resources/McSema.pdf).
 
 <iframe src="https://www.youtube-nocookie.com/embed/nW9bE5tUVYg" title="YouTube video" loading="lazy" allowfullscreen=""></iframe>
 

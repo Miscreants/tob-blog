@@ -142,7 +142,7 @@ We publish these methods so other teams can use them to examine and improve thei
 
 ## What a useful patching benchmark should measure
 
-A useful patching benchmark should measure whether agents help developers produce correct fixes and how much review those fixes require. The principles in our [2018 guide to evaluating fuzzing research](/fuzzing-testing/fuzzing/how-to-spot-good-fuzzing-research/) apply here:
+A useful patching benchmark should measure whether agents help developers produce correct fixes and how much review those fixes require. The principles in our [2018 guide to evaluating fuzzing research](/post/how-to-spot-good-fuzzing-research/) apply here:
 
 1.  **Choose a sample that matches the research question.** Explain how the sample was chosen and which repair work it represents. Difficult cases can expose failure modes. General failure rates require a representative sample.
 2.  **Measure the effects of working conditions.** Give agents appropriate tools and instructions. Report model configurations and test how reasoning settings affect results. Report misleading prompts and restricted tool access separately.

@@ -26,7 +26,7 @@ Read on to discover the challenges encrypted communications systems present for 
 
 ## Background
 
-The automated bug-finding system, known as a Cyber Reasoning System (CRS), that [we built for the Cyber Grand Challenge](/programs/darpa/how-we-fared-in-the-cyber-grand-challenge/) operates on binary code for the DECREE operating system. While DECREE is based on Linux, it differs considerably from plain Linux. DECREE has no signals, no shared memory, no threads, no sockets, no files, and only seven system calls. This means that DECREE is not binary or source compatible with Linux libraries like libotr.
+The automated bug-finding system, known as a Cyber Reasoning System (CRS), that [we built for the Cyber Grand Challenge](/post/how-we-fared-in-the-cyber-grand-challenge/) operates on binary code for the DECREE operating system. While DECREE is based on Linux, it differs considerably from plain Linux. DECREE has no signals, no shared memory, no threads, no sockets, no files, and only seven system calls. This means that DECREE is not binary or source compatible with Linux libraries like libotr.
 
 After weighing our options, we decided the easiest and fastest way to test libotr was to port it to DECREE, instead of adding full Linux support to our CRS. We attempted the port in a generic manner, to ensure we could use the lessons learned to test future Linux software.
 

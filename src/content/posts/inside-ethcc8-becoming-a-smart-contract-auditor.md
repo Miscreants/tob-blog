@@ -23,7 +23,7 @@ Here are the essential steps a smart contract auditor should perform during each
 
 -   **First, build a mental model of the system.** Auditors are given the “blueprints” (the codebase) of a complex system. Their first job is to read the code, understand its business logic, and build a complete mental model of how it works.
 -   **During an audit, think like an attacker.** Once they understand a system, an auditor must adopt an attacker’s mindset to probe for weaknesses, edge cases, and unforeseen interactions, much like a heist planner looking for a bank’s vulnerabilities.
--   **Test what should always be true.** Besides manual review, auditors define invariants, mathematical properties that must always be true in the system, and use fuzzing tools (like Echidna and Medusa) to test these properties across millions of possible states. This method often [uncovers complex and critical issues](/blockchain/curvance-invariants-unleashed/) that traditional manual review might miss.
+-   **Test what should always be true.** Besides manual review, auditors define invariants, mathematical properties that must always be true in the system, and use fuzzing tools (like Echidna and Medusa) to test these properties across millions of possible states. This method often [uncovers complex and critical issues](/post/curvance-invariants-unleashed/) that traditional manual review might miss.
 -   **Build trusting relationships.** The best auditors don’t just send a report and move on. They advise the client, explain the vulnerabilities and their potential real-world impact, and help developers build more secure software, raising the overall security posture of the entire ecosystem.
 
 ## Follow a four-step journey of continuous learning

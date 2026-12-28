@@ -2,7 +2,7 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 import { postTypes } from "./data/directory";
 
-// Blog posts. The file name is the slug; the URL is /<location>/<slug>/.
+// Blog posts. The file name is the slug; the URL is /post/<slug>/.
 // `location` and `alsoIn` are folder paths from src/data/directory.ts —
 // lib/blog.ts fails the build on a path that isn't in the tree.
 const posts = defineCollection({

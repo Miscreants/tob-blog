@@ -63,7 +63,7 @@ Exploitation and state machines (2011)
 [http://archives.scovetta.com/pub/conferences/infiltrate\_2011/Fundamentals\_of\_exploitation\_revisited.pdf](http://archives.scovetta.com/pub/conferences/infiltrate_2011/Fundamentals_of_exploitation_revisited.pdf)
 
 Your tool works better than mine? Prove it. (2016)  
-[https://blog.trailofbits.com/2016/08/01/your-tool-works-better-than-mine-prove-it/](/programs/darpa/your-tool-works-better-than-mine-prove-it/)
+[https://blog.trailofbits.com/2016/08/01/your-tool-works-better-than-mine-prove-it/](/post/your-tool-works-better-than-mine-prove-it/)
 
 Microsoft Springfield (2016)  
 [https://www.microsoft.com/en-us/springfield/](https://www.microsoft.com/en-us/springfield/)

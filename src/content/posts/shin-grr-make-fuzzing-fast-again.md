@@ -12,7 +12,7 @@ featured: false
 
 [![Illustration of the GRR mascot, a tank-tracked cartoon dinosaur spraying water cannons](../../assets/posts/shin-grr-make-fuzzing-fast-again/2a21c07848a3d1582b6373356c376ac7-hu-d2a0809902044a7c.webp)](https://github.com/trailofbits/grr)
 
-We’ve [mentioned](/programs/darpa/engineering-solutions-to-hard-program-analysis-problems/) GRR before – it’s our high-speed, full-system emulator used to fuzz program binaries. We developed GRR for DARPA’s [Cyber Grand Challenge](/programs/darpa/how-we-fared-in-the-cyber-grand-challenge/) (CGC), and now we’re releasing it as an open-source project! Go [check it out](https://github.com/trailofbits/grr).
+We’ve [mentioned](/post/engineering-solutions-to-hard-program-analysis-problems/) GRR before – it’s our high-speed, full-system emulator used to fuzz program binaries. We developed GRR for DARPA’s [Cyber Grand Challenge](/post/how-we-fared-in-the-cyber-grand-challenge/) (CGC), and now we’re releasing it as an open-source project! Go [check it out](https://github.com/trailofbits/grr).
 
 ## Fear GRR
 

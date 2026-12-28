@@ -105,6 +105,6 @@ If you use VSCode to navigate through large codebases, we invite you to try weAu
 
 We welcome any bug reports, feature requests, and contributions in our [`vscode-weaudit`](https://github.com/trailofbits/vscode-weaudit) repo.
 
-If you’re interested in VSCode extension security, check out our “[Escaping misconfigured VSCode extensions](/vulnerabilities/exploits/vscode-extension-escape-vulnerability/)” and “[Escaping well-configured VSCode extensions (for profit)](/vulnerabilities/disclosures/escaping-well-configured-vscode-extensions-for-profit/)” blog posts.
+If you’re interested in VSCode extension security, check out our “[Escaping misconfigured VSCode extensions](/post/vscode-extension-escape-vulnerability/)” and “[Escaping well-configured VSCode extensions (for profit)](/post/escaping-well-configured-vscode-extensions-for-profit/)” blog posts.
 
 [Contact us](https://www.trailofbits.com/contact/) if you need help securing your VSCode extensions or any other application.

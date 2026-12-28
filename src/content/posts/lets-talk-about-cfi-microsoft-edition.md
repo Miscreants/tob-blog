@@ -10,9 +10,9 @@ image: ../../assets/og/lets-talk-about-cfi-microsoft-edition.png
 featured: false
 ---
 
-We’re back with our promised second installment discussing control flow integrity. This time, we will talk about Microsoft’s implementation of control flow integrity. As a reminder, control flow integrity, or CFI, is an exploit mitigation technique that prevents bugs from turning into exploits. For a more detailed explanation, please read the [first post in this series](/compilers/lets-talk-about-cfi-clang-edition/).
+We’re back with our promised second installment discussing control flow integrity. This time, we will talk about Microsoft’s implementation of control flow integrity. As a reminder, control flow integrity, or CFI, is an exploit mitigation technique that prevents bugs from turning into exploits. For a more detailed explanation, please read the [first post in this series](/post/lets-talk-about-cfi-clang-edition/).
 
-[Security researchers should study products that people use](/vulnerabilities/exploits/closing-the-windows-gap/), and Microsoft has an overwhelming share of the desktop computing market. New anti-exploitation measures in Windows and Visual Studio are a big deal. These can and do directly impact a very large number of people.
+[Security researchers should study products that people use](/post/closing-the-windows-gap/), and Microsoft has an overwhelming share of the desktop computing market. New anti-exploitation measures in Windows and Visual Studio are a big deal. These can and do directly impact a very large number of people.
 
 For the impatient who want to know about control flow guard right now: add `/guard:cf` to both your compiler and linker flags, and take a look at [our examples showing what CFG does and does not do](https://github.com/trailofbits/cfg-showcase).
 
@@ -38,7 +38,7 @@ Programs protected with Microsoft’s CFG or Clang’s CFI execute lightweight c
 
 Windows programs have many indirect calls that cannot be hijacked. For instance, API calls are performed via an [indirect call through the IAT](https://msdn.microsoft.com/en-us/library/ms809762.aspx), which is set to read-only after program load. The Visual Studio compiler safely omits CFG checks for these calls.
 
-Clang’s CFI also includes checks that are not exactly CFI related, such as runtime validation of pointer casts. See the [previous blog post](/compilers/lets-talk-about-cfi-clang-edition/) for more details and examples.
+Clang’s CFI also includes checks that are not exactly CFI related, such as runtime validation of pointer casts. See the [previous blog post](/post/lets-talk-about-cfi-clang-edition/) for more details and examples.
 
 ### What is a valid target?
 

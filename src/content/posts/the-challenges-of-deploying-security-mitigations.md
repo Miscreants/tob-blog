@@ -9,7 +9,7 @@ date: 2017-02-20
 featured: false
 ---
 
-This blog has promoted control flow integrity (CFI) as a game changing security mitigation and [encouraged](/compilers/lets-talk-about-cfi-clang-edition/) [its use](/compilers/lets-talk-about-cfi-microsoft-edition/). We wanted to take our own security advice and start securing software we use. To that end, we decided to apply CFI to [facebook’s osquery](https://github.com/facebook/osquery), a cross-platform codebase with which we are [deeply familiar](/company/windows-network-security-now-easier-with-osquery/). Using osquery, we could compare clang’s implementation of CFI (ClangCFI) against Visual Studio’s Control Flow Guard (CFGuard).
+This blog has promoted control flow integrity (CFI) as a game changing security mitigation and [encouraged](/post/lets-talk-about-cfi-clang-edition/) [its use](/post/lets-talk-about-cfi-microsoft-edition/). We wanted to take our own security advice and start securing software we use. To that end, we decided to apply CFI to [facebook’s osquery](https://github.com/facebook/osquery), a cross-platform codebase with which we are [deeply familiar](/post/windows-network-security-now-easier-with-osquery/). Using osquery, we could compare clang’s implementation of CFI (ClangCFI) against Visual Studio’s Control Flow Guard (CFGuard).
 
 That comparison never happened.
 

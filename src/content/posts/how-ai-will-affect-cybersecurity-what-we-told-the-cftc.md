@@ -24,11 +24,11 @@ The full video is available here:
 
 <iframe src="https://www.youtube-nocookie.com/embed/RM4Gag7TIYo" title="YouTube video" loading="lazy" allowfullscreen=""></iframe>
 
-Finally, I am honored to have been [named the co-chair](https://www.cftc.gov/PressRoom/PressReleases/8752-23) of the Subcommittee on Cybersecurity. I look forward to continuing our work with the committee. We will continue studying the risks and opportunities of AI, [supply](https://www.sigstore.dev/) [chain](https://slsa.dev/) [security](/secure-engineering/supply-chain/trusted-publishing-a-new-benchmark-for-packaging-security/), and [authentication technology](https://developer.apple.com/passkeys/) in the finance industry.
+Finally, I am honored to have been [named the co-chair](https://www.cftc.gov/PressRoom/PressReleases/8752-23) of the Subcommittee on Cybersecurity. I look forward to continuing our work with the committee. We will continue studying the risks and opportunities of AI, [supply](https://www.sigstore.dev/) [chain](https://slsa.dev/) [security](/post/trusted-publishing-a-new-benchmark-for-packaging-security/), and [authentication technology](https://developer.apple.com/passkeys/) in the finance industry.
 
-Read our prior coverage of the [CFTC TAC’s first meeting](/blockchain/what-we-told-the-cftc-about-crypto-threats/), which focused on blockchain risks. For our work on AI-enabled cybersecurity, see the links below:
+Read our prior coverage of the [CFTC TAC’s first meeting](/post/what-we-told-the-cftc-about-crypto-threats/), which focused on blockchain risks. For our work on AI-enabled cybersecurity, see the links below:
 
--   [Can AI beat humans in software security audits?](/ai/machine-learning/codex-and-gpt4-cant-beat-humans-on-smart-contract-audits/)
--   [What effect will AI have on US national security?](/ai/machine-learning/trail-of-bitss-response-to-ostp-national-priorities-for-ai-rfi/)
+-   [Can AI beat humans in software security audits?](/post/codex-and-gpt4-cant-beat-humans-on-smart-contract-audits/)
+-   [What effect will AI have on US national security?](/post/trail-of-bitss-response-to-ostp-national-priorities-for-ai-rfi/)
 -   [Curated references for learning ML security](https://github.com/trailofbits/awesome-ml-security)
--   [How to assess the safety of AI-based systems](/company/ai-security-safety-audit-assurance-heidy-khlaaf-odd/)
+-   [How to assess the safety of AI-based systems](/post/ai-security-safety-audit-assurance-heidy-khlaaf-odd/)

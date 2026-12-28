@@ -19,7 +19,7 @@ Graphtage is a command line utility and underlying library for semantically comp
 
 ## All sorts of good
 
-Graphtage lets you see what’s different between two files quickly and easily, but it *isn’t* a standard line-oriented comparison tool like `diff`. Graphtage is semantically aware, which allows it to map differences across unordered structures like JSON dicts and XML element tags. You can even compare files that are in two different formats! And when paired with our [PolyFile tool](/program-analysis/dynamic-analysis/two-new-tools-that-tame-the-treachery-of-files/), you can semantically diff arbitrary file formats.
+Graphtage lets you see what’s different between two files quickly and easily, but it *isn’t* a standard line-oriented comparison tool like `diff`. Graphtage is semantically aware, which allows it to map differences across unordered structures like JSON dicts and XML element tags. You can even compare files that are in two different formats! And when paired with our [PolyFile tool](/post/two-new-tools-that-tame-the-treachery-of-files/), you can semantically diff arbitrary file formats.
 
 Tree-like file formats are becoming increasingly common as a means for transmitting and storing data. If you’ve ever wrangled a gnarly REST API, disentangled the output of a template-generated webpage, or confabulated a config file (and subsequently needed to figure out which specific change was the one that made things work), you’ve probably fought with—and been disappointed by—the current state of open-source semantic diffing tools.
 
@@ -101,7 +101,7 @@ Graphtage is a command line utility, but it can just as easily be used as a libr
 
 ## Next up for Graphtage
 
-We think Graphtage is pretty nifty. You can also use Graphtage in conjunction with our [PolyFile tool](/program-analysis/dynamic-analysis/two-new-tools-that-tame-the-treachery-of-files/) to semantically diff arbitrary file formats, even if they aren’t naturally tree-based. Try it, and [let us know](https://empireslacking.herokuapp.com/) how you use it.
+We think Graphtage is pretty nifty. You can also use Graphtage in conjunction with our [PolyFile tool](/post/two-new-tools-that-tame-the-treachery-of-files/) to semantically diff arbitrary file formats, even if they aren’t naturally tree-based. Try it, and [let us know](https://empireslacking.herokuapp.com/) how you use it.
 
 We also plan to extend Graphtage to work on abstract syntax trees, which will allow your source code diffs to tell you things like which variables were changed and whether code blocks were reordered. If you have a similarly nifty idea for a new feature, [please share it with us](https://github.com/trailofbits/graphtage/issues)!
 

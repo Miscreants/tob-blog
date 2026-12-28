@@ -25,7 +25,7 @@ Autonomous cyber defense systems happens to be the topic of the keynote by [Mich
 
 The CRS is just one of a unique set of capabilities and proprietary tools that we’ve developed over the course of deep research engagements, some for DARPA. We’ll have other tools to share, such as:
 
--   [Challenge Binaries](/programs/darpa/your-tool-works-better-than-mine-prove-it/), which make it possible to objectively compare different bug-finding tools, program-analysis tools, patching strategies and exploit mitigations.
+-   [Challenge Binaries](/post/your-tool-works-better-than-mine-prove-it/), which make it possible to objectively compare different bug-finding tools, program-analysis tools, patching strategies and exploit mitigations.
 -   [Screen](https://github.com/trailofbits/screen), which combines a set of LLVM passes that track branching behavior to help find side-channel vulnerabilities, and an associated web frontend that helps with identifying commits that introduce them.
 -   [ProtoFuzz](https://github.com/trailofbits/protofuzz), a generic fuzzer for Google’s Protocol Buffers format. Instead of defining a new fuzzer generator for custom binary formats, ProtoFuzz automatically creates a fuzzer based on the same format definition that programs use.
 -   [osquery for Windows](https://www.facebook.com/notes/protect-the-graph/introducing-osquery-for-windows/1775110322729111), a port of Facebook’s open-source endpoint security tool. This allows you to treat your infrastructure as a database, turning operating system information into a format that can be queried using SQL-like statements. This functionality is invaluable for performing incident response, diagnosing systems operations problems, ensuring baseline security settings, and more.

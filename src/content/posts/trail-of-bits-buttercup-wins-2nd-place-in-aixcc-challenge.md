@@ -77,15 +77,15 @@ Finally, congratulations to all the teams for challenging us to push the envelop
 
 *For more background, see our previous posts on the AIxCC:*
 
--   [Buttercup is now open-source!](/programs/aixcc/buttercup-is-now-open-source/)
--   [AIxCC finals: Tale of the tape](/programs/aixcc/aixcc-finals-tale-of-the-tape/)
--   [Buckle up Buttercup: AIxCC’s scored round is underway](/programs/aixcc/buckle-up-buttercup-aixccs-scored-round-is-underway/)
--   [Kicking off AIxCC’s Finals with Buttercup](/programs/aixcc/kicking-off-aixccs-finals-with-buttercup/)
--   [Trail of Bits Advances to AIxCC Finals](/programs/aixcc/trail-of-bits-advances-to-aixcc-finals/)
--   [Trail of Bits’ Buttercup heads to DARPA’s AIxCC](/programs/aixcc/trail-of-bits-buttercup-heads-to-darpas-aixcc/)
--   [DARPA awards $1 million to Trail of Bits for AI Cyber Challenge](/programs/aixcc/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/)
--   [Our thoughts on AIxCC’s competition format](/programs/aixcc/our-thoughts-on-aixccs-competition-format/)
--   [DARPA’s AI Cyber Challenge: We’re In!](/programs/aixcc/darpas-ai-cyber-challenge-were-in/)
+-   [Buttercup is now open-source!](/post/buttercup-is-now-open-source/)
+-   [AIxCC finals: Tale of the tape](/post/aixcc-finals-tale-of-the-tape/)
+-   [Buckle up Buttercup: AIxCC’s scored round is underway](/post/buckle-up-buttercup-aixccs-scored-round-is-underway/)
+-   [Kicking off AIxCC’s Finals with Buttercup](/post/kicking-off-aixccs-finals-with-buttercup/)
+-   [Trail of Bits Advances to AIxCC Finals](/post/trail-of-bits-advances-to-aixcc-finals/)
+-   [Trail of Bits’ Buttercup heads to DARPA’s AIxCC](/post/trail-of-bits-buttercup-heads-to-darpas-aixcc/)
+-   [DARPA awards $1 million to Trail of Bits for AI Cyber Challenge](/post/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/)
+-   [Our thoughts on AIxCC’s competition format](/post/our-thoughts-on-aixccs-competition-format/)
+-   [DARPA’s AI Cyber Challenge: We’re In!](/post/darpas-ai-cyber-challenge-were-in/)
 
 *For coverage of the competition in the media:*
 

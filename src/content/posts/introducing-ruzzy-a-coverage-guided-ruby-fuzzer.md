@@ -223,7 +223,7 @@ If you’d like to find more fuzzing targets, searching GitHub for [`extconf.rb`
 
 Instead of Ruby C extensions, what if we want to fuzz pure Ruby code? That is, Ruby projects that do not contain a C extension component. If modifying install-time functionality via lengthy, not-officially-supported environment variables is a hacky solution, then what follows is not for the faint of heart. But, hey, a working solution with a little *artistic freedom* is better than no solution at all.
 
-First, we need to cover the motivation for coverage support. Fuzzers derive some of their [“smarts”](/programs/darpa/the-smart-fuzzer-revolution/) from analyzing coverage information. This is a lot like code coverage information provided by unit and integration tests. While fuzzing, most fuzzers prioritize inputs that unlock new code branches. This [increases the likelihood](https://mboehme.github.io/paper/ICSE22.pdf) that they will find crashes and bugs. When fuzzing Ruby C extensions, Ruzzy can punt coverage instrumentation for C code to Clang. With pure Ruby code, we have no such luxury.
+First, we need to cover the motivation for coverage support. Fuzzers derive some of their [“smarts”](/post/the-smart-fuzzer-revolution/) from analyzing coverage information. This is a lot like code coverage information provided by unit and integration tests. While fuzzing, most fuzzers prioritize inputs that unlock new code branches. This [increases the likelihood](https://mboehme.github.io/paper/ICSE22.pdf) that they will find crashes and bugs. When fuzzing Ruby C extensions, Ruzzy can punt coverage instrumentation for C code to Clang. With pure Ruby code, we have no such luxury.
 
 While implementing Ruzzy, we discovered one supremely useful piece of functionality: the Ruby [`Coverage`](https://ruby-doc.org/3.3.0/exts/coverage/Coverage.html) module. The problem is that it cannot easily be called in real time by C extensions. If you recall, Ruzzy uses its own C extension to pass fuzz harness code to `LLVMFuzzerRunDriver`. To implement our pure Ruby coverage “smarts,” we need to pass in Ruby coverage information to libFuzzer in real time as the fuzzing engine executes. The `Coverage` module is great if you have a known start and stop point of execution, but not if you need to continuously gather coverage information and pass it to libFuzzer. However, we know the `Coverage` module must be implemented somehow, so we dug into the Ruby interpreter’s C implementation to learn more.
 
@@ -269,9 +269,9 @@ Building the tool is just the beginning. The real value comes when we start usin
 
 If you’d like to read more about our work on fuzzing, check out the following posts:
 
--   “[Destroying x86\_64 instruction decoders with differential fuzzing](/fuzzing-testing/fuzzing/destroying-x86-64-instruction-decoders-with-differential-fuzzing/)”
--   “[Breaking the Solidity Compiler with a Fuzzer](/blockchain/breaking-the-solidity-compiler-with-a-fuzzer/)”
--   “[Keeping the wolves out of wolfSSL](/fuzzing-testing/fuzzing/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/)”
--   “[Continuously fuzzing Python C extensions](/fuzzing-testing/fuzzing/continuously-fuzzing-python-c-extensions/)”
+-   “[Destroying x86\_64 instruction decoders with differential fuzzing](/post/destroying-x86-64-instruction-decoders-with-differential-fuzzing/)”
+-   “[Breaking the Solidity Compiler with a Fuzzer](/post/breaking-the-solidity-compiler-with-a-fuzzer/)”
+-   “[Keeping the wolves out of wolfSSL](/post/wolfssl-vulnerabilities-tlspuffin-fuzzing-ssh/)”
+-   “[Continuously fuzzing Python C extensions](/post/continuously-fuzzing-python-c-extensions/)”
 
 [Contact us](https://www.trailofbits.com/contact/) if you’re interested in custom fuzzing for your project.

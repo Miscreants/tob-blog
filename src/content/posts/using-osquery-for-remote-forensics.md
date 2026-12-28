@@ -11,7 +11,7 @@ featured: false
 
 System administrators use osquery for endpoint telemetry and daily monitoring. Security threat hunters use it to find indicators of compromise on their systems. Now another audience is discovering osquery: forensic analysts. While osquery core is great for querying various system-level data remotely, forensics extensions will give it the ability to inspect to deeper-level data structures and metadata not even available to a user at a local system. We continued our collaboration with [Crypsis](https://www.crypsisgroup.com/), a security consulting company, to show some immediate scenarios where osquery comes in handy for forensic analysts.
 
-[Previously](/systems/collect-ntfs-forensic-information-with-osquery/), we announced and briefly introduced the features of the new NTFS forensics extension that we added to our [osquery-extensions](https://github.com/osql/extensions) repository. Today, we’ll demonstrate some familiar real-world use-cases for forensic analysts interested in leveraging osquery in their incident response efforts.
+[Previously](/post/collect-ntfs-forensic-information-with-osquery/), we announced and briefly introduced the features of the new NTFS forensics extension that we added to our [osquery-extensions](https://github.com/osql/extensions) repository. Today, we’ll demonstrate some familiar real-world use-cases for forensic analysts interested in leveraging osquery in their incident response efforts.
 
 ## Identifying “Timestomping” Attacks
 

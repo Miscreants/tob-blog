@@ -10,7 +10,7 @@ image: ../../assets/og/upgradeable-contracts-made-safer-with-crytic.png
 featured: false
 ---
 
-Upgradeable contracts are not as safe as you think. Architectures for upgradeability can be flawed, locking contracts, losing data, or sabotaging your ability to recover from an incident. Every contract upgrade must be carefully reviewed to avoid catastrophic mistakes. The most common `delegatecall` proxy comes with [drawbacks](/blockchain/contract-upgrade-anti-patterns/) that we’ve catalogued before.
+Upgradeable contracts are not as safe as you think. Architectures for upgradeability can be flawed, locking contracts, losing data, or sabotaging your ability to recover from an incident. Every contract upgrade must be carefully reviewed to avoid catastrophic mistakes. The most common `delegatecall` proxy comes with [drawbacks](/post/contract-upgrade-anti-patterns/) that we’ve catalogued before.
 
 [Crytic](https://crytic.io) now includes a comprehensive suite of 17 upgradeability checks to help you avoid these pitfalls.
 
@@ -57,7 +57,7 @@ Occasionally, Crytic will find serious errors in your upgradeability code (oh no
 
 ![Crytic reporting a storage layout security issue in the upgradeability checks](../../assets/posts/upgradeable-contracts-made-safer-with-crytic/091308dafa4448b460601201f63e6106-hu-2b54576208d9a174.webp)
 
-The `was_init` storage variable was removed, so balances has a different storage offset in `MyToken` and `MyTokenV2`, breaking [the storage layout of the contract](/blockchain/contract-upgrade-anti-patterns/).
+The `was_init` storage variable was removed, so balances has a different storage offset in `MyToken` and `MyTokenV2`, breaking [the storage layout of the contract](/post/contract-upgrade-anti-patterns/).
 
 This is a common mistake that can be particularly difficult to find by hand in complex codebases with many contracts and inheritances—but Crytic will catch the issue for you!
 
@@ -94,6 +94,6 @@ Here’s the detailed list of checks:
 
 ## Check your contracts with Crytic
 
-In addition to finding [90+ vulnerabilities](/blockchain/bug-hunting-with-crytic/), [Crytic](https://crytic.io/) can now detect flaws in your upgradeability code. It is the only platform that can protect your codebase in depth for so many issues. If you want to avoid catastrophic mistakes, use [Crytic](https://crytic.io/) before deploying any upgradeable contract.
+In addition to finding [90+ vulnerabilities](/post/bug-hunting-with-crytic/), [Crytic](https://crytic.io/) can now detect flaws in your upgradeability code. It is the only platform that can protect your codebase in depth for so many issues. If you want to avoid catastrophic mistakes, use [Crytic](https://crytic.io/) before deploying any upgradeable contract.
 
 Got questions? Join [our Slack channel](https://empireslacking.herokuapp.com/) (#crytic) or follow [@CryticCI](https://twitter.com/cryticci) on Twitter.

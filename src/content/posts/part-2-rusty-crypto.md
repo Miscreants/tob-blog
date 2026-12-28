@@ -11,7 +11,7 @@ featured: false
 
 ## Let’s implement crypto
 
-Welcome to the second part of our posts on the challenges of implementing constant-time Rust code. [Part 1](/cryptography/applied/part-1-the-life-of-an-optimization-barrier/) discussed challenges with constant-time implementations in Rust and WebAssembly and how optimization barriers can mitigate risk. The Rust crypto community has responded with several approaches, and in this post, we will explore one such approach: the implementation of a feature in the Rust compiler (rustc) that provides users greater control over generated code. We will also explore the intermediate representation (IR) generated when this feature is implemented and consider problems that arise in later phases of code generation, such as instruction selection.
+Welcome to the second part of our posts on the challenges of implementing constant-time Rust code. [Part 1](/post/part-1-the-life-of-an-optimization-barrier/) discussed challenges with constant-time implementations in Rust and WebAssembly and how optimization barriers can mitigate risk. The Rust crypto community has responded with several approaches, and in this post, we will explore one such approach: the implementation of a feature in the Rust compiler (rustc) that provides users greater control over generated code. We will also explore the intermediate representation (IR) generated when this feature is implemented and consider problems that arise in later phases of code generation, such as instruction selection.
 
 ## Revisiting constant time
 

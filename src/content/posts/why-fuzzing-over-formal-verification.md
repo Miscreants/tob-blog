@@ -9,7 +9,7 @@ date: 2024-03-22
 featured: false
 ---
 
-We recently introduced our new offering, [invariant development as a service](/blockchain/introducing-invariant-development-as-a-service/). A recurring question that we are asked is, “Why fuzzing instead of formal verification?” And the answer is, “It’s complicated.”
+We recently introduced our new offering, [invariant development as a service](/post/introducing-invariant-development-as-a-service/). A recurring question that we are asked is, “Why fuzzing instead of formal verification?” And the answer is, “It’s complicated.”
 
 We use fuzzing for most of our audits but have used formal verification methods in the past. In particular, we found symbolic execution useful in audits such as [Sai](https://github.com/trailofbits/publications/blob/master/reviews/sai.pdf), [Computable](https://github.com/trailofbits/publications/blob/master/reviews/computable.pdf), and [Balancer](https://github.com/trailofbits/publications/blob/master/reviews/BalancerCore.pdf). However, we realized through experience that fuzzing tools produce similar results but require significantly less skill and time.
 

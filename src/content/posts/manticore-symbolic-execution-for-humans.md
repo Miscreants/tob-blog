@@ -9,7 +9,7 @@ date: 2017-04-27
 featured: false
 ---
 
-Earlier this week, we open-sourced a tool we rely on for dynamic binary analysis: [Manticore](https://github.com/trailofbits/manticore)! Manticore helps us quickly take advantage of symbolic execution, taint analysis, and instrumentation to analyze binaries. Parts of Manticore underpinned our [symbolic execution capabilities](/programs/darpa/engineering-solutions-to-hard-program-analysis-problems/) in the Cyber Grand Challenge. As an open-source tool, we hope that others can take advantage of these capabilities in their own projects.
+Earlier this week, we open-sourced a tool we rely on for dynamic binary analysis: [Manticore](https://github.com/trailofbits/manticore)! Manticore helps us quickly take advantage of symbolic execution, taint analysis, and instrumentation to analyze binaries. Parts of Manticore underpinned our [symbolic execution capabilities](/post/engineering-solutions-to-hard-program-analysis-problems/) in the Cyber Grand Challenge. As an open-source tool, we hope that others can take advantage of these capabilities in their own projects.
 
 We prioritized simplicity and usability while building Manticore. We used minimal external dependencies and our [API](https://manticore.readthedocs.io/en/latest/api.html) should look familiar to anyone with an exploitation or reversing background. If you have never used such a tool before, give Manticore a try.
 

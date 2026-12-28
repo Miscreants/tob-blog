@@ -23,7 +23,7 @@ import { articleSchema } from "../lib/schema";
 // One route for the whole tree, mirroring a filesystem:
 //   /<folder>/            folder listing (Figma "Folder View")
 //   /<folder>/page/<n>/   further pages of it
-//   /<location>/<slug>/   an article (Figma "Article")
+//   /post/<slug>/         an article (Figma "Article"); no folder, so posts can be re-filed
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
   const paths = [];
@@ -38,17 +38,15 @@ export const getStaticPaths = (async () => {
     }
   }
 
+  if (folders.has("post")) throw new Error("directory.ts: \"post\" is reserved for article URLs");
   for (const post of posts) {
-    if (folders.has(`${post.data.location}/${post.id}`) || post.id === "page") {
-      throw new Error(`posts/${post.id}: slug collides with a folder or the pager`);
-    }
     // More in the post's own folder: the next older posts, topped up with
     // newer ones when it is near the end.
     const siblings = posts.filter((p) => p.data.location === post.data.location);
     const i = siblings.indexOf(post);
     const more = [...siblings.slice(i + 1), ...siblings.slice(0, i).reverse()].slice(0, 3);
     paths.push({
-      params: { path: `${post.data.location}/${post.id}` },
+      params: { path: `post/${post.id}` },
       props: { view: "post" as const, post, more },
     });
   }

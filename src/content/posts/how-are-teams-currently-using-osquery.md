@@ -9,7 +9,7 @@ date: 2017-11-09
 featured: false
 ---
 
-In the year since [we ported osquery to Windows](/company/windows-network-security-now-easier-with-osquery/), the operating system instrumentation and endpoint monitoring agent has attracted a great deal of attention in the open-source community and beyond. In fact, it recently received the [2017 O’Reilly Defender Award](https://www.oreilly.com/ideas/2017-oreilly-defender-awards) for best project.
+In the year since [we ported osquery to Windows](/post/windows-network-security-now-easier-with-osquery/), the operating system instrumentation and endpoint monitoring agent has attracted a great deal of attention in the open-source community and beyond. In fact, it recently received the [2017 O’Reilly Defender Award](https://www.oreilly.com/ideas/2017-oreilly-defender-awards) for best project.
 
 Many large and leading tech firms have deployed osquery to do totally customizable and cost-effective endpoint monitoring. Their choice and subsequent satisfaction fuels others’ curiosity about making the switch.
 

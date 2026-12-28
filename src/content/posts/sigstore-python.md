@@ -13,7 +13,7 @@ featured: false
 
 Trail of Bits is thrilled to announce the [first stable release](https://github.com/sigstore/sigstore-python/releases/tag/v1.0.0) of [sigstore-python](https://github.com/sigstore/sigstore-python), a client implementation of [Sigstore](https://www.sigstore.dev/) that we’ve been developing for nearly a year! This work has been graciously funded by Google’s Open Source Security Team (GOSST), who we’ve also worked with to develop [`pip-audit`](https://github.com/pypa/pip-audit) and its [associated GitHub Actions workflow](https://github.com/pypa/gh-action-pip-audit).
 
-If you aren’t already familiar with Sigstore, we’ve [written an explainer](/cryptography/applied/sigstore-code-signing-verification-software-supply-chain/), including an explanation of *what* Sigstore is, *how* you can use it on your own projects, and how tools like sigstore-python fit into the overall codesigning ecosystem.
+If you aren’t already familiar with Sigstore, we’ve [written an explainer](/post/sigstore-code-signing-verification-software-supply-chain/), including an explanation of *what* Sigstore is, *how* you can use it on your own projects, and how tools like sigstore-python fit into the overall codesigning ecosystem.
 
 If you want to get started, it’s a single `pip install` away:
 

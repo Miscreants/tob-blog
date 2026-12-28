@@ -54,7 +54,7 @@ print(doohickies.tschotchkes)
 doohickies.to_der() # b"..."
 ```
 
-This work is a logical continuation of our previous work on [X.509 path validation](/cryptography/applied/we-build-x-509-chains-so-you-dont-have-to/), as funded by the [Sovereign Tech Fund](https://www.sovereign.tech/programs/fund). It reflects our ongoing commitment to improving the Python ecosystem, particularly in the areas of cryptography and supply chain security.
+This work is a logical continuation of our previous work on [X.509 path validation](/post/we-build-x-509-chains-so-you-dont-have-to/), as funded by the [Sovereign Tech Fund](https://www.sovereign.tech/programs/fund). It reflects our ongoing commitment to improving the Python ecosystem, particularly in the areas of cryptography and supply chain security.
 
 Please [get in touch](mailto:ecosystem@trailofbits.com) if you’re interested in learning more, or funding similar work!
 

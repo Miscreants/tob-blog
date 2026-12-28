@@ -106,7 +106,7 @@ function test_ERC20_userBalanceNotHigherThanSupply() public {
 
 As your codebase evolves after deployment, continue testing the invariants on every code change/PRs. [CloudExec](https://github.com/crytic/cloudexec) will help you run your fuzzer continuously in the cloud, while [fuzz-utils](https://github.com/crytic/fuzz-utils) will convert the fuzzing findings into Foundry unit tests.
 
-The choice of tool will depend on the invariant and the codebase; see [our blog post describing when to fuzz versus using formal verification](/fuzzing-testing/fuzzing/why-fuzzing-over-formal-verification/). If some invariants are straightforward enough—or the opposite, too complex to test with tooling—thorough documentation and unit testing will be crucial.
+The choice of tool will depend on the invariant and the codebase; see [our blog post describing when to fuzz versus using formal verification](/post/why-fuzzing-over-formal-verification/). If some invariants are straightforward enough—or the opposite, too complex to test with tooling—thorough documentation and unit testing will be crucial.
 
 #### On-chain invariants
 
@@ -129,7 +129,7 @@ For insights into how we created the fuzzing harness for this project, watch our
 
 It can be challenging to know which aspects of a system are crucial to monitor. This is another area where the invariant-driven development approach shines: the invariants indicate these aspects.
 
-Solutions like [Hexagate](https://www.hexagate.com/) and [Tenderly](https://tenderly.co/) let you monitor invariants through events and transaction analysis (note that the invariants must be adapted to follow the tools’ custom APIs). You can also leverage on-chain fuzzers (including [Echidna](/blockchain/fuzzing-on-chain-contracts-with-echidna/) and [Medusa](https://github.com/crytic/medusa/pull/513)) to continuously stress-test the invariants written in Solidity with actual values.
+Solutions like [Hexagate](https://www.hexagate.com/) and [Tenderly](https://tenderly.co/) let you monitor invariants through events and transaction analysis (note that the invariants must be adapted to follow the tools’ custom APIs). You can also leverage on-chain fuzzers (including [Echidna](/post/fuzzing-on-chain-contracts-with-echidna/) and [Medusa](https://github.com/crytic/medusa/pull/513)) to continuously stress-test the invariants written in Solidity with actual values.
 
 Here, invariants must be part of your incident response strategy. For each invariant to be monitored, you must define the following:
 

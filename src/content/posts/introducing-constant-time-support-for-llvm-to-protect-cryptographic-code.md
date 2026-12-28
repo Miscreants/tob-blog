@@ -140,8 +140,8 @@ We’re particularly grateful to our Trail of Bits cryptography team for its tec
 -   [RFC: Constant-Time Coding Support](https://discourse.llvm.org/t/rfc-constant-time-coding-support/87781)
 -   [LLVM Developers’ Meeting 2025: Constant-Time Intrinsics Presentation Talk](https://www.youtube.com/watch?v=zLBEXGTdd6o&t=3s)
 -   [ETH Zürich’s “Breaking Bad” Study](https://arxiv.org/pdf/2410.13489.pdf)
--   [Part 1: The life of an optimization barrier (Trail of Bits blog)](/cryptography/applied/part-1-the-life-of-an-optimization-barrier/)
--   [Part 2: Improving crypto code in Rust using LLVM’s optnone (Trail of Bits blog)](/cryptography/applied/part-2-rusty-crypto/)
+-   [Part 1: The life of an optimization barrier (Trail of Bits blog)](/post/part-1-the-life-of-an-optimization-barrier/)
+-   [Part 2: Improving crypto code in Rust using LLVM’s optnone (Trail of Bits blog)](/post/part-2-rusty-crypto/)
 
 ---
 

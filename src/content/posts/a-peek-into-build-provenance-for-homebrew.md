@@ -10,7 +10,7 @@ image: ../../assets/og/a-peek-into-build-provenance-for-homebrew.jpg
 featured: false
 ---
 
-Last November, we announced our [collaboration](https://repos.openssf.org/proposals/build-provenance-and-code-signing-for-homebrew) with [Alpha-Omega](https://openssf.org/community/alpha-omega/) and [OpenSSF](https://openssf.org/) to [add build provenance to Homebrew](/cryptography/applied/adding-build-provenance-to-homebrew/).
+Last November, we announced our [collaboration](https://repos.openssf.org/proposals/build-provenance-and-code-signing-for-homebrew) with [Alpha-Omega](https://openssf.org/community/alpha-omega/) and [OpenSSF](https://openssf.org/) to [add build provenance to Homebrew](/post/adding-build-provenance-to-homebrew/).
 
 Today, we are pleased to announce that the core of that work is live and in public beta: [homebrew-core](https://github.com/Homebrew/homebrew-core) is now [cryptographically attesting](https://github.com/Homebrew/homebrew-core/attestations) to all bottles built in the official Homebrew CI. You can verify these attestations with our (currently external, but soon upstreamed) `brew verify` command, which you can install from our tap:
 

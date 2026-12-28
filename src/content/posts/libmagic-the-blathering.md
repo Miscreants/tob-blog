@@ -9,7 +9,7 @@ date: 2022-07-01
 featured: false
 ---
 
-A [couple of years ago](/program-analysis/dynamic-analysis/two-new-tools-that-tame-the-treachery-of-files/) we released [PolyFile](https://github.com/trailofbits/polyfile): a utility to identify and map the semantic structure of files, including polyglots, chimeras, and schizophrenic files. It’s a bit like `file`, `binwalk`, and Kaitai Struct all rolled into one. PolyFile initially used the [TRiD definition database](https://mark0.net/soft-trid-deflist.html) for file identification. However, this database was both too slow and prone to misclassification, so we decided to switch to libmagic, the ubiquitous library behind the `file` command.
+A [couple of years ago](/post/two-new-tools-that-tame-the-treachery-of-files/) we released [PolyFile](https://github.com/trailofbits/polyfile): a utility to identify and map the semantic structure of files, including polyglots, chimeras, and schizophrenic files. It’s a bit like `file`, `binwalk`, and Kaitai Struct all rolled into one. PolyFile initially used the [TRiD definition database](https://mark0.net/soft-trid-deflist.html) for file identification. However, this database was both too slow and prone to misclassification, so we decided to switch to libmagic, the ubiquitous library behind the `file` command.
 
 What follows is a compendium of the oddities that we uncovered while developing our pure Python cleanroom implementation of libmagic.
 

@@ -13,7 +13,7 @@ During my internship at Trail of Bits, I explored the effectiveness of symbolic 
 
 ## The current state of ManticoreUI
 
-[Manticore](https://github.com/trailofbits/manticore) is a symbolic execution engine that emulates applications with symbolic data, as opposed to concrete data. This allows Manticore to test all possible execution paths of its targets. ManticoreUI (MUI) is a [graphical user interface plug-in for Binary Ninja](/program-analysis/symbolic-execution/mui-visualizing-symbolic-execution-with-manticore-and-binary-ninja/) that exposes the features of Manticore to users in a simpler way with helpful graphical elements. Its design allows users to reap the benefits of symbolic execution without having to worry about the nitty-gritty of the Manticore API.
+[Manticore](https://github.com/trailofbits/manticore) is a symbolic execution engine that emulates applications with symbolic data, as opposed to concrete data. This allows Manticore to test all possible execution paths of its targets. ManticoreUI (MUI) is a [graphical user interface plug-in for Binary Ninja](/post/mui-visualizing-symbolic-execution-with-manticore-and-binary-ninja/) that exposes the features of Manticore to users in a simpler way with helpful graphical elements. Its design allows users to reap the benefits of symbolic execution without having to worry about the nitty-gritty of the Manticore API.
 
 ![Screenshot of the ManticoreUI graphical user interface panel in Binary Ninja](../../assets/posts/manitcoreui-symbolic-execution-gui/c4174a708ff759967bbce1086219f45c-hu-89d0575734193e70.webp)
 

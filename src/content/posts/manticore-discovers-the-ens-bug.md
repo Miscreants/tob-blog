@@ -99,4 +99,4 @@ Manticore helps you reason about code, test security properties, and generate ex
 
 Review our “[Building Secure Contracts](https://github.com/crytic/building-secure-contracts/)” to learn more about using Manticore. It includes tutorials on symbolic execution, instructions for using Manticore, and techniques to maximize its bug finding capabilities. We’re also available to help you integrate our tools into your development process: Contact us or join the [Empire Hacking Slack](https://empireslacking.herokuapp.com/).
 
-*As of March 3rd, ENS finished their [contract migration](/blockchain/how-contract-migration-works/) and [published a port-mortem](https://medium.com/the-ethereum-name-service/lets-talk-ens-migration-a92d5c21df28) of this incident.*
+*As of March 3rd, ENS finished their [contract migration](/post/how-contract-migration-works/) and [published a port-mortem](https://medium.com/the-ethereum-name-service/lets-talk-ens-migration-a92d5c21df28) of this incident.*

@@ -15,7 +15,7 @@ We’re releasing [an extension for osquery that lets you manage Google Santa](h
 
 In partnership with Palantir, we have integrated Santa into the osquery interface as an extension. Santa can now be managed directly through osquery and no longer requires a separate sync server. Enterprises can use a single interface, osquery, to centrally manage logs and update or review agent configuration.
 
-We’ve described writable access to endpoints as a [superfeature of osquery](/systems/what-do-you-wish-osquery-could-do/). This extension shows why. Now, it’s possible to add remote management features to the osquery agent, which is normally limited to read-only access. This represents a huge advance in osquery’s capabilities, moving it from the role of strictly monitoring into an active and preventative role. Trail of Bits is pleased to announce the release of the Santa extension into our open-source repository of osquery extensions.
+We’ve described writable access to endpoints as a [superfeature of osquery](/post/what-do-you-wish-osquery-could-do/). This extension shows why. Now, it’s possible to add remote management features to the osquery agent, which is normally limited to read-only access. This represents a huge advance in osquery’s capabilities, moving it from the role of strictly monitoring into an active and preventative role. Trail of Bits is pleased to announce the release of the Santa extension into our open-source repository of osquery extensions.
 
 ## What it can do
 
@@ -31,7 +31,7 @@ The `santa_events` table has four text columns: `timestamp`, `path`, `shasum`, a
 
 ## Time to use it
 
-This extension provides a simplified interface to oversee and control your Santa deployment across your fleet, granting easy access to both rules and events. You can find it and other osquery extensions in our [repository](https://github.com/trailofbits/osquery-extensions) of [maintained osquery extensions](/systems/announcing-the-trail-of-bits-osquery-extension-repository/). We’ll continue to add new extensions. Take a look and see what we have available.
+This extension provides a simplified interface to oversee and control your Santa deployment across your fleet, granting easy access to both rules and events. You can find it and other osquery extensions in our [repository](https://github.com/trailofbits/osquery-extensions) of [maintained osquery extensions](/post/announcing-the-trail-of-bits-osquery-extension-repository/). We’ll continue to add new extensions. Take a look and see what we have available.
 
 ## Hire us to tailor osquery to your needs
 

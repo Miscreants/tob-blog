@@ -10,7 +10,7 @@ image: ../../assets/og/sequencehash-multihashing-for-the-rest-of-us.jpg
 featured: false
 ---
 
-Multihashing is one of those cryptographic tasks that’s easy not to think about too much. This is unfortunate, because multihashing is a [common stumbling point](/cryptography/applied/yolo-is-not-a-valid-hash-construction/#yolomultihash) when cryptographers try to use hashes.
+Multihashing is one of those cryptographic tasks that’s easy not to think about too much. This is unfortunate, because multihashing is a [common stumbling point](/post/yolo-is-not-a-valid-hash-construction/#yolomultihash) when cryptographers try to use hashes.
 
 As part of our goal to “fix software, not bugs,” Trail of Bits is introducing [SequenceHash and its sister function SequenceMAC](https://github.com/C2SP/C2SP/blob/main/sequencehash.md), a pair of related hash constructions that bring secure multihashing to developers using hash functions other than Keccak. We hope SequenceHash and SequenceMAC will help cryptographers avoid attacks that take advantage of ambiguous input encodings. The specification is open source, and is now a [part](https://github.com/C2SP/C2SP/blob/main/sequencehash.md) of the Community Cryptography Specification Project (C2SP).
 
@@ -55,7 +55,7 @@ This produces the following output:
 
 Even though inputs are fed in through separate calls, they’re not separated from the perspective of the hash function—under the hood, the inputs are just concatenated.
 
-As with many things in cryptography, multihashing is harder than you think. That’s a big problem because multihashing is a critical component of one of the most important tools in zero-knowledge proofs: the [Fiat-Shamir transform](/cryptography/zero-knowledge/serving-up-zero-knowledge-proofs/). When you get multihashing wrong, you introduce the risk of forgeries into your zero-knowledge proofs. Given that zero-knowledge proofs play a major role in cryptocurrency nowadays, that sort of mistake is sometimes measured in millions of dollars.
+As with many things in cryptography, multihashing is harder than you think. That’s a big problem because multihashing is a critical component of one of the most important tools in zero-knowledge proofs: the [Fiat-Shamir transform](/post/serving-up-zero-knowledge-proofs/). When you get multihashing wrong, you introduce the risk of forgeries into your zero-knowledge proofs. Given that zero-knowledge proofs play a major role in cryptocurrency nowadays, that sort of mistake is sometimes measured in millions of dollars.
 
 But Fiat-Shamir transforms aren’t the only place where you might want to use multihashing. It’s not uncommon to need to hash a collection of related objects, where both the objects *and* the collection are variable in size. Think of authenticating the files in an archive, grouping multiple cryptocurrency transactions into a single hash, or hashing something as [“simple” as somebody’s name](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/).
 

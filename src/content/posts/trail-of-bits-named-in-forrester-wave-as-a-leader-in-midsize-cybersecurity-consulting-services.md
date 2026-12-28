@@ -43,7 +43,7 @@ In addition to our ranking, Forrester made this analysis of our strengths and we
 
 > Trail of Bits is also actively involved in building the cybersecurity community, especially emerging talent.
 
-**Our Take:** We’re happy for this work to shine through! We’re passionate about empowering emerging talent with the information and skills necessary to break into our industry and push science forward with us. Sharing our proprietary tools open-source, sharing knowledge through online resources and our Empire Hacking meetup, and [sponsoring emerging research](/company/trail-of-bits-donates-100000-to-support-young-researchers-through-summercon/) are all core to our mission.
+**Our Take:** We’re happy for this work to shine through! We’re passionate about empowering emerging talent with the information and skills necessary to break into our industry and push science forward with us. Sharing our proprietary tools open-source, sharing knowledge through online resources and our Empire Hacking meetup, and [sponsoring emerging research](/post/trail-of-bits-donates-100000-to-support-young-researchers-through-summercon/) are all core to our mission.
 
 > Reference customers highlighted Trail of Bits’ thought leadership, deep expertise in fields like blockchain security and cryptography, and thoroughness as strengths.
 

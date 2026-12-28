@@ -33,7 +33,7 @@ This is part 1 of a series of posts on the Frozen Heart vulnerability. In parts 
 
 ## Zero-Knowledge Proofs and the Fiat-Shamir Transformation
 
-This post assumes that you possess some familiarity with zero-knowledge proofs. If you would like to read more about them, there are several helpful blog posts and videos available to you, such as [Matt Green’s primer](https://blog.cryptographyengineering.com/2014/11/27/zero-knowledge-proofs-illustrated-primer/). To learn more about the Fiat-Shamir transformation, check out the [blog post](/cryptography/zero-knowledge/serving-up-zero-knowledge-proofs/) I wrote explaining it in more detail. You can also check out [ZKDocs](https://www.zkdocs.com/) for more information about both topics.
+This post assumes that you possess some familiarity with zero-knowledge proofs. If you would like to read more about them, there are several helpful blog posts and videos available to you, such as [Matt Green’s primer](https://blog.cryptographyengineering.com/2014/11/27/zero-knowledge-proofs-illustrated-primer/). To learn more about the Fiat-Shamir transformation, check out the [blog post](/post/serving-up-zero-knowledge-proofs/) I wrote explaining it in more detail. You can also check out [ZKDocs](https://www.zkdocs.com/) for more information about both topics.
 
 ## The Frozen Heart Vulnerability
 
@@ -50,7 +50,7 @@ Each proof system is accompanied by a security proof, which guarantees that it�
 
 For a secure proof system, it’s effectively impossible for malicious provers to achieve option 2 (i.e., they have only a one in 2<sup>128</sup> probability of guessing right) as long as the random challenge is completely unpredictable. But if a malicious prover can predict this value in a certain way, it’s actually easy for him to commit a proof forgery by finding random values that will satisfy the necessary mathematical relationship. This is exactly how the Frozen Heart vulnerability works.
 
-This vulnerability is generic; it can be applied to any proof system that insecurely implements the Fiat-Shamir transformation. However, the exact details of the vulnerability depend on the proof system in question, and the impact of the vulnerability depends on how the surrounding application uses the proof system. For examples on how the vulnerability impacts different systems, be sure to read my upcoming posts describing Frozen Heart vulnerabilities in Girault’s proof of knowledge, Bulletproofs, and PlonK. You can also check out [my previous Fiat-Shamir blog post](/cryptography/zero-knowledge/serving-up-zero-knowledge-proofs/), in which I show how this works for the Schnorr proof system.
+This vulnerability is generic; it can be applied to any proof system that insecurely implements the Fiat-Shamir transformation. However, the exact details of the vulnerability depend on the proof system in question, and the impact of the vulnerability depends on how the surrounding application uses the proof system. For examples on how the vulnerability impacts different systems, be sure to read my upcoming posts describing Frozen Heart vulnerabilities in Girault’s proof of knowledge, Bulletproofs, and PlonK. You can also check out [my previous Fiat-Shamir blog post](/post/serving-up-zero-knowledge-proofs/), in which I show how this works for the Schnorr proof system.
 
 ## Preventing Frozen Heart Vulnerabilities
 
@@ -60,7 +60,7 @@ Here, the zero-knowledge proof statement is a formal description of what the pro
 
 But we’re not done. In step 1 of the protocol, the prover generates a random value, `r`, and computes <code>u = g<sup>r</sup></code> (here, `u` is “the commitment”). This `u` value is then sent to the verifier as part of the proof, so it is considered public as well. Therefore, `u` needs to be included in the Fiat-Shamir calculation. You can see that all of these values are included in the hash computation in [ZKDocs](https://www.zkdocs.com/docs/zkdocs/zero-knowledge-protocols/schnorr/).
 
-A Frozen Heart vulnerability is introduced if some of these values (specifically, `h` or `u`) are missing. If these values are missing, a malicious prover can forge proofs for random `h` values for which she does not know the discrete log. Again, to see how this works, read [my previous Fiat-Shamir blog post](/cryptography/zero-knowledge/serving-up-zero-knowledge-proofs/).
+A Frozen Heart vulnerability is introduced if some of these values (specifically, `h` or `u`) are missing. If these values are missing, a malicious prover can forge proofs for random `h` values for which she does not know the discrete log. Again, to see how this works, read [my previous Fiat-Shamir blog post](/post/serving-up-zero-knowledge-proofs/).
 
 The details are crucial here. Even for the Schnorr proof system, which is arguably the most simple zero-knowledge proof protocol used in practice, it can be easy to make mistakes. Just imagine how easy it is to introduce mistakes in complex proof systems that use multiple Fiat-Shamir transformations, such as Bulletproofs and PlonK.
 

@@ -15,7 +15,7 @@ Each of the three major operating systems provides a native firewall, capable of
 
 In partnership with Airbnb, we have created a cross-platform firewall management extension for osquery. The extension enables programmatic control over the native firewalls and provides a common interface for each host operating system, permitting more advanced control over an enterprise fleet’s endpoint protections as well as closing the loop between endpoint monitoring and endpoint management.
 
-Along with our [Santa management extension](/systems/manage-santa-within-osquery/), this extension shows the utility of [writable tables in osquery extensions](https://github.com/facebook/osquery/pull/4094). Programmatic control over endpoint firewalls means that an administrator can react more quickly to prevent the spread of malware on their fleet, prevent unexpected data egress from particularly vital systems, or block incoming connections from known malicious addresses. This is a huge advance in osquery’s capabilities, shifting it from merely a monitoring tool into both prevention and recovery domains.
+Along with our [Santa management extension](/post/manage-santa-within-osquery/), this extension shows the utility of [writable tables in osquery extensions](https://github.com/facebook/osquery/pull/4094). Programmatic control over endpoint firewalls means that an administrator can react more quickly to prevent the spread of malware on their fleet, prevent unexpected data egress from particularly vital systems, or block incoming connections from known malicious addresses. This is a huge advance in osquery’s capabilities, shifting it from merely a monitoring tool into both prevention and recovery domains.
 
 ## What it can do now
 

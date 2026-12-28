@@ -57,7 +57,7 @@ The Trailmark plugin ships eight Claude Code skills that use the graph API as th
 
 Each skill calls the Trailmark Python API directly. When `genotoxic` triages a surviving mutant, it queries `engine.paths_between` to check reachability from untrusted input. When `diagram` generates a complexity heatmap, it calls `engine.complexity_hotspots`. The graph is what makes those questions answerable in seconds rather than hours of manual tracing.
 
-Trailmark also ingests SARIF output from static analyzers and [weAudit](/tools/read-code-like-a-pro-with-our-weaudit-vscode-extension/) annotations, mapping external findings onto graph nodes by file and line range. This lets Claude layer static analysis results, audit notes, and mutation testing data onto a single unified graph, then query across all of them.
+Trailmark also ingests SARIF output from static analyzers and [weAudit](/post/read-code-like-a-pro-with-our-weaudit-vscode-extension/) annotations, mapping external findings onto graph nodes by file and line range. This lets Claude layer static analysis results, audit notes, and mutation testing data onto a single unified graph, then query across all of them.
 
 ## What Claude found
 

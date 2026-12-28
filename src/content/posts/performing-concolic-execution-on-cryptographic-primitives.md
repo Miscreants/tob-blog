@@ -85,7 +85,7 @@ With this, we can identify several areas of improvement for the future:
 
 -   Add support for allowing users to supply concrete input sets to check before symbolic execution. With a proper input generator (i.e., [radamsa](https://gitlab.com/akihe/radamsa)), this potentially hybridizes Sandshrew into a fuzzer as well.
 -   Implement Manticore [function models](https://manticore.readthedocs.io/en/latest/native.html#function-models) for common cryptographic operations. This can increase performance during analysis and allows us to properly simulate execution under the [Dolev-Yao](http://bristolcrypto.blogspot.com/2012/01/dolev-yao-model-and-formal-verification.html) verification model.
--   Reduce unnecessary code branching using [opportunistic state merging](/program-analysis/symbolic-execution/symbolic-path-merging-in-manticore/).
+-   Reduce unnecessary code branching using [opportunistic state merging](/post/symbolic-path-merging-in-manticore/).
 
 ## Conclusion
 

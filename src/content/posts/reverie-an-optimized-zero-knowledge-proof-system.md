@@ -28,7 +28,7 @@ For instance:
 
 1.  Tallying a vote without revealing the values of individual votes.
 2.  Computing the number of shared customers without revealing your customer databases.
-3.  [Training/evaluating](/ai/machine-learning/multi-party-computation-on-machine-learning/) a machine-learning model on private datasets without sharing confidential data.
+3.  [Training/evaluating](/post/multi-party-computation-on-machine-learning/) a machine-learning model on private datasets without sharing confidential data.
 
 Zero-knowledge proofs and multi-party computation have conceptual similarities, but there are crucial differences:
 

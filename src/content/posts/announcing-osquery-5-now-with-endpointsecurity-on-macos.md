@@ -23,7 +23,7 @@ Over the years, Apple has been gradually taking pages from its iOS playbook to s
 
 Apple has gradually deprecated kernel extensions with its recent releases of macOS. To replace kernel extensions, Apple developed the [EndpointSecurity framework and API](https://developer.apple.com/documentation/endpointsecurity#overview). When combined with the required entitlements, the EndpointSecurity framework enables user-mode processes to subscribe to events of interest from the macOS kernel in real time. EndpointSecurity replaces kauth, the kernel-mode authorization framework, and OpenBSM, the legacy framework used to grab the audit trail from the kernel.
 
-Compared to OpenBSM, EndpointSecurity is more reliable, is more performant, and anecdotally captures more process events. For a more in-depth review of EndpointSecurity, check out [our Sinter blog post](/secure-engineering/appsec/sinter-new-user-mode-security-enforcement-for-macos/), our team’s first demonstration of EndpointSecurity.
+Compared to OpenBSM, EndpointSecurity is more reliable, is more performant, and anecdotally captures more process events. For a more in-depth review of EndpointSecurity, check out [our Sinter blog post](/post/sinter-new-user-mode-security-enforcement-for-macos/), our team’s first demonstration of EndpointSecurity.
 
 These security features are a great boon to end users. We were on a steep learning curve as we retrofitted osquery—which has always been deployed as a basic, standalone CLI executable—with new signing and packaging procedures, but we believe it was well worth the effort.
 

@@ -20,7 +20,7 @@ Here’s Deptective automatically finding all of [`jq`](https://jqlang.org)’s 
 
 ## Wait, isn’t there already a tool for that?
 
-There are many existing tools that automatically find software dependencies. For example, Trail of Bits created and maintains [it-depends](/secure-engineering/supply-chain/it-depends/), which uses package specifications to enumerate dependencies and their vulnerabilities. But that’s not the problem Deptective is intended to solve. Deptective detects dependencies *not* based upon the software’s self-reported requirements, but instead by *observing* what the software needs at runtime.
+There are many existing tools that automatically find software dependencies. For example, Trail of Bits created and maintains [it-depends](/post/it-depends/), which uses package specifications to enumerate dependencies and their vulnerabilities. But that’s not the problem Deptective is intended to solve. Deptective detects dependencies *not* based upon the software’s self-reported requirements, but instead by *observing* what the software needs at runtime.
 
 Deptective can work on any Linux process: native binaries, shell scripts, or even build systems. For example, simply run `deptective ./configure` or `deptective cmake ..` in an open-source repo, and it will automatically determine the native packages necessary to install to get the software to build!
 

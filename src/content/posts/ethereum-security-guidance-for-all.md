@@ -19,7 +19,7 @@ We want to support the community to produce more secure smart contracts and dece
 
 ## Ethereum security office hours
 
-Once every other week, our engineers will host a one-hour video chat where we’ll take all comers and answer Ethereum security questions at no cost. We’ll help guide participants through using our [suite of Ethereum security tools](/blockchain/use-our-suite-of-ethereum-security-tools/) and reference the essential knowledge and resources that people need to know.
+Once every other week, our engineers will host a one-hour video chat where we’ll take all comers and answer Ethereum security questions at no cost. We’ll help guide participants through using our [suite of Ethereum security tools](/post/use-our-suite-of-ethereum-security-tools/) and reference the essential knowledge and resources that people need to know.
 
 Office hours will be noon Eastern Standard Time (GMT-5) on the first and third Tuesdays of the month. Subscribe to our [Ethereum Security Events calendar](https://calendar.google.com/calendar/embed?src=trailofbits.com_56jstkqe74aj76vv83q7h041q4%40group.calendar.google.com&ctz=America%2FNew_York) for notifications about new sessions. We’ll also post a [sign up form](https://trailofbits.wufoo.com/forms/sign-up-to-ethereum-security-office-hours/) on our [Twitter](https://twitter.com/trailofbits) and the [Empire Hacking Slack](https://empireslacking.herokuapp.com/) one day ahead of time to help solicit for topics to cover.
 

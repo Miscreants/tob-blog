@@ -46,4 +46,4 @@ The blog is the lab's notebook, not a magazine: posts are files in a directory t
 - Content-level fixes (maths on the electronic-voting post, bylines, embeds, tables, figures) wait until the build reads ToB's content repo instead of the scraped import. Maths: render at build time (KaTeX proposed).
 - Indexes (`/tools ↗`, `/languages ↗`, `/programs ↗`) carry a ↗ on the board. Should they link out to trailofbits.com, or stay blog folders as built?
 - Newsletter provider and endpoint (`subscribeAction` in `src/data/site.ts`).
-- Production domain is assumed to be `blog.trailofbits.com`, and the URL scheme is folder-based. Redirects from the current `/YYYY/MM/DD/slug/` URLs are needed at import.
+- Production domain is assumed to be `blog.trailofbits.com`, and folders are `/<path>/` and posts are `/post/<slug>/`, so re-filing a post keeps its URL. Redirects from the current `/YYYY/MM/DD/slug/` URLs are needed at import.

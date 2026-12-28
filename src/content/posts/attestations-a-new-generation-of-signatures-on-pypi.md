@@ -25,11 +25,11 @@ Read the [official announcement on the PyPI blog](https://blog.pypi.org/posts/20
 
 ## Background: Trusted Publishing
 
-Last year, [we worked](/secure-engineering/supply-chain/trusted-publishing-a-new-benchmark-for-packaging-security/) with [PyPI](https://pypi.org/) to design and implement [Trusted Publishing](https://docs.pypi.org/trusted-publishers/), a new, more convenient, and more secure way to upload packages to PyPI. Thanks to its usability wins, we’ve seen Trusted Publishing become a *huge* success over the intervening 18 months: over 19,000 individual projects have registered a Trusted Publisher, and those projects have collectively published almost half a million files to PyPI using Trusted Publishing:
+Last year, [we worked](/post/trusted-publishing-a-new-benchmark-for-packaging-security/) with [PyPI](https://pypi.org/) to design and implement [Trusted Publishing](https://docs.pypi.org/trusted-publishers/), a new, more convenient, and more secure way to upload packages to PyPI. Thanks to its usability wins, we’ve seen Trusted Publishing become a *huge* success over the intervening 18 months: over 19,000 individual projects have registered a Trusted Publisher, and those projects have collectively published almost half a million files to PyPI using Trusted Publishing:
 
 ![Dashboard showing 19,578 projects with Trusted Publishers, 15,693 projects published with Trusted Publishers, and 447k files published with Trusted Publishers](../../assets/posts/attestations-a-new-generation-of-signatures-on-pypi/f121b36d7a615b7a69a0fe121c89c44c-hu-59d91d8fb79c885c.webp)
 
-We have an entire separate [blog post on Trusted Publishing and PyPI](/secure-engineering/supply-chain/trusted-publishing-a-new-benchmark-for-packaging-security/), but to briefly summarize:
+We have an entire separate [blog post on Trusted Publishing and PyPI](/post/trusted-publishing-a-new-benchmark-for-packaging-security/), but to briefly summarize:
 
 -   Trusted Publishing *removes the need for a manually configured and scoped API token*.
 -   Projects declare approved Trusted Publisher (GitHub, GitLab, Google Cloud Build, ActiveState, etc.) identities that can upload new releases.
@@ -52,7 +52,7 @@ However, in the form of an OIDC credential, this provenance isn’t immediately 
 -   PyPI can’t share the credential *itself*, since it’s fundamentally secret material. Even with appropriate controls (expiry and a fixed audience), there’s simply too much risk of PII disclosure and misbehaving JWT verifiers to risk disclosure for external (meaning non-PyPI) verification.
 -   PyPI *could* disclose the claims within the credential, such as by publishing metadata to the effect of “project `sampleproject` was published by a GitHub workflow `pypi-publish.yml` that ran from `pypa/sampleproject`.” This would result in a model where downstream users are forced to trust that PyPI honestly serves those claims.
 
-This is where [Sigstore](https://www.sigstore.dev/) comes in. We have *another* entire separate [blog post on Sigstore and how it works](/cryptography/applied/sigstore-code-signing-verification-software-supply-chain/), but the key part for our purpose is that Sigstore binds *short-lived signing keys to machine identities* via a free, publicly accessible, auditable certificate authority ([Fulcio](https://docs.sigstore.dev/certificate_authority/overview/)).
+This is where [Sigstore](https://www.sigstore.dev/) comes in. We have *another* entire separate [blog post on Sigstore and how it works](/post/sigstore-code-signing-verification-software-supply-chain/), but the key part for our purpose is that Sigstore binds *short-lived signing keys to machine identities* via a free, publicly accessible, auditable certificate authority ([Fulcio](https://docs.sigstore.dev/certificate_authority/overview/)).
 
 Fulcio accepts machine identities in the form of OIDC credentials, meaning that PyPI’s Trusted Publishing flow is *implicitly compatible* with Sigstore signing: all that the Trusted Publisher needs to do is submit a Certificate Signing Request to Fulcio with the OIDC credential and receive a signing certificate for subsequent use.
 

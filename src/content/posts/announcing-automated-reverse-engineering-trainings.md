@@ -17,11 +17,11 @@ Trail of Bits is excited to announce new training offerings for automated revers
 
 We’ve been raving about [Vector35’s](http://vector35.com/) [Binary Ninja](https://www.trailofbits.com/research-and-development/binja/) for years. We’ve used it to:
 
--   [Generate “exploits” for 2,000 unique binaries](/program-analysis/reverse-engineering/2000-cuts-with-binary-ninja/) in DEFCON’s 2016 CTF qualifying round
--   Implement [the bizarre clemency architecture](/program-analysis/reverse-engineering/an-extra-bit-of-analysis-for-clemency/) from DEFCON’s 2017 competition’
--   Write an architecture-agnostic plugin that could [devirtualize C++ virtual functions](/program-analysis/reverse-engineering/devirtualizing-c-with-binary-ninja/)
--   Demonstrate how Heartbleed can be [accurately modeled in a binary](/program-analysis/reverse-engineering/vulnerability-modeling-with-binary-ninja/)
--   Recover program control flow in [McSema 2.0](/compilers/heavy-lifting-with-mcsema-2-0/)
+-   [Generate “exploits” for 2,000 unique binaries](/post/2000-cuts-with-binary-ninja/) in DEFCON’s 2016 CTF qualifying round
+-   Implement [the bizarre clemency architecture](/post/an-extra-bit-of-analysis-for-clemency/) from DEFCON’s 2017 competition’
+-   Write an architecture-agnostic plugin that could [devirtualize C++ virtual functions](/post/devirtualizing-c-with-binary-ninja/)
+-   Demonstrate how Heartbleed can be [accurately modeled in a binary](/post/vulnerability-modeling-with-binary-ninja/)
+-   Recover program control flow in [McSema 2.0](/post/heavy-lifting-with-mcsema-2-0/)
 -   Implement [Ethersplay](https://github.com/crytic/ethersplay), a disassembler for EVM bytecode
 
 That work, and a whole lot of correspondence, has garnered high praise from an author of Binary Ninja:

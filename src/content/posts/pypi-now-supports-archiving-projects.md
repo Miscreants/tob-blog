@@ -18,11 +18,11 @@ Thanks to this signal, downstream consumers can make better-informed decisions a
 
 This work is a continuation of our ongoing efforts to bring supply-chain security improvements to [PyPI](https://pypi.org/), as well as Python packaging more generally. For more information about our previous efforts, check out some of our earlier writeups:
 
--   November 2024: [Attestations: A new generation of signatures on PyPI](/secure-engineering/supply-chain/attestations-a-new-generation-of-signatures-on-pypi/)
--   November 2023: [Our audit of PyPI](/secure-engineering/supply-chain/our-audit-of-pypi/)
--   May 2023: [Trusted Publishing: a new benchmark for packaging security](/secure-engineering/supply-chain/trusted-publishing-a-new-benchmark-for-packaging-security/)
--   November 2022: [ABI compatibility in Python: How hard could it be?](/secure-engineering/assurance/python-wheels-abi-abi3audit/)
--   June 2019: [Getting 2FA Right in 2019](/secure-engineering/supply-chain/getting-2fa-right-in-2019/)
+-   November 2024: [Attestations: A new generation of signatures on PyPI](/post/attestations-a-new-generation-of-signatures-on-pypi/)
+-   November 2023: [Our audit of PyPI](/post/our-audit-of-pypi/)
+-   May 2023: [Trusted Publishing: a new benchmark for packaging security](/post/trusted-publishing-a-new-benchmark-for-packaging-security/)
+-   November 2022: [ABI compatibility in Python: How hard could it be?](/post/python-wheels-abi-abi3audit/)
+-   June 2019: [Getting 2FA Right in 2019](/post/getting-2fa-right-in-2019/)
 
 Finally, project archival is just the beginning: we’re also looking into additional maintainer-controlled project statuses, as well as additional PyPI features to improve both upstream and downstream experiences when handling project “lifecycles.” Stay tuned for additional progress on those fronts!
 

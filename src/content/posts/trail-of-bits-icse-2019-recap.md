@@ -9,7 +9,7 @@ date: 2019-06-19
 featured: false
 ---
 
-Three weeks ago, we presented our work on [Slither](/blockchain/slither-the-leading-static-analyzer-for-smart-contracts/) at WETSEB, an ICSE workshop. [ICSE](https://2019.icse-conferences.org/) is a top-tier academic conference, focused on software engineering. This edition of the event went very well. The organizers do their best to attract and engage industrials to the discussions. The conference had many talks in parallel. We wish we could have attended several concurrent talks. The following lists some of the talks we recommend:
+Three weeks ago, we presented our work on [Slither](/post/slither-the-leading-static-analyzer-for-smart-contracts/) at WETSEB, an ICSE workshop. [ICSE](https://2019.icse-conferences.org/) is a top-tier academic conference, focused on software engineering. This edition of the event went very well. The organizers do their best to attract and engage industrials to the discussions. The conference had many talks in parallel. We wish we could have attended several concurrent talks. The following lists some of the talks we recommend:
 
 Note: Some of the following papers are only accessible with a paid account. We will do our best to update the links as soon as the papers become freely available.
 
@@ -37,7 +37,7 @@ SMOKE tries to tackle to problem of finding memory leaks in large codebases. The
 
 ## Testing
 
-We are always interested in state-of-the-art testing techniques to improve input generation, using either fuzzing or symbolic execution. For instance, we recently added new techniques for [concolic execution of cryptographic primitives](/cryptography/applied/performing-concolic-execution-on-cryptographic-primitives/) and [symbolic path merging](/program-analysis/symbolic-execution/symbolic-path-merging-in-manticore/) to [Manticore](https://github.com/trailofbits/manticore), our symbolic execution engine.
+We are always interested in state-of-the-art testing techniques to improve input generation, using either fuzzing or symbolic execution. For instance, we recently added new techniques for [concolic execution of cryptographic primitives](/post/performing-concolic-execution-on-cryptographic-primitives/) and [symbolic path merging](/post/symbolic-path-merging-in-manticore/) to [Manticore](https://github.com/trailofbits/manticore), our symbolic execution engine.
 
 ### Generating Random Structurally Rich Algebraic Data Type Values (AST)
 
@@ -63,7 +63,7 @@ The experimental evaluation is fair and shows good results in terms of finding n
 
 *By Jaeseung Choi, Joonun Jang, Choongwoo Han, Sang Kil Cha ([pdf](https://softsec.kaist.ac.kr/~jschoi/data/icse2019.pdf))*
 
-This paper presents [Eclipser](https://github.com/SoftSec-KAIST/Eclipser), a fuzzer that borrows some ideas from symbolic execution, but keeps them scalable for use in larger and more complex programs. We enjoyed their ideas so much that we described their paper in detail in a recent [blog post](/fuzzing-testing/fuzzing/fuzzing-unit-tests-with-deepstate-and-eclipser/), and integrated Eclipser in [DeepState](https://github.com/trailofbits/deepstate), our Google-Test-like property-based testing tool for C and C++.
+This paper presents [Eclipser](https://github.com/SoftSec-KAIST/Eclipser), a fuzzer that borrows some ideas from symbolic execution, but keeps them scalable for use in larger and more complex programs. We enjoyed their ideas so much that we described their paper in detail in a recent [blog post](/post/fuzzing-unit-tests-with-deepstate-and-eclipser/), and integrated Eclipser in [DeepState](https://github.com/trailofbits/deepstate), our Google-Test-like property-based testing tool for C and C++.
 
 ## Blockchain
 
@@ -83,7 +83,7 @@ Gigahorse is an EVM decompiler. The authors use Datalog, a declarative logic pro
 
 ## Automated Repair
 
-Automatic bug patching is an interesting, but complex, topic. We tackled this challenge during the [CGC competition](/programs/darpa/how-we-fared-in-the-cyber-grand-challenge/), and we have preliminary results for smart contracts through [slither-format](https://github.com/crytic/slither/pull/238). We were definitely interested to review the academics trends in this area of research. Several papers showed promising work, with the caveat that they generally focus on one type of issue, and some evaluations generated incorrect patches.
+Automatic bug patching is an interesting, but complex, topic. We tackled this challenge during the [CGC competition](/post/how-we-fared-in-the-cyber-grand-challenge/), and we have preliminary results for smart contracts through [slither-format](https://github.com/crytic/slither/pull/238). We were definitely interested to review the academics trends in this area of research. Several papers showed promising work, with the caveat that they generally focus on one type of issue, and some evaluations generated incorrect patches.
 
 ### SapFix: Automated End-to-End Repair at Scale
 

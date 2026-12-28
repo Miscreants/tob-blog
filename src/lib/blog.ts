@@ -3,7 +3,7 @@
 // getCollection directly, so sorting, draft filtering and path validation
 // happen once.
 //
-// URLs mirror the tree: a folder is /<path>/, a post is /<location>/<slug>/,
+// URLs mirror the tree: a folder is /<path>/, a post is /post/<slug>/,
 // listing pages beyond the first are /<path>/page/<n>/ (or /page/<n>/ at root).
 
 import { getCollection, type CollectionEntry } from "astro:content";
@@ -112,7 +112,7 @@ export function lineage(path: string): FolderNode[] {
 }
 
 export const folderHref = (path?: string) => (path ? `/${path}/` : "/");
-export const postHref = (p: Post) => `/${p.data.location}/${p.id}/`;
+export const postHref = (p: Post) => `/post/${p.id}/`;
 export const pageHref = (path: string | undefined, page: number) =>
   page <= 1 ? folderHref(path) : `${path ? `/${path}` : ""}/page/${page}/`;
 

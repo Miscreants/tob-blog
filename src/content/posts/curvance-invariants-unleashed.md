@@ -12,7 +12,7 @@ featured: false
 
 Welcome to our deep dive into the world of invariant development with Curvance.
 
-We’ve been building invariants as part of regular code review assessments for more than 6 years now, but our work with Curvance marks our very first official [invariant development](/blockchain/introducing-invariant-development-as-a-service/) project, in which developing and testing invariants is all we did.
+We’ve been building invariants as part of regular code review assessments for more than 6 years now, but our work with Curvance marks our very first official [invariant development](/post/introducing-invariant-development-as-a-service/) project, in which developing and testing invariants is all we did.
 
 Over the nine-week engagement, we wrote and tested 216 invariants, which helped us uncover 13 critical findings. We also found opportunities to significantly enhance our tools, including advanced trace printing and corpus preservation. This project was a journey of navigating learning curves and accomplishing technological feats, and this post will highlight our collaborative efforts and the essential role of teamwork in helping us meet the challenge. And yes, we’ll also touch on the brain-cell-testing moments we experienced throughout this project!
 

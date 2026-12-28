@@ -33,9 +33,9 @@ Also, once the competition is over, we can finally share technical details on ho
 
 *For more background, see our previous posts on the AIxCC:*
 
--   [DARPA’s AI Cyber Challenge: We’re In!](/programs/aixcc/darpas-ai-cyber-challenge-were-in/)
--   [Our thoughts on AIxCC’s competition format](/programs/aixcc/our-thoughts-on-aixccs-competition-format/)
--   [DARPA awards $1 million to Trail of Bits for AI Cyber Challenge](/programs/aixcc/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/)
--   [Trail of Bits’ Buttercup heads to DARPA’s AIxCC](/programs/aixcc/trail-of-bits-buttercup-heads-to-darpas-aixcc/)
--   [Trail of Bits Advances to AIxCC Finals](/programs/aixcc/trail-of-bits-advances-to-aixcc-finals/)
--   [Kicking off AIxCC’s Finals with Buttercup](/programs/aixcc/kicking-off-aixccs-finals-with-buttercup/)
+-   [DARPA’s AI Cyber Challenge: We’re In!](/post/darpas-ai-cyber-challenge-were-in/)
+-   [Our thoughts on AIxCC’s competition format](/post/our-thoughts-on-aixccs-competition-format/)
+-   [DARPA awards $1 million to Trail of Bits for AI Cyber Challenge](/post/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/)
+-   [Trail of Bits’ Buttercup heads to DARPA’s AIxCC](/post/trail-of-bits-buttercup-heads-to-darpas-aixcc/)
+-   [Trail of Bits Advances to AIxCC Finals](/post/trail-of-bits-advances-to-aixcc-finals/)
+-   [Kicking off AIxCC’s Finals with Buttercup](/post/kicking-off-aixccs-finals-with-buttercup/)

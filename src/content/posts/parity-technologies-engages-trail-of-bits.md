@@ -17,7 +17,7 @@ Their Ethereum client is designed for foundational use in enterprise environment
 
 ## Parity selected us for several reasons
 
--   Our expert staff brings decades of security knowledge to the field of smart contracts, deep experience with Rust and Solidity, and rapid command of the [latest](/blockchain/videos-from-ethereum-focused-empire-hacking/) [developments](/blockchain/hands-on-the-ethernaut-ctf/) in [Ethereum](/company/trail-of-bits-joins-the-enterprise-ethereum-alliance/) security.
+-   Our expert staff brings decades of security knowledge to the field of smart contracts, deep experience with Rust and Solidity, and rapid command of the [latest](/post/videos-from-ethereum-focused-empire-hacking/) [developments](/post/hands-on-the-ethernaut-ctf/) in [Ethereum](/post/trail-of-bits-joins-the-enterprise-ethereum-alliance/) security.
 -   We can dig deeper into the construction of smart contracts, the security implications of the Solidity language, and the Ethereum Virtual Machine (EVM) than any other team because of our proprietary tools such as [Manticore](https://github.com/trailofbits/manticore), [Ethersplay](https://github.com/trailofbits/ethersplay), Slither, and Echidna.
 -   Finally, Parity was attracted to our enthusiasm for jointly publishing discoveries in our audit, and possibly even educational material for the benefit of the broader blockchain community.
 

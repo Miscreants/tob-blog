@@ -9,7 +9,7 @@ date: 2018-06-27
 featured: false
 ---
 
-As great as it is, [osquery could be a whole lot better](/systems/what-do-you-wish-osquery-could-do/). (Think write access for extensions, triggered responses upon detection, and even better performance, reliability and ease of use.)
+As great as it is, [osquery could be a whole lot better](/post/what-do-you-wish-osquery-could-do/). (Think write access for extensions, triggered responses upon detection, and even better performance, reliability and ease of use.)
 
 Facebook’s small osquery team can’t respond to every request for enhancement. That’s understandable. They have their hands full with managing the osquery community, reviewing PRs, and ensuring the security of the world’s largest social network. It’s up to the community to move the osquery platform forward.
 

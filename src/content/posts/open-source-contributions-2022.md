@@ -9,7 +9,7 @@ date: 2023-01-10
 featured: false
 ---
 
-[This time last year](/company/celebrating-our-2021-open-source-contributions/), we wrote about the more than 190 Trail of Bits-authored pull requests that were merged into non-Trail of Bits repositories in 2021. In 2022, we continued that trend by having more than 400 pull requests merged into non-Trail of Bits repositories!
+[This time last year](/post/celebrating-our-2021-open-source-contributions/), we wrote about the more than 190 Trail of Bits-authored pull requests that were merged into non-Trail of Bits repositories in 2021. In 2022, we continued that trend by having more than 400 pull requests merged into non-Trail of Bits repositories!
 
 Why is this significant? While we take great pride in the [tools that we develop](https://github.com/orgs/trailofbits/repositories), we recognize that we benefit from tools maintained outside of Trail of Bits. When one of those tools doesn’t work as we expect, we try to fix it. When a tool doesn’t fill the need we think it was meant to, we try to improve it. In short, we try to give back to the community that gives so much to us.
 

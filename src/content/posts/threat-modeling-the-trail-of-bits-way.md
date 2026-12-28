@@ -30,7 +30,7 @@ TRAIL has three goals:
 2.  For each risk, provide our client with both practical, short-term mitigation options and long-term strategic recommendations;
 3.  Enable our client to update the threat model themselves[^1] as they mitigate risks, and the system otherwise changes over time.
 
-Throughout the software/systems development life cycle ([SDLC](https://en.wikipedia.org/wiki/Systems_development_life_cycle))[^2], application security review results in a better product. The [design phase](/blockchain/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) of the SDLC is an ideal time for collaborative[^3] threat modeling exercises involving both security engineers and the people building the system: there aren’t yet users relying on particular system features, but requirements are mostly set in stone, so it’s easier to make design improvements. But the second-best time to plant a tree is, naturally, now. Threat modeling work provides value in every SDLC phase since it improves developers’ understanding of the consequences of design choices.
+Throughout the software/systems development life cycle ([SDLC](https://en.wikipedia.org/wiki/Systems_development_life_cycle))[^2], application security review results in a better product. The [design phase](/post/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) of the SDLC is an ideal time for collaborative[^3] threat modeling exercises involving both security engineers and the people building the system: there aren’t yet users relying on particular system features, but requirements are mostly set in stone, so it’s easier to make design improvements. But the second-best time to plant a tree is, naturally, now. Threat modeling work provides value in every SDLC phase since it improves developers’ understanding of the consequences of design choices.
 
 ## How TRAIL works
 
@@ -96,11 +96,11 @@ Other comprehensive threat model reports in our [Publications](https://github.co
 
 ## Applying the results
 
-Once we’ve mapped your whole system, identified [security control gaps](/blockchain/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) in its design, explored potential threat scenarios together, and provided our findings and recommendations, what’s next?
+Once we’ve mapped your whole system, identified [security control gaps](/post/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) in its design, explored potential threat scenarios together, and provided our findings and recommendations, what’s next?
 
 ### Informing further security reviews
 
-We internally use our threat models’ outcomes to provide context and direction for further Trail of Bits reviews of the same system, improving efficiency and outcomes on subsequent audits. If you are interested in both the results of a threat model and another type of security engagement we offer, why not book both engagements back-to-back with the threat model first? [This retrospective blog post](/systems/securing-open-source-infrastructure-with-ostif/) from 2024 on our work with OSTIF gives several excellent examples of this pairing!
+We internally use our threat models’ outcomes to provide context and direction for further Trail of Bits reviews of the same system, improving efficiency and outcomes on subsequent audits. If you are interested in both the results of a threat model and another type of security engagement we offer, why not book both engagements back-to-back with the threat model first? [This retrospective blog post](/post/securing-open-source-infrastructure-with-ostif/) from 2024 on our work with OSTIF gives several excellent examples of this pairing!
 
 ### Remediation
 
@@ -108,7 +108,7 @@ Our practice is to include short-term (immediate stopgap) and longer-term (to ac
 
 ### Updating your threat model
 
-A threat model must change as the system evolves. We provide an appendix with every report that includes directions to help you periodically modify your threat model so it remains relevant as your system’s design and requirements change over time. We’ll also discuss how and when to update your threat model [in our next post](/secure-engineering/assurance/continuous-trail/)!
+A threat model must change as the system evolves. We provide an appendix with every report that includes directions to help you periodically modify your threat model so it remains relevant as your system’s design and requirements change over time. We’ll also discuss how and when to update your threat model [in our next post](/post/continuous-trail/)!
 
 ## I like how a TRAIL threat model sounds. How do I get one?
 
@@ -116,7 +116,7 @@ Please use our [contact form](https://www.trailofbits.com/contact/) to get in to
 
 *Special thanks to Stefan Edwards, Brian Glas, Alex Useche, David Pokora, Spencer Michaels, Paweł Płatek, Artem Dinaburg, Ben Samuels, and everyone else who has worked on threat modeling engagements at Trail of Bits for your awesomeness and contributions to the evolution of TRAIL.*
 
-[^1]: We cover updating your threat model as your system changes and as you fix security issues in [our next post](/secure-engineering/assurance/continuous-trail/)!
+[^1]: We cover updating your threat model as your system changes and as you fix security issues in [our next post](/post/continuous-trail/)!
 [^2]: The [SDLC](https://en.wikipedia.org/wiki/Systems_development_life_cycle) is a common process flow (we hope you use it!) that organizes the work that people do while creating and maintaining a system into several life cycle phases: requirement gathering, design, development, testing, maintenance, and re-evaluation. While some associate the SDLC with Agile, using the SDLC to frame and measure the progress of your development process does not require following Agile or any other process or management framework.
 [^3]: As [Adam Shostack has previously said](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9238654): “\[Threat modeling\] gives a structured, systematic, comprehensive approach to security. Structured threat-modeling techniques identify what can go wrong and provide assurance that you’re being comprehensive. Organizations get collaboration, rather than conflict, between teams.”
 [^4]: We use [NIST SP 800-53](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf) security controls families to classify the findings we write up during a threat modeling assessment. This classification indicates the controls gap in the system that the finding details. You’ll see brief definitions of each security control family in our threat model reports.

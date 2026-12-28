@@ -17,7 +17,7 @@ This new ensemble fuzzer includes a new `deepstate-ensembler` tool and several n
 
 Fuzzers are one of the most effective tools in a security researcher’s toolbox. In recent years, they have been widely studied to build better heuristics, or strategies that fuzzers use to explore programs. However, one thing remains clear: fuzzer heuristics rarely live up to their hype. When scaling up so-called *smart fuzzers* for real-world programs, their performance often falters, and we end up defaulting back to our “dumb” standard tooling, like AFL and LibFuzzer.
 
-Since we have explored the topic of [evaluating fuzzing research in the past](/fuzzing-testing/fuzzing/how-to-spot-good-fuzzing-research/), let’s take a tangent and instead explore the possibility of *combining* various fuzzer heuristics to maximize fuzzer performance, without giving up time in our testing workflow. This led to my summer internship project of integrating ensemble fuzzing into DeepState.
+Since we have explored the topic of [evaluating fuzzing research in the past](/post/how-to-spot-good-fuzzing-research/), let’s take a tangent and instead explore the possibility of *combining* various fuzzer heuristics to maximize fuzzer performance, without giving up time in our testing workflow. This led to my summer internship project of integrating ensemble fuzzing into DeepState.
 
 ## What is Ensemble Fuzzing?
 
@@ -37,7 +37,7 @@ Using ensemble fuzzing and our already powerful unit-testing framework for fuzzi
 
 ## Spinning up Front-ends
 
-Since DeepState [already supports Eclipser](/fuzzing-testing/fuzzing/fuzzing-unit-tests-with-deepstate-and-eclipser/) as a backend, we chose to first build a front-end API, where a developer can write a front-end wrapper for a fuzzer backend. This orchestrates the running fuzzer process, and performs compile-time instrumentation, pre- and post-processing, and seed synchronization. It also simplifies the fuzzing environment setup by unifying how we can construct tools while implementing functionality.
+Since DeepState [already supports Eclipser](/post/fuzzing-unit-tests-with-deepstate-and-eclipser/) as a backend, we chose to first build a front-end API, where a developer can write a front-end wrapper for a fuzzer backend. This orchestrates the running fuzzer process, and performs compile-time instrumentation, pre- and post-processing, and seed synchronization. It also simplifies the fuzzing environment setup by unifying how we can construct tools while implementing functionality.
 
 The snippet below shows an example of a front-end wrapper for AFL. It inherits from a base `DeepStateFrontend` class and includes methods that define fuzzer-related functionality.
 
@@ -105,4 +105,4 @@ Maybe our current ensemble of fuzzers works effectively on reproducing bignum vu
 
 ## Thanks
 
-Being a security engineering intern at Trail of Bits has been a wonderful experience, as always. Working with awesome employees and interns has really propelled my understandings in security research and how we can turn insightful academic research into working software implementations, just like [my previous work with analyzing cryptographic primitives with Manticore](/cryptography/applied/performing-concolic-execution-on-cryptographic-primitives/). I’m especially excited to continue to do this at NYU, where I’ll be starting in the spring!
+Being a security engineering intern at Trail of Bits has been a wonderful experience, as always. Working with awesome employees and interns has really propelled my understandings in security research and how we can turn insightful academic research into working software implementations, just like [my previous work with analyzing cryptographic primitives with Manticore](/post/performing-concolic-execution-on-cryptographic-primitives/). I’m especially excited to continue to do this at NYU, where I’ll be starting in the spring!

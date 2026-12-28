@@ -21,9 +21,9 @@ In addition, we have identified sample code discoverable on the internet as the 
 
 Elderwood is a distinct set of reusable tools that has been developed by or for the Aurora APT group (sometimes known as or related to Nitro, VOHO, Violin Panda, or Mandiant Group 8). Our firm has tracked the use of the Elderwood kit due to the unique nature of the strategic website compromises and zero-day exploits it has been used to develop. We will discuss our analysis of this proprietary exploit kit in a series of blog posts this week.
 
--   [Elderwood and the Department of Labor Hack](/vulnerabilities/exploits/elderwood-and-the-department-of-labor-hack/)
--   [Writing Exploits with the Elderwood Kit (Part 1)](/vulnerabilities/exploits/writing-exploits-with-the-elderwood-kit-part-1/)
--   [Writing Exploits with the Elderwood Kit (Part 2)](/vulnerabilities/exploits/writing-exploits-with-the-elderwood-kit-part-2/)
+-   [Elderwood and the Department of Labor Hack](/post/elderwood-and-the-department-of-labor-hack/)
+-   [Writing Exploits with the Elderwood Kit (Part 1)](/post/writing-exploits-with-the-elderwood-kit-part-1/)
+-   [Writing Exploits with the Elderwood Kit (Part 2)](/post/writing-exploits-with-the-elderwood-kit-part-2/)
 
 In the blog posts that follow, we use the latest zero-day strategic website compromise attributed to the Elderwood kit as a case study. We use evidence from this attack to determine the sophistication of the tools provided by the kit and determine the capabilities required to operate it. By doing so, we hope to have a more honest discussion about the reality of this threat and the effectiveness of current defenses against it. At the end of our case study, we predict future use and developments of this kit and present recommendations to stay ahead of such attacks in the future.
 
@@ -58,6 +58,6 @@ The attackers placed several files on the CFR website. We enumerate these files 
 -   news.html, robots.txt, and today.swf contained the exploit code for the zero-day vulnerability that had been discovered. robots.txt obfuscated critical sections of the exploit code to mitigate the risk of detection.
 -   xsainfo.jpg contained one stage of the malware to be installed on victims that were successfully exploited.
 
-We have posted the [original files from the attack](/posts/elderwood-and-the-department-of-labor-hack/f4a370150e70340b23c2e43b67d8b7f4.zip) for readers to reference (pw: infected). In [tomorrow’s post](/vulnerabilities/exploits/writing-exploits-with-the-elderwood-kit-part-1/), we investigate the tools provided by the Elderwood kit for developing exploits from discovered vulnerabilities.
+We have posted the [original files from the attack](/posts/elderwood-and-the-department-of-labor-hack/f4a370150e70340b23c2e43b67d8b7f4.zip) for readers to reference (pw: infected). In [tomorrow’s post](/post/writing-exploits-with-the-elderwood-kit-part-1/), we investigate the tools provided by the Elderwood kit for developing exploits from discovered vulnerabilities.
 
 If you’re interested in learning more about how modern attacks are developed and performed, consider coming to [SummerCon](http://www.summercon.org/) early next month and taking one of [our trainings](http://www.trailofbits.com/training/). Subscribe to our [newsletter](http://eepurl.com/i-vU1) to stay up-to-date on our trainings, products and blog posts.

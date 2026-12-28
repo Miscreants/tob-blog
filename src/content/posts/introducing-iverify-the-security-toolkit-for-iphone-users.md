@@ -19,7 +19,7 @@ Read more about [iVerify in VICE Motherboard](https://www.vice.com/en_us/article
 
 ## Yes, you do need to secure your iPhone
 
-Although iOS malware attacks have been relatively rare, 2019 saw [the largest attack against iPhone users to date](https://www.vice.com/en_us/article/bjwne5/malicious-websites-hacked-iphones-for-years). And in September, a new iPhone Boot ROM exploit was released that allows anyone with physical control of a phone to run arbitrary code. (See details in our post “[Tethered Jailbreaks Are Back.](/vulnerabilities/exploits/tethered-jailbreaks-are-back/)”)
+Although iOS malware attacks have been relatively rare, 2019 saw [the largest attack against iPhone users to date](https://www.vice.com/en_us/article/bjwne5/malicious-websites-hacked-iphones-for-years). And in September, a new iPhone Boot ROM exploit was released that allows anyone with physical control of a phone to run arbitrary code. (See details in our post “[Tethered Jailbreaks Are Back.](/post/tethered-jailbreaks-are-back/)”)
 
 Fortunately, there are plenty of ways to protect your data, but locking down your iPhone and iCloud account is not straightforward. There are dozens of settings that need to change, and the trade-offs between enabling and disabling a feature aren’t always clear. iVerify makes these trade-offs straightforward with guides that show you how to adjust settings based on privacy and security needs.
 
@@ -29,7 +29,7 @@ Fortunately, there are plenty of ways to protect your data, but locking down you
 
 Not only does iVerify help you keep your data confidential and limit data sharing, it helps protect the integrity of your device. [It’s normally almost impossible to tell if your iPhone has been hacked](https://www.vice.com/en_us/article/pajkkz/its-almost-impossible-to-tell-if-iphone-has-been-hacked), but our app gives you a heads-up. iVerify periodically scans your device for anomalies that might indicate it’s been compromised, gives you a detailed report on what was detected, and provides actionable advice on how to proceed.
 
-iVerify does all of this using [iverify-core](/company/ios-jailbreak-detection-toolkit-now-available/), our suite of iOS integrity and security checks originally created for professional developers. These checks were developed by Trail of Bits based on our extensive experience and expertise in iOS internals and iOS security. [iverify-core](/company/ios-jailbreak-detection-toolkit-now-available/) is updated as new versions of the iPhone and new security checks are released, so new iVerify app users will get the benefit of years of improvement.
+iVerify does all of this using [iverify-core](/post/ios-jailbreak-detection-toolkit-now-available/), our suite of iOS integrity and security checks originally created for professional developers. These checks were developed by Trail of Bits based on our extensive experience and expertise in iOS internals and iOS security. [iverify-core](/post/ios-jailbreak-detection-toolkit-now-available/) is updated as new versions of the iPhone and new security checks are released, so new iVerify app users will get the benefit of years of improvement.
 
 ## Get yours now on the iOS App Store
 

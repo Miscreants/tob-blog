@@ -9,7 +9,7 @@ date: 2018-11-19
 featured: false
 ---
 
-Remember last December’s [Empire Hacking](/blockchain/securing-ethereum-at-empire-hacking/)? The one where we dedicated the event to sharing the best information about blockchain and smart contract security? Let’s do that again, and let’s make it a tradition; a half-day mini conference focused exclusively on a single topic every December. On December 12, please join us at [Buzzfeed’s NYC offices](https://localadventurer.com/buzzfeed-nyc-office/) to hear 10 excellent speakers share their knowledge of blockchain security in an event that will assuredly expand your abilities.
+Remember last December’s [Empire Hacking](/post/securing-ethereum-at-empire-hacking/)? The one where we dedicated the event to sharing the best information about blockchain and smart contract security? Let’s do that again, and let’s make it a tradition; a half-day mini conference focused exclusively on a single topic every December. On December 12, please join us at [Buzzfeed’s NYC offices](https://localadventurer.com/buzzfeed-nyc-office/) to hear 10 excellent speakers share their knowledge of blockchain security in an event that will assuredly expand your abilities.
 
 Dinner will be served. We will congregate at The Headless Horseman afterwards to continue the conversation and for some holiday cheer.
 

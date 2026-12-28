@@ -17,7 +17,7 @@ Finding the same issues repeatedly motivated me to use some internal research an
 
 We open sourced Semgrep rules that find Apollo GraphQL server v3 and v4 misconfigurations. Our rules leverage Semgrep’s `taint` mode to make them easier to write and to increase their accuracy. Go test your GraphQL servers!
 
-We previously publicly released Semgrep rules to find [Go concurrency bugs](/program-analysis/static-analysis/discovering-goroutine-leaks-with-semgrep/) and [misuses of machine learning libraries](/ai/machine-learning/semgrep-maching-learning-static-analysis/).
+We previously publicly released Semgrep rules to find [Go concurrency bugs](/post/discovering-goroutine-leaks-with-semgrep/) and [misuses of machine learning libraries](/post/semgrep-maching-learning-static-analysis/).
 
 ## Common GraphQL issues
 

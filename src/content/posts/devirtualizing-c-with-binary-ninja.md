@@ -9,7 +9,7 @@ date: 2017-02-13
 featured: false
 ---
 
-In my [first blog post](/program-analysis/reverse-engineering/breaking-down-binary-ninjas-low-level-il/), I introduced the general structure of Binary Ninja’s Low Level IL (LLIL), as well as how to traverse and manipulate it with the Python API. Now, we’ll do something a little more interesting.
+In my [first blog post](/post/breaking-down-binary-ninjas-low-level-il/), I introduced the general structure of Binary Ninja’s Low Level IL (LLIL), as well as how to traverse and manipulate it with the Python API. Now, we’ll do something a little more interesting.
 
 Reverse engineering binaries compiled from object-oriented languages can be challenging, particularly when it comes to virtual functions. In C++, invoking a virtual function involves looking up a function pointer in a virtual table (vtable) and then making an indirect call. In the disassembly, all you see is something like `mov rax, [rcx+0x18]; call rax`. If you want to know what function it will call for a given class object, you have to find the virtual table and then figure out which function pointer is at that offset.
 
@@ -31,7 +31,7 @@ In the simplest form, a class constructor stores a pointer to its vtable in the 
 
 *An example constructor. The highlighted instruction stores a vtable in the object’s structure.*
 
-We can detect the first kind of vtable pointer assignment by looking for an LLIL instruction in the constructor’s `LowLevelILFunction` object (as described in [Part 1](/program-analysis/reverse-engineering/breaking-down-binary-ninjas-low-level-il/)) that stores a constant value to a memory address contained in a register.
+We can detect the first kind of vtable pointer assignment by looking for an LLIL instruction in the constructor’s `LowLevelILFunction` object (as described in [Part 1](/post/breaking-down-binary-ninjas-low-level-il/)) that stores a constant value to a memory address contained in a register.
 
 According to the [API](http://api.binary.ninja/_modules/binaryninja.html#LowLevelILInstruction), an `LLIL_STORE` instruction has two operands: `dest` and `src`. Both are LLIL expressions. For this case, we are looking for a destination value provided by a register, so dest should be an `LLIL_REG` expression. The value to be stored is a constant, so src should be an `LLIL_CONST` expression. If we match this pattern, then we assume that the constant is a vtable pointer, read the value pointed to by the constant (i.e. `il.src.value`), and double check that there’s a function pointer there, just to make sure it’s actually a vtable.
 

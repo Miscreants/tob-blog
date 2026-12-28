@@ -10,7 +10,7 @@ image: ../../assets/og/education-initiative-spotlight-csaw-summer-program-for-wo
 featured: false
 ---
 
-At Trail of Bits we are proud of our roots in academia and research, and we believe it is important to promote cyber security education for students of every academic level. We recently sponsored a [High School Capture the Flag (CTF)](http://www.hsctf.com/) event, we released a [CTF Field Guide](/company/trail-of-bits-releases-capture-the-flag-field-guide/), and we are a regular part of [Cyber Security Awareness Week (CSAW)](https://csaw.isis.poly.edu/) at NYU-Poly.
+At Trail of Bits we are proud of our roots in academia and research, and we believe it is important to promote cyber security education for students of every academic level. We recently sponsored a [High School Capture the Flag (CTF)](http://www.hsctf.com/) event, we released a [CTF Field Guide](/post/trail-of-bits-releases-capture-the-flag-field-guide/), and we are a regular part of [Cyber Security Awareness Week (CSAW)](https://csaw.isis.poly.edu/) at NYU-Poly.
 
 ## CSAW Summer Program for High School Women
 

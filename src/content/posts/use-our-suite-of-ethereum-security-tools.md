@@ -53,7 +53,7 @@ Using Echidna is simple:
 2.  Run `./echidna-test contract.sol`, and
 3.  See if your invariants hold.
 
-If you want to write a fancier analysis (say, [abstract state machine testing](/blockchain/state-machine-testing-with-echidna/)), we have support for that too.
+If you want to write a fancier analysis (say, [abstract state machine testing](/post/state-machine-testing-with-echidna/)), we have support for that too.
 
 ### 4\. Manticore
 

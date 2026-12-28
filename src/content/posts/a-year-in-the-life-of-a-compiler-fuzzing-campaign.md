@@ -10,7 +10,7 @@ image: ../../assets/og/a-year-in-the-life-of-a-compiler-fuzzing-campaign.jpg
 featured: false
 ---
 
-In the summer of 2020, we described our work fuzzing the Solidity compiler, [solc](/blockchain/breaking-the-solidity-compiler-with-a-fuzzer/). So now we’d like to revisit this project, since fuzzing campaigns tend to “[saturate](https://blog.regehr.org/archives/1796),” finding fewer new results over time. Did Solidity fuzzing run out of gas? Is fuzzing a high-stakes project worthwhile, especially if it has its own active and effective fuzzing effort?
+In the summer of 2020, we described our work fuzzing the Solidity compiler, [solc](/post/breaking-the-solidity-compiler-with-a-fuzzer/). So now we’d like to revisit this project, since fuzzing campaigns tend to “[saturate](https://blog.regehr.org/archives/1796),” finding fewer new results over time. Did Solidity fuzzing run out of gas? Is fuzzing a high-stakes project worthwhile, especially if it has its own active and effective fuzzing effort?
 
 The first bugs from that fuzzing campaign were submitted in February of 2020 using an [afl variant](https://github.com/agroce/afl-compiler-fuzzer). Since then, we’ve submitted 74 reports. Sixty-seven have been confirmed as bugs, and 66 of those have been fixed. Seven were duplicates or not considered to be true bugs.
 
@@ -60,7 +60,7 @@ Finding bugs in a heavily-fuzzed program like solc is not easy. The next best in
 
 ## Other Languages, Other Compilers
 
-Our success with solc inspired us to fuzz other compilers. First, we tried fuzzing the [Vyper compiler](/blockchain/watch-your-language-our-first-vyper-audit/)—a language intended to provide a safer, Python-like, alternative to Solidity for writing Ethereum blockchain smart contracts. Our previous Vyper fuzzing uncovered some interesting bugs using essentially a grammar-based approach with the TSTL (Template Scripting Testing Language) Python library via python-afl. [We found a few bugs](https://github.com/vyperlang/vyper/issues/created_by/agroce) during this campaign, but chose not to go to extremes, because of the poor speed and throughput of the instrumented Python testing.
+Our success with solc inspired us to fuzz other compilers. First, we tried fuzzing the [Vyper compiler](/post/watch-your-language-our-first-vyper-audit/)—a language intended to provide a safer, Python-like, alternative to Solidity for writing Ethereum blockchain smart contracts. Our previous Vyper fuzzing uncovered some interesting bugs using essentially a grammar-based approach with the TSTL (Template Scripting Testing Language) Python library via python-afl. [We found a few bugs](https://github.com/vyperlang/vyper/issues/created_by/agroce) during this campaign, but chose not to go to extremes, because of the poor speed and throughput of the instrumented Python testing.
 
 In contrast, my collaborator, Rijnard van Tonder at Sourcegraph, had much greater success fuzzing the [Diem project’s Move language](https://developers.diem.com/docs/technical-papers/move-paper/)—the language for the blockchain formerly known as Facebook’s Libra. Here, the compiler is fast and the instrumentation is cheap. Rijnard has reported [14 bugs in the compiler](https://github.com/diem/diem/issues?q=is%3Aissue+author%3Arvantonder), so far, all of which have been confirmed and assigned, and 11 of which have been fixed. Given that the fuzzing began just two months ago, this is an impressive bug haul!
 

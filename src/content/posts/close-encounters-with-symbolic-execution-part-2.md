@@ -10,7 +10,7 @@ image: ../../assets/og/close-encounters-with-symbolic-execution-part-2.png
 featured: false
 ---
 
-This is part two of a two-part blog post that shows how to use [KLEE](https://klee.github.io/) with [mcsema](https://github.com/trailofbits/mcsema) to symbolically execute Linux binaries (see the [first post](/compilers/close-encounters-with-symbolic-execution/)!). This part will cover how to build KLEE, mcsema, and provide a detailed example of using them to symbolically execute an existing binary. The binary we’ll be symbolically executing is an oracle for a maze with hidden walls, as promised in [Part 1](/compilers/close-encounters-with-symbolic-execution/).
+This is part two of a two-part blog post that shows how to use [KLEE](https://klee.github.io/) with [mcsema](https://github.com/trailofbits/mcsema) to symbolically execute Linux binaries (see the [first post](/post/close-encounters-with-symbolic-execution/)!). This part will cover how to build KLEE, mcsema, and provide a detailed example of using them to symbolically execute an existing binary. The binary we’ll be symbolically executing is an oracle for a maze with hidden walls, as promised in [Part 1](/post/close-encounters-with-symbolic-execution/).
 
 As a visual example, we’ll show how to get from an empty maze to a solved maze:
 

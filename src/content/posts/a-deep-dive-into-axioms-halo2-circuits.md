@@ -77,6 +77,6 @@ We were pleased to see that Axiom listened to these recommendations and responde
 
 ## Wrapping up
 
-Our collaboration with Axiom is a great example of the challenges of building applications using Halo2, the commitment it takes to properly secure them, and why security reviews are such an essential part of the development cycle. In particular, by engaging with us early in the development lifecycle, Axiom was able to make very impactful, long-term improvements to their security posture. This was very similar to the impact we saw with Ockam in [our design review of their system](/cryptography/applied/cryptographic-design-review-of-ockam/).
+Our collaboration with Axiom is a great example of the challenges of building applications using Halo2, the commitment it takes to properly secure them, and why security reviews are such an essential part of the development cycle. In particular, by engaging with us early in the development lifecycle, Axiom was able to make very impactful, long-term improvements to their security posture. This was very similar to the impact we saw with Ockam in [our design review of their system](/post/cryptographic-design-review-of-ockam/).
 
 We’d like to again thank the Axiom team for their great work on this project; they were highly collaborative, responsive, and actively incorporated our insights after our projects were completed. If you are building a complex cryptographic system like Axiom’s and are in need of security assistance, please [reach out](https://www.trailofbits.com/contact/) to our cryptography team!

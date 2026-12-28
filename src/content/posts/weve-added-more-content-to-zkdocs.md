@@ -21,7 +21,7 @@ We’ve also added [a new subsection to our random sampling section](https://www
 
 This post summarizes each of these additions at a high level.
 
-**ICYMI: What is ZKDocs?** Almost two years ago, [we first released our website ZKDocs](/cryptography/zero-knowledge/disclosing-shamirs-secret-sharing-vulnerabilities-and-announcing-zkdocs/) to provide better implementation guidance for non-standard cryptographic protocols. ZKDocs provides high-level summaries, protocol diagrams, important security considerations, and more for common non-standardized cryptographic protocols, like zero-knowledge proofs.
+**ICYMI: What is ZKDocs?** Almost two years ago, [we first released our website ZKDocs](/post/disclosing-shamirs-secret-sharing-vulnerabilities-and-announcing-zkdocs/) to provide better implementation guidance for non-standard cryptographic protocols. ZKDocs provides high-level summaries, protocol diagrams, important security considerations, and more for common non-standardized cryptographic protocols, like zero-knowledge proofs.
 
 ## The inner product argument (IPA)
 

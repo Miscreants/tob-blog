@@ -117,10 +117,10 @@ Stay tuned for more updates on Buttercup’s journey through the AIxCC finals!
 
 *For background on the challenge, see our previous posts on the AIxCC:*
 
--   [DARPA’s AI Cyber Challenge: We’re In!](/programs/aixcc/darpas-ai-cyber-challenge-were-in/)
--   [Our thoughts on AIxCC’s competition format](/programs/aixcc/our-thoughts-on-aixccs-competition-format/)
--   [DARPA awards \\$1 million to Trail of Bits for AI Cyber Challenge](/programs/aixcc/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/)
--   [Trail of Bits’ Buttercup heads to DARPA’s AIxCC](/programs/aixcc/trail-of-bits-buttercup-heads-to-darpas-aixcc/)
--   [Trail of Bits Advances to AIxCC Finals](/programs/aixcc/trail-of-bits-advances-to-aixcc-finals/)
+-   [DARPA’s AI Cyber Challenge: We’re In!](/post/darpas-ai-cyber-challenge-were-in/)
+-   [Our thoughts on AIxCC’s competition format](/post/our-thoughts-on-aixccs-competition-format/)
+-   [DARPA awards \\$1 million to Trail of Bits for AI Cyber Challenge](/post/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge/)
+-   [Trail of Bits’ Buttercup heads to DARPA’s AIxCC](/post/trail-of-bits-buttercup-heads-to-darpas-aixcc/)
+-   [Trail of Bits Advances to AIxCC Finals](/post/trail-of-bits-advances-to-aixcc-finals/)
 
 **Disclaimer:** Information about AIxCC’s rules, scoring guidelines, infrastructure, and events referenced in this document are subject to change. This post is NOT an authoritative document. Please refer to DARPA’s website and official documents for first-hand information.

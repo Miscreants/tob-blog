@@ -91,7 +91,7 @@ curl-fuzzer already takes advantage of this feature [for the HTTP target](https:
 
 ### argv fuzzing
 
-During our first engagement with curl, one of us joked, “Have we tried `curl AAAAAAAAAA…` yet?” There turned out to be a lot of wisdom behind this quip; it spurred us to fuzz curl’s command-line interface (CLI), which yielded multiple vulnerabilities (see our blog post, [cURL audit: How a joke led to significant findings](/fuzzing-testing/fuzzing/curl-audit-fuzzing-libcurl-command-line-interface/)).
+During our first engagement with curl, one of us joked, “Have we tried `curl AAAAAAAAAA…` yet?” There turned out to be a lot of wisdom behind this quip; it spurred us to fuzz curl’s command-line interface (CLI), which yielded multiple vulnerabilities (see our blog post, [cURL audit: How a joke led to significant findings](/post/curl-audit-fuzzing-libcurl-command-line-interface/)).
 
 This CLI fuzzing was performed using AFL++’s [`argv-fuzz-inl.h`](https://github.com/AFLplusplus/AFLplusplus/blob/c0c985a2781f84313db80eea3662ec88fb264292/utils/argv_fuzzing/argv-fuzz-inl.h) header file. The header defines macros that allow a target program to build the `argv` array containing command-line arguments from fuzzer-provided data on standard input. We recommend that the cURL team use this feature from AFL++ to continuously fuzz cURL’s CLI (implementation details can be found in the blog post linked above).
 

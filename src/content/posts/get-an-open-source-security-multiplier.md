@@ -37,7 +37,7 @@ We’re security researchers who specialize in evaluating the security of code a
 
 ## How we do it
 
-We’ve [begun](/systems/announcing-the-trail-of-bits-osquery-support-group/) hosting support groups for companies leveraging open-source technology in three areas:
+We’ve [begun](/post/announcing-the-trail-of-bits-osquery-support-group/) hosting support groups for companies leveraging open-source technology in three areas:
 
 -   **Security Operations:** this team supports technology that keep company fleets and users safe from network-level attacks.
 -   **Secure Development:** this team automates software testing, hardens software, and builds security into modern development practices.
@@ -53,11 +53,11 @@ Endpoint monitoring tool that transforms your fleets’ system data into a query
 
 **Successes so far:**
 
--   [Ported](/company/windows-network-security-now-easier-with-osquery/) osquery to Windows.
+-   [Ported](/post/windows-network-security-now-easier-with-osquery/) osquery to Windows.
 -   Completely redesigned the Audit backend and added a new [Audit-based File Integrity Monitoring](https://github.com/facebook/osquery/pull/3492) table.
 -   Implemented a new table to capture [SELinux events](https://github.com/facebook/osquery/pull/4224).
 -   Added [Windows Event Log Logger](https://github.com/facebook/osquery/pull/3887) plugin and [Firehose/Kinesis support for Windows](https://github.com/facebook/osquery/pull/3641).
--   Created the [Trail of Bits Extension Repo](https://github.com/trailofbits/osquery-extensions) to enable [firewall management](/systems/manage-your-fleets-firewalls-with-osquery/), [Santa whitelisting integration](/systems/manage-santa-within-osquery/), and more.
+-   Created the [Trail of Bits Extension Repo](https://github.com/trailofbits/osquery-extensions) to enable [firewall management](/post/manage-your-fleets-firewalls-with-osquery/), [Santa whitelisting integration](/post/manage-santa-within-osquery/), and more.
 -   Enabled safe [write-access for osquery extensions](https://github.com/facebook/osquery/pull/4094).
 -   Implemented [extension bundling](https://github.com/facebook/osquery/pull/4335), in order to merge multiple extensions into a single binary.
 -   Added [Authenticode verification](https://github.com/facebook/osquery/pull/4335) support for Windows.
@@ -77,7 +77,7 @@ A binary whitelisting/blacklisting system for macOS that helps administrators tr
 
 **Successes so far:**
 
--   Created an extension for [integrating Santa](/systems/manage-santa-within-osquery/) with osquery, also capable of managing endpoint configuration.
+-   Created an extension for [integrating Santa](/post/manage-santa-within-osquery/) with osquery, also capable of managing endpoint configuration.
 -   Added support for [CMake and fuzzing](https://github.com/google/santa/pull/284).
 -   Improved privilege separation by adding support for unprivileged XPC interfaces, [introduced in MOLXPCConnection 1.2](https://github.com/google/macops-MOLXPCConnection/pull/4).
 

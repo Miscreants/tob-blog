@@ -11,7 +11,7 @@ featured: false
 
 Last week, over 500 cryptographers from around the world gathered in Amsterdam for Real World Crypto 2022, meeting in person for the first time in over two years.
 
-As in [previous years](/cryptography/applied/themes-from-real-world-crypto-2020/), we dispatched a handful of our researchers and engineers to attend the conference, listen to talks, and ~schmooze~ observe the themes currently dominating the nexus between cryptographic research and practical (real world!) engineering.
+As in [previous years](/post/themes-from-real-world-crypto-2020/), we dispatched a handful of our researchers and engineers to attend the conference, listen to talks, and ~schmooze~ observe the themes currently dominating the nexus between cryptographic research and practical (real world!) engineering.
 
 Here are the major themes we gleaned from Real World Crypto 2022:
 
@@ -189,7 +189,7 @@ The bottom line: of the roughly 800,000 keys surveyed, approximately 2,000 were 
 
 #### Takeaways
 
--   ElGamal is an old, well-understood cryptosystem, one whose parameters and security properties are straightforward *on paper* ([much like RSA](/company/fuck-rsa/)) but is subject to significant ambiguity and diversity in real-world implementations. Standards matter for security, and ElGamal needs a real one!
+-   ElGamal is an old, well-understood cryptosystem, one whose parameters and security properties are straightforward *on paper* ([much like RSA](/post/fuck-rsa/)) but is subject to significant ambiguity and diversity in real-world implementations. Standards matter for security, and ElGamal needs a real one!
 -   Cryptosystem security is pernicious: it’s not enough to be aware of potential side channels via your own inputs; signing and encryption schemes must *also* be resistant to poorly (or even just unusually) generated keys, certificates, etc.
 
 ## Honorable mentions

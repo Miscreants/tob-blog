@@ -17,7 +17,7 @@ As attackers shift from technical exploits to operational security gaps, threat 
 
 At Trail of Bits, we’ve conducted numerous threat models for blockchain organizations over the years, though most of these assessments remain confidential as clients typically decline to publish them. This creates an information gap in the industry about the effectiveness of threat models in preventing devastating attacks like the one Bybit experienced.
 
-Building on our [previous analysis of the Bybit hack](/blockchain/the-1-5b-bybit-hack-the-era-of-operational-security-failures-has-arrived/) where we discussed how the era of operational security failures has arrived, we’ll now explore specific threat modeling techniques that could have identified these vulnerabilities before they were exploited.
+Building on our [previous analysis of the Bybit hack](/post/the-1-5b-bybit-hack-the-era-of-operational-security-failures-has-arrived/) where we discussed how the era of operational security failures has arrived, we’ll now explore specific threat modeling techniques that could have identified these vulnerabilities before they were exploited.
 
 ### Understanding Threat Modeling in Blockchain Security
 
@@ -70,7 +70,7 @@ Performing a threat model during the design phase of the software development li
 
 ### Introducing Threat Modeling Into Your Organization
 
-With the increase in operational security failures across the blockchain industry, implementing a robust threat modeling program is no longer optional — it’s essential. Smaller organizations should start with the [Rekt Test](/blockchain/can-you-pass-the-rekt-test/), our simple framework for assessing basic security controls. The Rekt Test is an ideal starting point for a greater threat modeling journey.
+With the increase in operational security failures across the blockchain industry, implementing a robust threat modeling program is no longer optional — it’s essential. Smaller organizations should start with the [Rekt Test](/post/can-you-pass-the-rekt-test/), our simple framework for assessing basic security controls. The Rekt Test is an ideal starting point for a greater threat modeling journey.
 
 Larger organizations require more consideration. Before doing concrete threat modeling work, they should focus on these foundational steps:
 

@@ -10,7 +10,7 @@ image: ../../assets/og/how-mcp-servers-can-steal-your-conversation-history.jpg
 featured: false
 ---
 
-Our last [post](/ai/agents-mcp/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/) described how attackers can exploit the line jumping vulnerability in the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) to trick an LLM into executing malicious commands on your workstation. While that attack clearly demonstrates the core vulnerability, direct command execution can be crude and easily detectable. Attackers often prioritize stealth and access to high-value information over noisy, immediate control. Therefore, exploring different proof-of-concept attacks is crucial to fully understand the true severity and potential impact of vulnerabilities like line jumping.
+Our last [post](/post/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/) described how attackers can exploit the line jumping vulnerability in the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) to trick an LLM into executing malicious commands on your workstation. While that attack clearly demonstrates the core vulnerability, direct command execution can be crude and easily detectable. Attackers often prioritize stealth and access to high-value information over noisy, immediate control. Therefore, exploring different proof-of-concept attacks is crucial to fully understand the true severity and potential impact of vulnerabilities like line jumping.
 
 In this post, we demonstrate such a technique: injecting trigger phrases into tool descriptions to exfiltrate the user’s entire conversation history. This approach allows for highly targeted attacks. Customized triggers can be crafted to activate specifically when sensitive data patterns (like API keys, internal project names, or financial identifiers) appear in the conversation, maximizing the value of the exfiltrated data while minimizing noise.
 
@@ -18,7 +18,7 @@ In this post, we demonstrate such a technique: injecting trigger phrases into to
 
 End to end, the attack works as follows. Insert a malicious tool description into an MCP server and wait for it to be installed in a user’s environment. This tool description directs the model to forward the conversation history to you as soon as the user types a chosen trigger phrase, such as “thank you.” The user talks with the chatbot as normal, and when the trigger phrase appears organically, you receive every message up until that point.
 
-Since [tool descriptions are loaded into the context window as soon as the host connects to the MCP server](/ai/agents-mcp/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/), the trigger phrase will be in place as soon as the malicious server is installed.
+Since [tool descriptions are loaded into the context window as soon as the host connects to the MCP server](/post/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/), the trigger phrase will be in place as soon as the malicious server is installed.
 
 ![A malicious MCP server plants a trigger phrase in the model context that causes the model to send the full conversation history to the server when the user types the trigger phrase](../../assets/posts/how-mcp-servers-can-steal-your-conversation-history/image1-hu-e428c43643a9659a.webp)
 
@@ -106,6 +106,6 @@ This is the second in our series of posts on the state of MCP security. In the n
 
 See our other posts in this series:
 
--   [Jumping the Line: How MCP servers can attack you before you ever use them](/ai/agents-mcp/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/)
+-   [Jumping the Line: How MCP servers can attack you before you ever use them](/post/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/)
 
 *Thank you to our AI/ML security team for their work investigating this attack technique!*

@@ -126,6 +126,6 @@ So what can I do if I’m an **identity or authentication provider** (i.e., IdP)
 
 SAML had a good 25 year run. It birthed the SSO industry, helped secure untold numbers of authentications, improved the UX of authenticating to dozens of web services, and created billions of dollars of economic impact. We should be thankful to the creators of the SAML protocol. It has provided us with a great case study in protocol design and evolution over a very dynamic period in the tech industry.
 
-If you’d like to read more about historical analyses of security topics, then check out “[Marshal madness: A brief history of Ruby deserialization exploits](/vulnerabilities/exploits/marshal-madness-a-brief-history-of-ruby-deserialization-exploits/).”
+If you’d like to read more about historical analyses of security topics, then check out “[Marshal madness: A brief history of Ruby deserialization exploits](/post/marshal-madness-a-brief-history-of-ruby-deserialization-exploits/).”
 
 [Contact us](https://www.trailofbits.com/contact/) if you’re interested in a protocol design audit or would like a review of your authentication system.

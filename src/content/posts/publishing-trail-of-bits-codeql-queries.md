@@ -287,6 +287,6 @@ The [`tob/cpp/no-null-terminator` query](https://github.com/trailofbits/codeql-q
 
 This will be a continuing project from Trail of Bits, so be on the lookout for more soon! One of our most valuable developments is our expertise in automated bug finding. This new [CodeQL](https://github.com/trailofbits/codeql-queries) repository, the [Semgrep](https://github.com/trailofbits/semgrep-rules) rules, and the [Automated Testing Handbook](https://appsec.guide/) are key methods to helping others benefit from our work. Please use these resources and report any issues or improvements to them!
 
-If you’d like to read more about our work on CodeQL, we have used its capabilities in several ways, such as detecting [iterator invalidations](/program-analysis/static-analysis/detecting-iterator-invalidation-with-codeql/), [identifying unhandled errors](/program-analysis/static-analysis/finding-unhandled-errors-using-codeql/), and [uncovering divergent representations](/program-analysis/reverse-engineering/divergent-representations-variable-overflows-c-compiler/).
+If you’d like to read more about our work on CodeQL, we have used its capabilities in several ways, such as detecting [iterator invalidations](/post/detecting-iterator-invalidation-with-codeql/), [identifying unhandled errors](/post/finding-unhandled-errors-using-codeql/), and [uncovering divergent representations](/post/divergent-representations-variable-overflows-c-compiler/).
 
 Contact us if you’re interested in customizing CodeQL queries for your project.

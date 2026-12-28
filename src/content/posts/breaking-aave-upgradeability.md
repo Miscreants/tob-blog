@@ -16,7 +16,7 @@ On December 3rd, [Aave deployed version 2](https://medium.com/aave/the-aave-prot
 
 ## The vulnerability
 
-Aave uses the *delegatecall* proxy pattern that we have [thoroughly discussed in past writeups on this blog](/blockchain/contract-upgrade-anti-patterns/). At a high-level, each component is split into two contracts: 1) A logic contract that holds the implementation and 2) a proxy that contains the data and uses delegatecall to interact with the logic contract. Users interact with the proxy while the code is executed on the logic contract. Here’s a simplified representation of the delegatecall proxy pattern:
+Aave uses the *delegatecall* proxy pattern that we have [thoroughly discussed in past writeups on this blog](/post/contract-upgrade-anti-patterns/). At a high-level, each component is split into two contracts: 1) A logic contract that holds the implementation and 2) a proxy that contains the data and uses delegatecall to interact with the logic contract. Users interact with the proxy while the code is executed on the logic contract. Here’s a simplified representation of the delegatecall proxy pattern:
 
 ![Simplified representation of the delegatecall proxy pattern](../../assets/posts/breaking-aave-upgradeability/320b6d22b90e2cdb7257862f28945a49-hu-4e99c65fb806a5cd.webp)
 
@@ -98,7 +98,7 @@ The exploit scenario: Anyone can destruct the lending pool logic contract. Here�
 
 By itself, this issue is already severe since anyone can destruct the logic contract and prevent the proxy from executing the lending pool code (pour one out for [Parity](https://github.com/openethereum/parity-ethereum/issues/6995)).
 
-However, the severity of this issue is amplified by the use of OpenZeppelin for the proxy contract. Our [2018 blogpost](/blockchain/contract-upgrade-anti-patterns/) highlighted that a delegatecall to a contract without code would return success without executing any code. Despite our initial warning, OpenZeppelin did not fix the fallback function in their proxy contract:
+However, the severity of this issue is amplified by the use of OpenZeppelin for the proxy contract. Our [2018 blogpost](/post/contract-upgrade-anti-patterns/) highlighted that a delegatecall to a contract without code would return success without executing any code. Despite our initial warning, OpenZeppelin did not fix the fallback function in their proxy contract:
 
 ```solidity
 function _delegate(address implementation) internal {
@@ -145,7 +145,7 @@ Long term, contract owners should:
 
 -   Add a constructor in all logic contracts to disable the initialize function
 -   Check for the existence of a contract in the delegatecall proxy fallback function
--   Carefully review delegatecall [pitfalls](/blockchain/contract-upgrade-anti-patterns/) and use [slither-check-upgradeability](https://github.com/crytic/slither/wiki/Upgradeability-Checks)
+-   Carefully review delegatecall [pitfalls](/post/contract-upgrade-anti-patterns/) and use [slither-check-upgradeability](https://github.com/crytic/slither/wiki/Upgradeability-Checks)
 
 ## Formally verified contracts are not bulletproof
 
@@ -168,6 +168,6 @@ Aave reacted positively and quickly fixed the bug once they were aware of the is
 -   Review our checklists and training from [building-secure-contracts](https://github.com/crytic/building-secure-contracts)
 -   Add [Slither](https://github.com/crytic/slither) to your continuous integration pipeline and investigate all of its reports
 -   Give security firms appropriate time to review your system
--   Be careful with upgradeability. At a minimum, review [Contract upgrade anti-patterns](/blockchain/contract-upgrade-anti-patterns/), [How contract migration works](/blockchain/how-contract-migration-works/), and [Upgradeability with OpenZeppelin](https://docs.openzeppelin.com/learn/deploying-and-interacting).
+-   Be careful with upgradeability. At a minimum, review [Contract upgrade anti-patterns](/post/contract-upgrade-anti-patterns/), [How contract migration works](/post/how-contract-migration-works/), and [Upgradeability with OpenZeppelin](https://docs.openzeppelin.com/learn/deploying-and-interacting).
 
 We hope to prevent similar mistakes by sharing this post and the associated [Slither detector](https://github.com/crytic/slither/pull/725) for this issue. However, security is a never-ending process, and developers should [contact us](https://www.trailofbits.com/contact/) for security reviews before launching their projects.

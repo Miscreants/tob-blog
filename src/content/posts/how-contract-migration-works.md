@@ -11,7 +11,7 @@ featured: false
 
 Smart contracts can be compromised: they can have bugs, the owner’s wallet can be stolen, or they can be trapped due to an incorrect setting. If you develop a smart contract for your business, you must be prepared to react to events such as these. In many cases, the only available solution is to deploy a new instance of the contract and migrate your data to it.
 
-If you plan to develop an upgradable contract, a migration procedure will spare you the [dangers](/blockchain/contract-upgrade-anti-patterns/) of an upgradability mechanism.
+If you plan to develop an upgradable contract, a migration procedure will spare you the [dangers](/post/contract-upgrade-anti-patterns/) of an upgradability mechanism.
 
 Read this blog post for a detailed description of how contract migration works.
 
@@ -142,7 +142,7 @@ Fortunately, previous token migration events (such as [Augur](https://medium.com
 
 ## Contract Migration versus Upgradable Contracts
 
-In [our previous blog post](/blockchain/contract-upgrade-anti-patterns/), we discussed a trend in smart contract design: the addition of an upgradability mechanism to the contract.
+In [our previous blog post](/post/contract-upgrade-anti-patterns/), we discussed a trend in smart contract design: the addition of an upgradability mechanism to the contract.
 
 We saw several drawbacks to upgradeable contracts:
 
@@ -172,4 +172,4 @@ Smart contracts bring a new paradigm of development. Their immutable nature requ
 
 [Contact us](https://www.trailofbits.com/contact/) if you need help in creating, verifying, or applying your migration procedure.
 
-In the meantime, join our free [Ethereum security office hours](/blockchain/ethereum-security-guidance-for-all/) if you have any questions regarding the security of your contract.
+In the meantime, join our free [Ethereum security office hours](/post/ethereum-security-guidance-for-all/) if you have any questions regarding the security of your contract.

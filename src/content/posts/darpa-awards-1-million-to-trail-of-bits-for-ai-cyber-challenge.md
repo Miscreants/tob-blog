@@ -20,8 +20,8 @@ As we move beyond the initial phase of the competition, we’re eager to offer a
 
 For background on the challenge, see our two previous posts on the AIxCC:
 
--   [DARPA’s AI Cyber Challenge: We’re In!](/programs/aixcc/darpas-ai-cyber-challenge-were-in/)
--   [Our thoughts on AIxCC’s competition format](/programs/aixcc/our-thoughts-on-aixccs-competition-format/)
+-   [DARPA’s AI Cyber Challenge: We’re In!](/post/darpas-ai-cyber-challenge-were-in/)
+-   [Our thoughts on AIxCC’s competition format](/post/our-thoughts-on-aixccs-competition-format/)
 
 *\*\*\* **Disclaimer:** Information about AIxCC’s rules, structure, and events referenced in this document are subject to change. This post is **NOT** an authoritative document. Please refer to DARPA’s website and official documents for first-hand information. \*\*\**
 

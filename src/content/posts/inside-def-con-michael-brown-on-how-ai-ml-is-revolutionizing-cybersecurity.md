@@ -23,7 +23,7 @@ When solving computing problems using conventional methods, we use a prescriptiv
 Engineers at Trail of Bits have been researching ML vulnerabilities, both data- and deployment-born, and have discovered that the vulnerabilities affecting AI/ML systems differ significantly from those in traditional software. So to secure AI/ML, we need distinct methods to avoid missing large parts of the attack surface. Therefore, it’s crucial to acknowledge these differences, treat them as such, and harden AI/ML systems early in their development to prevent costly, persistent flaws—avoiding the unnecessary mistakes that plagued early iterations of Web 2.0, mobile apps, and blockchain.
 
 **DARPA-funded projects, like AIxCC, apply AI/ML to traditional cyber issues**  
-DARPA’s AI Grand Cyber Challenge (AIxCC) challenges teams to develop AI/ML systems that address conventional security problems. Our team’s submission, Buttercup, is one of seven finalists advancing to next year’s [AIxCC finals](/programs/aixcc/trail-of-bits-advances-to-aixcc-finals/), where it will compete on its ability to autonomously detect and patch vulnerabilities in real-world software.
+DARPA’s AI Grand Cyber Challenge (AIxCC) challenges teams to develop AI/ML systems that address conventional security problems. Our team’s submission, Buttercup, is one of seven finalists advancing to next year’s [AIxCC finals](/post/trail-of-bits-advances-to-aixcc-finals/), where it will compete on its ability to autonomously detect and patch vulnerabilities in real-world software.
 
 **That’s a wrap! [Watch the full video on YouTube](https://www.youtube.com/watch?v=r8b95VESzRA)!**
 
@@ -34,13 +34,13 @@ Explore our AI/ML resources:
 
 -   Vulnerabilities and audits
     -   [Hugging Face](https://github.com/trailofbits/publications/blob/master/reviews/2023-03-eleutherai-huggingface-safetensors-securityreview.pdf)
-    -   [LeftoverLocals](/ai/machine-learning/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/)
-    -   [YOLOv7](/ai/machine-learning/assessing-the-security-posture-of-a-widely-used-vision-model-yolov7/)
+    -   [LeftoverLocals](/post/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/)
+    -   [YOLOv7](/post/assessing-the-security-posture-of-a-widely-used-vision-model-yolov7/)
 -   Research and blog
-    -   [Exploiting ML models with pickle file attacks: Part 1](/ai/machine-learning/exploiting-ml-models-with-pickle-file-attacks-part-1/)
-    -   [Auditing the Ask Astro LLM Q&A app](/ai/machine-learning/auditing-the-ask-astro-llm-qa-app/)
-    -   [PCC: Bold step forward, not without flaws](/ai/machine-learning/pcc-bold-step-forward-not-without-flaws/)
+    -   [Exploiting ML models with pickle file attacks: Part 1](/post/exploiting-ml-models-with-pickle-file-attacks-part-1/)
+    -   [Auditing the Ask Astro LLM Q&A app](/post/auditing-the-ask-astro-llm-qa-app/)
+    -   [PCC: Bold step forward, not without flaws](/post/pcc-bold-step-forward-not-without-flaws/)
 -   Tools
-    -   [Fickling](/ai/machine-learning/relishing-new-fickling-features-for-securing-ml-systems/)
+    -   [Fickling](/post/relishing-new-fickling-features-for-securing-ml-systems/)
     -   [Privacy Raven](https://github.com/trailofbits/PrivacyRaven)
 -   [AI safety and security training](https://22554992.fs1.hubspotusercontent-na1.net/hubfs/22554992/Resources/AI_ML_Training.pdf)

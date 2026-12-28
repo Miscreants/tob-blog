@@ -15,7 +15,7 @@ We’re proud to announce that [iVerify](https://www.iverify.io/post/4m-seed-rai
 > 
 > *\[iVerify’s\] vision is to arm organizations and individuals with the protection they need in this changing world. We are building the first mobile threat hunting company focused on countering the emerging mobile spyware threat.”* – [*iVerify*](https://www.iverify.io/post/introducing-iverify-mobile-threat-hunting)
 
-Trail of Bits [launched](/company/introducing-iverify-the-security-toolkit-for-iphone-users/) the iVerify security toolkit for iPhones in 2019, an enterprise product in 2020, then an Android app in 2021. Now, with $4 million in seed funding, iVerify plans to expand its capabilities to reach more enterprise customers.
+Trail of Bits [launched](/post/introducing-iverify-the-security-toolkit-for-iphone-users/) the iVerify security toolkit for iPhones in 2019, an enterprise product in 2020, then an Android app in 2021. Now, with $4 million in seed funding, iVerify plans to expand its capabilities to reach more enterprise customers.
 
 At the helm are four Trail of Bits alumni: Matthias Frielingsdorf, Jelmer de Hen, and Vlad Orlov, who join CEO Danny Rogers. Their contributions to making iVerify an essential consumer and enterprise product motivated investors, including Mischief Ventures, Mantis Venture Capital, Altman Capital, and others.
 

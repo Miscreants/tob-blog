@@ -139,6 +139,6 @@ The rule itself is looking for services binding to all interfaces. The [Docker C
 
 Semgrep is a great tool for finding bugs across many disparate technologies. This post introduced 30 new Semgrep rules and discussed two lesser-known features: `generic` mode and YAML support. Adding YAML and generic searching to Semgrep’s extensive list of supported programming languages makes it an even more universal tool. Heuristics for problematic code or infrastructure and their corresponding findings can be managed in a single location.
 
-If you’d like to read more about our work on Semgrep, we have used its capabilities in several ways, such as [securing machine learning pipelines](/ai/machine-learning/semgrep-maching-learning-static-analysis/), [discovering goroutine leaks](/program-analysis/static-analysis/discovering-goroutine-leaks-with-semgrep/), and [securing Apollo GraphQL servers](/program-analysis/static-analysis/secure-your-apollo-graphql-server-with-semgrep/).
+If you’d like to read more about our work on Semgrep, we have used its capabilities in several ways, such as [securing machine learning pipelines](/post/semgrep-maching-learning-static-analysis/), [discovering goroutine leaks](/post/discovering-goroutine-leaks-with-semgrep/), and [securing Apollo GraphQL servers](/post/secure-your-apollo-graphql-server-with-semgrep/).
 
 Contact us if you’re interested in custom Semgrep rules for your project.

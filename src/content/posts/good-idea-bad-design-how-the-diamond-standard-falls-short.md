@@ -33,7 +33,7 @@ Still, there’s plenty to learn from the Diamond proposal. Read on to see:
 
 ## The Diamond proposal paradigm
 
-The Diamond proposal is a work-in-progress defined in [EIP 2535](https://eips.ethereum.org/EIPS/eip-2535). The draft claims to propose a new paradigm for contract upgradeability based on delegatecall. (FYI, here’s [an overview of how upgradeability works.](/blockchain/contract-upgrade-anti-patterns/)) EIP 2535 proposes the use of:
+The Diamond proposal is a work-in-progress defined in [EIP 2535](https://eips.ethereum.org/EIPS/eip-2535). The draft claims to propose a new paradigm for contract upgradeability based on delegatecall. (FYI, here’s [an overview of how upgradeability works.](/post/contract-upgrade-anti-patterns/)) EIP 2535 proposes the use of:
 
 1.  A lookup table for the implementation
 2.  An arbitrary storage pointer
@@ -60,7 +60,7 @@ This schema is not new; other projects have used such lookup tables for upgradea
 
 The proposal also suggests using a feature recently introduced into Solidity: the [arbitrary storage pointer](https://github.com/ethereum/solidity/releases/tag/v0.6.4), which (like the name says) allows assignment of a storage pointer to an arbitrary location.
 
-Because the storage is kept on the proxy, the implementation’s storage layout must follow the proxy’s storage layout. It can be difficult to keep track of this layout when doing an upgrade ([see examples here](/blockchain/contract-upgrade-anti-patterns/)).
+Because the storage is kept on the proxy, the implementation’s storage layout must follow the proxy’s storage layout. It can be difficult to keep track of this layout when doing an upgrade ([see examples here](/post/contract-upgrade-anti-patterns/)).
 
 The EIP proposes that every implementation have an associated structure to hold the implementation variables, and a pointer to an arbitrary storage location where the structure will be stored. This is similar to the [unstructured storage](https://github.com/OpenZeppelin/openzeppelin-labs/tree/ff479995ed90c4dbb5e32294fa95b16a22bb99c8/upgradeability_using_unstructured_storage) pattern, where the new Solidity feature allows use of a structure instead of a single variable.
 
@@ -380,8 +380,8 @@ Over the years, we’ve reviewed many upgradeable contracts and published severa
 
 -   Consider upgradeability designs that do not require delegatecall (see the [Gemini implementation](https://www.youtube.com/watch?v=sPUBUcjdEzk))
 -   Thoroughly review existing solutions and their limitations:
-    -   [Contract upgrade anti-patterns](/blockchain/contract-upgrade-anti-patterns/)
-    -   [How contract migration works](/blockchain/how-contract-migration-works/)
+    -   [Contract upgrade anti-patterns](/post/contract-upgrade-anti-patterns/)
+    -   [How contract migration works](/post/how-contract-migration-works/)
     -   [Upgradeability with OpenZeppelin](https://docs.openzeppelin.com/learn/deploying-and-interacting)
 -   Use [crytic.io](https://crytic.io/), or add [slither-check-upgradeability](https://github.com/crytic/slither/wiki/Upgradeability-Checks) to your CI
 

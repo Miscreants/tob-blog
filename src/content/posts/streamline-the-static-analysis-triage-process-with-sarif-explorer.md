@@ -35,7 +35,7 @@ A few years ago, we started using [SARIF Viewer](https://marketplace.visualstudi
 -   The ability to classify results as bugs or false positives directly in the UI
 -   Better result filtering
 -   The ability to export results as GitHub issues
--   Better integration with [weAudit](https://marketplace.visualstudio.com/items?itemName=trailofbits.weaudit)—our tool for bookmarking code regions, marking files as reviewed, and more (check out our recent [blog post](/tools/read-code-like-a-pro-with-our-weaudit-vscode-extension/) announcing the release of this tool!)
+-   Better integration with [weAudit](https://marketplace.visualstudio.com/items?itemName=trailofbits.weaudit)—our tool for bookmarking code regions, marking files as reviewed, and more (check out our recent [blog post](/post/read-code-like-a-pro-with-our-weaudit-vscode-extension/) announcing the release of this tool!)
 
 This is why we built SARIF Explorer!
 
@@ -103,6 +103,6 @@ You can find even more details about these features in our [README](https://gith
 
 Go try both of these tools out and let us know what you think! We welcome any bug reports, feature requests, and contributions in our [`vscode-sarif-explorer`](https://github.com/trailofbits/vscode-sarif-explorer) and [`vscode-weaudit`](https://github.com/trailofbits/vscode-weaudit) repos.
 
-If you’re interested in VSCode extension security, check out our “[Escaping misconfigured VSCode extensions](/vulnerabilities/exploits/vscode-extension-escape-vulnerability/)” and “[Escaping well-configured VSCode extensions (for profit)](/vulnerabilities/disclosures/escaping-well-configured-vscode-extensions-for-profit/)” blog posts.
+If you’re interested in VSCode extension security, check out our “[Escaping misconfigured VSCode extensions](/post/vscode-extension-escape-vulnerability/)” and “[Escaping well-configured VSCode extensions (for profit)](/post/escaping-well-configured-vscode-extensions-for-profit/)” blog posts.
 
 [Contact us](https://www.trailofbits.com/contact/) if you need help securing your VSCode extensions or any other application.

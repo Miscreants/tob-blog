@@ -12,7 +12,7 @@ featured: false
 
 Trail of Bits has collaborated with [PyPI](https://pypi.org/) for several years to add features and improve security defaults across the Python packaging ecosystem.
 
-Our previous posts have focused on features like [digital attestations](/secure-engineering/supply-chain/attestations-a-new-generation-of-signatures-on-pypi/) and [Trusted Publishing](/secure-engineering/supply-chain/trusted-publishing-a-new-benchmark-for-packaging-security/), but today we’ll look at a equally critical aspect of holistic software security: test suite performance.
+Our previous posts have focused on features like [digital attestations](/post/attestations-a-new-generation-of-signatures-on-pypi/) and [Trusted Publishing](/post/trusted-publishing-a-new-benchmark-for-packaging-security/), but today we’ll look at a equally critical aspect of holistic software security: test suite performance.
 
 A robust testing suite is essential to the security and reliability of a complex codebase. However, as test coverage grows, so does execution time, creating friction in the development process and disincentivizing frequent and meaningful (i.e., deep) testing. In this post, we’ll detail how we methodically optimized the test suite for [Warehouse](https://github.com/pypi/warehouse) (the back end that powers PyPI), **reducing execution time from 163 seconds to 30 seconds** while the **test count grew from 3,900 to over 4,700**.
 

@@ -9,7 +9,7 @@ date: 2017-12-22
 featured: false
 ---
 
-On December 12, over 150 attendees learned how to write and hack secure smart contracts at the final [Empire Hacking](/company/empire-hacking/) meetup of 2017. Thank you to everyone who came, to our superb speakers, and to [Datadog](https://www.datadoghq.com/) for hosting this meetup at their office.
+On December 12, over 150 attendees learned how to write and hack secure smart contracts at the final [Empire Hacking](/post/empire-hacking/) meetup of 2017. Thank you to everyone who came, to our superb speakers, and to [Datadog](https://www.datadoghq.com/) for hosting this meetup at their office.
 
 ## Watch the presentations again
 
@@ -37,7 +37,7 @@ Takeaways
 
 -   CTFs have started to include Ethereum challenges. If you want to set up your own Ethereum CTF, reference [Sophia’s scripts](https://gist.github.com/quend/b6f7e38e69ee2daf8f5504faaf41c5b0) from CSAW 2017.
 -   Become familiar projects from Trail of Bits, like [Manticore](https://github.com/trailofbits/manticore), [Ethersplay](https://github.com/trailofbits/ethersplay), and [Not So Smart Contracts](https://github.com/trailofbits/not-so-smart-contracts) to learn about Ethereum security and compete in CTFs.
--   Integer overflows and reentrancy are common flaws to include in challenges. Review how to discover and exploit these flaws in [write-ups](/blockchain/hands-on-the-ethernaut-ctf/) from past competitions.
+-   Integer overflows and reentrancy are common flaws to include in challenges. Review how to discover and exploit these flaws in [write-ups](/post/hands-on-the-ethernaut-ctf/) from past competitions.
 
 ### Automatic bug finding for the blockchain
 

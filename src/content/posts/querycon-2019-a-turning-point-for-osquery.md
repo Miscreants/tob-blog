@@ -29,7 +29,7 @@ On June 18th, the day before QueryCon, the Linux Foundation officially [announce
 -   Victor Vrantchan (from Google, but working independently)
 -   Joseph Sokol-Margolis (Kolide)
 
-This change was exciting news to a growing list of companies who rely on osquery for endpoint protection. [As we reported in April](/secure-engineering/appsec/announcing-the-community-oriented-osquery-fork-osql/), osquery outgrew its original home as a Facebook project, and its community’s expectations and needs now exceed what Facebook can be expected to manage on its own. A new community-based governance model was needed, and conference attendees were eager to discuss the change. We hosted a panel discussion with Facebook’s lead osquery maintainer, Teddy Reed, and representatives from the new osquery TSC.
+This change was exciting news to a growing list of companies who rely on osquery for endpoint protection. [As we reported in April](/post/announcing-the-community-oriented-osquery-fork-osql/), osquery outgrew its original home as a Facebook project, and its community’s expectations and needs now exceed what Facebook can be expected to manage on its own. A new community-based governance model was needed, and conference attendees were eager to discuss the change. We hosted a panel discussion with Facebook’s lead osquery maintainer, Teddy Reed, and representatives from the new osquery TSC.
 
 [![Teddy Reed leading a panel discussion on osquery's transition to the Linux Foundation at QueryCon 2019](../../assets/posts/querycon-2019-a-turning-point-for-osquery/0052e53b5fceea82b983615653df6085.jpg)](https://www.youtube.com/watch?v=-WScYnjFLjA&list=PLciHOL_J7IwoYxJ7FwJ-aomCBZViDBMas&index=5)
 

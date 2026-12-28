@@ -35,11 +35,11 @@ Applicants should bring a low-level programming or security research project tha
 
 We’re especially interested in research ideas that align with our areas of expertise. That way, we can better support applicants. Think along the lines of:
 
--   [Binary analysis](/program-analysis/symbolic-execution/magic-with-manticore/)
--   [Static/dynamic analysis techniques](/program-analysis/static-analysis/the-problem-with-dynamic-program-analysis/)
--   [Blockchain and smart contract security](/blockchain/slither-a-solidity-static-analysis-framework/)
--   [Cryptography](/cryptography/applied/fault-analysis-on-rsa-signing/)
--   [LLVM engineering](/program-analysis/reverse-engineering/optimizing-lifted-bitcode-with-dead-store-elimination/)
+-   [Binary analysis](/post/magic-with-manticore/)
+-   [Static/dynamic analysis techniques](/post/the-problem-with-dynamic-program-analysis/)
+-   [Blockchain and smart contract security](/post/slither-a-solidity-static-analysis-framework/)
+-   [Cryptography](/post/fault-analysis-on-rsa-signing/)
+-   [LLVM engineering](/post/optimizing-lifted-bitcode-with-dead-store-elimination/)
 -   [Software verification](https://github.com/awslabs/s2n/tree/master/tests/sidetrail)
 
 ## How do I apply?

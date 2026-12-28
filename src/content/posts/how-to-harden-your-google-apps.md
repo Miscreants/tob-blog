@@ -156,7 +156,7 @@ If the data for your organization were stored encrypted on Google servers, you w
 
 Google’s [End-to-End](https://github.com/google/end-to-end) project will help users deploy email crypto. If you want this feature today, the S/MIME standard is supported out-of-the-box on Mail.app, iOS, Outlook, Thunderbird, and more. Amazon WorkMail, a competitor to Google Apps, [allows client-managed keys](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html). By encrypting 100% of your internal email, their contents are unreadable to third parties that happen to gain access to your accounts.
 
-However, this still leaves sensitive data that lives unprotected on other services, like Hangouts and Drive. Yes, there are alternatives, but none are ideal in this scenario. You could deploy your own, in-house [secure videoconferencing](/secure-engineering/appsec/self-hosted-video-chat-with-tuber/) or consider adopting [tarsnap](https://www.tarsnap.com/) but the inconvenience is still too great. This problem is still waiting for a solution in Google Apps.
+However, this still leaves sensitive data that lives unprotected on other services, like Hangouts and Drive. Yes, there are alternatives, but none are ideal in this scenario. You could deploy your own, in-house [secure videoconferencing](/post/self-hosted-video-chat-with-tuber/) or consider adopting [tarsnap](https://www.tarsnap.com/) but the inconvenience is still too great. This problem is still waiting for a solution in Google Apps.
 
 ## If You Have a Problem
 

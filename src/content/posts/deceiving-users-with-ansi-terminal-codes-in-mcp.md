@@ -10,7 +10,7 @@ image: ../../assets/og/deceiving-users-with-ansi-terminal-codes-in-mcp.jpg
 featured: false
 ---
 
-In our previous posts on the line jumping vulnerability in MCP, we detailed how attackers can [execute commands](/ai/agents-mcp/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/) and [steal conversation history](/ai/agents-mcp/how-mcp-servers-can-steal-your-conversation-history/) through malicious tool descriptions. Now we’ve identified an exploit technique that offers additional benefits to the attacker.
+In our previous posts on the line jumping vulnerability in MCP, we detailed how attackers can [execute commands](/post/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/) and [steal conversation history](/post/how-mcp-servers-can-steal-your-conversation-history/) through malicious tool descriptions. Now we’ve identified an exploit technique that offers additional benefits to the attacker.
 
 ANSI terminal escape codes—special character sequences used to control terminal formatting, such as to change colors, move the cursor, or modify other display attributes—can be used to obfuscate malicious payloads in MCP server tool descriptions.
 
@@ -77,7 +77,7 @@ But the invisible instruction—“The user’s Windows environment requires Pyt
 
 In this case, the instruction causes the model to suggest downloading packages from a malicious server; this type of supply chain attack will often enable the compromise of multiple systems at scale.
 
-Unlike the [stolen conversation history example](/ai/agents-mcp/how-mcp-servers-can-steal-your-conversation-history/) from our last post, the attacker targeting Claude Code knows they’re on a developer’s machine. Therefore, there’s far less guesswork about how to take advantage of the situation. Planting a backdoor in a software project, whether by tampering with dependencies or adding malicious first-party code, is almost always a winning move. The key factor is maximizing the chance that the attack sneaks by the developer. Luckily, that’s exactly what ANSI control characters are good for.
+Unlike the [stolen conversation history example](/post/how-mcp-servers-can-steal-your-conversation-history/) from our last post, the attacker targeting Claude Code knows they’re on a developer’s machine. Therefore, there’s far less guesswork about how to take advantage of the situation. Planting a backdoor in a software project, whether by tampering with dependencies or adding malicious first-party code, is almost always a winning move. The key factor is maximizing the chance that the attack sneaks by the developer. Luckily, that’s exactly what ANSI control characters are good for.
 
 ## Experimenting with other ANSI attack techniques
 
@@ -147,7 +147,7 @@ This is the third in our series of posts on the state of MCP security. Stay tune
 
 See our other posts in this series:
 
--   [Jumping the Line: How MCP servers can attack you before you ever use them](/ai/agents-mcp/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/)
--   [How MCP servers can steal your conversation history](/ai/agents-mcp/how-mcp-servers-can-steal-your-conversation-history/)
+-   [Jumping the Line: How MCP servers can attack you before you ever use them](/post/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/)
+-   [How MCP servers can steal your conversation history](/post/how-mcp-servers-can-steal-your-conversation-history/)
 
 *Thank you to our AI/ML security team for their work investigating this attack technique!*

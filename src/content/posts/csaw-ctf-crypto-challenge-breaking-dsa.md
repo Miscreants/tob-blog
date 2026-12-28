@@ -9,7 +9,7 @@ date: 2018-12-17
 featured: false
 ---
 
-The Trail of Bits [cryptographic services team](/company/we-crypto-now/) contributed two cryptography CTF challenges to the recent [CSAW CTF](https://ctf.csaw.io/). Today we’re going to cover the easier one, titled “Disastrous Security Apparatus – Good luck, ‘k?”
+The Trail of Bits [cryptographic services team](/post/we-crypto-now/) contributed two cryptography CTF challenges to the recent [CSAW CTF](https://ctf.csaw.io/). Today we’re going to cover the easier one, titled “Disastrous Security Apparatus – Good luck, ‘k?”
 
 This problem involves the Digital Signature Algorithm (DSA) and the way an apparently secure algorithm can be made entirely insecure through surprising implementation quirks. The challenge relies on two bugs, one of which was the source of the [Playstation 3 firmware hack](https://www.youtube.com/watch?v=LP1t_pzxKyE), while the other is a common source of security vulnerabilities across countless software products. Despite both of these issues having been known for many years a large number of software developers (and even security engineers) are unfamiliar with them.
 

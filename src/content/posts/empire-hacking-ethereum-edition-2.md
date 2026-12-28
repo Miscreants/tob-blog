@@ -10,7 +10,7 @@ image: ../../assets/og/empire-hacking-ethereum-edition-2.jpg
 featured: false
 ---
 
-On December 12, over 150 attendees joined a special, [half-day Empire Hacking](/blockchain/return-of-the-blockchain-security-empire-hacking/) to learn about pitfalls in smart contract security and how to avoid them. Thank you to everyone who came, to our superb speakers, and to BuzzFeed for hosting this meetup at their office.
+On December 12, over 150 attendees joined a special, [half-day Empire Hacking](/post/return-of-the-blockchain-security-empire-hacking/) to learn about pitfalls in smart contract security and how to avoid them. Thank you to everyone who came, to our superb speakers, and to BuzzFeed for hosting this meetup at their office.
 
 ![Empire Hacking: Ethereum Edition 2 audience](../../assets/posts/empire-hacking-ethereum-edition-2/322875080c1002291423e912d3ea2f52-hu-6fecd2977eaf933d.webp)
 
@@ -27,7 +27,7 @@ Our own [Evan Sultanik](https://twitter.com/esultanik) gave an introduction to b
 Takeaways
 
 -   Solidity harbors many unsafe features that allow even experienced, competent programmers to easily shoot themselves in the foot.
--   Solidity is changing quickly, which is both bad and good. Developers must keep pace with new compiler releases and beware the implications of [contract upgradability](/blockchain/contract-upgrade-anti-patterns/).
+-   Solidity is changing quickly, which is both bad and good. Developers must keep pace with new compiler releases and beware the implications of [contract upgradability](/post/contract-upgrade-anti-patterns/).
 -   There is an effort to introduce an intermediate representation to the compiler. Early indications suggest that it suffers from many of the same design decisions that have plagued Solidity.
 
 ### Evaluating digital asset security fundamentals
@@ -53,7 +53,7 @@ Takeaways
 
 -   Upgradability is useful for developers as it allows for features to be added and bugs to be fixed after the fact. However, it also adds complexity and increases the likelihood of deployment mistakes.
 -   Use the simplest upgrade system that suits your needs. Compared to data separation, the delegatecall proxy pattern is very fragile and adds even more complexity.
--   Instead of these upgradability patterns, consider [contract migration](/blockchain/how-contract-migration-works/). Migration is more involved, but it allows for recovery from many more scenarios.
+-   Instead of these upgradability patterns, consider [contract migration](/post/how-contract-migration-works/). Migration is more involved, but it allows for recovery from many more scenarios.
 
 ### How to buidl an enterprise-grade mainnet Ethereum client
 
@@ -112,7 +112,7 @@ Our own [JP Smith](https://twitter.com/japesinator) introduced the concept of pr
 Takeaways
 
 -   Unit Testing is not always sufficient: it tests one individual case at a time, and typically focuses on known cases and failure modes. Property Testing aims to cover unknown cases by specifying generic code invariants.
--   [Echidna](/blockchain/echidna-a-smart-fuzzer-for-ethereum/) is a tool for [property testing smart contracts](/blockchain/state-machine-testing-with-echidna/), which is extremely fast and can discover new transaction sequences that violate code properties.
+-   [Echidna](/post/echidna-a-smart-fuzzer-for-ethereum/) is a tool for [property testing smart contracts](/post/state-machine-testing-with-echidna/), which is extremely fast and can discover new transaction sequences that violate code properties.
 -   When property-based testing with such tools, you’re sure to hit some conditions that a user might have typically missed in their individual unit tests.
 
 ### Simple is hard: Making your awesome security thing usable

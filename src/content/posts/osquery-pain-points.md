@@ -9,9 +9,9 @@ date: 2017-12-21
 featured: false
 ---
 
-You’re reading the second post in our four-part series about osquery. [Read post number one](/systems/how-are-teams-currently-using-osquery/) for a snapshot of the tool’s current use, the reasons for its growing popularity among enterprise security teams, and how it stacks up against commercial alternatives.
+You’re reading the second post in our four-part series about osquery. [Read post number one](/post/how-are-teams-currently-using-osquery/) for a snapshot of the tool’s current use, the reasons for its growing popularity among enterprise security teams, and how it stacks up against commercial alternatives.
 
-osquery shows considerable potential to revolutionize the endpoint monitoring market. (For example, it greatly [simplifies](/vulnerabilities/exploits/tracking-a-stolen-code-signing-certificate-with-osquery/) the detection of signed malware with Windows executable code signature verification.) However, the teams at five major tech firms and osquery developers whom we interviewed for this series say that the open source tool has room for improvement.
+osquery shows considerable potential to revolutionize the endpoint monitoring market. (For example, it greatly [simplifies](/post/tracking-a-stolen-code-signing-certificate-with-osquery/) the detection of signed malware with Windows executable code signature verification.) However, the teams at five major tech firms and osquery developers whom we interviewed for this series say that the open source tool has room for improvement.
 
 Some of these qualms relate to true limitations. However, we’ve also heard some recent grumbling among prospective users and industry competitors that doesn’t align with osquery’s actual shortcomings.
 
@@ -50,7 +50,7 @@ A recent example of this issue: Developers and users saw false negatives in file
 
 This crucial component of osquery has been [causing problems](https://github.com/facebook/osquery/issues?utf8=%E2%9C%93&q=is%3Aissue+extensions+label%3Abug) for users. The issues stem from insufficient support during their development. osquery’s current SDK only provides the bare minimum needed to integrate with osquery. The documentation and APIs are also limited. Because of these factors, many extensions aren’t well-built or well-maintained, and therefore, introduce unreliable results.
 
-Fortunately, the community has started to resolve the issues. [Kolide’s](https://www.kolide.co/) [osquery-go](https://github.com/kolide/osquery-go) provides a rich SDK for developers to create osquery extensions with Go. Last week, we [explained how to write an extension for osquery](/systems/announcing-the-trail-of-bits-osquery-extension-repository/). We also released [a repository](https://github.com/trailofbits/osquery-extensions) of our own well-maintained osquery extensions that users can pull from (there’s only one in there right now but more to come, soon!). We intend to help the community navigate the extension-building process and to create a reliable source of updated extensions.
+Fortunately, the community has started to resolve the issues. [Kolide’s](https://www.kolide.co/) [osquery-go](https://github.com/kolide/osquery-go) provides a rich SDK for developers to create osquery extensions with Go. Last week, we [explained how to write an extension for osquery](/post/announcing-the-trail-of-bits-osquery-extension-repository/). We also released [a repository](https://github.com/trailofbits/osquery-extensions) of our own well-maintained osquery extensions that users can pull from (there’s only one in there right now but more to come, soon!). We intend to help the community navigate the extension-building process and to create a reliable source of updated extensions.
 
 ### Limited platform support beyond Linux and macOS
 
@@ -78,13 +78,13 @@ Users struggled with large-scale deployment of osquery, primarily because of dif
 
 ### Deployment and maintenance issues
 
-Every company implementing osquery tackles this ongoing struggle in a different way. We went into great detail in [our previous post](/systems/how-are-teams-currently-using-osquery/) about the variety of tools and techniques they used to manage this problem. Despite support and documentation improvements, issues persist. One user reported ongoing troubles implementing osquery version updates on endpoints for which employees are admins.
+Every company implementing osquery tackles this ongoing struggle in a different way. We went into great detail in [our previous post](/post/how-are-teams-currently-using-osquery/) about the variety of tools and techniques they used to manage this problem. Despite support and documentation improvements, issues persist. One user reported ongoing troubles implementing osquery version updates on endpoints for which employees are admins.
 
 ## Conclusion
 
 After reading about all of these pain points, you might be wondering why osquery won [multiple](https://www.infoworld.com/article/3160526/application-development/infoworlds-2017-technology-of-the-year-award-winners.html) product [awards](https://twitter.com/OReillySecurity/status/925726940220346368) this year, and why over 1,100 users have engaged with the development community’s Slack channel and GitHub repo. You might be wondering why the five top tech company teams we surveyed for this series reported that they liked osquery better than commercial fleet management tools
 
-It’s simple. The tool has attracted a vibrant development community invested in its success. Every new development brings osquery closer to feature-parity with the equivalent components of [competitors’ fully integrated – and higher-priced – security suites](/systems/how-are-teams-currently-using-osquery/). As users commission companies like Trail of Bits to make those improvements, the entire community benefits.
+It’s simple. The tool has attracted a vibrant development community invested in its success. Every new development brings osquery closer to feature-parity with the equivalent components of [competitors’ fully integrated – and higher-priced – security suites](/post/how-are-teams-currently-using-osquery/). As users commission companies like Trail of Bits to make those improvements, the entire community benefits.
 
 That will be the topic of the third post in this series: osquery’s development requests. If you use osquery today and have requests you’d like to add to our research, please [let us know](http://trailofbits.com/contact)! We’d love to hear from you.
 

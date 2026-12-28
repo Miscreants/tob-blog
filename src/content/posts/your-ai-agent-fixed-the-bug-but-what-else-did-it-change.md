@@ -18,7 +18,7 @@ The plugins provide maintainers with a structured workflow, evidence, independen
 
 ## Standardizing the patching process
 
-Our [September post](/programs/patch-the-planet/1passwords-ai-patching-benchmark-is-misleading/) reported regressions introduced by some of our Patch the Planet patches. Since then, we’ve reviewed every patch that a Trail of Bits engineer authored and maintainers merged upstream. The review confirmed 21 regressions from over 130 PRs merged: 16 functional, one performance, and four build/test. None broke a security protection.
+Our [September post](/post/1passwords-ai-patching-benchmark-is-misleading/) reported regressions introduced by some of our Patch the Planet patches. Since then, we’ve reviewed every patch that a Trail of Bits engineer authored and maintainers merged upstream. The review confirmed 21 regressions from over 130 PRs merged: 16 functional, one performance, and four build/test. None broke a security protection.
 
 (“Regression” refers to a new defect introduced by a change that breaks previously correct and supported behavior along a path a real user or attacker can reach.)
 

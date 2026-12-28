@@ -37,8 +37,8 @@ No. This is a small step. The issue of inclusion within security is much bigger 
 
 We’ve already taken some steps to improve:
 
--   Co-developed and sponsored [NYU’s Cybersecurity Symposium for Women](/company/nyu-womens-cybersecurity-symposium/) to help mid-career pros join the sector
--   [Taught a session on exploitation](/company/education-initiative-spotlight-csaw-summer-program-for-women/) at NYU’s Cybersecurity Summer Program for High School Women (And hired our first high school intern from the program, Loren, who [killed it!](/company/summer-trail-of-bits/))
+-   Co-developed and sponsored [NYU’s Cybersecurity Symposium for Women](/post/nyu-womens-cybersecurity-symposium/) to help mid-career pros join the sector
+-   [Taught a session on exploitation](/post/education-initiative-spotlight-csaw-summer-program-for-women/) at NYU’s Cybersecurity Summer Program for High School Women (And hired our first high school intern from the program, Loren, who [killed it!](/post/summer-trail-of-bits/))
 -   Our bi-monthly meetup, [Empire Hacking](https://www.empirehacking.nyc/), hosted 50% women speakers this year. It has always had an enforced code of conduct.
 -   Created the [CTF Field Guide](https://trailofbits.github.io/ctf/) to help eliminate the knowledge gap for industry newcomers
 -   Edited our [job postings](https://jobs.lever.co/trailofbits) to eliminate/balance [gender-signalling language](https://www.forbes.com/sites/civicnation/2018/06/08/were-celebrating-the-stories-of-students-who-beat-the-odds-and-made-it-to-college/)

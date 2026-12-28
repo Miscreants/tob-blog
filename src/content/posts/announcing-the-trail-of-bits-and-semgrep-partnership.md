@@ -25,16 +25,16 @@ Since our team uses Semgrep frequently during client engagements and in our rese
 
 General resources about Semgrep
 
--   [Announcing the Trail of Bits Testing Handbook](/program-analysis/static-analysis/announcing-the-trail-of-bits-testing-handbook/)
+-   [Announcing the Trail of Bits Testing Handbook](/post/announcing-the-trail-of-bits-testing-handbook/)
 -   [The Trail of Bits Testing Handbook: Semgrep Chapter](https://appsec.guide/docs/static-analysis/semgrep/)
 -   [Introduction to Semgrep webinar](https://www.youtube.com/watch?v=yKQlTbVlf0Q)
--   [How to introduce Semgrep to your organization](/program-analysis/static-analysis/how-to-introduce-semgrep-to-your-organization/)
+-   [How to introduce Semgrep to your organization](/post/how-to-introduce-semgrep-to-your-organization/)
 
 Detailed Semgrep use cases
 
--   [30 new Semgrep rules: Ansible, Java, Kotlin, shell scripts, and more](/program-analysis/static-analysis/30-new-semgrep-rules-ansible-java-kotlin-shell-scripts-and-more/)
--   [Secure your Apollo GraphQL server with Semgrep](/program-analysis/static-analysis/secure-your-apollo-graphql-server-with-semgrep/)
--   [Secure your machine learning with Semgrep](/ai/machine-learning/semgrep-maching-learning-static-analysis/)
--   [Discovering goroutine leaks with Semgrep](/program-analysis/static-analysis/discovering-goroutine-leaks-with-semgrep/)
+-   [30 new Semgrep rules: Ansible, Java, Kotlin, shell scripts, and more](/post/30-new-semgrep-rules-ansible-java-kotlin-shell-scripts-and-more/)
+-   [Secure your Apollo GraphQL server with Semgrep](/post/secure-your-apollo-graphql-server-with-semgrep/)
+-   [Secure your machine learning with Semgrep](/post/semgrep-maching-learning-static-analysis/)
+-   [Discovering goroutine leaks with Semgrep](/post/discovering-goroutine-leaks-with-semgrep/)
 
 If you’re interested in learning more about using Semgrep and other custom tooling to enhance your application’s security throughout its SDLC, we’re here to help. [Contact us](https://www.trailofbits.com/contact/) to discuss how we can provide tailored training for your team.

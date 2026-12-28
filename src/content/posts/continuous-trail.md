@@ -9,7 +9,7 @@ date: 2025-03-03
 featured: false
 ---
 
-You’ve just completed a [threat modeling exercise with us](/secure-engineering/assurance/threat-modeling-the-trail-of-bits-way/). You have our final report in hand. You’ve maybe even started remediating our findings! But threat modeling can only document the risks that were present in your system at the time of assessment. As you continue adding new components, security controls, and features, does our threat model still accurately describe your system? What new risks has your work introduced?
+You’ve just completed a [threat modeling exercise with us](/post/threat-modeling-the-trail-of-bits-way/). You have our final report in hand. You’ve maybe even started remediating our findings! But threat modeling can only document the risks that were present in your system at the time of assessment. As you continue adding new components, security controls, and features, does our threat model still accurately describe your system? What new risks has your work introduced?
 
 You and your team should incrementally update your threat model as your system changes, integrating threat modeling into each phase of your SDLC[^1] to create a Threat and Risk Analysis Informed Lifecycle (TRAIL). Here, we cover how to do that: how to further tailor the threat model we built, how to maintain it, when to update it as development continues, and how to make use of it.
 
@@ -147,7 +147,7 @@ Finally, the actual implementation—code and configuration changes—must corre
 
 An up-to-date threat model can:
 
--   *Inform new design changes*. Your team can [avoid risks early on](/blockchain/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) in the SDLC.
+-   *Inform new design changes*. Your team can [avoid risks early on](/post/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) in the SDLC.
     
 -   *Guide and enhance secure software development*. Engineers have a resource to reason about the system’s security.
     
@@ -166,7 +166,7 @@ There is no one-size-fits-all solution: starting with your TRAIL threat model, b
 
 As you and your team continue to grow and improve your application security practice, here are some additional resources for learning about threat modeling:
 
--   [Threat modeling the TRAIL of Bits way](/secure-engineering/assurance/threat-modeling-the-trail-of-bits-way/)
+-   [Threat modeling the TRAIL of Bits way](/post/threat-modeling-the-trail-of-bits-way/)
     
 -   NIST SP 800-154: [Guide to Data-Centric System Threat Modeling](https://csrc.nist.gov/pubs/sp/800/154/ipd)
     
@@ -194,5 +194,5 @@ Then, you may want to move on to these resources:
 -   Bruce Schneier’s [Attack Trees](https://www.schneier.com/academic/archives/1999/12/attack_trees.html)
 
 [^1]: The [SDLC](https://en.wikipedia.org/wiki/Systems_development_life_cycle) is a common process flow (we hope you use it!) to organize the work of creating and maintaining a system into several lifecycle phases: requirement gathering, design, development, testing, maintenance, and reevaluation.
-[^2]: [Threat modeling](/blockchain/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) could have identified risks to Bybit in the design and implementation phase, helping its developers to keep their customers’ funds secure from the start, by design.
+[^2]: [Threat modeling](/post/how-threat-modeling-could-have-prevented-the-1-5b-bybit-hack/#attack-mechanics-and-failed-controls) could have identified risks to Bybit in the design and implementation phase, helping its developers to keep their customers’ funds secure from the start, by design.
 [^3]: If you consider the threat model to be confidential information, review the security and privacy assertions of the tool or hosting method.

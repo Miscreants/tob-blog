@@ -90,7 +90,7 @@ Our job is to take the functions we’re interested in—here, all of them—and
 
 One way to do this is to write a lot of unit tests, of course, but this is problematic. If we want to *thoroughly* test the library, it’s going to be a lot of work, and, frankly, we’re probably going to do a bad job. Are we sure we can think of every corner case? Even if we try to cover all the source code, bugs that involve *missing source code*, like the `hasDuplicate` bug, can easily be missed.
 
-We want to use *property-based testing* to specify the general behavior over *all possible inputs*, and then generate lots of inputs. Writing a general description of behavior is harder than writing any individual concrete “given inputs X, the function should do/return Y” test. But the work to write *all* the concrete tests needed would be exorbitant. Most importantly, even admirably well-done manual unit tests don’t find the kind of [weird edge-case bugs attackers are looking for](/blockchain/246-findings-from-our-smart-contract-audits-an-executive-summary/).
+We want to use *property-based testing* to specify the general behavior over *all possible inputs*, and then generate lots of inputs. Writing a general description of behavior is harder than writing any individual concrete “given inputs X, the function should do/return Y” test. But the work to write *all* the concrete tests needed would be exorbitant. Most importantly, even admirably well-done manual unit tests don’t find the kind of [weird edge-case bugs attackers are looking for](/post/246-findings-from-our-smart-contract-audits-an-executive-summary/).
 
 ## The Echidna test harness: hasDuplicate
 

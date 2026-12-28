@@ -23,7 +23,7 @@ In this blog post, I describe the process and results of creating this tool, as 
 
 Windows Defender’s unencumbered access to its host machine and wide-scale acceptance of hazardous file formats make it an ideal target for malicious hackers. The core Windows Defender process, MsMpEng, runs as a service with SYSTEM privileges. The scanning component, MpEngine, supports parsing an astronomical number of file formats. It also bundles full-system emulators for various architectures and interpreters for various languages. All of this, performed with the highest level of privilege on a Windows system. Yikes.
 
-This got me thinking. How difficult would it be to sandbox MpEngine with the same set of tools that I had used to [sandbox challenges for the CTF community](/vulnerabilities/exploits/closing-the-windows-gap/) two years ago?
+This got me thinking. How difficult would it be to sandbox MpEngine with the same set of tools that I had used to [sandbox challenges for the CTF community](/post/closing-the-windows-gap/) two years ago?
 
 The first step towards a sandboxed Windows Defender is the ability to launch AppContainers. I wanted to re-use [AppJailLauncher](https://github.com/trailofbits/AppJailLauncher), but there was a problem. The original AppJailLauncher was written as a proof-of-concept example. If I had any sense back then, I would’ve written it in [C++ Core](https://github.com/isocpp/CppCoreGuidelines) rather than deal with the pains of memory management. Over the past two years, I’ve attempted rewriting it in C++ but ended up with false starts (why are dependencies always such a pain?).
 

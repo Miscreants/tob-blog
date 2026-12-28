@@ -63,7 +63,7 @@ The `ebpf-common` library’s main job is to compile C code to eBPF bytecode and
 -   It allows for the management of events (like kprobes, uprobes, and tracepoints) that trigger the execution of eBPF programs.
 -   Finally, it includes functions that implement eBPF [helpers](https://man7.org/linux/man-pages/man7/bpf-helpers.7.html) and related functionality via LLVM.
 
-The `ebpf-common` library is used as the core of all of our other eBPF tools, which serve as library clients and examples of use cases for `ebpf-common` for your applications. Refer to our blog post [All your tracing are belong to BPF](/systems/all-your-tracing-are-belong-to-bpf/) for additional guidance and examples for how to use `ebpf-common`.
+The `ebpf-common` library is used as the core of all of our other eBPF tools, which serve as library clients and examples of use cases for `ebpf-common` for your applications. Refer to our blog post [All your tracing are belong to BPF](/post/all-your-tracing-are-belong-to-bpf/) for additional guidance and examples for how to use `ebpf-common`.
 
 ## Our eBPF tools
 
@@ -81,7 +81,7 @@ The `ebpf-common` library is used as the core of all of our other eBPF tools, wh
 
 Most of the material available online is geared toward using the command-line sample tools that demonstrate eBPF, which work mostly as standalone demonstrations and not as reusable libraries. We wanted to fill in the gaps for developers and provide a step-by-step guide on how to actually integrate eBPF from scratch from the point of view of a developer writing a tracing tool. The documentation focuses on runtime code generation using the LLVM libraries.
 
-The **[All your tracing belong to BPF](/systems/all-your-tracing-are-belong-to-bpf/)** blog post and our [companion code guide](https://github.com/trailofbits/bpf_tutorials_code) show how to use `epbf-common` to create a tool that uses eBPF to count system calls, with each example increasing in complexity, starting from simple counting, to using maps to store data, to finally using perf events for outputs.
+The **[All your tracing belong to BPF](/post/all-your-tracing-are-belong-to-bpf/)** blog post and our [companion code guide](https://github.com/trailofbits/bpf_tutorials_code) show how to use `epbf-common` to create a tool that uses eBPF to count system calls, with each example increasing in complexity, starting from simple counting, to using maps to store data, to finally using perf events for outputs.
 
 **[Monitoring Linux events](https://www.youtube.com/watch?v=9ufYYq5HH_0)** is a talk by Alessandro Gario about using eBPF for event monitoring. Alessandro describes how to dynamically decide on what to monitor and to generate your own eBPF bytecode directly from C++. He touches on some of the intricacies of eBPF maps, perf events, and practical considerations for using our eBPF tools and libraries.
 
@@ -89,9 +89,9 @@ The **[All your tracing belong to BPF](/systems/all-your-tracing-are-belong-to-b
 
 The world of eBPF continues to expand and find applications in various domains. We have explored eBPF as it relates to interesting tasks beyond tracing and performance monitoring, such as improving CI/CD for eBPF bytecode, writing an eBPF-to-ARM64 JIT compiler for the Solana platform, and improving the experience of building eBPF projects on Windows.
 
-**[`ebpf-verifier`](/systems/ebpf-verifier-harness/)**: Sometimes it is necessary to bundle prebuilt eBPF programs. The Linux kernel “verifies” eBPF programs at load time and rejects any that it deems unsafe. Bundling eBPF bytecode is a CI/CD nightmare because every kernel’s verification is ever so slightly different. `ebpf-verifier` aims to eliminate that nightmare by executing the eBPF verifier outside of the running kernel and opens the door to the possibility of testing eBPF programs across different kernel versions.
+**[`ebpf-verifier`](/post/ebpf-verifier-harness/)**: Sometimes it is necessary to bundle prebuilt eBPF programs. The Linux kernel “verifies” eBPF programs at load time and rejects any that it deems unsafe. Bundling eBPF bytecode is a CI/CD nightmare because every kernel’s verification is ever so slightly different. `ebpf-verifier` aims to eliminate that nightmare by executing the eBPF verifier outside of the running kernel and opens the door to the possibility of testing eBPF programs across different kernel versions.
 
-**[Solana eBPF-to-ARM64 JIT compiler](/blockchain/solana-jit-compiler-ebpf-arm64/)**: eBPF makes an appearance in many surprising places! The Solana blockchain uses an eBPF virtual machine to run its smart contracts, and it uses a JIT compiler to compile the eBPF bytecode to native architectures. Trail of Bits ported the Solana eBPF JIT compiler to ARM64 to allow Solana applications to natively run on the now very popular ARM64 platforms like Apple Silicon.
+**[Solana eBPF-to-ARM64 JIT compiler](/post/solana-jit-compiler-ebpf-arm64/)**: eBPF makes an appearance in many surprising places! The Solana blockchain uses an eBPF virtual machine to run its smart contracts, and it uses a JIT compiler to compile the eBPF bytecode to native architectures. Trail of Bits ported the Solana eBPF JIT compiler to ARM64 to allow Solana applications to natively run on the now very popular ARM64 platforms like Apple Silicon.
 
 **[Adding CMake support to eBPF for Windows](https://github.com/microsoft/ebpf-for-windows/pull/882)**: eBPF also works on Windows! To make Windows development easier, we ported the prior Visual Studio–based build system to CMake. The improvements include better handling of transitive dependencies and properties, better packaging, and enhanced build settings for a more efficient development experience.
 

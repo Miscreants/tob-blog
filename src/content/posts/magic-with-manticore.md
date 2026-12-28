@@ -49,7 +49,7 @@ Function addresses will be extracted using [Binary Ninja](/search/?q=binary+ninj
 
 ### Address extraction with the Binary Ninja API
 
-In order to extract the character-checking functions’ addresses, as well as the **end\_hook()** address, we will be using [Binary Ninja](/program-analysis/reverse-engineering/breaking-down-binary-ninjas-low-level-il/). Binary Ninja is a reverse engineering platform made for the fast-paced CTF environment. It’s user friendly and has powerful analysis features. We will use its API to locate the addresses we want. Loading the file in the Binary Ninja API is very straight forward.
+In order to extract the character-checking functions’ addresses, as well as the **end\_hook()** address, we will be using [Binary Ninja](/post/breaking-down-binary-ninjas-low-level-il/). Binary Ninja is a reverse engineering platform made for the fast-paced CTF environment. It’s user friendly and has powerful analysis features. We will use its API to locate the addresses we want. Loading the file in the Binary Ninja API is very straight forward.
 
 ```python
 bv = binja.BinaryViewType.get_view_of_file(path)

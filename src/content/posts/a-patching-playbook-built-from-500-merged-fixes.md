@@ -34,7 +34,7 @@ For liboqs, Scott Arciszewski built [a threat model](https://github.com/open-qua
 
 For validator.js, Sam Moelius recommended closing 25 of 32 advisory proposals because they had no security effect, and [the project’s threat model](https://github.com/validatorjs/validator.js/blob/master/THREAT_MODEL.md) now treats a wrong validation result as a security bug only when it has a security effect.
 
-See [GPAC’s](https://github.com/gpac/gpac/blob/master/THREAT_MODEL.md) and [Envoy’s](https://github.com/envoyproxy/envoy/blob/main/.agents/threat_model/THREAT_MODEL.md) threat models for more examples, as well as our [threat model guide](/secure-engineering/assurance/threat-modeling-the-trail-of-bits-way/).
+See [GPAC’s](https://github.com/gpac/gpac/blob/master/THREAT_MODEL.md) and [Envoy’s](https://github.com/envoyproxy/envoy/blob/main/.agents/threat_model/THREAT_MODEL.md) threat models for more examples, as well as our [threat model guide](/post/threat-modeling-the-trail-of-bits-way/).
 
 **Here’s how to write and use threat models for patching:**
 
@@ -62,7 +62,7 @@ Similarly, Clinton Thomas [added a rule to Scapy’s security policy](https://gi
 
 **3\. Check every fix for regressions**
 
-A fix can pass its test and still break something else. When we analyzed more than 130 Trail of Bits patches merged upstream, [we found that 21 broke something that used to work](/programs/patch-the-planet/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/).
+A fix can pass its test and still break something else. When we analyzed more than 130 Trail of Bits patches merged upstream, [we found that 21 broke something that used to work](/post/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/).
 
 So we built the [`regression-hunt`](https://github.com/trailofbits/skills/tree/main/plugins/regression-hunt) plugin to check each fix for regressions. It flags a problem only when a real build of the project shows the behavior worked before the fix and breaks after it, and a second agent can make it happen again. In our tests, it raised 25% fewer false positives than Codex on its own.
 

@@ -11,7 +11,7 @@ featured: false
 
 Recently, 2.27 million computers running Windows were [infected](http://blog.talosintelligence.com/2017/09/avast-distributes-malware.html) [with](http://blog.talosintelligence.com/2017/09/ccleaner-c2-concern.html) malware signed with a stolen certificate from the creators of a popular app called CCleaner, and inserted into its software update mechanism. Fortunately, signed malware is now simple to detect with [osquery](https://osquery.io) thanks to a pull request submitted by our colleague [Alessandro Gario](https://github.com/facebook/osquery/pull/3716) that adds Windows executable code signature verification (also known as Authenticode). This post explains the importance of code signatures in incident response, and demonstrates a use case for this new osquery feature by using it to detect the recent CCleaner malware.
 
-If you are unfamiliar with osquery, take a moment to read our previous [blog post](/company/windows-network-security-now-easier-with-osquery/) in which we explain why we are osquery evangelists, and how we extended it to run on the Windows platform. Part of osquery’s appeal is its flexibility and open-source model – if there’s another feature you need built, [let us know](https://www.trailofbits.com/contact/)!
+If you are unfamiliar with osquery, take a moment to read our previous [blog post](/post/windows-network-security-now-easier-with-osquery/) in which we explain why we are osquery evangelists, and how we extended it to run on the Windows platform. Part of osquery’s appeal is its flexibility and open-source model – if there’s another feature you need built, [let us know](https://www.trailofbits.com/contact/)!
 
 ## Code-signed malware
 

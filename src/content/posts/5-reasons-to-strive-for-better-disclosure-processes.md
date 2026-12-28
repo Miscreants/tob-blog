@@ -76,7 +76,7 @@ where
 
 The code in figure 1 deserializes bytes to a vector of some generic data type <code><em>T</em></code>. If the type <code><em>T</em></code> is a zero-sized type, then unsafe Rust code is executed. The code first reads the requested length for the vector as `u32`. After that, the code allocates an empty `Vec` type. Then it pushes a single instance of <code><em>T</em></code> into it. Later, it temporarily leaks the memory of the just-allocated `Vec` by calling the `forget` function and reconstructs it by setting the length and capacity of `Vec` to the requested length. As a result, the unsafe Rust code assumes that <code><em>T</em></code> is copyable.
 
-The unsafe Rust code protects against a DoS attack where the deserialized in-memory representation is significantly larger than the serialized on-disk representation. The attack works by setting the vector length to a large number and using zero-sized types. An instance of this bug is described in our blog post [Billion times emptiness](/blockchain/billion-times-emptiness/).
+The unsafe Rust code protects against a DoS attack where the deserialized in-memory representation is significantly larger than the serialized on-disk representation. The attack works by setting the vector length to a large number and using zero-sized types. An instance of this bug is described in our blog post [Billion times emptiness](/post/billion-times-emptiness/).
 
 ## Case 2: DoS vector in Rust libraries for parsing the Ethereum ABI
 
@@ -88,7 +88,7 @@ The bug affected four GitHub-hosted projects. Only the Python project [`eth_abi`
 
 In summary, as the group of affected vendors grows, the burden on the reporter grows as well. Because you typically need to synchronize between vendors, the effort does not grow linearly but exponentially. Having more projects use the GitHub private reporting feature, a security policy with contact information, or simply an email in the `README` file would streamline communication and reduce effort.
 
-Read more about the technical details of this bug in the blog post [Billion times emptiness](/blockchain/billion-times-emptiness/).
+Read more about the technical details of this bug in the blog post [Billion times emptiness](/post/billion-times-emptiness/).
 
 ## Case 3: Missing limit on authentication tag length in Expo
 

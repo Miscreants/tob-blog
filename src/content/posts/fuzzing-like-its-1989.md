@@ -127,7 +127,7 @@ It is never good when an application crashes, but at least in this case the prog
 
 ## Conclusion
 
-Fuzzing has been a simple and reliable way to find bugs in programs for the last 30 years. While [fuzzing research](/fuzzing-testing/fuzzing/how-to-spot-good-fuzzing-research/) is [advancing rapidly](/programs/darpa/the-smart-fuzzer-revolution/), even the simplest attempts that reuse 30-year-old code are successful at identifying bugs in modern Linux utilities.
+Fuzzing has been a simple and reliable way to find bugs in programs for the last 30 years. While [fuzzing research](/post/how-to-spot-good-fuzzing-research/) is [advancing rapidly](/post/the-smart-fuzzer-revolution/), even the simplest attempts that reuse 30-year-old code are successful at identifying bugs in modern Linux utilities.
 
 The original fuzzing papers do a great job at foretelling the dangers of C and the security issues it would cause for decades. They argue convincingly that C makes it too easy to write unsafe code and should be avoided if possible. More directly, the papers show that even naive fuzz testing still exposes bugs, and such testing should be incorporated as a standard software development practice. Sadly, this advice was not followed for decades.
 

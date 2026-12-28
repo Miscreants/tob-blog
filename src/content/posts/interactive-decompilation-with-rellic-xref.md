@@ -9,7 +9,7 @@ date: 2022-05-17
 featured: false
 ---
 
-Rellic is a framework for analyzing and decompiling LLVM modules into C code, implementing the concepts described in [the original paper presenting the Dream decompiler](https://net.cs.uni-bonn.de/fileadmin/ag/martini/Staff/yakdan/dream_ndss2015.pdf) and [its successor, Dream++](https://net.cs.uni-bonn.de/fileadmin/ag/martini/Staff/yakdan/dream_oakland2016.pdf). It recently made an appearance on this blog when I presented [`rellic-headergen`](/compilers/c-your-data-structures-with-rellic-headergen/), a tool for extracting debug metadata from LLVM modules and turning them into compilable C header files. In this post, I am presenting a tool I developed for exploring the relationship between the original LLVM module and its decompiled C version: `rellic-xref`.
+Rellic is a framework for analyzing and decompiling LLVM modules into C code, implementing the concepts described in [the original paper presenting the Dream decompiler](https://net.cs.uni-bonn.de/fileadmin/ag/martini/Staff/yakdan/dream_ndss2015.pdf) and [its successor, Dream++](https://net.cs.uni-bonn.de/fileadmin/ag/martini/Staff/yakdan/dream_oakland2016.pdf). It recently made an appearance on this blog when I presented [`rellic-headergen`](/post/c-your-data-structures-with-rellic-headergen/), a tool for extracting debug metadata from LLVM modules and turning them into compilable C header files. In this post, I am presenting a tool I developed for exploring the relationship between the original LLVM module and its decompiled C version: `rellic-xref`.
 
 ![rellic-xref’s interface](../../assets/posts/interactive-decompilation-with-rellic-xref/3cb8243c30ec600edf4354ea3743a7af-hu-843c962f66dc7a96.webp)
 

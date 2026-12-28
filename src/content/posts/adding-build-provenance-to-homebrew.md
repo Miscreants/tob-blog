@@ -23,7 +23,7 @@ Previous efforts to strengthen the entire chain have focused on various links:
 
 -   **The security of the software itself:** static and dynamic analyses, as well as the rise of [programming languages](https://www.rust-lang.org/) [intended to eliminate entire vulnerability classes](https://github.com/google/wuffs)
 -   **Transport security:** the use of HTTPS and other authenticated, integrity-preserving channels for retrieving and publishing software artifacts
--   **Packaging index and manager security:** the adoption of 2FA by package indices, as well as technologies like PyPI’s [Trusted Publishing](/secure-engineering/supply-chain/trusted-publishing-a-new-benchmark-for-packaging-security/) for reducing the “blast radius” of package publishing workflows
+-   **Packaging index and manager security:** the adoption of 2FA by package indices, as well as technologies like PyPI’s [Trusted Publishing](/post/trusted-publishing-a-new-benchmark-for-packaging-security/) for reducing the “blast radius” of package publishing workflows
 
 With this post, we’d like to spotlight another link that urgently needs strengthening: **opaque and complex build processes**.
 
