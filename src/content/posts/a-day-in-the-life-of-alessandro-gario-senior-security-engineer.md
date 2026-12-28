@@ -6,6 +6,7 @@ location: company
 alsoIn: [secure-engineering/appsec]
 authors: ["Mike Myers"]
 date: 2019-08-09
+image: ../../assets/og/a-day-in-the-life-of-alessandro-gario-senior-security-engineer.jpg
 featured: false
 ---
 

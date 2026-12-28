@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [program-analysis/static-analysis]
 authors: ["Filipe Casal"]
 date: 2022-04-20
+image: ../../assets/og/amarna-static-analysis-for-cairo-programs.jpg
 featured: false
 ---
 

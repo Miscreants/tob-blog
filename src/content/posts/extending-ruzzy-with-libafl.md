@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [tools]
 authors: [Matt Schwager]
 date: 2026-04-29
+image: ../../assets/og/extending-ruzzy-with-libafl.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [vulnerabilities/exploits]
 authors: ["Joop van de Pol"]
 date: 2023-12-18
+image: ../../assets/og/a-trail-of-flipping-bits.jpg
 featured: false
 ---
 

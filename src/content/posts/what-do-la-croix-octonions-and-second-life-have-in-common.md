@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [vulnerabilities/exploits]
 authors: ["JP Smith"]
 date: 2019-01-02
+image: ../../assets/og/what-do-la-croix-octonions-and-second-life-have-in-common.png
 featured: false
 ---
 

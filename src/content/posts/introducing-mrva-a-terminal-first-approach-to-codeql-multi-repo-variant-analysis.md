@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: [tools]
 authors: ["Matt Schwager"]
 date: 2025-12-11
+image: ../../assets/og/introducing-mrva-a-terminal-first-approach-to-codeql-multi-repo-variant-analysis.jpg
 featured: false
 ---
 

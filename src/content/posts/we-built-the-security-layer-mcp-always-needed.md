@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [ai/machine-learning, tools]
 authors: ["Cliff Smith"]
 date: 2025-07-28
+image: ../../assets/og/we-built-the-security-layer-mcp-always-needed.jpg
 featured: false
 ---
 

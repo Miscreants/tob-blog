@@ -6,6 +6,7 @@ location: program-analysis/reverse-engineering
 alsoIn: []
 authors: ["Ian Smith"]
 date: 2024-02-07
+image: ../../assets/og/binary-type-inference-in-ghidra.jpg
 featured: false
 ---
 

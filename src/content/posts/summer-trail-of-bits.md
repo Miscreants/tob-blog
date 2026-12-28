@@ -6,6 +6,7 @@ location: company
 alsoIn: [fuzzing-testing/fuzzing, programs/internships]
 authors: ["Loren Maggiore"]
 date: 2015-09-10
+image: ../../assets/og/summer-trail-of-bits.jpg
 featured: false
 ---
 

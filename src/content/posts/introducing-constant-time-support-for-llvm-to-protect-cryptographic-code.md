@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [compilers]
 authors: ["Julius Alexandre"]
 date: 2025-12-02
+image: ../../assets/og/introducing-constant-time-support-for-llvm-to-protect-cryptographic-code.jpg
 featured: false
 ---
 

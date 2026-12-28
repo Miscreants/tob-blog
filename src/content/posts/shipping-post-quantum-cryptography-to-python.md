@@ -6,6 +6,7 @@ location: cryptography/post-quantum
 alsoIn: [tools]
 authors: [Alexis Challande]
 date: 2026-06-30
+image: ../../assets/og/shipping-post-quantum-cryptography-to-python.jpg
 featured: false
 ---
 

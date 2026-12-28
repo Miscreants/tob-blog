@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [program-analysis/reverse-engineering]
 authors: ["William Woodruff"]
 date: 2020-05-27
+image: ../../assets/og/verifying-windows-binaries-without-windows.png
 featured: false
 ---
 

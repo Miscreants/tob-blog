@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [vulnerabilities/disclosures]
 authors: ["Trail of Bits"]
 date: 2026-07-28
+image: ../../assets/og/how-we-use-goal-to-find-bugs-in-patch-the-planet.jpg
 featured: false
 ---
 

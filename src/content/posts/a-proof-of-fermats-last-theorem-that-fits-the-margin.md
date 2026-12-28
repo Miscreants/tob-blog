@@ -6,6 +6,7 @@ location: vulnerabilities/disclosures
 alsoIn: [vulnerabilities/mitigations]
 authors: ["Marc Ilunga"]
 date: 2026-09-09
+image: ../../assets/og/a-proof-of-fermats-last-theorem-that-fits-the-margin.jpg
 featured: false
 ---
 

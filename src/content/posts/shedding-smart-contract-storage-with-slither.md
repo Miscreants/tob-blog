@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [tools, program-analysis/static-analysis]
 authors: ["Troy Sargent"]
 date: 2022-07-28
+image: ../../assets/og/shedding-smart-contract-storage-with-slither.jpg
 featured: false
 ---
 

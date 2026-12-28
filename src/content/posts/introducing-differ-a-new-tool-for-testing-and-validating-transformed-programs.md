@@ -6,6 +6,7 @@ location: program-analysis/dynamic-analysis
 alsoIn: []
 authors: ["Michael Brown"]
 date: 2024-01-31
+image: ../../assets/og/introducing-differ-a-new-tool-for-testing-and-validating-transformed-programs.jpg
 featured: false
 ---
 

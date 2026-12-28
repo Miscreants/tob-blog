@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [compilers, vulnerabilities/mitigations, secure-engineering/appsec]
 authors: ["Dominik Czarnota", "Dominik Klemba"]
 date: 2024-05-16
+image: ../../assets/og/understanding-addresssanitizer-better-memory-safety-for-your-code.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [fuzzing-testing/fuzzing, secure-engineering/assurance]
 authors: ["Nat Chin"]
 date: 2024-04-30
+image: ../../assets/og/curvance-invariants-unleashed.jpg
 featured: false
 ---
 

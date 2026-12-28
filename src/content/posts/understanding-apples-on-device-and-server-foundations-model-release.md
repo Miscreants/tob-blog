@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: []
 authors: ["Artem Dinaburg"]
 date: 2024-06-14
+image: ../../assets/og/understanding-apples-on-device-and-server-foundations-model-release.jpg
 featured: false
 ---
 

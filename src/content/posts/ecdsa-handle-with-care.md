@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: []
 authors: ["Jim Miller"]
 date: 2020-06-11
+image: ../../assets/og/ecdsa-handle-with-care.jpg
 featured: false
 ---
 

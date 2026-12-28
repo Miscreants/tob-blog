@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [ai/machine-learning, vulnerabilities/exploits, vulnerabilities/disclosures]
 authors: ["Kikimora Morozova", "Suha Sabi Hussain"]
 date: 2025-08-21
+image: ../../assets/og/weaponizing-image-scaling-against-production-ai-systems.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [cryptography/applied]
 authors: ["Marc Ilunga"]
 date: 2025-01-28
+image: ../../assets/og/best-practices-for-key-derivation.jpg
 featured: false
 ---
 

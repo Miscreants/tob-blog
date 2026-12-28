@@ -6,6 +6,7 @@ location: company
 alsoIn: [cryptography/applied, secure-engineering/appsec]
 authors: ["Dan Guido"]
 date: 2016-01-05
+image: ../../assets/og/lets-encrypt-the-internet.png
 featured: false
 ---
 

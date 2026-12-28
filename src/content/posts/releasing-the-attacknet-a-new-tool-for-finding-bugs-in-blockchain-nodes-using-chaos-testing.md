@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [tools]
 authors: ["Benjamin Samuels"]
 date: 2024-03-18
+image: ../../assets/og/releasing-the-attacknet-a-new-tool-for-finding-bugs-in-blockchain-nodes-using-chaos-testing.jpg
 featured: false
 ---
 

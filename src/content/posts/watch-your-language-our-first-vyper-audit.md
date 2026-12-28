@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [tools, fuzzing-testing/fuzzing, program-analysis/symbolic-execution]
 authors: ["Josselin Feist"]
 date: 2019-10-24
+image: ../../assets/og/watch-your-language-our-first-vyper-audit.png
 featured: false
 ---
 

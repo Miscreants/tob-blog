@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2014-07-30
+image: ../../assets/og/education-initiative-spotlight-build-it-break-it.png
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: cryptography/confidential-computing
 alsoIn: [cryptography/applied, vulnerabilities/exploits, vulnerabilities/disclosures]
 authors: ["Tjaden Hess"]
 date: 2025-10-30
+image: ../../assets/og/vulnerabilities-in-luks2-disk-encryption-for-confidential-vms.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Evan Sultanik"]
 date: 2025-08-25
+image: ../../assets/og/speedrunning-the-new-york-subway.jpg
 featured: false
 ---
 

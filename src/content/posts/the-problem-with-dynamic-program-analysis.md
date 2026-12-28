@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: [program-analysis/dynamic-analysis, programs/darpa]
 authors: ["Peter Goodman"]
 date: 2016-03-09
+image: ../../assets/og/the-problem-with-dynamic-program-analysis.png
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [company]
 authors: ["Dan Guido", "Benjamin Samuels", "Anish Naik"]
 date: 2025-02-21
+image: ../../assets/og/the-1-5b-bybit-hack-the-era-of-operational-security-failures-has-arrived.jpg
 featured: false
 ---
 

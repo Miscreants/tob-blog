@@ -6,6 +6,7 @@ location: vulnerabilities/mitigations
 alsoIn: [secure-engineering/assurance]
 authors: ["Dominik Czarnota"]
 date: 2023-04-20
+image: ../../assets/og/typos-that-omit-security-features-and-how-to-test-for-them.jpg
 featured: false
 ---
 

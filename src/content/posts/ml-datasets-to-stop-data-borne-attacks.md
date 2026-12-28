@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: []
 authors: ["Boyan Milanov"]
 date: 2025-05-02
+image: ../../assets/og/ml-datasets-to-stop-data-borne-attacks.jpg
 featured: false
 ---
 

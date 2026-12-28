@@ -6,6 +6,7 @@ location: program-analysis/dynamic-analysis
 alsoIn: [program-analysis/static-analysis, programs/darpa]
 authors: ["Evan Sultanik"]
 date: 2019-11-01
+image: ../../assets/og/two-new-tools-that-tame-the-treachery-of-files.png
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [secure-engineering/appsec, systems, company]
 authors: ["Dan Guido"]
 date: 2016-06-28
+image: ../../assets/og/start-using-the-secure-enclave-crypto-api.png
 featured: false
 ---
 

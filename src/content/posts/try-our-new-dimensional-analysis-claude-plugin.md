@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [blockchain, tools]
 authors: ["Benjamin Samuels"]
 date: 2026-03-25
+image: ../../assets/og/try-our-new-dimensional-analysis-claude-plugin.jpg
 featured: false
 ---
 

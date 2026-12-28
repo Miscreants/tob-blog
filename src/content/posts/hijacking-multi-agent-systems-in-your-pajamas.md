@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [ai/machine-learning]
 authors: ["Suha Sabi Hussain"]
 date: 2025-07-31
+image: ../../assets/og/hijacking-multi-agent-systems-in-your-pajamas.jpg
 featured: false
 ---
 

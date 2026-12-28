@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: []
 authors: ["Jim Miller"]
 date: 2023-12-26
+image: ../../assets/og/weve-added-more-content-to-zkdocs.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: []
 authors: ["Artem Dinaburg"]
 date: 2024-08-27
+image: ../../assets/og/provisioning-cloud-infrastructure-the-wrong-way-but-faster.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2014-07-28
+image: ../../assets/og/education-initiative-spotlight-csaw-summer-program-for-women.jpg
 featured: false
 ---
 

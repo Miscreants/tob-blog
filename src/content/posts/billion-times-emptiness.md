@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [vulnerabilities/disclosures]
 authors: ["Max Ammann"]
 date: 2023-12-29
+image: ../../assets/og/billion-times-emptiness.jpg
 featured: false
 ---
 

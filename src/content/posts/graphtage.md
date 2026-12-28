@@ -6,6 +6,7 @@ location: programs/darpa
 alsoIn: []
 authors: ["Evan Sultanik"]
 date: 2020-08-28
+image: ../../assets/og/graphtage.png
 featured: false
 ---
 

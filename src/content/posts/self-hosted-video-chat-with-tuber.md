@@ -6,6 +6,7 @@ location: secure-engineering/appsec
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2015-12-15
+image: ../../assets/og/self-hosted-video-chat-with-tuber.jpg
 featured: false
 ---
 

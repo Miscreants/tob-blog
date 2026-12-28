@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [secure-engineering/assurance]
 authors: ["Tjaden Hess"]
 date: 2026-08-11
+image: ../../assets/og/how-trail-of-bits-helps-verify-the-integrity-of-your-signal-chats.jpg
 featured: false
 ---
 

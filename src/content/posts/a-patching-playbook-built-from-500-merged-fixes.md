@@ -6,6 +6,7 @@ location: programs/patch-the-planet
 alsoIn: [ai/machine-learning]
 authors: ["Trail of Bits"]
 date: 2026-12-08
+image: ../../assets/og/a-patching-playbook-built-from-500-merged-fixes.jpg
 featured: false
 ---
 

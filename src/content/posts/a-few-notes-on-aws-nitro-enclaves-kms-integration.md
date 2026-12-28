@@ -6,6 +6,7 @@ location: cryptography/confidential-computing
 alsoIn: [cryptography/applied, secure-engineering/appsec]
 authors: ["Paweł Płatek"]
 date: 2026-08-05
+image: ../../assets/og/a-few-notes-on-aws-nitro-enclaves-kms-integration.jpg
 featured: false
 ---
 

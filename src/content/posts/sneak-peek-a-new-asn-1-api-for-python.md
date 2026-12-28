@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [secure-engineering/appsec]
 authors: ["William Woodruff"]
 date: 2025-04-18
+image: ../../assets/og/sneak-peek-a-new-asn-1-api-for-python.jpg
 featured: false
 ---
 

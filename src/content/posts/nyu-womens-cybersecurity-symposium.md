@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2014-09-29
+image: ../../assets/og/nyu-womens-cybersecurity-symposium.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: vulnerabilities/exploits
 alsoIn: [systems]
 authors: ["Chris Evans"]
 date: 2019-08-07
+image: ../../assets/og/from-the-depths-of-counterfeit-smartphones.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [vulnerabilities/exploits, vulnerabilities/mitigations]
 authors: ["Artem Dinaburg"]
 date: 2016-12-27
+image: ../../assets/og/lets-talk-about-cfi-microsoft-edition.png
 featured: false
 ---
 

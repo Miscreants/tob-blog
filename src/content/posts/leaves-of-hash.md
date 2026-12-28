@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [compilers]
 authors: ["JP Smith"]
 date: 2019-06-17
+image: ../../assets/og/leaves-of-hash.jpg
 featured: false
 ---
 

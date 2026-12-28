@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [secure-engineering/assurance]
 authors: ["Joop van de Pol", "Jim Miller", "Joe Doyle"]
 date: 2025-06-10
+image: ../../assets/og/what-we-learned-reviewing-one-of-the-first-dkls23-libraries-from-silence-laboratories.jpg
 featured: false
 ---
 

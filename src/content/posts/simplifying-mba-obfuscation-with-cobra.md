@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [program-analysis/reverse-engineering, languages/c-cpp, tools]
 authors: ["Kyle Elliott"]
 date: 2026-04-03
+image: ../../assets/og/simplifying-mba-obfuscation-with-cobra.jpg
 featured: false
 ---
 

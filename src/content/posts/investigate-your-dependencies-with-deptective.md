@@ -6,6 +6,7 @@ location: secure-engineering/supply-chain
 alsoIn: [tools]
 authors: ["Evan Sultanik", "Andrew Pan"]
 date: 2025-07-08
+image: ../../assets/og/investigate-your-dependencies-with-deptective.jpg
 featured: false
 ---
 

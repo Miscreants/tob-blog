@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [program-analysis/static-analysis, vulnerabilities/exploits]
 authors: ["Rajeev Gopalakrishna"]
 date: 2019-07-03
+image: ../../assets/og/avoiding-smart-contract-gridlock-with-slither.png
 featured: false
 ---
 

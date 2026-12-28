@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [vulnerabilities/disclosures, programs/internships]
 authors: ["Markus Schiffermuller"]
 date: 2025-11-18
+image: ../../assets/og/we-found-cryptography-bugs-in-the-elliptic-library-using-wycheproof.jpg
 featured: false
 ---
 

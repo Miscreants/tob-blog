@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [vulnerabilities/disclosures]
 authors: ["Heidy Khlaaf", "Tyler Sorensen"]
 date: 2024-01-16
+image: ../../assets/og/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory.jpg
 featured: false
 ---
 

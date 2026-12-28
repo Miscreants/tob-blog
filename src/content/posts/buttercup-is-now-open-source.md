@@ -6,6 +6,7 @@ location: programs/aixcc
 alsoIn: [ai/machine-learning, programs/darpa, tools]
 authors: ["Michael Brown"]
 date: 2025-08-08
+image: ../../assets/og/buttercup-is-now-open-source.jpg
 featured: false
 ---
 

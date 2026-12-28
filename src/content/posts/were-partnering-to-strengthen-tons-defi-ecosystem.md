@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: []
 authors: ["Trail of Bits"]
 date: 2025-02-13
+image: ../../assets/og/were-partnering-to-strengthen-tons-defi-ecosystem.jpg
 featured: false
 ---
 

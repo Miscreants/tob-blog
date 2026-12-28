@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: [languages/c-cpp]
 authors: ["Paweł Płatek", "Jay Little"]
 date: 2025-09-25
+image: ../../assets/og/taming-2500-compiler-warnings-with-codeql-an-openvpn2-case-study.jpg
 featured: false
 ---
 

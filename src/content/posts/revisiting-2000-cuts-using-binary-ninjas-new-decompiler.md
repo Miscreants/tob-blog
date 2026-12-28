@@ -6,6 +6,7 @@ location: program-analysis/reverse-engineering
 alsoIn: [vulnerabilities/exploits]
 authors: ["Ryan Stortz"]
 date: 2020-04-17
+image: ../../assets/og/revisiting-2000-cuts-using-binary-ninjas-new-decompiler.jpg
 featured: false
 ---
 

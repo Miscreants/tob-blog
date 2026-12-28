@@ -6,6 +6,7 @@ location: company
 alsoIn: [blockchain, programs/darpa]
 authors: ["Trail of Bits"]
 date: 2022-06-24
+image: ../../assets/og/managing-risk-in-blockchain-deployments.jpg
 featured: false
 ---
 

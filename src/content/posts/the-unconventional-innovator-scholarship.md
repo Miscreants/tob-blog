@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2025-08-01
+image: ../../assets/og/the-unconventional-innovator-scholarship.jpg
 featured: false
 ---
 

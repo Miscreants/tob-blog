@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [blockchain]
 authors: ["Artem Dinaburg", "Josselin Feist", "Riccardo Schirone"]
 date: 2023-03-22
+image: ../../assets/og/codex-and-gpt4-cant-beat-humans-on-smart-contract-audits.jpg
 featured: false
 ---
 

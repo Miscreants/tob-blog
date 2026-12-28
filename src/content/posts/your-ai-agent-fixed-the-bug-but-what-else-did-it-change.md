@@ -6,6 +6,7 @@ location: programs/patch-the-planet
 alsoIn: [ai/machine-learning, vulnerabilities/disclosures]
 authors: ["Anish Naik", "Marcelo Morales"]
 date: 2026-10-21
+image: ../../assets/og/your-ai-agent-fixed-the-bug-but-what-else-did-it-change.jpg
 featured: false
 ---
 

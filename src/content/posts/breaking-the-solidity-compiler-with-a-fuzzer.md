@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [fuzzing-testing/fuzzing, compilers]
 authors: ["Alex Groce"]
 date: 2020-06-05
+image: ../../assets/og/breaking-the-solidity-compiler-with-a-fuzzer.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: []
 authors: ["Scott Arciszewski"]
 date: 2024-08-05
+image: ../../assets/og/cloud-cryptography-demystified-google-cloud-platform.jpg
 featured: false
 ---
 

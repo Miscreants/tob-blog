@@ -6,6 +6,7 @@ location: program-analysis/symbolic-execution
 alsoIn: [program-analysis/static-analysis]
 authors: ["Boyan Milanov"]
 date: 2022-02-23
+image: ../../assets/og/maat-symbolic-execution-made-easy.jpg
 featured: false
 ---
 

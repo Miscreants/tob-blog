@@ -6,6 +6,7 @@ location: compilers
 alsoIn: []
 authors: ["William Woodruff"]
 date: 2020-11-25
+image: ../../assets/og/high-fidelity-build-instrumentation-with-blight.png
 featured: false
 ---
 

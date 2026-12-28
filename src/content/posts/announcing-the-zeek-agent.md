@@ -6,6 +6,7 @@ location: secure-engineering/appsec
 alsoIn: [tools, systems]
 authors: ["Mike Myers"]
 date: 2020-03-23
+image: ../../assets/og/announcing-the-zeek-agent.png
 featured: false
 ---
 

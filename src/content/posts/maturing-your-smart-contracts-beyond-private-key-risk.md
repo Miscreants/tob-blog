@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: []
 authors: ["Benjamin Samuels"]
 date: 2025-06-25
+image: ../../assets/og/maturing-your-smart-contracts-beyond-private-key-risk.png
 featured: false
 ---
 

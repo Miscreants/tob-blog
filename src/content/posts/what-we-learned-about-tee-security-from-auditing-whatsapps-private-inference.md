@@ -6,6 +6,7 @@ location: company
 alsoIn: [cryptography/confidential-computing, cryptography/applied, secure-engineering/assurance]
 authors: ["Trail of Bits"]
 date: 2026-04-07
+image: ../../assets/og/what-we-learned-about-tee-security-from-auditing-whatsapps-private-inference.jpg
 featured: false
 ---
 

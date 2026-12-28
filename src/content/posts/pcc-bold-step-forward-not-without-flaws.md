@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: []
 authors: ["Adelin Travers"]
 date: 2024-06-14
+image: ../../assets/og/pcc-bold-step-forward-not-without-flaws.jpg
 featured: false
 ---
 

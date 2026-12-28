@@ -6,6 +6,7 @@ location: programs/patch-the-planet
 alsoIn: [ai/machine-learning]
 authors: ["Anish Naik", "Dan Guido", "Benjamin Samuels", "Marcelo Morales"]
 date: 2026-09-15
+image: ../../assets/og/1passwords-ai-patching-benchmark-is-misleading.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [secure-engineering/appsec, languages/c-cpp]
 authors: ["Graham Sutherland", "Paweł Płatek"]
 date: 2026-05-05
+image: ../../assets/og/c-checklist-challenges-solved.jpg
 featured: false
 ---
 

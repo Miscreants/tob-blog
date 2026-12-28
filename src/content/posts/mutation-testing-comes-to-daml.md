@@ -6,6 +6,7 @@ location: fuzzing-testing/mutation-testing
 alsoIn: [tools]
 authors: [Kamil Chmielewski]
 date: 2026-07-08
+image: ../../assets/og/mutation-testing-comes-to-daml.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [programs/internships]
 authors: ["Aaron Yoo"]
 date: 2021-04-02
+image: ../../assets/og/solar-context-free-interactive-analysis-for-solidity.jpg
 featured: false
 ---
 

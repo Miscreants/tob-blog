@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: []
 authors: ["Josselin Feist"]
 date: 2020-10-30
+image: ../../assets/og/good-idea-bad-design-how-the-diamond-standard-falls-short.jpg
 featured: false
 ---
 

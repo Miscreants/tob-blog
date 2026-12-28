@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [fuzzing-testing/fuzzing]
 authors: ["William Bodell"]
 date: 2023-07-07
+image: ../../assets/og/differential-fuzz-testing-upgradeable-smart-contracts-with-diffusc.jpg
 featured: false
 ---
 

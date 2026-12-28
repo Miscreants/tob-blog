@@ -6,6 +6,7 @@ location: tools
 alsoIn: []
 authors: ["Evan Sultanik"]
 date: 2025-07-21
+image: ../../assets/og/detecting-code-copying-at-scale-with-vendetect.jpg
 featured: false
 ---
 

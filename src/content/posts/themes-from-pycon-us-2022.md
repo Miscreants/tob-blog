@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Adam Meily"]
 date: 2022-06-09
+image: ../../assets/og/themes-from-pycon-us-2022.jpg
 featured: false
 ---
 

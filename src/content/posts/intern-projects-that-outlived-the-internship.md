@@ -6,6 +6,7 @@ location: company
 alsoIn: [ai/machine-learning, programs/internships]
 authors: ["Aidan Kwok"]
 date: 2025-08-28
+image: ../../assets/og/intern-projects-that-outlived-the-internship.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [vulnerabilities/disclosures, secure-engineering/assurance]
 authors: ["Paweł Płatek", "Denys Pakizh"]
 date: 2026-08-25
+image: ../../assets/og/state-divergence-enables-unauthorized-access.jpg
 featured: false
 ---
 

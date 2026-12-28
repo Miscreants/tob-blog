@@ -6,6 +6,7 @@ location: company
 alsoIn: [secure-engineering/appsec, systems]
 authors: ["Dan Guido"]
 date: 2016-02-09
+image: ../../assets/og/tidas-a-new-service-for-building-password-less-apps.png
 featured: false
 ---
 

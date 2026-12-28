@@ -6,6 +6,7 @@ location: vulnerabilities/exploits
 alsoIn: []
 authors: ["Evan Sultanik"]
 date: 2021-02-02
+image: ../../assets/og/pdf-is-broken-a-justctf-challenge.jpg
 featured: false
 ---
 

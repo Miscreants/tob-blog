@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [program-analysis/static-analysis, programs/internships]
 authors: ["Carson Harmon"]
 date: 2019-06-25
+image: ../../assets/og/creating-an-llvm-sanitizer-from-hopes-and-dreams.jpg
 featured: false
 ---
 

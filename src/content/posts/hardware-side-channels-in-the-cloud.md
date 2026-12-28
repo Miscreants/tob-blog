@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [vulnerabilities/exploits, company]
 authors: ["Sophia D'Antoine"]
 date: 2015-07-21
+image: ../../assets/og/hardware-side-channels-in-the-cloud.png
 featured: false
 ---
 

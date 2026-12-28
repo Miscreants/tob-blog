@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [tools]
 authors: ["Scott Arciszewski"]
 date: 2026-04-23
+image: ../../assets/og/trailmark-turns-code-into-graphs.jpg
 featured: false
 ---
 

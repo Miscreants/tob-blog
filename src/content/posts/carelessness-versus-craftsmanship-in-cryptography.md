@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [vulnerabilities/disclosures]
 authors: ["Opal Wright"]
 date: 2026-02-18
+image: ../../assets/og/carelessness-versus-craftsmanship-in-cryptography.jpg
 featured: false
 ---
 

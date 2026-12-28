@@ -6,6 +6,7 @@ location: secure-engineering/appsec
 alsoIn: [languages/go]
 authors: ["Vasco Franco"]
 date: 2025-06-17
+image: ../../assets/og/unexpected-security-footguns-in-gos-parsers.jpg
 featured: false
 ---
 

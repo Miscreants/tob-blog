@@ -6,6 +6,7 @@ location: company
 alsoIn: [tools, vulnerabilities/exploits, systems]
 authors: ["Artem Dinaburg"]
 date: 2016-09-27
+image: ../../assets/og/windows-network-security-now-easier-with-osquery.jpg
 featured: false
 ---
 

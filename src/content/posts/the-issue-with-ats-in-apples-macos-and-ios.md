@@ -6,6 +6,7 @@ location: vulnerabilities/disclosures
 alsoIn: []
 authors: ["Will Brattain"]
 date: 2023-10-30
+image: ../../assets/og/the-issue-with-ats-in-apples-macos-and-ios.jpg
 featured: false
 ---
 

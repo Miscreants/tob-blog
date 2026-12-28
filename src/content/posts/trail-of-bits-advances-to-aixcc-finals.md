@@ -6,6 +6,7 @@ location: programs/aixcc
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2024-08-12
+image: ../../assets/og/trail-of-bits-advances-to-aixcc-finals.jpg
 featured: false
 ---
 

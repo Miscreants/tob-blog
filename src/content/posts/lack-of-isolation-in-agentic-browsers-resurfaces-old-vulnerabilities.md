@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [vulnerabilities/exploits, secure-engineering/assurance]
 authors: ["Lucas Bourtoule"]
 date: 2026-01-13
+image: ../../assets/og/lack-of-isolation-in-agentic-browsers-resurfaces-old-vulnerabilities.jpg
 featured: false
 ---
 

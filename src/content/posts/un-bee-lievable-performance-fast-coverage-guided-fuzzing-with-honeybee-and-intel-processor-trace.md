@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [programs/internships]
 authors: ["Allison Husain"]
 date: 2021-03-19
+image: ../../assets/og/un-bee-lievable-performance-fast-coverage-guided-fuzzing-with-honeybee-and-intel-processor-trace.png
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: vulnerabilities/disclosures
 alsoIn: []
 authors: ["Vasco Franco"]
 date: 2023-02-23
+image: ../../assets/og/escaping-well-configured-vscode-extensions-for-profit.jpg
 featured: false
 ---
 

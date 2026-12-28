@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [vulnerabilities/disclosures]
 authors: ["Coriolan Pinhas"]
 date: 2025-08-27
+image: ../../assets/og/implement-eip-7730-today.jpg
 featured: false
 ---
 

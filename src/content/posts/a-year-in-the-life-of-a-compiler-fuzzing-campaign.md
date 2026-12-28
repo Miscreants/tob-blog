@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [fuzzing-testing/fuzzing, compilers]
 authors: ["Alex Groce"]
 date: 2021-03-23
+image: ../../assets/og/a-year-in-the-life-of-a-compiler-fuzzing-campaign.jpg
 featured: false
 ---
 

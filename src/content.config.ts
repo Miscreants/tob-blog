@@ -7,7 +7,7 @@ import { postTypes } from "./data/directory";
 // lib/blog.ts fails the build on a path that isn't in the tree.
 const posts = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     /** One or two sentences: row excerpt, preview summary and meta description. */
     description: z.string(),
@@ -22,6 +22,9 @@ const posts = defineCollection({
     updated: z.coerce.date().optional(),
     /** Pinned to the Featured strip on the blog home. */
     featured: z.boolean().default(false),
+    /** Social share card, from src/assets/og/ (1200px wide at most). Falls
+     *  back to site.ogImage. */
+    image: image().optional(),
     draft: z.boolean().default(false),
   }),
 });

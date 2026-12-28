@@ -6,6 +6,7 @@ location: vulnerabilities/disclosures
 alsoIn: []
 authors: ["Alexis Challande", "William Tan", "Predrag Gruevski"]
 date: 2026-12-10
+image: ../../assets/og/unpatched-critical-vulnerabilities-in-orjson.jpg
 featured: false
 ---
 

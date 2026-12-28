@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [company]
 authors: ["Trail of Bits"]
 date: 2023-05-16
+image: ../../assets/og/real-world-crypto-2023-recap.jpg
 featured: false
 ---
 

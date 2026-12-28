@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [secure-engineering/appsec]
 authors: ["William Woodruff"]
 date: 2024-01-25
+image: ../../assets/og/we-build-x-509-chains-so-you-dont-have-to.jpg
 featured: false
 ---
 

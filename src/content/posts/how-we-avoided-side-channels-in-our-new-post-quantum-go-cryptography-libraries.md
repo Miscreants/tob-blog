@@ -6,6 +6,7 @@ location: cryptography/post-quantum
 alsoIn: [cryptography/applied, languages/go]
 authors: ["Scott Arciszewski"]
 date: 2025-11-14
+image: ../../assets/og/how-we-avoided-side-channels-in-our-new-post-quantum-go-cryptography-libraries.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: [languages/rust, tools]
 authors: ["Samuel Moelius"]
 date: 2021-11-09
+image: ../../assets/og/write-rust-lints-without-forking-clippy.png
 featured: false
 ---
 

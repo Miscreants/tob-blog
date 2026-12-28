@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: []
 authors: ["Fredrik Dahlgren"]
 date: 2022-01-26
+image: ../../assets/og/part-1-the-life-of-an-optimization-barrier.jpg
 featured: false
 ---
 

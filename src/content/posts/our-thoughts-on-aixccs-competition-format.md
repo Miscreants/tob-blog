@@ -6,6 +6,7 @@ location: programs/aixcc
 alsoIn: [ai/machine-learning, programs/darpa, company]
 authors: ["Michael Brown"]
 date: 2024-01-18
+image: ../../assets/og/our-thoughts-on-aixccs-competition-format.jpg
 featured: false
 ---
 

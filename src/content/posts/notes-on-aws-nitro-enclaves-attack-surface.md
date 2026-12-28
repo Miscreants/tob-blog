@@ -6,6 +6,7 @@ location: cryptography/confidential-computing
 alsoIn: [secure-engineering/appsec]
 authors: ["Paweł Płatek"]
 date: 2024-09-24
+image: ../../assets/og/notes-on-aws-nitro-enclaves-attack-surface.jpg
 featured: false
 ---
 

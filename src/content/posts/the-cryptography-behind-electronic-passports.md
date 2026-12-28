@@ -6,6 +6,7 @@ location: cryptography/zero-knowledge
 alsoIn: [cryptography/applied, secure-engineering/assurance]
 authors: ["Joop van de Pol"]
 date: 2025-10-31
+image: ../../assets/og/the-cryptography-behind-electronic-passports.jpg
 featured: false
 ---
 

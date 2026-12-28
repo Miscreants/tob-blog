@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [fuzzing-testing/fuzzing]
 authors: ["Josselin Feist", "Anish Naik"]
 date: 2025-02-14
+image: ../../assets/og/unleashing-medusa-fast-and-scalable-smart-contract-fuzzing.jpg
 featured: false
 ---
 

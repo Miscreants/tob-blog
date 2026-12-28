@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: []
 authors: ["Henrik Brodin"]
 date: 2023-03-30
+image: ../../assets/og/acropalypse-polytracker-blind-spots.jpg
 featured: false
 ---
 

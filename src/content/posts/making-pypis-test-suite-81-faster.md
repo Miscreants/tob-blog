@@ -6,6 +6,7 @@ location: secure-engineering/supply-chain
 alsoIn: [secure-engineering/appsec]
 authors: ["Alexis Challande"]
 date: 2025-05-01
+image: ../../assets/og/making-pypis-test-suite-81-faster.jpg
 featured: false
 ---
 

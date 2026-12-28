@@ -6,6 +6,7 @@ location: company
 alsoIn: [blockchain]
 authors: ["Dan Guido"]
 date: 2017-10-19
+image: ../../assets/og/trail-of-bits-joins-the-enterprise-ethereum-alliance.jpg
 featured: false
 ---
 

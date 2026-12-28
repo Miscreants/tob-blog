@@ -6,6 +6,7 @@ location: company
 alsoIn: [programs/darpa]
 authors: ["Dan Guido"]
 date: 2014-06-03
+image: ../../assets/og/dear-darpa-challenge-accepted.jpg
 featured: false
 ---
 

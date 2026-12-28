@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [program-analysis/reverse-engineering, systems, programs/darpa]
 authors: ["Trail of Bits"]
 date: 2014-08-20
+image: ../../assets/og/remastering-applications-by-obfuscating-during-compilation.jpg
 featured: false
 ---
 

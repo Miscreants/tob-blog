@@ -6,6 +6,7 @@ location: systems
 alsoIn: [tools]
 authors: ["William Woodruff"]
 date: 2020-03-16
+image: ../../assets/og/real-time-file-monitoring-on-windows-with-osquery.png
 featured: false
 ---
 

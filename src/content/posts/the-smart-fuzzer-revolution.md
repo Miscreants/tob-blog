@@ -6,6 +6,7 @@ location: programs/darpa
 alsoIn: [fuzzing-testing/fuzzing, company]
 authors: ["Dan Guido"]
 date: 2017-02-16
+image: ../../assets/og/the-smart-fuzzer-revolution.jpg
 featured: false
 ---
 

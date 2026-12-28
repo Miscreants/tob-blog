@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [secure-engineering/assurance, company]
 authors: ["Benjamin Samuels"]
 date: 2025-05-29
+image: ../../assets/og/the-custodial-stablecoin-rekt-test.png
 featured: false
 ---
 

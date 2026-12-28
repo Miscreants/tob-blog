@@ -6,6 +6,7 @@ location: secure-engineering/appsec
 alsoIn: [systems]
 authors: ["Dan Guido"]
 date: 2016-07-11
+image: ../../assets/og/why-i-didnt-catch-any-pokemon-today.png
 featured: false
 ---
 

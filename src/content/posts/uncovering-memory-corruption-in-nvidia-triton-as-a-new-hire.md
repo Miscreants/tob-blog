@@ -6,6 +6,7 @@ location: company
 alsoIn: [ai/machine-learning, vulnerabilities/disclosures]
 authors: ["Will Vandevanter"]
 date: 2025-08-04
+image: ../../assets/og/uncovering-memory-corruption-in-nvidia-triton-as-a-new-hire.jpg
 featured: false
 ---
 

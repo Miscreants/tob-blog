@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [secure-engineering/supply-chain]
 authors: ["Keegan Ryan"]
 date: 2026-10-14
+image: ../../assets/og/package-managers-have-an-integrity-problem.jpg
 featured: false
 ---
 

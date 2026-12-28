@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [secure-engineering/assurance]
 authors: ["Josselin Feist"]
 date: 2023-07-14
+image: ../../assets/og/evaluating-blockchain-security-maturity.jpg
 featured: false
 ---
 

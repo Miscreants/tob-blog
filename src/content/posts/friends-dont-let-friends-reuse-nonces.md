@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: []
 authors: ["Joe Doyle"]
 date: 2024-09-13
+image: ../../assets/og/friends-dont-let-friends-reuse-nonces.jpg
 featured: false
 ---
 

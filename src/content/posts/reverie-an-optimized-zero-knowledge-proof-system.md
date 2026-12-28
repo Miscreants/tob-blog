@@ -6,6 +6,7 @@ location: cryptography/zero-knowledge
 alsoIn: [cryptography/applied, programs/internships]
 authors: ["Ben Perez"]
 date: 2020-12-14
+image: ../../assets/og/reverie-an-optimized-zero-knowledge-proof-system.jpg
 featured: false
 ---
 

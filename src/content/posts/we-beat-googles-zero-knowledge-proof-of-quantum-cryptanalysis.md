@@ -6,6 +6,7 @@ location: cryptography/zero-knowledge
 alsoIn: [cryptography/applied, vulnerabilities/disclosures]
 authors: ["Keegan Ryan"]
 date: 2026-04-17
+image: ../../assets/og/we-beat-googles-zero-knowledge-proof-of-quantum-cryptanalysis.jpg
 featured: false
 ---
 

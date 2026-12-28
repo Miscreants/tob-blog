@@ -6,6 +6,7 @@ location: secure-engineering/appsec
 alsoIn: [languages/c-cpp]
 authors: ["Graham Sutherland", "Paweł Płatek"]
 date: 2026-04-09
+image: ../../assets/og/master-c-and-c-with-our-new-testing-handbook-chapter.jpg
 featured: false
 ---
 

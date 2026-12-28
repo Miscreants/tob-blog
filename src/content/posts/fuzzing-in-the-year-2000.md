@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: []
 authors: ["Artem Dinaburg"]
 date: 2019-03-28
+image: ../../assets/og/fuzzing-in-the-year-2000.jpg
 featured: false
 ---
 

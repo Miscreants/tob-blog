@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [tools, program-analysis/symbolic-execution, program-analysis/reverse-engineering]
 authors: ["Artem Dinaburg"]
 date: 2014-11-25
+image: ../../assets/og/close-encounters-with-symbolic-execution.png
 featured: false
 ---
 

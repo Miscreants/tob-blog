@@ -6,6 +6,7 @@ location: secure-engineering/appsec
 alsoIn: []
 authors: ["Aaron LeMasters"]
 date: 2023-01-17
+image: ../../assets/og/rpc-investigator-microsoft-windows-remote-procedure-call.jpg
 featured: false
 ---
 

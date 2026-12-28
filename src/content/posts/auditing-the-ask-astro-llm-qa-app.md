@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: []
 authors: ["Trail of Bits"]
 date: 2024-07-05
+image: ../../assets/og/auditing-the-ask-astro-llm-qa-app.jpg
 featured: false
 ---
 

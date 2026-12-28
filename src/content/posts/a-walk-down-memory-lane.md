@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [vulnerabilities/mitigations]
 authors: ["Peter Goodman"]
 date: 2017-04-14
+image: ../../assets/og/a-walk-down-memory-lane.png
 featured: false
 ---
 

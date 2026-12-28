@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [secure-engineering/assurance]
 authors: ["Maciej Domański"]
 date: 2023-02-14
+image: ../../assets/og/curl-audit-fuzzing-libcurl-command-line-interface.jpg
 featured: false
 ---
 

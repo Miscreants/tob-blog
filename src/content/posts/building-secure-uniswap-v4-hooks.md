@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [secure-engineering/assurance, vulnerabilities/disclosures]
 authors: [Nicolas Donboly]
 date: 2026-07-30
+image: ../../assets/og/building-secure-uniswap-v4-hooks.jpg
 featured: false
 ---
 

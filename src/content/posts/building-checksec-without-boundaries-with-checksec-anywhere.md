@@ -6,6 +6,7 @@ location: program-analysis/reverse-engineering
 alsoIn: [vulnerabilities/exploits, programs/internships, tools]
 authors: ["Gabe Sherman"]
 date: 2025-11-13
+image: ../../assets/og/building-checksec-without-boundaries-with-checksec-anywhere.jpg
 featured: false
 ---
 

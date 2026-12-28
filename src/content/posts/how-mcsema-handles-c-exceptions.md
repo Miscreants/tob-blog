@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [tools, program-analysis/reverse-engineering]
 authors: ["Akshay Kumar"]
 date: 2019-01-21
+image: ../../assets/og/how-mcsema-handles-c-exceptions.jpg
 featured: false
 ---
 

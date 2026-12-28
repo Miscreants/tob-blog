@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2026-03-31
+image: ../../assets/og/how-we-made-trail-of-bits-ai-native-so-far.jpg
 featured: false
 ---
 

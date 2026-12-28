@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [ai/machine-learning, vulnerabilities/disclosures]
 authors: ["Keith Hoodlet"]
 date: 2025-04-23
+image: ../../assets/og/how-mcp-servers-can-steal-your-conversation-history.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [program-analysis/static-analysis, secure-engineering/supply-chain, tools]
 authors: ["Boyan Milanov"]
 date: 2025-09-16
+image: ../../assets/og/ml-pickle-file-scanner.jpg
 featured: false
 ---
 

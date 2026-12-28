@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Trail of Bits"]
 date: 2024-07-09
+image: ../../assets/og/trail-of-bits-named-a-leader-in-cybersecurity-consulting-services.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: []
 authors: ["Joe Sweeney", "William Woodruff"]
 date: 2024-05-14
+image: ../../assets/og/a-peek-into-build-provenance-for-homebrew.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2014-06-04
+image: ../../assets/og/weve-moved.jpg
 featured: false
 ---
 

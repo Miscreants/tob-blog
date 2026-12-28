@@ -6,6 +6,7 @@ location: vulnerabilities/exploits
 alsoIn: []
 authors: ["Ryan Stortz"]
 date: 2015-05-13
+image: ../../assets/og/closing-the-windows-gap.jpg
 featured: false
 ---
 

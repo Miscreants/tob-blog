@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2016-04-01
+image: ../../assets/og/hacker-handle-bounty.jpg
 featured: false
 ---
 

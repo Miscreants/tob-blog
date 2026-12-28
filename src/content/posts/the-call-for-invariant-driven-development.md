@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: []
 authors: ["Josselin Feist"]
 date: 2025-02-12
+image: ../../assets/og/the-call-for-invariant-driven-development.jpg
 featured: false
 ---
 

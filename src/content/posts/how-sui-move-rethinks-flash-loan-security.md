@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: []
 authors: ["Nicolas Donboly"]
 date: 2025-09-10
+image: ../../assets/og/how-sui-move-rethinks-flash-loan-security.jpg
 featured: false
 ---
 

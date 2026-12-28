@@ -6,6 +6,7 @@ location: systems
 alsoIn: [tools, company]
 authors: ["Mike Myers"]
 date: 2019-04-09
+image: ../../assets/og/announcing-querycon-2019.jpg
 featured: false
 ---
 

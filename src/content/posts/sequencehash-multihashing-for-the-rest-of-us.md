@@ -6,6 +6,7 @@ location: cryptography/zero-knowledge
 alsoIn: [cryptography/applied]
 authors: ["Opal Wright"]
 date: 2026-10-02
+image: ../../assets/og/sequencehash-multihashing-for-the-rest-of-us.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [ai/machine-learning, vulnerabilities/disclosures]
 authors: ["Keith Hoodlet"]
 date: 2025-04-29
+image: ../../assets/og/deceiving-users-with-ansi-terminal-codes-in-mcp.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [ai/machine-learning, vulnerabilities/exploits, vulnerabilities/disclosures]
 authors: ["Will Vandevanter"]
 date: 2025-10-22
+image: ../../assets/og/prompt-injection-to-rce-in-ai-agents.jpg
 featured: false
 ---
 

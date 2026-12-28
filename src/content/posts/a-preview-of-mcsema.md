@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [tools, program-analysis/reverse-engineering, company]
 authors: ["Artem Dinaburg"]
 date: 2014-06-23
+image: ../../assets/og/a-preview-of-mcsema.png
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [tools]
 authors: ["Josselin Feist"]
 date: 2020-06-12
+image: ../../assets/og/upgradeable-contracts-made-safer-with-crytic.png
 featured: false
 ---
 

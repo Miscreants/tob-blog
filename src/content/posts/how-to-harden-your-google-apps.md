@@ -6,6 +6,7 @@ location: secure-engineering/appsec
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2015-07-07
+image: ../../assets/og/how-to-harden-your-google-apps.jpg
 featured: false
 ---
 

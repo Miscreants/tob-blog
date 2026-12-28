@@ -6,6 +6,7 @@ location: vulnerabilities/exploits
 alsoIn: [secure-engineering/appsec]
 authors: ["Dan Guido"]
 date: 2025-04-17
+image: ../../assets/og/mitigating-elusive-comet-zoom-remote-control-attacks.jpg
 featured: false
 ---
 

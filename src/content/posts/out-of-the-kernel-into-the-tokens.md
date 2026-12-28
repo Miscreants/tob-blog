@@ -6,6 +6,7 @@ location: vulnerabilities/disclosures
 alsoIn: [secure-engineering/appsec, systems]
 authors: ["Emilio López", "Max Ammann", "Dominik Czarnota"]
 date: 2024-03-08
+image: ../../assets/og/out-of-the-kernel-into-the-tokens.jpg
 featured: false
 ---
 

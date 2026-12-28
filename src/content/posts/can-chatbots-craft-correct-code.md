@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [program-analysis/static-analysis, secure-engineering/appsec]
 authors: ["Evan Sultanik"]
 date: 2025-12-19
+image: ../../assets/og/can-chatbots-craft-correct-code.jpg
 featured: false
 ---
 

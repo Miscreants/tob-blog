@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [cryptography/applied, programs/internships]
 authors: ["Jim Miller"]
 date: 2019-10-04
+image: ../../assets/og/multi-party-computation-on-machine-learning.jpg
 featured: false
 ---
 

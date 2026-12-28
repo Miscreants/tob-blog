@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [program-analysis/static-analysis]
 authors: ["Alex Groce"]
 date: 2022-08-17
+image: ../../assets/og/using-mutants-to-improve-slither.jpg
 featured: false
 ---
 

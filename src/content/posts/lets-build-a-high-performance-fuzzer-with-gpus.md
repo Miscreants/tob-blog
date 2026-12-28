@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [programs/internships]
 authors: ["Ryan Eberhardt"]
 date: 2020-10-22
+image: ../../assets/og/lets-build-a-high-performance-fuzzer-with-gpus.jpg
 featured: false
 ---
 

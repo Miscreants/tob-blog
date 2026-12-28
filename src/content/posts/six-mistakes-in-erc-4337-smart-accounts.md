@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [vulnerabilities/disclosures]
 authors: ["Coriolan Pinhas"]
 date: 2026-03-11
+image: ../../assets/og/six-mistakes-in-erc-4337-smart-accounts.png
 featured: false
 ---
 

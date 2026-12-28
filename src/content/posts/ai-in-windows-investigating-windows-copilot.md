@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [program-analysis/reverse-engineering]
 authors: ["Yarden Shafir"]
 date: 2023-12-27
+image: ../../assets/og/ai-in-windows-investigating-windows-copilot.jpg
 featured: false
 ---
 

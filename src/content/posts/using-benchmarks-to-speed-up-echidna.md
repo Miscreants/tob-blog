@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [tools, fuzzing-testing/fuzzing, programs/internships]
 authors: ["Ben Siraphob"]
 date: 2024-05-08
+image: ../../assets/og/using-benchmarks-to-speed-up-echidna.jpg
 featured: false
 ---
 

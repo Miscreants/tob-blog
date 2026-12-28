@@ -6,6 +6,7 @@ location: programs/darpa
 alsoIn: [tools, program-analysis/reverse-engineering]
 authors: ["Artem Dinaburg"]
 date: 2015-07-15
+image: ../../assets/og/how-we-fared-in-the-cyber-grand-challenge.jpg
 featured: false
 ---
 

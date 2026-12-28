@@ -6,6 +6,7 @@ location: vulnerabilities/disclosures
 alsoIn: []
 authors: ["Sam Alws"]
 date: 2023-10-23
+image: ../../assets/og/numbers-turned-weapons-dos-in-osmosis-math-library.jpg
 featured: false
 ---
 

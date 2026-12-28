@@ -6,6 +6,7 @@ location: program-analysis/reverse-engineering
 alsoIn: [program-analysis/static-analysis, vulnerabilities/exploits]
 authors: ["Ryan Stortz"]
 date: 2016-06-03
+image: ../../assets/og/2000-cuts-with-binary-ninja.jpg
 featured: false
 ---
 

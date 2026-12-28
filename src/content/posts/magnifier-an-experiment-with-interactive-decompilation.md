@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: [programs/internships]
 authors: ["Alan Chang"]
 date: 2022-08-25
+image: ../../assets/og/magnifier-an-experiment-with-interactive-decompilation.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [program-analysis/static-analysis]
 authors: ["Suha Sabi Hussain"]
 date: 2024-03-04
+image: ../../assets/og/relishing-new-fickling-features-for-securing-ml-systems.jpg
 featured: false
 ---
 

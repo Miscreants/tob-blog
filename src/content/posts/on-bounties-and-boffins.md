@@ -6,6 +6,7 @@ location: secure-engineering/assurance
 alsoIn: []
 authors: ["Trent Brunson"]
 date: 2019-01-14
+image: ../../assets/og/on-bounties-and-boffins.jpg
 featured: false
 ---
 

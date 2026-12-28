@@ -101,6 +101,7 @@ const schema =
         path: Astro.url.pathname,
         title: props.post.data.title,
         description: props.post.data.description,
+        image: props.post.data.image?.src,
         datePublished: props.post.data.date.toISOString(),
         dateModified: props.post.data.updated?.toISOString(),
         articleSection: [props.post.data.location],
@@ -131,6 +132,7 @@ const schema =
       description={props.post.data.description}
       ogType="article"
       jsonLd={schema}
+      image={props.post.data.image?.src}
       folder={props.post.data.location}
       folderIsPage={false}
     >

@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [tools, languages/go]
 authors: [Kevin Valerio]
 date: 2026-05-12
+image: ../../assets/og/gosentry-brings-libafl-grade-fuzzing.jpg
 featured: true
 ---
 

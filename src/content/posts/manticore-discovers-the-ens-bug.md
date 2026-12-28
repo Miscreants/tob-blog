@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [tools, program-analysis/symbolic-execution, vulnerabilities/exploits]
 authors: ["Dan Guido"]
 date: 2020-03-03
+image: ../../assets/og/manticore-discovers-the-ens-bug.jpg
 featured: false
 ---
 

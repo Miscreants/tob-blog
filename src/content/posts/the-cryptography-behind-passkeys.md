@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: []
 authors: ["Joop van de Pol"]
 date: 2025-05-14
+image: ../../assets/og/the-cryptography-behind-passkeys.png
 featured: false
 ---
 

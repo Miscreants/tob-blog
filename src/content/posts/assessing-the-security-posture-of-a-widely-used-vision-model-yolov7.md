@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: []
 authors: ["Alvin Crighton", "Anusha Ghosh", "Suha Sabi Hussain", "Heidy Khlaaf", "Jim Miller"]
 date: 2023-11-15
+image: ../../assets/og/assessing-the-security-posture-of-a-widely-used-vision-model-yolov7.jpg
 featured: false
 ---
 

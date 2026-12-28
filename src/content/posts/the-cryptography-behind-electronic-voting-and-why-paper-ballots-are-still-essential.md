@@ -6,6 +6,7 @@ location: cryptography/zero-knowledge
 alsoIn: [cryptography/applied, secure-engineering/appsec]
 authors: ["Fredrik Dahlgren"]
 date: 2026-11-03
+image: ../../assets/og/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential.jpg
 featured: false
 ---
 

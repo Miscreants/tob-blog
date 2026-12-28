@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: [programs/internships]
 authors: ["Kevin Higgs"]
 date: 2020-10-09
+image: ../../assets/og/detecting-iterator-invalidation-with-codeql.jpg
 featured: false
 ---
 

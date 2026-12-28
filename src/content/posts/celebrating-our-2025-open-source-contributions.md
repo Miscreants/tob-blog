@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [blockchain, cryptography/applied, compilers]
 authors: ["Emilio López"]
 date: 2026-01-30
+image: ../../assets/og/celebrating-our-2025-open-source-contributions.jpg
 featured: false
 ---
 

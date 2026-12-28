@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [tools, program-analysis/symbolic-execution, programs/darpa]
 authors: ["Peter Goodman"]
 date: 2016-11-02
+image: ../../assets/og/shin-grr-make-fuzzing-fast-again.png
 featured: false
 ---
 

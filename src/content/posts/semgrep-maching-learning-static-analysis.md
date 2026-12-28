@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [program-analysis/static-analysis]
 authors: ["Suha Sabi Hussain"]
 date: 2022-10-03
+image: ../../assets/og/semgrep-maching-learning-static-analysis.jpg
 featured: false
 ---
 

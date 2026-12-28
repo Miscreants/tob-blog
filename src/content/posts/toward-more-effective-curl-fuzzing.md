@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [secure-engineering/appsec]
 authors: ["Shaun Mirani"]
 date: 2024-03-01
+image: ../../assets/og/toward-more-effective-curl-fuzzing.jpg
 featured: false
 ---
 

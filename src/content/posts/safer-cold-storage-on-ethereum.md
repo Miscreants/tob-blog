@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: []
 authors: ["Trail of Bits"]
 date: 2025-09-05
+image: ../../assets/og/safer-cold-storage-on-ethereum.jpg
 featured: false
 ---
 

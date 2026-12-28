@@ -6,6 +6,7 @@ location: systems
 alsoIn: [programs/internships]
 authors: ["Laura Bauman"]
 date: 2023-01-19
+image: ../../assets/og/ebpf-verifier-harness.jpg
 featured: false
 ---
 

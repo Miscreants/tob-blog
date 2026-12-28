@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [vulnerabilities/exploits, vulnerabilities/disclosures]
 authors: ["Josselin Feist"]
 date: 2020-12-16
+image: ../../assets/og/breaking-aave-upgradeability.jpg
 featured: false
 ---
 

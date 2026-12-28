@@ -6,6 +6,7 @@ location: vulnerabilities/mitigations
 alsoIn: [systems, tools]
 authors: ["Alessandro Gario"]
 date: 2026-02-25
+image: ../../assets/og/mquire-linux-memory-forensics-without-external-dependencies.jpg
 featured: false
 ---
 

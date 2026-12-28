@@ -6,6 +6,7 @@ location: vulnerabilities/exploits
 alsoIn: [vulnerabilities/disclosures, secure-engineering/appsec]
 authors: ["Darius Houle"]
 date: 2025-09-03
+image: ../../assets/og/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more.jpg
 featured: false
 ---
 

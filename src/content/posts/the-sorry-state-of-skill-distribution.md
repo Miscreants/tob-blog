@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [vulnerabilities/disclosures, secure-engineering/supply-chain]
 authors: ["Samuel Judson", "Tjaden Hess"]
 date: 2026-06-03
+image: ../../assets/og/the-sorry-state-of-skill-distribution.jpg
 featured: false
 ---
 

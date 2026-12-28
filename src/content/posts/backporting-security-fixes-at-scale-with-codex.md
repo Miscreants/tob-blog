@@ -6,6 +6,7 @@ location: programs/patch-the-planet
 alsoIn: [systems]
 authors: ["Artem Dinaburg"]
 date: 2026-11-02
+image: ../../assets/og/backporting-security-fixes-at-scale-with-codex.jpg
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [fuzzing-testing/fuzzing]
 authors: ["Elvis Skozdopolj", "Guillermo Larregay"]
 date: 2023-07-21
+image: ../../assets/og/fuzzing-on-chain-contracts-with-echidna.jpg
 featured: false
 ---
 

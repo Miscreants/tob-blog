@@ -6,6 +6,7 @@ location: company
 alsoIn: [vulnerabilities/exploits]
 authors: ["Dan Guido"]
 date: 2015-10-30
+image: ../../assets/og/why-we-give-so-much-to-csaw.jpg
 featured: false
 ---
 

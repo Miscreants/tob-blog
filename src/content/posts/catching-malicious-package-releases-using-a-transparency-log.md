@@ -6,6 +6,7 @@ location: secure-engineering/supply-chain
 alsoIn: [secure-engineering/appsec]
 authors: ["Facundo Tuesca"]
 date: 2025-12-12
+image: ../../assets/og/catching-malicious-package-releases-using-a-transparency-log.jpg
 featured: false
 ---
 

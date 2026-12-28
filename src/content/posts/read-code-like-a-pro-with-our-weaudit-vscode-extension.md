@@ -6,6 +6,7 @@ location: tools
 alsoIn: []
 authors: ["Filipe Casal"]
 date: 2024-03-19
+image: ../../assets/og/read-code-like-a-pro-with-our-weaudit-vscode-extension.jpg
 featured: false
 ---
 

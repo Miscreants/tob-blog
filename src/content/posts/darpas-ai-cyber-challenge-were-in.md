@@ -6,6 +6,7 @@ location: programs/aixcc
 alsoIn: [programs/darpa]
 authors: ["Dan Guido"]
 date: 2023-12-14
+image: ../../assets/og/darpas-ai-cyber-challenge-were-in.jpg
 featured: false
 ---
 

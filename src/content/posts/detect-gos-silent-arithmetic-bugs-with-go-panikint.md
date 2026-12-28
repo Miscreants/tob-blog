@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [languages/go, tools]
 authors: ["Kevin Valerio"]
 date: 2025-12-31
+image: ../../assets/og/detect-gos-silent-arithmetic-bugs-with-go-panikint.jpg
 featured: false
 ---
 

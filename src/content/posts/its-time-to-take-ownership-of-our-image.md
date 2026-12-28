@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2016-06-23
+image: ../../assets/og/its-time-to-take-ownership-of-our-image.jpg
 featured: false
 ---
 

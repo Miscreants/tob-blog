@@ -6,6 +6,7 @@ location: cryptography/post-quantum
 alsoIn: [cryptography/applied]
 authors: ["Keegan Ryan"]
 date: 2026-12-01
+image: ../../assets/og/answering-your-questions-about-anthropics-lattice-cryptography-results.jpg
 featured: false
 ---
 

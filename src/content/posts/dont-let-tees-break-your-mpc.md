@@ -6,6 +6,7 @@ location: cryptography/confidential-computing
 alsoIn: [cryptography/applied]
 authors: ["Paul Bottinelli"]
 date: 2026-09-25
+image: ../../assets/og/dont-let-tees-break-your-mpc.jpg
 featured: false
 ---
 

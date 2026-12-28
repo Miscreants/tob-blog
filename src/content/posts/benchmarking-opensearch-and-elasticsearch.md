@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: []
 authors: ["Evan Downing"]
 date: 2025-03-06
+image: ../../assets/og/benchmarking-opensearch-and-elasticsearch.png
 featured: false
 ---
 

@@ -6,6 +6,7 @@ location: programs/aixcc
 alsoIn: [ai/machine-learning, programs/darpa]
 authors: ["Dan Guido"]
 date: 2024-08-09
+image: ../../assets/og/trail-of-bits-buttercup-heads-to-darpas-aixcc.jpg
 featured: false
 ---
 

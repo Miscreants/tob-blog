@@ -6,6 +6,7 @@ location: vulnerabilities/disclosures
 alsoIn: [secure-engineering/appsec]
 authors: ["Matt Schwager"]
 date: 2026-09-21
+image: ../../assets/og/saml-a-fractal-of-bad-design.jpg
 featured: false
 ---
 

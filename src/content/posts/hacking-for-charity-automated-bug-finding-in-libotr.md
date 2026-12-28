@@ -6,6 +6,7 @@ location: programs/darpa
 alsoIn: [secure-engineering/appsec]
 authors: ["Artem Dinaburg"]
 date: 2016-01-13
+image: ../../assets/og/hacking-for-charity-automated-bug-finding-in-libotr.jpg
 featured: false
 ---
 

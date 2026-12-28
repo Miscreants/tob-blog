@@ -6,6 +6,7 @@ location: programs/patch-the-planet
 alsoIn: [tools, vulnerabilities/disclosures]
 authors: [Trail of Bits]
 date: 2026-06-22
+image: ../../assets/og/introducing-patch-the-planet.jpg
 featured: true
 ---
 

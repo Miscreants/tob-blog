@@ -6,6 +6,7 @@ location: fuzzing-testing/mutation-testing
 alsoIn: [blockchain]
 authors: ["Guillermo Larregay"]
 date: 2025-09-18
+image: ../../assets/og/use-mutation-testing-to-find-the-bugs-your-tests-dont-catch.jpg
 featured: false
 ---
 

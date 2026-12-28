@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [vulnerabilities/exploits]
 authors: ["Jim Miller", "Benjamin Samuels", "Anish Naik"]
 date: 2025-11-07
+image: ../../assets/og/balancer-hack-analysis-and-guidance-for-the-defi-ecosystem.jpg
 featured: false
 ---
 

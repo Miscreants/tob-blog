@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [company]
 authors: ["Evan Sultanik"]
 date: 2019-01-18
+image: ../../assets/og/empire-hacking-ethereum-edition-2.jpg
 featured: false
 ---
 

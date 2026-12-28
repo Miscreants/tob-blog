@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2015-05-05
+image: ../../assets/og/empire-hacking.jpg
 featured: false
 ---
 

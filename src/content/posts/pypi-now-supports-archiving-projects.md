@@ -6,6 +6,7 @@ location: secure-engineering/supply-chain
 alsoIn: [secure-engineering/appsec]
 authors: ["Facundo Tuesca"]
 date: 2025-01-30
+image: ../../assets/og/pypi-now-supports-archiving-projects.jpg
 featured: false
 ---
 

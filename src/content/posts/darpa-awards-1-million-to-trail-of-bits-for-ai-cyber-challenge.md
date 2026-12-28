@@ -6,6 +6,7 @@ location: programs/aixcc
 alsoIn: []
 authors: ["Michael Brown"]
 date: 2024-03-11
+image: ../../assets/og/darpa-awards-1-million-to-trail-of-bits-for-ai-cyber-challenge.jpg
 featured: false
 ---
 

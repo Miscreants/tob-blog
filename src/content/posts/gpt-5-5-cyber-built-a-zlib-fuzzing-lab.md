@@ -6,6 +6,7 @@ location: fuzzing-testing/fuzzing
 alsoIn: [ai/agents-mcp, programs/patch-the-planet]
 authors: [Benjamin Samuels]
 date: 2026-07-02
+image: ../../assets/og/gpt-5-5-cyber-built-a-zlib-fuzzing-lab.jpg
 featured: false
 ---
 

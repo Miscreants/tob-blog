@@ -6,6 +6,7 @@ location: secure-engineering/appsec
 alsoIn: []
 authors: [Paweł Płatek]
 date: 2026-07-13
+image: ../../assets/og/rust-proof-your-code.jpg
 featured: false
 ---
 

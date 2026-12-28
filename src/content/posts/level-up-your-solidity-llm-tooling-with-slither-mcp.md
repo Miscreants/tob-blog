@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [blockchain, tools]
 authors: ["Benjamin Samuels"]
 date: 2025-11-15
+image: ../../assets/og/level-up-your-solidity-llm-tooling-with-slither-mcp.jpg
 featured: false
 ---
 

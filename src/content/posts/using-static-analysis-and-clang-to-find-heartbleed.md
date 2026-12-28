@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [program-analysis/static-analysis]
 authors: ["Andrew Ruef"]
 date: 2014-04-27
+image: ../../assets/og/using-static-analysis-and-clang-to-find-heartbleed.png
 featured: false
 ---
 

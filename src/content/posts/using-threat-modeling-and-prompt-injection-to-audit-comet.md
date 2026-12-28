@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [ai/machine-learning, secure-engineering/assurance]
 authors: ["Trail of Bits"]
 date: 2026-02-20
+image: ../../assets/og/using-threat-modeling-and-prompt-injection-to-audit-comet.jpg
 featured: false
 ---
 

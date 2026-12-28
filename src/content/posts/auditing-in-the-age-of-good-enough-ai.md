@@ -6,6 +6,7 @@ location: cryptography/zero-knowledge
 alsoIn: [ai/machine-learning, cryptography/applied, program-analysis/static-analysis]
 authors: ["Fredrik Dahlgren"]
 date: 2026-09-18
+image: ../../assets/og/auditing-in-the-age-of-good-enough-ai.jpg
 featured: false
 ---
 

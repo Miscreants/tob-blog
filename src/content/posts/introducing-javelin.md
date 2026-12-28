@@ -6,6 +6,7 @@ location: company
 alsoIn: []
 authors: ["Dan Guido"]
 date: 2014-02-24
+image: ../../assets/og/introducing-javelin.jpg
 featured: false
 ---
 

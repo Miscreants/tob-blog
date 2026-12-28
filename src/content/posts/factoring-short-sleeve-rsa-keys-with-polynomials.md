@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [vulnerabilities/exploits]
 authors: ["Keegan Ryan"]
 date: 2026-06-12
+image: ../../assets/og/factoring-short-sleeve-rsa-keys-with-polynomials.jpg
 featured: false
 ---
 

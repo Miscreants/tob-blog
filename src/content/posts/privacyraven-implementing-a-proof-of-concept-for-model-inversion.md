@@ -6,6 +6,7 @@ location: ai/machine-learning
 alsoIn: [secure-engineering/appsec, programs/internships]
 authors: ["Philip Wang"]
 date: 2021-11-09
+image: ../../assets/og/privacyraven-implementing-a-proof-of-concept-for-model-inversion.jpg
 featured: false
 ---
 

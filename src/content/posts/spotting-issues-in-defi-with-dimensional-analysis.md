@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: []
 authors: ["Coriolan Pinhas"]
 date: 2026-03-24
+image: ../../assets/og/spotting-issues-in-defi-with-dimensional-analysis.jpg
 featured: false
 ---
 

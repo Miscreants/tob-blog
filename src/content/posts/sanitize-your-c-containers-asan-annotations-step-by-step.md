@@ -6,6 +6,7 @@ location: compilers
 alsoIn: [secure-engineering/appsec]
 authors: ["Dominik Czarnota", "Dominik Klemba"]
 date: 2024-09-10
+image: ../../assets/og/sanitize-your-c-containers-asan-annotations-step-by-step.jpg
 featured: false
 ---
 

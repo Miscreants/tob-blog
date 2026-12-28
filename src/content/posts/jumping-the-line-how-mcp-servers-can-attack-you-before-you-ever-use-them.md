@@ -6,6 +6,7 @@ location: ai/agents-mcp
 alsoIn: [ai/machine-learning, vulnerabilities/disclosures]
 authors: ["Trail of Bits"]
 date: 2025-04-21
+image: ../../assets/og/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them.png
 featured: false
 ---
 

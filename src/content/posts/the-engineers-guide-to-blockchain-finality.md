@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: [vulnerabilities/disclosures]
 authors: ["Benjamin Samuels"]
 date: 2023-08-23
+image: ../../assets/og/the-engineers-guide-to-blockchain-finality.png
 featured: false
 ---
 

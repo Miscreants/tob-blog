@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: [tools]
 authors: ["Vasco Franco"]
 date: 2024-03-20
+image: ../../assets/og/streamline-the-static-analysis-triage-process-with-sarif-explorer.jpg
 featured: false
 ---
 

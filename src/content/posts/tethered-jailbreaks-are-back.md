@@ -6,6 +6,7 @@ location: vulnerabilities/exploits
 alsoIn: [systems]
 authors: ["Ryan Stortz"]
 date: 2019-09-27
+image: ../../assets/og/tethered-jailbreaks-are-back.jpg
 featured: false
 ---
 

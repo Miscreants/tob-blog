@@ -6,6 +6,7 @@ location: program-analysis/static-analysis
 alsoIn: []
 authors: ["Yarden Shafir"]
 date: 2022-12-20
+image: ../../assets/og/process-reparenting-microsoft-windows.jpg
 featured: false
 ---
 

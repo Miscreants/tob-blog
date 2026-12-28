@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [secure-engineering/supply-chain]
 authors: ["Riccardo Schirone"]
 date: 2026-01-29
+image: ../../assets/og/building-cryptographic-agility-into-sigstore.jpg
 featured: false
 ---
 

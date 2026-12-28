@@ -6,6 +6,7 @@ location: programs/patch-the-planet
 alsoIn: [ai/machine-learning, vulnerabilities/disclosures]
 authors: ["Artem Dinaburg"]
 date: 2026-08-26
+image: ../../assets/og/vms-wont-contain-cyber-capable-agents.jpg
 featured: false
 ---
 

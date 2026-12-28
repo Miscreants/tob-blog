@@ -6,6 +6,7 @@ location: blockchain
 alsoIn: []
 authors: ["Tarun Bansal", "Jaime Iglesias", "Anish Naik"]
 date: 2026-11-06
+image: ../../assets/og/after-binance-check-what-your-signing-systems-can-approve.jpg
 featured: false
 ---
 

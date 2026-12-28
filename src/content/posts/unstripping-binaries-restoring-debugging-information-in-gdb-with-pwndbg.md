@@ -6,6 +6,7 @@ location: program-analysis/reverse-engineering
 alsoIn: [secure-engineering/appsec, programs/internships, languages/go]
 authors: ["Jason An"]
 date: 2024-09-06
+image: ../../assets/og/unstripping-binaries-restoring-debugging-information-in-gdb-with-pwndbg.jpg
 featured: false
 ---
 

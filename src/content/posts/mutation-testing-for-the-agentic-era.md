@@ -6,6 +6,7 @@ location: fuzzing-testing/mutation-testing
 alsoIn: [blockchain, tools]
 authors: ["Bo Henderson"]
 date: 2026-04-01
+image: ../../assets/og/mutation-testing-for-the-agentic-era.jpg
 featured: false
 ---
 

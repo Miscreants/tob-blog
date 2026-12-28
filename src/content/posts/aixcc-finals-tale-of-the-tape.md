@@ -6,6 +6,7 @@ location: programs/aixcc
 alsoIn: [ai/machine-learning, programs/darpa]
 authors: ["Trent Brunson"]
 date: 2025-08-07
+image: ../../assets/og/aixcc-finals-tale-of-the-tape.jpg
 featured: false
 ---
 

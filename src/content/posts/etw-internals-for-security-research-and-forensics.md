@@ -6,6 +6,7 @@ location: systems
 alsoIn: []
 authors: ["Yarden Shafir"]
 date: 2023-11-22
+image: ../../assets/og/etw-internals-for-security-research-and-forensics.jpg
 featured: false
 ---
 

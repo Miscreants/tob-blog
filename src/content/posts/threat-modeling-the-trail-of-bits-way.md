@@ -6,6 +6,7 @@ location: secure-engineering/assurance
 alsoIn: [secure-engineering/appsec]
 authors: ["Kelly Kaoudis"]
 date: 2025-02-28
+image: ../../assets/og/threat-modeling-the-trail-of-bits-way.jpg
 featured: false
 ---
 

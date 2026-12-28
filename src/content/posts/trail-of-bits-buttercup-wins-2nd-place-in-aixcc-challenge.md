@@ -6,6 +6,7 @@ location: programs/aixcc
 alsoIn: [ai/machine-learning, programs/darpa]
 authors: ["Dan Guido"]
 date: 2025-08-09
+image: ../../assets/og/trail-of-bits-buttercup-wins-2nd-place-in-aixcc-challenge.jpg
 featured: false
 ---
 

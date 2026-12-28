@@ -6,6 +6,7 @@ location: program-analysis/reverse-engineering
 alsoIn: [program-analysis/static-analysis, vulnerabilities/exploits]
 authors: ["Michael Brown"]
 date: 2022-03-25
+image: ../../assets/og/towards-practical-security-optimizations-for-binaries.jpg
 featured: false
 ---
 

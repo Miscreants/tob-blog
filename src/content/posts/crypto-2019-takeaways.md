@@ -6,6 +6,7 @@ location: cryptography/applied
 alsoIn: [company]
 authors: ["Ben Perez"]
 date: 2019-09-11
+image: ../../assets/og/crypto-2019-takeaways.jpg
 featured: false
 ---
 
